@@ -1,0 +1,969 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "budget_reached",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.204382,
+  "wallSeconds": 25.282365791033953,
+  "raw": {
+    "id": "run_d5a09761370a",
+    "status": "completed",
+    "stopReason": "budget_reached",
+    "query": "Which new NIH research grants awarded to University College London with notice dates between September 17, 2026 and October 31, 2026 were made, and who is the principal investigator on each?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 9,
+      "searches": 11,
+      "fetches": 5,
+      "inputTokens": 70516,
+      "outputTokens": 735
+    },
+    "costDollars": {
+      "llm": 0.148382,
+      "search": 0.055,
+      "fetch": 0.001,
+      "total": 0.204382
+    },
+    "durationMs": 25282,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2,
+          "durationMs": 2608,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants awarded to University College London with notice dates between September 17, 2026 and October 31, 2026 were made, and who is the principal investigator on each?",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://reporter.nih.gov/advanced-search"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3264,
+          "costDollars": 0.00555,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1175,
+          "outputTokens": 320,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3264,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "subject": "University College London NIH grants",
+          "official": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ],
+          "queries": [
+            "NIH RePORTER new awards University College London organization project start notice date September October 2026 principal investigator",
+            "NIH grant awarded University College London UCL principal investigator new award fiscal year 2027 foreign component",
+            "UCL researcher awarded NIH R01 grant announced October 2026",
+            "USAspending NIH assistance awards recipient University College London action date 2026-09 2026-10"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 4128,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants awarded to University College London with notice dates between September 17, 2026 and October 31, 2026 were made, and who is the principal investigator on each?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grants.nih.gov/",
+            "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements",
+            "https://report.nih.gov/award/index.cfm",
+            "https://manusights.com/blog/nih-grant-submission-dates",
+            "https://grantsights.com/blog/nih-just-in-time-guide",
+            "https://report.nih.gov/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+            "https://reporter.nih.gov/search/8w0Ftp_WB0mrGkGSaRNDYQ/project-details/11045454"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4130,
+          "durationMs": 1620,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards University College London organization project start notice date September October 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+            "https://specstream.ai/data/research-funding/organization/university-college-london-ksbtbm8584v1",
+            "https://grantsights.com/blog/nih-just-in-time-guide",
+            "https://casrai.org/guides/nih-award-search-nih-reporter",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+            "https://apify.com/one_dollar_store/nih-reporter-grants"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4132,
+          "durationMs": 1808,
+          "costDollars": 0.005,
+          "query": "UCL researcher awarded NIH R01 grant announced October 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/advanced-search",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+            "https://www.nih.gov/news-events/news-releases/nih-announces-record-number-grants-support-early-career-investigators-launches-new-recruitment-initiative-intramural-research",
+            "https://commonfund.nih.gov/TRA/fundedresearch",
+            "https://www.findmymoney.app/opportunities/nih-r01-research-project-grant/",
+            "https://www.scientifyresearch.org/grant/nih-research-project-grant-r01-worldwide/",
+            "https://grantsights.com/blog/nih-r01-research-project-grant",
+            "https://grantedai.com/grants/nih-research-project-grant-program-r01-national-institutes-of-health-nih-165d726d",
+            "https://grantmetric.com/insights/nih-research-grants-2026",
+            "https://researchgold.org/blog/nih-r01-grant-guide"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 4134,
+          "durationMs": 1937,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards University College London organization project start notice date September October 2026 principal investigator",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4133,
+          "durationMs": 2104,
+          "costDollars": 0.005,
+          "query": "USAspending NIH assistance awards recipient University College London action date 2026-09 2026-10",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://report.nih.gov/award/index.cfm",
+            "https://casrai.org/guides/how-to-find-federal-grant-awards-nsf-nih-doe-usaspending",
+            "https://apify.com/vocal_rhapsody/usaspending-grants",
+            "https://grantsights.com/blog/how-to-read-usaspending-data",
+            "https://specstream.ai/data/research-funding/organization/university-college-london-ksbtbm8584v1",
+            "https://apify.com/scrapers_lat/usaspending-awards-scraper",
+            "https://apify.com/studded_lantana/usaspending-awards",
+            "https://morvs.ai/writing/usaspending-subawards/",
+            "https://apify.com/kempt_horizon_yzk/usaspending-awards",
+            "https://apify.com/pink_comic/federal-grant-awards"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4132,
+          "durationMs": 2188,
+          "costDollars": 0.005,
+          "query": "NIH grant awarded University College London UCL principal investigator new award fiscal year 2027 foreign component",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://iadrp.nia.nih.gov/project/alzheimers-research-uk-university-college-london-network-centre-grant-1",
+            "https://www.ucl.ac.uk/research-innovation-services/news-0",
+            "https://www.ucl.ac.uk/research-innovation/funding-and-support/planning-and-application/find-external-funding",
+            "https://iadrp.nia.nih.gov/project/capital-award-uk-dri-university-college-london",
+            "https://reporter.nih.gov/advanced-search",
+            "https://www.miragenews.com/world-class-health-research-at-ucl-awarded-145m-874946/",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/matchmaker",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/search/pi/9239549"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 6326,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 24,
+          "skipped": 9
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6329,
+          "durationMs": 1304,
+          "costDollars": 0.00667,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3280,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6326,
+          "durationMs": 1316,
+          "costDollars": 0.008414,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4152,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6330,
+          "durationMs": 1582,
+          "costDollars": 0.007704,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3797,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6328,
+          "durationMs": 2863,
+          "costDollars": 0.00518,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2535,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9191,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 24
+        },
+        {
+          "kind": "decision",
+          "step": "extract:copycat-fallback",
+          "startMs": 9191,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "count": 6
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 9191,
+          "durationMs": 1346,
+          "costDollars": 0.009426,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4658,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10537,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 6
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 10538,
+          "durationMs": 422,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/advanced-search",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 10960,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/advanced-search",
+          "renderJs": true,
+          "chars": 34514,
+          "cached": true
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 10539,
+          "durationMs": 503,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 11042,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/",
+          "renderJs": true,
+          "chars": 19984,
+          "cached": true
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 11043,
+          "durationMs": 1519,
+          "costDollars": 0.052712,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 26301,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 12562,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 12562,
+          "durationMs": 3560,
+          "costDollars": 0.007886,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2253,
+          "outputTokens": 338,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 16122,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No grant-level evidence yet. The candidate pages are generic portals and none lists UCL awards or PIs. I need queries aimed at RePORTER project records and USAspending award records for UCL.",
+          "listMode": true,
+          "queries": [
+            "reporter.nih.gov project University College London foreign organization award notice date 2026 R01 R21 principal investigator",
+            "usaspending.gov recipient \"UNIVERSITY COLLEGE LONDON\" National Institutes of Health grant 2026 award",
+            "\"UNIVERSITY COLLEGE LONDON\" NIH subaward or direct award FY2027 new project 2026 NIH RePORTER UCL principal investigator"
+          ],
+          "fetch": [
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state="
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 16122,
+          "durationMs": 1403,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project University College London foreign organization award notice date 2026 R01 R21 principal investigator",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 16123,
+          "durationMs": 1485,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project University College London foreign organization award notice date 2026 R01 R21 principal investigator",
+          "depth": "standard",
+          "results": 5,
+          "urls": [
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/project_info_description.cfm?aid=8466967",
+            "https://reporter.nih.gov/search/wOdNR43cp0KqizJN_a1xwA/project-details/10976122",
+            "https://reporter.nih.gov/project-details/11062853",
+            "https://reporter.nih.gov/project-details/9658901"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 16123,
+          "durationMs": 1678,
+          "costDollars": 0.005,
+          "query": "usaspending.gov recipient \"UNIVERSITY COLLEGE LONDON\" National Institutes of Health grant 2026 award",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 16123,
+          "durationMs": 3286,
+          "costDollars": 0.005,
+          "query": "\"UNIVERSITY COLLEGE LONDON\" NIH subaward or direct award FY2027 new project 2026 NIH RePORTER UCL principal investigator",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:list",
+          "startMs": 16123,
+          "durationMs": 5708,
+          "costDollars": 0.001,
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+          "renderJs": false,
+          "chars": 1211563
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21842,
+          "durationMs": 3439,
+          "costDollars": 0.04484,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 22365,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 25281,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 6
+        },
+        {
+          "kind": "decision",
+          "step": "list:round",
+          "startMs": 25281,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "round": 1,
+          "newItems": 0,
+          "total": 0
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 25281,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "85% of budget spent; answering now"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 25281,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to University College London with notice date between 2026-09-17 and 2026-10-31"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards University College London organization project start notice date September October 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH grant awarded University College London UCL principal investigator new award fiscal year 2027 foreign component",
+            "depth": "standard"
+          },
+          {
+            "q": "UCL researcher awarded NIH R01 grant announced October 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "USAspending NIH assistance awards recipient University College London action date 2026-09 2026-10",
+            "depth": "standard"
+          }
+        ],
+        "subject": "University College London NIH grants",
+        "official_sites": [
+          "reporter.nih.gov",
+          "usaspending.gov",
+          "grants.nih.gov"
+        ],
+        "date_from": "2026-09-17"
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants awarded to University College London with notice dates between September 17, 2026 and October 31, 2026 were made, and who is the principal investigator on each?",
+        "NIH RePORTER new awards University College London organization project start notice date September October 2026 principal investigator",
+        "NIH grant awarded University College London UCL principal investigator new award fiscal year 2027 foreign component",
+        "UCL researcher awarded NIH R01 grant announced October 2026",
+        "USAspending NIH assistance awards recipient University College London action date 2026-09 2026-10",
+        "reporter.nih.gov project University College London foreign organization award notice date 2026 R01 R21 principal investigator",
+        "usaspending.gov recipient \"UNIVERSITY COLLEGE LONDON\" National Institutes of Health grant 2026 award",
+        "\"UNIVERSITY COLLEGE LONDON\" NIH subaward or direct award FY2027 new project 2026 NIH RePORTER UCL principal investigator"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://grants.nih.gov/",
+          "title": "Home Page | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements",
+          "title": "Parent and Other Broad Announcements for Investigator-Initiated Grant Applications | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://report.nih.gov/award/index.cfm",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://manusights.com/blog/nih-grant-submission-dates",
+          "title": "NIH Submission Deadlines (2026): Standard Due Dates",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://grantsights.com/blog/nih-just-in-time-guide",
+          "title": "NIH Just-in-Time (JIT) 2026: What It Is and How to Respond | Grantsights",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://report.nih.gov/",
+          "title": "NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://reporter.nih.gov/search/8w0Ftp_WB0mrGkGSaRNDYQ/project-details/11045454",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+          "title": "NIH Extramural Nexus (News) | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://specstream.ai/data/research-funding/organization/university-college-london-ksbtbm8584v1",
+          "title": "University College London: 15 NIH awards ($27.7M)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://casrai.org/guides/nih-award-search-nih-reporter",
+          "title": "NIH RePORTER: How to Search Awards by PI & Project — CASRAI",
+          "kind": "snippet",
+          "published": "2026-07-18"
+        },
+        {
+          "id": "S15",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+          "title": "Year: 2026 | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://apify.com/one_dollar_store/nih-reporter-grants",
+          "title": "NIH RePORTER Scraper &amp; API: Research Grants, No Login · Apify",
+          "kind": "snippet",
+          "published": "2026-10-20"
+        },
+        {
+          "id": "S17",
+          "url": "https://iadrp.nia.nih.gov/project/alzheimers-research-uk-university-college-london-network-centre-grant-1",
+          "title": "ALZHEIMER'S RESEARCH UK UNIVERSITY COLLEGE LONDON NETWORK CENTRE GRANT | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.ucl.ac.uk/research-innovation-services/news-0",
+          "title": "News | Research and Innovation Services - UCL – University College London",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://www.ucl.ac.uk/research-innovation/funding-and-support/planning-and-application/find-external-funding",
+          "title": "Find external funding | Research and innovation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://iadrp.nia.nih.gov/project/capital-award-uk-dri-university-college-london",
+          "title": "CAPITAL AWARD FOR UK DRI AT UNIVERSITY COLLEGE LONDON | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://www.miragenews.com/world-class-health-research-at-ucl-awarded-145m-874946/",
+          "title": "World-class health research at UCL awarded £145m | Mirage News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://reporter.nih.gov/matchmaker",
+          "title": "NIH RePORTER Matchmaker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://reporter.nih.gov/search/pi/9239549",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://www.nih.gov/news-events/news-releases/nih-announces-record-number-grants-support-early-career-investigators-launches-new-recruitment-initiative-intramural-research",
+          "title": "NIH announces record number of grants to support early career investigators, launches new recruitment initiative for intramural research  | National Institutes of Health (NIH)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://commonfund.nih.gov/TRA/fundedresearch",
+          "title": "NIH Director's Transformative Research Award",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://www.findmymoney.app/opportunities/nih-r01-research-project-grant/",
+          "title": "Research Project Grant (R01) | NIH | No universal award amount",
+          "kind": "snippet",
+          "published": "2026-07-31"
+        },
+        {
+          "id": "S27",
+          "url": "https://www.scientifyresearch.org/grant/nih-research-project-grant-r01-worldwide/",
+          "title": "NIH R01 research grant | ScientifyResearch",
+          "kind": "snippet",
+          "published": "2026-06-15"
+        },
+        {
+          "id": "S28",
+          "url": "https://grantsights.com/blog/nih-r01-research-project-grant",
+          "title": "NIH R01 Grant 2026: Deadlines, Fit, Success Rates",
+          "kind": "snippet",
+          "published": "2026-06-02"
+        },
+        {
+          "id": "S29",
+          "url": "https://grantedai.com/grants/nih-research-project-grant-program-r01-national-institutes-of-health-nih-165d726d",
+          "title": "NIH Research Project Grant Program (R01) (2026) | Granted AI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://grantmetric.com/insights/nih-research-grants-2026",
+          "title": "NIH Research Grants 2026 | GrantMetric",
+          "kind": "snippet",
+          "published": "2026-05-07"
+        },
+        {
+          "id": "S31",
+          "url": "https://researchgold.org/blog/nih-r01-grant-guide",
+          "title": "NIH R01 Grant: Eligibility, Review, and Application Guide | Research Gold",
+          "kind": "snippet",
+          "published": "2026-05-13"
+        },
+        {
+          "id": "S32",
+          "url": "https://casrai.org/guides/how-to-find-federal-grant-awards-nsf-nih-doe-usaspending",
+          "title": "USAspending.gov Search: Find Federal Grant Awards — CASRAI",
+          "kind": "snippet",
+          "published": "2026-07-23"
+        },
+        {
+          "id": "S33",
+          "url": "https://apify.com/vocal_rhapsody/usaspending-grants",
+          "title": "Federal Grants Scraper: USAspending Grant Awards · Apify",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S34",
+          "url": "https://grantsights.com/blog/how-to-read-usaspending-data",
+          "title": "USASpending Data Guide 2026 | API and Award Search",
+          "kind": "snippet",
+          "published": "2026-04-03"
+        },
+        {
+          "id": "S35",
+          "url": "https://apify.com/scrapers_lat/usaspending-awards-scraper",
+          "title": "USAspending Federal Award &amp; Contract Scraper · Apify",
+          "kind": "snippet",
+          "published": "2026-06-22"
+        },
+        {
+          "id": "S36",
+          "url": "https://apify.com/studded_lantana/usaspending-awards",
+          "title": "USAspending API Scraper: Federal Contracts, IDVs and Grants · Apify",
+          "kind": "snippet",
+          "published": "2026-10-09"
+        },
+        {
+          "id": "S37",
+          "url": "https://morvs.ai/writing/usaspending-subawards/",
+          "title": "USASpending Subawards: The Federal Database Behind Sub-Grant",
+          "kind": "snippet",
+          "published": "2026-05-25"
+        },
+        {
+          "id": "S38",
+          "url": "https://apify.com/kempt_horizon_yzk/usaspending-awards",
+          "title": "USAspending Scraper: Federal Contract &amp; Grant Awards API · Apify",
+          "kind": "snippet",
+          "published": "2026-10-15"
+        },
+        {
+          "id": "S39",
+          "url": "https://apify.com/pink_comic/federal-grant-awards",
+          "title": "USAspending Federal Grant Recipients Data API · Apify",
+          "kind": "snippet",
+          "published": "2026-07-26"
+        },
+        {
+          "id": "S40",
+          "url": "https://reporter.nih.gov/project_info_description.cfm?aid=8466967",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://reporter.nih.gov/search/wOdNR43cp0KqizJN_a1xwA/project-details/10976122",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://reporter.nih.gov/project-details/11062853",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://reporter.nih.gov/project-details/9658901",
+          "title": "BRAVE hydrogels for interrogating cell-matrix interactions ...",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "grants[].pi_name"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "authority": [
+          "reporter.nih.gov",
+          "usaspending.gov",
+          "grants.nih.gov"
+        ],
+        "listTask": true,
+        "subject": "University College London NIH grants",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 6,
+          "unknown": 16,
+          "reputable": 0,
+          "official": 21
+        },
+        "cacheHits": {
+          "search": 0,
+          "page": 16,
+          "fact": 0,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "383",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants awarded to University College London with notice dates between September 17, 2026 and October 31, 2026 were made, and who is the principal investigator on each?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"AGGARWAL, AJAY \"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a past window."
+}

@@ -1,0 +1,784 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "**SIREN : 944522549** [E1]. La date de création et la liste des dirigeants de HABITAT-DRONE (Istres) n'ont pas pu être vérifiées à partir des sources disponibles. Le SIREN provient d'une page boutique professionnelle Leboncoin, et non d'un registre officiel [E1]. Il est donc recommandé de le confirmer sur l'annuaire INSEE/Sirene ou au RNE/Infogreffe, qui permettront aussi d'obtenir la date de création et les dirigeants.",
+  "structured": {
+    "siren": "944522549",
+    "date_creation": null,
+    "dirigeants": null
+  },
+  "grounding": [
+    {
+      "field": "siren",
+      "citations": [
+        {
+          "url": "https://www.leboncoin.fr/boutique/7487155/habitat_drone.htm",
+          "title": "HABITAT DRONE - Istres (13800) - Pro leboncoin",
+          "excerpt": "SIREN : 944522549",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.110716,
+  "wallSeconds": 18.63164187502116,
+  "raw": {
+    "id": "run_b5c40b7a98f5",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Un analyste conformité vérifie la société « HABITAT-DRONE (HABITAT-DRONE) » située à ISTRES. Pouvez-vous me donner son numéro SIREN, sa date de création et la liste de ses dirigeants ?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "**SIREN : 944522549** [E1]. La date de création et la liste des dirigeants de HABITAT-DRONE (Istres) n'ont pas pu être vérifiées à partir des sources disponibles. Le SIREN provient d'une page boutique professionnelle Leboncoin, et non d'un registre officiel [E1]. Il est donc recommandé de le confirmer sur l'annuaire INSEE/Sirene ou au RNE/Infogreffe, qui permettront aussi d'obtenir la date de création et les dirigeants.",
+      "structured": {
+        "siren": "944522549",
+        "date_creation": null,
+        "dirigeants": null
+      },
+      "grounding": [
+        {
+          "field": "siren",
+          "citations": [
+            {
+              "url": "https://www.leboncoin.fr/boutique/7487155/habitat_drone.htm",
+              "title": "HABITAT DRONE - Istres (13800) - Pro leboncoin",
+              "excerpt": "SIREN : 944522549",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 11,
+      "searches": 7,
+      "fetches": 1,
+      "inputTokens": 29588,
+      "outputTokens": 1074
+    },
+    "costDollars": {
+      "llm": 0.074716,
+      "search": 0.035,
+      "fetch": 0.001,
+      "total": 0.110716
+    },
+    "durationMs": 18631,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 1247,
+          "costDollars": 0.005,
+          "query": "Un analyste conformité vérifie la société « HABITAT-DRONE (HABITAT-DRONE) » située à ISTRES. Pouvez-vous me donner son numéro SIREN, sa date de création et la liste de ses dirigeants ?",
+          "depth": "standard",
+          "results": 4,
+          "urls": [
+            "https://www.habitat-drone.fr/qui-sommes-nous",
+            "https://www.leboncoin.fr/boutique/7487155/habitat_drone.htm",
+            "https://www.pagesjaunes.fr/siret/43229486600038",
+            "https://www.leboncoin.fr/boutique/7487155/habitat_drone.htm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 4908,
+          "costDollars": 0.004706,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 918,
+          "outputTokens": 287,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 4908,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "queries": [
+            "HABITAT-DRONE Istres SIREN fiche entreprise date de création",
+            "HABITAT-DRONE Istres dirigeants président gérant mandataires sociaux",
+            "HABITAT-DRONE Istres immatriculation RCS société informations légales"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4910,
+          "durationMs": 1462,
+          "costDollars": 0.005,
+          "query": "HABITAT-DRONE Istres SIREN fiche entreprise date de création",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.habitat-drone.fr/qui-sommes-nous",
+            "https://www.leboncoin.fr/boutique/7487155/habitat_drone.htm",
+            "https://entreprises.lefigaro.fr/drone834-13/entreprise-944957265",
+            "https://leguichetdesformalites.fr/entreprise/989549530-drone-habitat-36",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/drone-habitat-36-989549530",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/sf-drone-drone-habitat-983669714",
+            "https://annuaire-entreprises.data.gouv.fr/etablissement/98954953000016",
+            "https://www.pagesjaunes.fr/pros/07042343",
+            "https://www.pappers.fr/entreprise/dronehabitat-911214518",
+            "https://www.societe.com/societe/drone-habitat-36-989549530.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4910,
+          "durationMs": 1527,
+          "costDollars": 0.005,
+          "query": "HABITAT-DRONE Istres immatriculation RCS société informations légales",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.leboncoin.fr/boutique/7487155/habitat_drone.htm",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/drone-habitat-36-989549530",
+            "https://www.pappers.fr/entreprise/drone-habitat-36-989549530",
+            "https://www.lecoindesentrepreneurs.fr/registre-commerce-societes-rcs/",
+            "https://www.swim.legal/blog/statut-rcs-definition-fonctionnement-demarches-immatriculation",
+            "https://www.pagesjaunes.fr/pros/07042343",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/sf-drone-drone-habitat-983669714",
+            "https://www.affacturage.fr/definition/rcs-registre-commerce-societes/",
+            "https://leguichetdesformalites.fr/entreprise/989549530-drone-habitat-36",
+            "https://www.legalstart.fr/fiches-pratiques/creer-sa-societe/immatriculation-rcs/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4910,
+          "durationMs": 1586,
+          "costDollars": 0.005,
+          "query": "HABITAT-DRONE Istres dirigeants président gérant mandataires sociaux",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.habitat-drone.fr/qui-sommes-nous",
+            "https://www.pappers.fr/entreprise/drone-habitat-36-989549530",
+            "https://leguichetdesformalites.fr/entreprise/989549530-drone-habitat-36",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/drone-habitat-36-989549530",
+            "https://www.pappers.fr/entreprise/dronehabitat-911214518",
+            "https://www.societe.com/societe/drone-habitat-36-989549530.html",
+            "https://www.societe.com/societe/dronehabitat-911214518.html",
+            "https://annuaire-entreprises.data.gouv.fr/etablissement/94495726500019",
+            "https://www.contract-factory.com/infosocietes/drone-habitat-36-989549530",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/drone834-944957265"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4909,
+          "durationMs": 2057,
+          "costDollars": 0.004688,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2019,
+          "outputTokens": 65,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6966,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "rejected": 0,
+          "missingSlots": [
+            "date_creation",
+            "dirigeants"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6968,
+          "durationMs": 560,
+          "costDollars": 0.002124,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1007,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6968,
+          "durationMs": 1326,
+          "costDollars": 0.006392,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3141,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6967,
+          "durationMs": 1337,
+          "costDollars": 0.007134,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3512,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6966,
+          "durationMs": 1608,
+          "costDollars": 0.008246,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3798,
+          "outputTokens": 65,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8575,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "date_creation",
+            "dirigeants"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 8575,
+          "durationMs": 2884,
+          "costDollars": 0.007778,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2459,
+          "outputTokens": 286,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 11459,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "Le SIREN est connu (944522549), mais la date de création et les dirigeants ne sont pas encore vérifiés. Les pages candidates concernent d'autres sociétés, sauf la page officielle de l'entreprise. Il faut consulter l'Annuaire des Entreprises avec le SIREN exact.",
+          "queries": [
+            "944522549 HABITAT-DRONE annuaire-entreprises.data.gouv.fr",
+            "HABITAT-DRONE 944522549 société créée le dirigeant président",
+            "habitat-drone-944522549 pappers OR societe.com OR infogreffe"
+          ],
+          "fetch": [
+            "https://www.habitat-drone.fr/qui-sommes-nous"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 11459,
+          "durationMs": 216,
+          "costDollars": 0.001,
+          "url": "https://www.habitat-drone.fr/qui-sommes-nous",
+          "renderJs": false,
+          "chars": 5971
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11461,
+          "durationMs": 783,
+          "costDollars": 0.005,
+          "query": "HABITAT-DRONE 944522549 société créée le dirigeant président",
+          "depth": "standard",
+          "results": 3,
+          "urls": [
+            "https://www.leboncoin.fr/boutique/7487155/habitat_drone.htm",
+            "https://www.societe.com/societe/dronehabitat-911214518.html",
+            "https://entreprises.lagazettefrance.fr/entreprise/dronehabitat-911214518"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11460,
+          "durationMs": 1402,
+          "costDollars": 0.005,
+          "query": "944522549 HABITAT-DRONE annuaire-entreprises.data.gouv.fr",
+          "depth": "standard",
+          "results": 3,
+          "urls": [
+            "https://annuaire-entreprises.data.gouv.fr/departements/78-yvelines/43.91B/4.html",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/drone-habitat-36-989549530",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/sf-drone-drone-habitat-983669714"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11461,
+          "durationMs": 1605,
+          "costDollars": 0.005,
+          "query": "habitat-drone-944522549 pappers OR societe.com OR infogreffe",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://b2b-entreprise.fr/pappers-societe/",
+            "https://www.fiducial.fr/Articles-et-dossiers/Pappers.fr-Site-gratuit-permettant-l-acces-aux-informations-legales-des-entreprises-francaises",
+            "https://www.webtimemedias.com/article/pappersfr-infogreffe-et-societecom-ne-lui-disent-pas-merci",
+            "https://www.moncompte.net/pappers-fr/",
+            "https://www.yoolight.fr/pappers-information-gratuite-sur-les-entreprises-concurrent-de-societe-com-et-infogreffe/",
+            "https://www.pole-ecoindustries.fr/societe-generale-mon-compte-comment-acceder-a-votre-espace-client-2/",
+            "https://cadresetdirigeants-magazine.com/a-la-une/pappers-le-meilleur-site-pour-avoir-des-informations-sur-la-sante-de-votre-entreprise/",
+            "https://www.dotfile.com/fr/data-providers-list/infogreffe",
+            "https://www.nexco-expertise.com/pappers-fr",
+            "https://www.dso.fr/autre/pappers-fr-un-concurrent-serieux-a-societe-com-et-infogreffe-fr/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13071,
+          "durationMs": 531,
+          "costDollars": 0.004872,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2381,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13070,
+          "durationMs": 1041,
+          "costDollars": 0.006828,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3359,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13068,
+          "durationMs": 1938,
+          "costDollars": 0.012348,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5849,
+          "outputTokens": 65,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 15006,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "date_creation",
+            "dirigeants"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 15006,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 15007,
+          "durationMs": 3623,
+          "costDollars": 0.0096,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1145,
+          "outputTokens": 251,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "siren",
+            "description": "Numéro SIREN (9 chiffres) de la société HABITAT-DRONE située à Istres"
+          },
+          {
+            "name": "date_creation",
+            "description": "Date de création (immatriculation) de la société HABITAT-DRONE à Istres"
+          },
+          {
+            "name": "dirigeants",
+            "description": "Liste des dirigeants (nom, fonction) de la société HABITAT-DRONE à Istres"
+          }
+        ],
+        "queries": [
+          {
+            "q": "HABITAT-DRONE Istres SIREN fiche entreprise date de création",
+            "depth": "standard"
+          },
+          {
+            "q": "HABITAT-DRONE Istres dirigeants président gérant mandataires sociaux",
+            "depth": "standard"
+          },
+          {
+            "q": "HABITAT-DRONE Istres immatriculation RCS société informations légales",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "siren": "string; siren",
+        "date_creation": "string; date creation",
+        "dirigeants": "string; dirigeants"
+      },
+      "queries": [
+        "Un analyste conformité vérifie la société « HABITAT-DRONE (HABITAT-DRONE) » située à ISTRES. Pouvez-vous me donner son numéro SIREN, sa date de création et la liste de ses dirigeants ?",
+        "HABITAT-DRONE Istres SIREN fiche entreprise date de création",
+        "HABITAT-DRONE Istres dirigeants président gérant mandataires sociaux",
+        "HABITAT-DRONE Istres immatriculation RCS société informations légales",
+        "944522549 HABITAT-DRONE annuaire-entreprises.data.gouv.fr",
+        "HABITAT-DRONE 944522549 société créée le dirigeant président",
+        "habitat-drone-944522549 pappers OR societe.com OR infogreffe"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "siren",
+          "value": "944522549",
+          "source_id": "S2",
+          "url": "https://www.leboncoin.fr/boutique/7487155/habitat_drone.htm",
+          "quote": "SIREN : 944522549",
+          "entity": "HABITAT-DRONE",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.habitat-drone.fr/qui-sommes-nous",
+          "title": "Nettoyage de Toits par Drone | Habitat Drone | Istres",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.leboncoin.fr/boutique/7487155/habitat_drone.htm",
+          "title": "HABITAT DRONE - Istres (13800) - Pro leboncoin",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.pagesjaunes.fr/siret/43229486600038",
+          "title": "Cite Sarl à Istres : SIRET/SIREN, numéro de TVA, info légales - N° 43229486600038",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://entreprises.lefigaro.fr/drone834-13/entreprise-944957265",
+          "title": "Drone834 (13800) : siret, siren, TVA, adresse...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://leguichetdesformalites.fr/entreprise/989549530-drone-habitat-36",
+          "title": "DRONE HABITAT 36 (36350 Luant) : dirigeants, SIREN et documents",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/drone-habitat-36-989549530",
+          "title": "Société DRONE HABITAT 36 à 36350 LUANT - SIREN 989 549 530 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/sf-drone-drone-habitat-983669714",
+          "title": "Société SF DRONE (DRONE HABITAT) à 78540 VERNOUILLET - SIREN 983 669 714 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98954953000016",
+          "title": "Siège social - DRONE HABITAT 36 à 36350 LUANT - SIRET 989 549 530 00016 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.pagesjaunes.fr/pros/07042343",
+          "title": "Ouest Provence Habitat à Istres - Hlm (adresse, horaires)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.pappers.fr/entreprise/dronehabitat-911214518",
+          "title": "Société DRONEHABITAT : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.societe.com/societe/drone-habitat-36-989549530.html",
+          "title": "Société DRONE HABITAT 36 à LUANT (36350). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 989549530",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.pappers.fr/entreprise/drone-habitat-36-989549530",
+          "title": "Société DRONE HABITAT 36 : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.societe.com/societe/dronehabitat-911214518.html",
+          "title": "DRONEHABITAT (MAZAMET) Chiffre d'affaires, résultat, bilans sur SOCIETE.COM - 911214518",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/94495726500019",
+          "title": "Siège social - DRONE834 à 13800 ISTRES - SIRET 944 957 265 00019 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.contract-factory.com/infosocietes/drone-habitat-36-989549530",
+          "title": "DRONE HABITAT 36 - Recherche d'entreprise gratuite | Contract-Factory",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/drone834-944957265",
+          "title": "Société DRONE834 à 13800 ISTRES - SIREN 944 957 265 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.lecoindesentrepreneurs.fr/registre-commerce-societes-rcs/",
+          "title": "Le registre du commerce et des sociétés (RCS) : qu'est-ce que c'est ?",
+          "kind": "snippet",
+          "published": "2020-06-05"
+        },
+        {
+          "id": "S18",
+          "url": "https://www.swim.legal/blog/statut-rcs-definition-fonctionnement-demarches-immatriculation",
+          "title": "Statut RCS : définition, immatriculation et obligations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://www.affacturage.fr/definition/rcs-registre-commerce-societes/",
+          "title": "RCS : définition, numéro RCS, différence avec SIREN et rôle du Kbis",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.legalstart.fr/fiches-pratiques/creer-sa-societe/immatriculation-rcs/",
+          "title": "Immatriculation au RCS : définition, démarches, coûts",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://annuaire-entreprises.data.gouv.fr/departements/78-yvelines/43.91B/4.html",
+          "title": "Les entreprises, associations et services publics de France dans le secteur : Travaux de couverture par éléments (43.91B) et le département : Yvelines (78)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://entreprises.lagazettefrance.fr/entreprise/dronehabitat-911214518",
+          "title": "Société DRONEHABITAT à MAZAMET (81200) - Annuaire Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://b2b-entreprise.fr/pappers-societe/",
+          "title": "Pappers société : infos légales gratuites en 1 clic",
+          "kind": "snippet",
+          "published": "2026-06-27"
+        },
+        {
+          "id": "S24",
+          "url": "https://www.fiducial.fr/Articles-et-dossiers/Pappers.fr-Site-gratuit-permettant-l-acces-aux-informations-legales-des-entreprises-francaises",
+          "title": "Pappers : Accès aux Informations des Entreprises Françaises",
+          "kind": "snippet",
+          "published": "2021-09-30"
+        },
+        {
+          "id": "S25",
+          "url": "https://www.webtimemedias.com/article/pappersfr-infogreffe-et-societecom-ne-lui-disent-pas-merci",
+          "title": "Pappers.fr et l’accès gratuit aux documents d’entreprises | WebtimeMedias",
+          "kind": "snippet",
+          "published": "2020-08-19"
+        },
+        {
+          "id": "S26",
+          "url": "https://www.moncompte.net/pappers-fr/",
+          "title": "Pappers.fr: fonctionnement, différences avec Infogreffe ou Societe.com",
+          "kind": "snippet",
+          "published": "2023-10-22"
+        },
+        {
+          "id": "S27",
+          "url": "https://www.yoolight.fr/pappers-information-gratuite-sur-les-entreprises-concurrent-de-societe-com-et-infogreffe/",
+          "title": "Pappers : information gratuite sur les entreprises (concurrent de Societe.com et Infogreffe) - Yoolight",
+          "kind": "snippet",
+          "published": "2026-07-13"
+        },
+        {
+          "id": "S28",
+          "url": "https://www.pole-ecoindustries.fr/societe-generale-mon-compte-comment-acceder-a-votre-espace-client-2/",
+          "title": "Pappers.fr propose un accès gratuit aux informations des entreprises, défiant société.com et infogreffe.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://cadresetdirigeants-magazine.com/a-la-une/pappers-le-meilleur-site-pour-avoir-des-informations-sur-la-sante-de-votre-entreprise/",
+          "title": "Pappers.fr : la plateforme gratuite pour avoir les informations sur les entreprises",
+          "kind": "snippet",
+          "published": "2024-02-20"
+        },
+        {
+          "id": "S30",
+          "url": "https://www.dotfile.com/fr/data-providers-list/infogreffe",
+          "title": "Dotfile | Data Providers - Infogreffe",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.nexco-expertise.com/pappers-fr",
+          "title": "Pappers.fr : L'Accès Gratuit aux Informations d'Entreprises à Paris",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://www.dso.fr/autre/pappers-fr-un-concurrent-serieux-a-societe-com-et-infogreffe-fr/",
+          "title": "Pappers.fr, un concurrent sérieux à Societe.com et Infogreffe.fr !",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 1,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "date_creation",
+          "dirigeants"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "221",
+  "category": "french_registry",
+  "task": "Un analyste conformité vérifie la société « HABITAT-DRONE (HABITAT-DRONE) » située à ISTRES. Pouvez-vous me donner son numéro SIREN, sa date de création et la liste de ses dirigeants ?",
+  "output_fields": "siren, date_creation, dirigeants",
+  "effort": "medium",
+  "combo": "hybrid-parallel",
+  "persona": "KYC / prospection B2B (France)",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "fr",
+  "gold_json": "{\"siren\": \"944522549\", \"date_creation\": \"2025-05-05\", \"dirigeants\": \"GREGORI CHRISTIAN CYRIL PEPE\"}",
+  "acceptable_variants": "Directors: at least one correct name with no invented names.",
+  "source_urls": "https://annuaire-entreprises.data.gouv.fr/entreprise/944522549",
+  "why_hard": "Young French company; facts only in the national register."
+}

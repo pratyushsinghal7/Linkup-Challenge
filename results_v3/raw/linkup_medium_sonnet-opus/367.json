@@ -1,0 +1,690 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**I could not verify any NIH grants to the University of Minnesota with notice dates between 2026-11-01 and 2026-12-01.** None of the sources gives a publication or notice date, so none can be placed in that window.\n\nThe evidence does name three UMN NIH-related awards with their principal investigators, but none is confirmed to fall in the requested period:\n- **$3.7M R01 Research Project Grant:** Mingquan Lin, PhD [E1]. This is a research project grant, but its date is unknown.\n- **Medical Student Summer Research Program in Infection and Immunity (T35):** Dan Mueller, MD, is the principal investigator [E2]. This is a training grant rather than a research grant, and its date is unknown.\n- **$2.6 million sepsis research grant:** Thomas Griffith, PhD [E3]. This is a *renewal*, not a new grant, and its date is unknown.\n\nTo confirm which awards fall in the window, check NIH RePORTER for UMN awards with notice dates in that range.",
+  "structured": {
+    "grants": null
+  },
+  "grounding": [],
+  "costDollars": 0.089276,
+  "wallSeconds": 15.028074083849788,
+  "raw": {
+    "id": "run_7405c75873d4",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Which new NIH research grants were awarded to the University of Minnesota with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+    "output": {
+      "text": "**I could not verify any NIH grants to the University of Minnesota with notice dates between 2026-11-01 and 2026-12-01.** None of the sources gives a publication or notice date, so none can be placed in that window.\n\nThe evidence does name three UMN NIH-related awards with their principal investigators, but none is confirmed to fall in the requested period:\n- **$3.7M R01 Research Project Grant:** Mingquan Lin, PhD [E1]. This is a research project grant, but its date is unknown.\n- **Medical Student Summer Research Program in Infection and Immunity (T35):** Dan Mueller, MD, is the principal investigator [E2]. This is a training grant rather than a research grant, and its date is unknown.\n- **$2.6 million sepsis research grant:** Thomas Griffith, PhD [E3]. This is a *renewal*, not a new grant, and its date is unknown.\n\nTo confirm which awards fall in the window, check NIH RePORTER for UMN awards with notice dates in that range.",
+      "structured": {
+        "grants": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 7,
+      "searches": 5,
+      "fetches": 0,
+      "inputTokens": 20853,
+      "outputTokens": 1317
+    },
+    "costDollars": {
+      "llm": 0.064276,
+      "search": 0.025,
+      "fetch": 0.0,
+      "total": 0.089276
+    },
+    "durationMs": 15027,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2795,
+          "costDollars": 0.004434,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 862,
+          "outputTokens": 271,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2795,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards University of Minnesota notice date November 2026 principal investigator",
+            "University of Minnesota receives new NIH grant announced November 2026 principal investigator",
+            "NIH awards University of Minnesota Twin Cities R01 funding awarded November 2026 PI",
+            "University of Minnesota Medical School researcher awarded National Institutes of Health grant 2026 news"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 2795,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants were awarded to the University of Minnesota with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/search/tLCOneqwU0KV2Gt8GgA52w/projects",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/search/cmeQsw9dz0iJLt9Om-OIxA/projects?shared=true",
+            "https://reporter.nih.gov/search/cmeQsw9dz0iJLt9Om-OIxA/projects?shared=true",
+            "https://reporter.nih.gov/project-details/10437207",
+            "https://specstream.ai/data/research-funding/organization/university-of-minnesota-kabjzbbj4b54",
+            "https://experts.umn.edu/en/persons/eva-enns/projects/",
+            "https://experts.umn.edu/en/organisations/medicine-hospital-medicine/projects/?status=RUNNING",
+            "https://cfi.umn.edu/5-year-grant-awarded-medical-student-summer-research-program"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2797,
+          "durationMs": 1678,
+          "costDollars": 0.005,
+          "query": "University of Minnesota Medical School researcher awarded National Institutes of Health grant 2026 news",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://med.umn.edu/urology/news/university-minnesota-researcher-awarded-26-million-nih-grant-advance-sepsis-research",
+            "https://med.umn.edu/pediatrics/news-events",
+            "https://record.umich.edu/tags/national-institutes-of-health/",
+            "https://bioengineer.org/umn-researcher-wins-3-7-million-nih-grant-to-advance-ai-glaucoma-care/",
+            "https://www.linkedin.com/school/university-of-minnesota-medical-school",
+            "https://med.umn.edu/blue-ridge-rankings",
+            "https://med.umn.edu/surgery/divisions/computational-health-sciences",
+            "https://scope.umn.edu/apr-2026",
+            "https://discoverymag.umn.edu/",
+            "https://record.umich.edu/tags/national-institutes-of-health/page/2/"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2796,
+          "durationMs": 1920,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards University of Minnesota notice date November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/search/tLCOneqwU0KV2Gt8GgA52w/projects",
+            "https://reporter.nih.gov/search/cmeQsw9dz0iJLt9Om-OIxA/projects?shared=true",
+            "https://api.reporter.nih.gov/",
+            "https://report.nih.gov/award/index.cfm?amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=USS%2CAL%2CAK%2CAZ%2CAR%2CCA%2CCO%2CCT%2CDE%2CDC%2CFL%2CGA%2CHI%2CID%2CIL%2CIN%2CIA%2CKS%2CKY%2CLA%2CME%2CMD%2CMA%2CMI%2CMN%2CMS%2CMO%2CMT%2CNE%2CNV%2CNH%2CNJ%2CNM%2CNY%2CNC%2CND%2COH%2COK%2COR%2CPA%2CRI%2CSC%2CSD%2CTN%2CTX%2CUT%2CVT%2CVA%2CWA%2CWV%2CWI%2CWY&view=statedetail",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=MN&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://specstream.ai/data/research-funding/organization/university-of-minnesota-kabjzbbj4b54",
+            "https://brief.umn.edu/nih-funding",
+            "https://welltoldgrants.com/grants/pa-24-188-midcareer-investigator-award-in-patient-oriented-research/",
+            "https://research.umn.edu/units/spa/fed-impacts",
+            "https://welltoldgrants.com/research/institutions/minnesota/university-of-minnesota-twin-cities/"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2797,
+          "durationMs": 1924,
+          "costDollars": 0.005,
+          "query": "University of Minnesota receives new NIH grant announced November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://med.umn.edu/urology/news/university-minnesota-researcher-awarded-26-million-nih-grant-advance-sepsis-research",
+            "https://cfi.umn.edu/5-year-grant-awarded-medical-student-summer-research-program",
+            "https://research.umn.edu/news/nih-awards-umn-592-million-advance-health-research",
+            "https://med.umn.edu/news/medical-school-research-team-receives-10-million-nih-grant-study-how-animals-fight-infection",
+            "https://record.umich.edu/articles/u-m-receives-nih-grant-develop-tools-reduce-disease-risk/",
+            "https://reporter.nih.gov/search/cmeQsw9dz0iJLt9Om-OIxA/projects?shared=true",
+            "https://reporter.nih.gov/search/tLCOneqwU0KV2Gt8GgA52w/projects",
+            "https://pop.umn.edu/spark-grants",
+            "https://experts.umn.edu/en/organisations/radiology/projects/?status=RUNNING",
+            "https://experts.umn.edu/en/organisations/medicine-cardiology-division/projects/"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2797,
+          "durationMs": 1995,
+          "costDollars": 0.005,
+          "query": "NIH awards University of Minnesota Twin Cities R01 funding awarded November 2026 PI",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://brief.umn.edu/current-issue",
+            "https://research.umn.edu/news/nih-awards-umn-592-million-advance-health-research",
+            "https://research.umn.edu/about-us/umn-research-statistics",
+            "https://brief.umn.edu/november-20-2024",
+            "https://med.umn.edu/surgery/research/resources-researchers/funding-opportunities",
+            "https://cfi.umn.edu/research/funding",
+            "https://experts.umn.edu/en/organisations/university-of-minnesota-twin-cities/projects/?status=FINISHED",
+            "https://specstream.ai/data/research-funding/topic/tourette-syndrome",
+            "https://orip.nih.gov/division-comparative-medicine/search-awarded-grants",
+            "https://experts.umn.edu/en/organisations/medical-school-twin-cities-campus/projects/"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 4793,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 11
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4795,
+          "durationMs": 616,
+          "costDollars": 0.006546,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3218,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4794,
+          "durationMs": 1495,
+          "costDollars": 0.009052,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4471,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4794,
+          "durationMs": 1495,
+          "costDollars": 0.007234,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3562,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4795,
+          "durationMs": 1839,
+          "costDollars": 0.006854,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2877,
+          "outputTokens": 110,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4793,
+          "durationMs": 2712,
+          "costDollars": 0.011356,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4283,
+          "outputTokens": 279,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7506,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 3,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 7506,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 7506,
+          "durationMs": 7521,
+          "costDollars": 0.0188,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1580,
+          "outputTokens": 624,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Name of the principal investigator for each new NIH grant awarded to the University of Minnesota with a notice date between 2026-11-01 and 2026-12-01"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards University of Minnesota notice date November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "University of Minnesota receives new NIH grant announced November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH awards University of Minnesota Twin Cities R01 funding awarded November 2026 PI",
+            "depth": "standard"
+          },
+          {
+            "q": "University of Minnesota Medical School researcher awarded National Institutes of Health grant 2026 news",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants were awarded to the University of Minnesota with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards University of Minnesota notice date November 2026 principal investigator",
+        "University of Minnesota receives new NIH grant announced November 2026 principal investigator",
+        "NIH awards University of Minnesota Twin Cities R01 funding awarded November 2026 PI",
+        "University of Minnesota Medical School researcher awarded National Institutes of Health grant 2026 news"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "grants[].pi_name",
+          "value": "Mingquan Lin, PhD",
+          "source_id": "S37",
+          "url": "https://med.umn.edu/blue-ridge-rankings",
+          "quote": "Mingquan Lin, PhD, Awarded $3.7M R01 Research Project Grant",
+          "entity": "R01 Research Project Grant ($3.7M)",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "grants[].pi_name",
+          "value": "Dan Mueller, MD",
+          "source_id": "S9",
+          "url": "https://cfi.umn.edu/5-year-grant-awarded-medical-student-summer-research-program",
+          "quote": "Professor of Rheumatic and Autoimmune Diseases Dan Mueller, MD, is principal investigator of the grant.",
+          "entity": "Medical Student Summer Research Program in Infection and Immunity (T35)",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "grants[].pi_name",
+          "value": "Thomas Griffith, PhD",
+          "source_id": "S17",
+          "url": "https://med.umn.edu/urology/news/university-minnesota-researcher-awarded-26-million-nih-grant-advance-sepsis-research",
+          "quote": "Thomas Griffith, PhD, professor in the University of Minnesota Department of Urology and a member of the Center for Immunology and Cancer Immunology, has been awarded a $2.6 million renewal grant from the National Institutes of Health (NIH)",
+          "entity": "Sepsis research renewal grant ($2.6 million)",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://reporter.nih.gov/search/tLCOneqwU0KV2Gt8GgA52w/projects",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "Advanced Projects Search",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://reporter.nih.gov/search/cmeQsw9dz0iJLt9Om-OIxA/projects?shared=true",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/project-details/10437207",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://specstream.ai/data/research-funding/organization/university-of-minnesota-kabjzbbj4b54",
+          "title": "University of Minnesota: 1,412 NIH awards and 485 NSF awards",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://experts.umn.edu/en/persons/eva-enns/projects/",
+          "title": "Eva Enns - Projects and Grants - Experts&#64;Minnesota",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://experts.umn.edu/en/organisations/medicine-hospital-medicine/projects/?status=RUNNING",
+          "title": "Medicine - Hospital Medicine - Projects and Grants - Experts&#64;Minnesota",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://cfi.umn.edu/5-year-grant-awarded-medical-student-summer-research-program",
+          "title": "5 year grant awarded to the Medical Student Summer Research Program | CFI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://api.reporter.nih.gov/",
+          "title": "NIH RePORTER API",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://report.nih.gov/award/index.cfm?amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=USS%2CAL%2CAK%2CAZ%2CAR%2CCA%2CCO%2CCT%2CDE%2CDC%2CFL%2CGA%2CHI%2CID%2CIL%2CIN%2CIA%2CKS%2CKY%2CLA%2CME%2CMD%2CMA%2CMI%2CMN%2CMS%2CMO%2CMT%2CNE%2CNV%2CNH%2CNJ%2CNM%2CNY%2CNC%2CND%2COH%2COK%2COR%2CPA%2CRI%2CSC%2CSD%2CTN%2CTX%2CUT%2CVT%2CVA%2CWA%2CWV%2CWI%2CWY&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=MN&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://brief.umn.edu/nih-funding",
+          "title": "Research Funding - Brief - University of Minnesota",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://welltoldgrants.com/grants/pa-24-188-midcareer-investigator-award-in-patient-oriented-research/",
+          "title": "PA-24-188: Midcareer Investigator Award in Patient-Oriented Research (Parent K24 Independent Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://research.umn.edu/units/spa/fed-impacts",
+          "title": "Federal Executive Orders (EOs) & Other Policy Directives | Research & Innovation Office",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://welltoldgrants.com/research/institutions/minnesota/university-of-minnesota-twin-cities/",
+          "title": "NIH and NSF funding at University of Minnesota-Twin Cities",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://med.umn.edu/urology/news/university-minnesota-researcher-awarded-26-million-nih-grant-advance-sepsis-research",
+          "title": "University of Minnesota Researcher Awarded $2.6 Million NIH Grant to Advance Sepsis Research | Medical School",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://research.umn.edu/news/nih-awards-umn-592-million-advance-health-research",
+          "title": "NIH Awards UMN $59.2 Million to Advance Health Research | Research & Innovation Office",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://med.umn.edu/news/medical-school-research-team-receives-10-million-nih-grant-study-how-animals-fight-infection",
+          "title": "Medical School research team receives $10 Million NIH grant to study how animals fight infection | Medical School",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://record.umich.edu/articles/u-m-receives-nih-grant-develop-tools-reduce-disease-risk/",
+          "title": "U-M receives NIH grant to develop tools to reduce disease risk | The University Record",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://pop.umn.edu/spark-grants",
+          "title": "Spark Grants | Minnesota Population Center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://experts.umn.edu/en/organisations/radiology/projects/?status=RUNNING",
+          "title": "Radiology - Projects and Grants - Experts&#64;Minnesota",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://experts.umn.edu/en/organisations/medicine-cardiology-division/projects/",
+          "title": "Medicine - Cardiology Division - Projects and Grants - Experts@Minnesota",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://brief.umn.edu/current-issue",
+          "title": "Homepage | Brief",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://research.umn.edu/about-us/umn-research-statistics",
+          "title": "UMN Research Statistics | Research & Innovation Office",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://brief.umn.edu/november-20-2024",
+          "title": "November 20, 2024 - Brief - University of Minnesota Twin Cities",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://med.umn.edu/surgery/research/resources-researchers/funding-opportunities",
+          "title": "Funding Opportunities | Medical School",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://cfi.umn.edu/research/funding",
+          "title": "Funding | CFI - University of Minnesota",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://experts.umn.edu/en/organisations/university-of-minnesota-twin-cities/projects/?status=FINISHED",
+          "title": "University of Minnesota Twin Cities - Projects and Grants - Experts@Minnesota",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://specstream.ai/data/research-funding/topic/tourette-syndrome",
+          "title": "Tourette Syndrome: 36 NIH awards to 22 organizations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://orip.nih.gov/division-comparative-medicine/search-awarded-grants",
+          "title": "Search Awarded Grants | Office of Research Infrastructure Programs (ORIP) – DPCPSI – NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://experts.umn.edu/en/organisations/medical-school-twin-cities-campus/projects/",
+          "title": "Medical School - Twin Cities Campus - Projects and Grants - Experts@Minnesota",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://med.umn.edu/pediatrics/news-events",
+          "title": "News & Events | Medical School - University of Minnesota",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://record.umich.edu/tags/national-institutes-of-health/",
+          "title": "National Institutes of Health | The University Record",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://bioengineer.org/umn-researcher-wins-3-7-million-nih-grant-to-advance-ai-glaucoma-care/",
+          "title": "UMN researcher wins $3.7 million NIH grant to advance AI glaucoma care",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.linkedin.com/school/university-of-minnesota-medical-school",
+          "title": "University of Minnesota Medical School",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://med.umn.edu/blue-ridge-rankings",
+          "title": "Blue Ridge Research Rankings | Medical School",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://med.umn.edu/surgery/divisions/computational-health-sciences",
+          "title": "Computational Health Sciences | Medical School",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://scope.umn.edu/apr-2026",
+          "title": "Scope - April 2026 | The Scope",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://discoverymag.umn.edu/",
+          "title": "Finding their voices • Discovery",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://record.umich.edu/tags/national-institutes-of-health/page/2/",
+          "title": "National Institutes of Health | The University Record",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 3,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "367",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants were awarded to the University of Minnesota with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "sonnet-opus",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"GARRY, DANIEL J.; HOUGARD, THOMAS R; JACKLIN, KRISTEN \"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a recent window."
+}

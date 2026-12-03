@@ -1,0 +1,504 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "1st Street Farm LLC's Form D reports a **total offering amount of $14,700,000 USD** [E1], and the company declared its industry as **Restaurants** [E4]. Both values come from the official SEC Form D filing. An aggregator site (StreetZero) gives the same figures in rounded form, \"$14.7M\" and \"Restaurant\" [E2][E3]. I used the exact values from the SEC filing.",
+  "structured": {
+    "total_offering_usd": "$14,700,000 USD",
+    "industry": "Restaurants"
+  },
+  "grounding": [
+    {
+      "field": "total_offering_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Total Offering Amount · $14,700,000 · USD · or Indefinite",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "industry",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "X\n\nRestaurants",
+          "evidenceId": "E4"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.065812,
+  "wallSeconds": 15.963525459170341,
+  "raw": {
+    "id": "run_bb820a15d0f0",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "An investor tracking new capital raises wants to know about the SEC fundraising notice (Form D) that 1st Street Farm LLC of Denver, Colorado filed within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in the filing?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "1st Street Farm LLC's Form D reports a **total offering amount of $14,700,000 USD** [E1], and the company declared its industry as **Restaurants** [E4]. Both values come from the official SEC Form D filing. An aggregator site (StreetZero) gives the same figures in rounded form, \"$14.7M\" and \"Restaurant\" [E2][E3]. I used the exact values from the SEC filing.",
+      "structured": {
+        "total_offering_usd": "$14,700,000 USD",
+        "industry": "Restaurants"
+      },
+      "grounding": [
+        {
+          "field": "total_offering_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Total Offering Amount · $14,700,000 · USD · or Indefinite",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "industry",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "X\n\nRestaurants",
+              "evidenceId": "E4"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 4,
+      "searches": 5,
+      "fetches": 2,
+      "inputTokens": 11870,
+      "outputTokens": 905
+    },
+    "costDollars": {
+      "llm": 0.038812,
+      "search": 0.025,
+      "fetch": 0.002,
+      "total": 0.065812
+    },
+    "durationMs": 15963,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "fundraising_filing",
+          "agent": "v2b"
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 11,
+          "durationMs": 2649,
+          "costDollars": 0.005,
+          "query": "An investor tracking new capital raises wants to know about the SEC fundraising notice (Form D) that 1st Street Farm LLC of Denver, Colorado filed within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in the filing?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/0002166217-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2692,
+          "costDollars": 0.00518,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1225,
+          "outputTokens": 273,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2692,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "total_offering_usd",
+            "industry"
+          ],
+          "subject": "1st Street Farm LLC",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "1st Street Farm LLC Denver Colorado Form D total offering amount industry group",
+            "SEC EDGAR Form D 1st Street Farm LLC filing 2026",
+            "1st Street Farm LLC Denver Colorado farm real estate fundraising notice"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 11,
+          "durationMs": 3217,
+          "costDollars": 0.005,
+          "query": "An investor tracking new capital raises wants to know about the SEC fundraising notice (Form D) that 1st Street Farm LLC of Denver, Colorado filed within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in the filing?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://streetzero.com/deals/archive/2026-12",
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/0002166217-26-000001-index.htm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3229,
+          "durationMs": 2572,
+          "costDollars": 0.005,
+          "query": "SEC EDGAR Form D 1st Street Farm LLC filing 2026",
+          "depth": "standard",
+          "results": 3,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/0002166217-26-000001-index.htm",
+            "https://streetzero.com/deals/archive/2026-12",
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3230,
+          "durationMs": 3230,
+          "costDollars": 0.005,
+          "query": "1st Street Farm LLC Denver Colorado farm real estate fundraising notice",
+          "depth": "standard",
+          "results": 3,
+          "urls": [
+            "https://www.bisnow.com/denver/news/mixed-use/mixed-use-development-tied-to-peyton-manning-gets-55m-in-incentives-the-denver-deal-sheet-134965",
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/0002166217-26-000001-index.htm",
+            "https://www.bizjournals.com/denver/news/2026/06/10/1st-street-farms-littleton-peyton-manning.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3229,
+          "durationMs": 5064,
+          "costDollars": 0.005,
+          "query": "1st Street Farm LLC Denver Colorado Form D total offering amount industry group",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/0002166217-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefetch:speculative",
+          "startMs": 8295,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/0002166217-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative",
+          "startMs": 8298,
+          "durationMs": 170,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/0002166217-26-000001-index.htm",
+          "renderJs": false,
+          "chars": 1531
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative",
+          "startMs": 8299,
+          "durationMs": 359,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml",
+          "renderJs": false,
+          "chars": 10010
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8296,
+          "durationMs": 2369,
+          "costDollars": 0.008622,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3091,
+          "outputTokens": 244,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10666,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 3,
+          "unconfirmed": [
+            "industry"
+          ],
+          "read": 5
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10666,
+          "durationMs": 1959,
+          "costDollars": 0.012966,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5738,
+          "outputTokens": 149,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 12626,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "unconfirmed": [],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 12626,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 12626,
+          "durationMs": 3337,
+          "costDollars": 0.012044,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1816,
+          "outputTokens": 239,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "total_offering_usd",
+            "description": "Total offering amount in USD stated on the Form D filed by 1st Street Farm LLC"
+          },
+          {
+            "name": "industry",
+            "description": "Industry group declared on the Form D by 1st Street Farm LLC"
+          }
+        ],
+        "queries": [
+          {
+            "q": "1st Street Farm LLC Denver Colorado Form D total offering amount industry group",
+            "depth": "standard"
+          },
+          {
+            "q": "SEC EDGAR Form D 1st Street Farm LLC filing 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "1st Street Farm LLC Denver Colorado farm real estate fundraising notice",
+            "depth": "standard"
+          }
+        ],
+        "subject": "1st Street Farm LLC",
+        "official_sites": [
+          "sec.gov"
+        ],
+        "date_from": "2026-11-19"
+      },
+      "slots": {
+        "total_offering_usd": "string; total offering usd",
+        "industry": "string; industry"
+      },
+      "queries": [
+        "An investor tracking new capital raises wants to know about the SEC fundraising notice (Form D) that 1st Street Farm LLC of Denver, Colorado filed within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in the filing?",
+        "1st Street Farm LLC Denver Colorado Form D total offering amount industry group",
+        "SEC EDGAR Form D 1st Street Farm LLC filing 2026",
+        "1st Street Farm LLC Denver Colorado farm real estate fundraising notice"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "total_offering_usd",
+          "value": "$14,700,000 USD",
+          "source_id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml",
+          "quote": "Total Offering Amount · $14,700,000 · USD · or Indefinite",
+          "entity": "1st Street Farm LLC",
+          "match": "fuzzy"
+        },
+        {
+          "id": "E2",
+          "slot": "total_offering_usd",
+          "value": "$14.7M",
+          "source_id": "S3",
+          "url": "https://streetzero.com/deals/archive/2026-12",
+          "quote": "1st Street Farm LLC · $14.7M · Restaurant · Form D",
+          "entity": "1st Street Farm LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "industry",
+          "value": "Restaurant",
+          "source_id": "S3",
+          "url": "https://streetzero.com/deals/archive/2026-12",
+          "quote": "1st Street Farm LLC · $14.7M · Restaurant · Form D",
+          "entity": "1st Street Farm LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "industry",
+          "value": "Restaurants",
+          "source_id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml",
+          "quote": "X\n\nRestaurants",
+          "entity": "1st Street Farm LLC",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/0002166217-26-000001-index.htm",
+          "title": "EDGAR Filing Documents for 0002166217-26-000001",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://streetzero.com/deals/archive/2026-12",
+          "title": "101 Startup & Private Fund Raises Filed in December 2026 | StreetZero",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.bisnow.com/denver/news/mixed-use/mixed-use-development-tied-to-peyton-manning-gets-55m-in-incentives-the-denver-deal-sheet-134965",
+          "title": "Mixed-Use Development Tied To Peyton Manning Gets $5.5M In Incentives: The Denver Deal Sheet",
+          "kind": "snippet",
+          "published": "2026-06-12"
+        },
+        {
+          "id": "S5",
+          "url": "https://www.bizjournals.com/denver/news/2026/06/10/1st-street-farms-littleton-peyton-manning.html",
+          "title": "Peyton Manning-linked 1st Street Farms wins Littleton incentives - Denver Business Journal",
+          "kind": "snippet",
+          "published": "2026-06-10"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 4,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "sec.gov"
+        ],
+        "listTask": false,
+        "subject": "1st Street Farm LLC",
+        "confirmed": [
+          "industry",
+          "total_offering_usd"
+        ],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 3,
+          "reputable": 0,
+          "official": 2
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "11",
+  "category": "early_signals_form_d",
+  "task": "An investor tracking new capital raises wants to know about the SEC fundraising notice (Form D) that 1st Street Farm LLC of Denver, Colorado filed within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in the filing?",
+  "output_fields": "total_offering_usd, industry",
+  "effort": "medium",
+  "combo": "hybrid-indep",
+  "persona": "investor / sales early-signal tracking",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"total_offering_usd\": \"$14,700,000\", \"industry\": \"Restaurants\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2166217/000216621726000001/primary_doc.xml",
+  "why_hard": "Private fundraising disclosed only in a recent SEC Form D (last 30 days); little or no press."
+}

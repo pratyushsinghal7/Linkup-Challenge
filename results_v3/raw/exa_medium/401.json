@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Most recent SEC Form D filings report total amounts sold of $300,000, $250,000, and $11,400,000, respectively.",
+  "structured": {
+    "rows": [
+      {
+        "company": "Litewave.AI, Inc",
+        "amount_raised_usd": "300000"
+      },
+      {
+        "company": "Yaven, Inc.",
+        "amount_raised_usd": "250000"
+      },
+      {
+        "company": "TIS Invesco, LP",
+        "amount_raised_usd": "11400000"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0]",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2060763/000206076326000007/xslFormDX01/primary_doc.xml",
+          "title": "SEC Form D/A for Litewave.AI, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1]",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2146457/000214645726000002/0002146457-26-000002.txt",
+          "title": "SEC Form D for Yaven, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2]",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2166013/000216601326000001/0002166013-26-000001.txt",
+          "title": "SEC Form D for TIS Invesco, LP"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 28.49948420887813,
+  "raw": {
+    "id": "agent_run_40c13897abaa48a68fbaec909a16415e",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:17:35.345Z",
+    "completedAt": "2026-12-02T15:18:01.160Z",
+    "request": {
+      "query": "For three companies, I need the dollar amount each one reported raising in its most recent private fundraise, as disclosed in their SEC filings (Form D or similar), for the first, second, and third companies in the list provided: amount_raised_usd for entries [0], [1], and [2].",
+      "input": {
+        "data": [
+          {
+            "company": "Litewave.AI, Inc"
+          },
+          {
+            "company": "Yaven, Inc."
+          },
+          {
+            "company": "TIS Invesco, LP"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Most recent SEC Form D filings report total amounts sold of $300,000, $250,000, and $11,400,000, respectively.",
+      "structured": {
+        "rows": [
+          {
+            "company": "Litewave.AI, Inc",
+            "amount_raised_usd": "300000"
+          },
+          {
+            "company": "Yaven, Inc.",
+            "amount_raised_usd": "250000"
+          },
+          {
+            "company": "TIS Invesco, LP",
+            "amount_raised_usd": "11400000"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0]",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2060763/000206076326000007/xslFormDX01/primary_doc.xml",
+              "title": "SEC Form D/A for Litewave.AI, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1]",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2146457/000214645726000002/0002146457-26-000002.txt",
+              "title": "SEC Form D for Yaven, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2]",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2166013/000216601326000001/0002166013-26-000001.txt",
+              "title": "SEC Form D for TIS Invesco, LP"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "401",
+  "category": "enrichment_rows",
+  "task": "For three companies, I need the dollar amount each one reported raising in its most recent private fundraise, as disclosed in their SEC filings (Form D or similar), for the first, second, and third companies in the list provided: amount_raised_usd for entries [0], [1], and [2].",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Litewave.AI, Inc\"}, {\"company\": \"Yaven, Inc.\"}, {\"company\": \"TIS Invesco, LP\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$300,000\", \"[1].amount_raised_usd\": \"$250,000\", \"[2].amount_raised_usd\": \"$11,400,000\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2060763/000206076326000007/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2146457/000214645726000002/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2166013/000216601326000001/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

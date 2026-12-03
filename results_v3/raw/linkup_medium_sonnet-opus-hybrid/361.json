@@ -1,0 +1,739 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**No grants could be verified as new NIH awards to UCSF with notice dates between 2026-11-01 and 2026-12-01.** None of the available evidence confirms a notice date in that window, so the list below covers possible candidates only, not confirmed answers.\n\n- **Megan Anne Kirchgessner** is listed as Contact PI on an NIH RePORTER project (R00) [E1]. Neither UCSF affiliation nor the notice date is confirmed.\n- **Rada Savic** (UCSF) is a principal investigator of the NIAID-funded PReDicTR tuberculosis consortium (UM1, $30.8M) [E2]. No award or notice date is given.\n- **Laura J. Esserman** (UCSF) and her team received a $9.1M NCI R01 grant [E3]. No award or notice date is given.\n\nTo confirm which awards actually fall in the requested window, check NIH RePORTER filtered by organization (UCSF) and notice date.",
+  "structured": {
+    "grants": null
+  },
+  "grounding": [],
+  "costDollars": 0.08819,
+  "wallSeconds": 14.972471999935806,
+  "raw": {
+    "id": "run_ce00ca9ed72b",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Which new NIH research grants were awarded to the University of California, San Francisco with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "**No grants could be verified as new NIH awards to UCSF with notice dates between 2026-11-01 and 2026-12-01.** None of the available evidence confirms a notice date in that window, so the list below covers possible candidates only, not confirmed answers.\n\n- **Megan Anne Kirchgessner** is listed as Contact PI on an NIH RePORTER project (R00) [E1]. Neither UCSF affiliation nor the notice date is confirmed.\n- **Rada Savic** (UCSF) is a principal investigator of the NIAID-funded PReDicTR tuberculosis consortium (UM1, $30.8M) [E2]. No award or notice date is given.\n- **Laura J. Esserman** (UCSF) and her team received a $9.1M NCI R01 grant [E3]. No award or notice date is given.\n\nTo confirm which awards actually fall in the requested window, check NIH RePORTER filtered by organization (UCSF) and notice date.",
+      "structured": {
+        "grants": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 7,
+      "searches": 5,
+      "fetches": 0,
+      "inputTokens": 20810,
+      "outputTokens": 1260
+    },
+    "costDollars": {
+      "llm": 0.06319,
+      "search": 0.025,
+      "fetch": 0.0,
+      "total": 0.08819
+    },
+    "durationMs": 14972,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 1500,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants were awarded to the University of California, San Francisco with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/10673045",
+            "https://reporter.nih.gov/project-details/11374757",
+            "https://reporter.nih.gov/project-details/9502898",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/project_info_description.cfm?aid=7607075",
+            "https://reporter.nih.gov/matchmaker",
+            "https://reporter.nih.gov/project-details/11061042",
+            "https://reporter.nih.gov/project-details/11111333",
+            "https://reporter.nih.gov/project-details/11420765"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2871,
+          "costDollars": 0.004346,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 863,
+          "outputTokens": 262,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2872,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards University of California San Francisco notice date November 2026 principal investigator",
+            "UCSF researcher receives new NIH grant awarded November 2026",
+            "USAspending or NIH award list University of California San Francisco new grants Type 1 fiscal year 2027 project start December 2026",
+            "UCSF news NIH R01 award announced principal investigator November 2026"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2873,
+          "durationMs": 1352,
+          "costDollars": 0.005,
+          "query": "UCSF researcher receives new NIH grant awarded November 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://tsi.ucsf.edu/news/jason-pomerantz-awarded-5-year-17m-nih-grant-investigate-muscle-stem-cells-therapeutic",
+            "https://ucsfhealthcardiology.ucsf.edu/news/dr-vasanth-vedantham-awarded-nih-grant-high-risk-high-reward-research",
+            "https://tsi.ucsf.edu/news/sonja-schrepfer-md-phd-and-tobias-deuse-md-awarded-4-year-3m-nih-r01-grant-study-role",
+            "https://medschool.ucsf.edu/news/savic-receives-nih-funding-establish-tuberculosis-consortium",
+            "https://www.ucsf.edu/news/2026/03/431576/nih-funding-powers-ucsf-research-nationwide-impact",
+            "https://evcp.ucsf.edu/news/nih-funding-powers-ucsf-research",
+            "https://surgeryresidentportal.ucsf.edu/news/artificial-kidney-research-advances-through-ucsf-collaboration",
+            "https://transplantsurgery.ucsf.edu/news/artificial-kidney-research-advances-through-ucsf-collaboration",
+            "https://www.ucsf.edu/news/2025/10/430836/ucsf-wins-7-prestigious-nih-awards-high-impact-work",
+            "https://cancer.ucsf.edu/honors"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2872,
+          "durationMs": 2184,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards University of California San Francisco notice date November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/PISearch/8544857",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=577508&ot=4&pid=&rfa=&state=",
+            "https://reporter.nih.gov/",
+            "https://www.trialticker.com/organizations/university-of-california-san-francisco",
+            "https://research.ucsf.edu/content/federal-research-digest-proposed-nih-cap-on-rpgs",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://welltoldgrants.com/grants/pa-24-188-midcareer-investigator-award-in-patient-oriented-research/",
+            "https://reporter.nih.gov/project-details/11302171",
+            "https://reporter.nih.gov/project-details/11453166",
+            "https://reporter.nih.gov/search/Fnb-amtZwUq5r5r5lvnHoA/project-details/10620200"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2874,
+          "durationMs": 2294,
+          "costDollars": 0.005,
+          "query": "UCSF news NIH R01 award announced principal investigator November 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://breastcaresurgery.ucsf.edu/news",
+            "https://nijagallab.ucsf.edu/news/dr-nijagal-has-been-awarded-317-million-r01-national-institute-diabetes-and-digestive-and",
+            "https://profiles.ucsf.edu/benjamin.arnold",
+            "https://nursing.ucsf.edu/news/ucsf-school-nursing-ranks-no-1-nationwide-nih-research-funding",
+            "https://profiles.ucsf.edu/li.zhang",
+            "https://ucsfhealthcardiology.ucsf.edu/news/cardio-oncology-and-immunology-celebrates-1-year-anniversary",
+            "https://endocrineneoplasialab.ucsf.edu/news/james-koh-phd-was-awarded-38-million-over-five-years-2023-2028-nih-principal-investigator",
+            "https://nursing.ucsf.edu/people/yoshimi-fukuoka",
+            "https://pediatrics.ucsf.edu/news/nih-funding-ucsf-department-pediatrics-exceeds-32-million",
+            "https://www.ucsf.edu/news/2026/10/432746/4-ucsf-faculty-members-named-nih-new-innovators"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2873,
+          "durationMs": 2518,
+          "costDollars": 0.005,
+          "query": "USAspending or NIH award list University of California San Francisco new grants Type 1 fiscal year 2027 project start December 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://innovation.ucsf.edu/media/news/ucsf-receives-824m-nih-funding-driving-medical-breakthroughs",
+            "https://www.ucsf.edu/news/2025/03/429566/nih-funding-drives-ucsfs-pursuit-better-health-all",
+            "https://nursing.ucsf.edu/news/nih-funding-drives-ucsfs-pursuit-better-health-all",
+            "https://www.ucsf.edu/news/2026/03/431576/nih-funding-powers-ucsf-research-nationwide-impact",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/search/sGlAo81Rlk-dLUfYwtpQWQ/project-details/10977079",
+            "https://reporter.nih.gov/project-details/10673045",
+            "https://www.usaspending.gov/award/ASST_NON_K12DK111028_7529",
+            "https://www.usaspending.gov/recipient/e54ed60a-0968-ec9a-2103-d543d513976c-P/latest",
+            "https://www.usaspending.gov/award/ASST_NON_R01DA052016_7529"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 5392,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 16
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5398,
+          "durationMs": 1277,
+          "costDollars": 0.008826,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4358,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5393,
+          "durationMs": 1309,
+          "costDollars": 0.010682,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5286,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5397,
+          "durationMs": 1366,
+          "costDollars": 0.006028,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2959,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5395,
+          "durationMs": 1876,
+          "costDollars": 0.007356,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3058,
+          "outputTokens": 124,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5394,
+          "durationMs": 2570,
+          "costDollars": 0.008012,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2776,
+          "outputTokens": 246,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7965,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 3,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 7965,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 7965,
+          "durationMs": 7006,
+          "costDollars": 0.01794,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1510,
+          "outputTokens": 595,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to UCSF with a notice of award date between 2026-11-01 and 2026-12-01"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards University of California San Francisco notice date November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "UCSF researcher receives new NIH grant awarded November 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "USAspending or NIH award list University of California San Francisco new grants Type 1 fiscal year 2027 project start December 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "UCSF news NIH R01 award announced principal investigator November 2026",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants were awarded to the University of California, San Francisco with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each?",
+        "NIH RePORTER new awards University of California San Francisco notice date November 2026 principal investigator",
+        "UCSF researcher receives new NIH grant awarded November 2026",
+        "USAspending or NIH award list University of California San Francisco new grants Type 1 fiscal year 2027 project start December 2026",
+        "UCSF news NIH R01 award announced principal investigator November 2026"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "grants[].pi_name",
+          "value": "Megan Anne Kirchgessner (Contact PI, R00 project; UCSF affiliation and notice date not confirmed)",
+          "source_id": "S17",
+          "url": "https://reporter.nih.gov/project-details/11302171",
+          "quote": "Contact PI/Project Leader KIRCHGESSNER, MEGAN ANNE",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "grants[].pi_name",
+          "value": "Rada Savic",
+          "source_id": "S23",
+          "url": "https://medschool.ucsf.edu/news/savic-receives-nih-funding-establish-tuberculosis-consortium",
+          "quote": "Savic will be a principal investigator of the Preclinical Design and Clinical Translation of TB Regimens (PReDicTR) Consortium.",
+          "entity": "NIAID UM1 PReDicTR TB consortium grant ($30.8M)",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "grants[].pi_name",
+          "value": "Laura J. Esserman",
+          "source_id": "S37",
+          "url": "https://breastcaresurgery.ucsf.edu/news",
+          "quote": "Laura J. Esserman, MD, MBA and her research team have been awarded a $9.1M NIH R01 grant from the National Cancer Institue (NCI).",
+          "entity": "NCI R01 grant ($9.1M)",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/project-details/10673045",
+          "title": "Clinical and Translational Science Institute",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://reporter.nih.gov/project-details/11374757",
+          "title": "Cancer Center Support Grant",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://reporter.nih.gov/project-details/9502898",
+          "title": "UCSF-Gladstone Center for AIDS Research - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "Advanced Projects Search",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://reporter.nih.gov/project_info_description.cfm?aid=7607075",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://reporter.nih.gov/matchmaker",
+          "title": "NIH RePORTER Matchmaker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://reporter.nih.gov/project-details/11061042",
+          "title": "The Summer HIV/AIDS Research Program (SHARP)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://reporter.nih.gov/project-details/11111333",
+          "title": "UCSF Paul Calabresi K12 Career Development Program ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://reporter.nih.gov/project-details/11420765",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://reporter.nih.gov/PISearch/8544857",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=577508&ot=4&pid=&rfa=&state=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.trialticker.com/organizations/university-of-california-san-francisco",
+          "title": "University of California, San Francisco · Clinical Trials &amp; Pipeline | trialticker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://research.ucsf.edu/content/federal-research-digest-proposed-nih-cap-on-rpgs",
+          "title": "Federal Research Digest | Proposed NIH Cap on RPGs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://welltoldgrants.com/grants/pa-24-188-midcareer-investigator-award-in-patient-oriented-research/",
+          "title": "PA-24-188: Midcareer Investigator Award in Patient-Oriented Research (Parent K24 Independent Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://reporter.nih.gov/project-details/11302171",
+          "title": "kirchgessner, megan anne",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://reporter.nih.gov/project-details/11453166",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://reporter.nih.gov/search/Fnb-amtZwUq5r5r5lvnHoA/project-details/10620200",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://tsi.ucsf.edu/news/jason-pomerantz-awarded-5-year-17m-nih-grant-investigate-muscle-stem-cells-therapeutic",
+          "title": "Jason Pomerantz Awarded 5-year $1.7M NIH Grant to Investigate Muscle Stem Cells for Therapeutic Potential | UCSF Department of Surgery",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://ucsfhealthcardiology.ucsf.edu/news/dr-vasanth-vedantham-awarded-nih-grant-high-risk-high-reward-research",
+          "title": "Dr. Vasanth Vedantham awarded NIH Grant for High-Risk &amp; High-Reward Research | UCSF Cardiology",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://tsi.ucsf.edu/news/sonja-schrepfer-md-phd-and-tobias-deuse-md-awarded-4-year-3m-nih-r01-grant-study-role",
+          "title": "Sonja Schrepfer, MD, PhD and Tobias Deuse, MD Awarded 4-Year $3M NIH R01 Grant to Study Role of Cardiomyocytes in Heart Repair | UCSF Department of Surgery",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://medschool.ucsf.edu/news/savic-receives-nih-funding-establish-tuberculosis-consortium",
+          "title": "Savic receives NIH funding to establish tuberculosis consortium | UCSF School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://www.ucsf.edu/news/2026/03/431576/nih-funding-powers-ucsf-research-nationwide-impact",
+          "title": "NIH Funding Powers UCSF Research, with Nationwide Impact | UC San Francisco",
+          "kind": "snippet",
+          "published": "2026-03-09"
+        },
+        {
+          "id": "S25",
+          "url": "https://evcp.ucsf.edu/news/nih-funding-powers-ucsf-research",
+          "title": "NIH Funding Powers UCSF Research | Executive Vice Chancellor & Provost",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://surgeryresidentportal.ucsf.edu/news/artificial-kidney-research-advances-through-ucsf-collaboration",
+          "title": "Artificial Kidney Research Advances Through UCSF Collaboration | UCSF Department of Surgery",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://transplantsurgery.ucsf.edu/news/artificial-kidney-research-advances-through-ucsf-collaboration",
+          "title": "Artificial Kidney Research Advances Through UCSF Collaboration | UCSF Department of Surgery",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.ucsf.edu/news/2025/10/430836/ucsf-wins-7-prestigious-nih-awards-high-impact-work",
+          "title": "UCSF Wins 7 Prestigious NIH Awards for High-Impact Work | UC San Francisco",
+          "kind": "snippet",
+          "published": "2025-10-07"
+        },
+        {
+          "id": "S29",
+          "url": "https://cancer.ucsf.edu/honors",
+          "title": "Honors and Awards | UCSF Helen Diller Family Comprehensive Cancer Center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://innovation.ucsf.edu/media/news/ucsf-receives-824m-nih-funding-driving-medical-breakthroughs",
+          "title": "UCSF Receives $824M in NIH Funding, Driving Medical Breakthroughs | Innovation Ventures",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.ucsf.edu/news/2025/03/429566/nih-funding-drives-ucsfs-pursuit-better-health-all",
+          "title": "NIH Funding Drives UCSF’s Pursuit of Better Health for All | UC San Francisco",
+          "kind": "snippet",
+          "published": "2025-03-04"
+        },
+        {
+          "id": "S32",
+          "url": "https://nursing.ucsf.edu/news/nih-funding-drives-ucsfs-pursuit-better-health-all",
+          "title": "NIH Funding Drives UCSF’s Pursuit of Better Health for All | UCSF School of Nursing",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://reporter.nih.gov/search/sGlAo81Rlk-dLUfYwtpQWQ/project-details/10977079",
+          "title": "RePORT RePORTER - National Institutes of Health (NIH)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.usaspending.gov/award/ASST_NON_K12DK111028_7529",
+          "title": "GRANT to REGENTS OF THE UNIVERSITY OF CALIFORNIA, SAN FRANCISCO, THE | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://www.usaspending.gov/recipient/e54ed60a-0968-ec9a-2103-d543d513976c-P/latest",
+          "title": "UNIVERSITY OF CALIFORNIA, SAN FRANCISCO | Federal Award Recipient Profile | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.usaspending.gov/award/ASST_NON_R01DA052016_7529",
+          "title": "GRANT to REGENTS OF THE UNIVERSITY OF CALIFORNIA, SAN FRANCISCO, THE | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://breastcaresurgery.ucsf.edu/news",
+          "title": "UCSF Department of Surgery : News & Events",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://nijagallab.ucsf.edu/news/dr-nijagal-has-been-awarded-317-million-r01-national-institute-diabetes-and-digestive-and",
+          "title": "Dr. Nijagal has been awarded a $3.17 million R01 from the the National Institute of Diabetes and Digestive and Kidney Diseases | UCSF Department of Surgery",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://profiles.ucsf.edu/benjamin.arnold",
+          "title": "Benjamin Arnold | UCSF Profiles",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://nursing.ucsf.edu/news/ucsf-school-nursing-ranks-no-1-nationwide-nih-research-funding",
+          "title": "UCSF School of Nursing Ranks No. 1 Nationwide in NIH Research Funding | UCSF School of Nursing",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://profiles.ucsf.edu/li.zhang",
+          "title": "Li Zhang | UCSF Profiles",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://ucsfhealthcardiology.ucsf.edu/news/cardio-oncology-and-immunology-celebrates-1-year-anniversary",
+          "title": "Cardio-Oncology and Immunology Celebrates 1 Year Anniversary | UCSF Cardiology",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://endocrineneoplasialab.ucsf.edu/news/james-koh-phd-was-awarded-38-million-over-five-years-2023-2028-nih-principal-investigator",
+          "title": "James Koh, PhD, was awarded $3.8 million over five years (2023-2028) by the NIH as the principal investigator | UCSF Department of Surgery",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://nursing.ucsf.edu/people/yoshimi-fukuoka",
+          "title": "Yoshimi Fukuoka, PhD, RN, FAAN | UCSF School of Nursing",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://pediatrics.ucsf.edu/news/nih-funding-ucsf-department-pediatrics-exceeds-32-million",
+          "title": "NIH Funding to UCSF Department of Pediatrics Exceeds $32 Million | Department of Pediatrics",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://www.ucsf.edu/news/2026/10/432746/4-ucsf-faculty-members-named-nih-new-innovators",
+          "title": "4 UCSF Faculty Members Named NIH New Innovators | UC San Francisco",
+          "kind": "snippet",
+          "published": "2026-10-06"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 3,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "361",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants were awarded to the University of California, San Francisco with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "sonnet-opus-hybrid",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"ABATE, ADAM R.; BARON, JODY L; HEMMERLING, ANKE ; IYER, MANASI \"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a recent window."
+}

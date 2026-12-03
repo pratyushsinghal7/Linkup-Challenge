@@ -1,0 +1,198 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The FDA 510(k) numbers are K262080, K262286, and K262731 for the three entries, respectively.",
+  "structured": {
+    "rows": [
+      {
+        "device": "OTOPLAN",
+        "company": "Cascination AG",
+        "k_number": "K262080"
+      },
+      {
+        "device": "ELEOS™ with NanoCept® Technology Limb Salvage System",
+        "company": "Onkos Surgical, Inc.",
+        "k_number": "K262286"
+      },
+      {
+        "device": "Virata Spinal Fixation System",
+        "company": "SeaSpine Orthopedics Corporation",
+        "k_number": "K262731"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262080",
+          "title": "FDA 510(k) Premarket Notification — OTOPLAN"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262286",
+          "title": "FDA 510(k) Premarket Notification — ELEOS with NanoCept Technology Limb Salvage System"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262731",
+          "title": "FDA 510(k) Premarket Notification — Virata Spinal Fixation System"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 19.073562833014876,
+  "raw": {
+    "id": "agent_run_866b849047b44b3e92f8470174ca8523",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:18:23.757Z",
+    "completedAt": "2026-12-02T15:18:41.537Z",
+    "request": {
+      "query": "Could you look up the FDA 510(k) clearance number for each of these company and device pairs from the rows provided, specifically the k_number for the first, second, and third entries ([0].k_number, [1].k_number, [2].k_number)?",
+      "input": {
+        "data": [
+          {
+            "device": "OTOPLAN",
+            "company": "Cascination AG"
+          },
+          {
+            "device": "ELEOS with NanoCept® Technology Limb Salvage System",
+            "company": "Onkos Surgical, Inc."
+          },
+          {
+            "device": "Virata Spinal Fixation System",
+            "company": "SeaSpine Orthopedics Corporation"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "device": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "k_number": {
+                  "type": "string",
+                  "description": "k number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "The FDA 510(k) numbers are K262080, K262286, and K262731 for the three entries, respectively.",
+      "structured": {
+        "rows": [
+          {
+            "device": "OTOPLAN",
+            "company": "Cascination AG",
+            "k_number": "K262080"
+          },
+          {
+            "device": "ELEOS™ with NanoCept® Technology Limb Salvage System",
+            "company": "Onkos Surgical, Inc.",
+            "k_number": "K262286"
+          },
+          {
+            "device": "Virata Spinal Fixation System",
+            "company": "SeaSpine Orthopedics Corporation",
+            "k_number": "K262731"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262080",
+              "title": "FDA 510(k) Premarket Notification — OTOPLAN"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262286",
+              "title": "FDA 510(k) Premarket Notification — ELEOS with NanoCept Technology Limb Salvage System"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262731",
+              "title": "FDA 510(k) Premarket Notification — Virata Spinal Fixation System"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "408",
+  "category": "enrichment_rows",
+  "task": "Could you look up the FDA 510(k) clearance number for each of these company and device pairs from the rows provided, specifically the k_number for the first, second, and third entries ([0].k_number, [1].k_number, [2].k_number)?",
+  "output_fields": "k_number",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "medtech sales enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Cascination AG\", \"device\": \"OTOPLAN\"}, {\"company\": \"Onkos Surgical, Inc.\", \"device\": \"ELEOS\\u0099 with NanoCept\\u00ae Technology Limb Salvage System\"}, {\"company\": \"SeaSpine Orthopedics Corporation\", \"device\": \"Virata Spinal Fixation System\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].k_number\": \"K262080\", \"[1].k_number\": \"K262286\", \"[2].k_number\": \"K262731\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262080 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262286 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262731",
+  "why_hard": "Three recent clearances at once."
+}

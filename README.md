@@ -1,0 +1,381 @@
+# Linkup Agent
+
+An open-source research agent in the style of [Exa Agent](https://exa.ai/docs/agent/quickstart). Its only web tools are Linkup [`/search` and `/fetch`](https://docs.linkup.so); Claude models do the reading and writing.
+
+This README covers the agent, the benchmarks against Exa Agent, every experiment we ran (including the ones that failed), what it all cost, and what we think Linkup should build next.
+
+## Headline
+
+| Benchmark (medium effort) | Exa Agent | Linkup Agent |
+|---|---|---|
+| Customer-style questions (199) | 92% correct, $0.100, 16s | **97% correct, $0.077, 16s** |
+| The 30 sample tasks from the brief | 89% | **95–100%** |
+| Hard official-database questions (490) | **74%** | 65% |
+
+- **Where we win:** honesty, citations and cost. When an answer isn't public, Exa invents one about a third of the time; ours says it can't be verified. On ordinary answerable questions the two are tied at 97%.
+- **Where we lose:** facts that live inside official databases (EU tenders, US contracts, NIH grants, company registers). Linkup's search does not return those records, and Exa's does.
+- **What Linkup should build:** a "site memory", saved notes on how to reach each database's records, plus search coverage of those databases. Details are in [What Linkup should build next](#what-linkup-should-build-next).
+
+All numbers below are measured from the raw runs in `results*/`. The grader and the answer keys use Claude, and so does our agent, so some bias in our favour is possible (see [Caveats](#caveats)).
+
+## Quickstart (5 minutes)
+
+```bash
+uv sync
+cp .env.example .env        # add LINKUP_API_KEY and ANTHROPIC_API_KEY (EXA_API_KEY only for benchmarks)
+
+uv run linkup-agent "Who is the CEO of Datadog and where is it headquartered?"
+uv run linkup-agent "Company profile" --effort medium \
+    --schema examples/company_schema.json --input examples/companies.json --out runs/companies.json
+```
+
+From Python:
+
+```python
+import asyncio
+from linkup_agent import RunRequest, run_agent
+
+run = asyncio.run(run_agent(RunRequest("Who is the CEO of Datadog?", effort="medium")))
+print(run["output"]["text"], run["costDollars"]["total"], run["durationMs"])
+```
+
+Tests (offline, no keys needed): `uv run pytest`.
+
+## What the agent accepts and returns
+
+Inputs, matching Exa Agent:
+- `query`: the research task.
+- `effort`: `low`, `medium` or `high`. Each is a fixed budget recipe in `src/linkup_agent/presets.py`.
+- `outputSchema` (optional): a JSON Schema. The answer comes back in that shape with a source for every field.
+- `input.data` (optional): rows to enrich, each researched on its own.
+
+Every run returns:
+- `output.text`, `output.structured` and `output.grounding[]` (per field: source URLs, the exact quote, and a confidence level).
+- `stopReason`, `usage` (searches, page opens, model calls, tokens), `costDollars` and `durationMs`.
+- `trace`: every search, page open, model call and decision, with timing and cost.
+
+## How the final version works
+
+```
+question
+  ├─ Linkup search (starts immediately)
+  ├─ quick guess: a cheap model (Haiku) drafts each field from the first results, with an exact quote
+  └─ planner (Haiku): more searches, the official site for this kind of fact, known record addresses
+
+check the guess  → every field backed by an official source or two independent sites?  → write the answer
+otherwise        → full research:
+     planned searches (about 8) → drop results that don't mention the question's names/IDs
+     → Haiku reads the rest and records  field | value | source | exact quote
+     → code confirms each quote really appears on the page (if not, the item is thrown out)
+     → site memory: open the official record directly when we know how its address is built
+     → up to 2 more rounds for fields still missing; "find all" questions search several slices in parallel
+     → Opus writes the answer from confirmed evidence only; no evidence means the field stays empty
+```
+
+The pieces, and where each lives:
+
+| Piece | What it does | File |
+|---|---|---|
+| Evidence ledger | Nothing reaches the answer without a quote that code found on the source page | `ledger.py` |
+| Quick guess, then check | Skips the full research when the first search already settles every field | `agent_spec.py` |
+| Site memory | Remembers, per website, which opening mode works and how record addresses are built | `sitemem.py` |
+| Smarter page opener | Tries the cheap mode first, then JavaScript, then Linkup's pro mode when a page is blocked or empty | `ideas.py` (`fetch_ladder`) |
+| Result filter | Drops search results that don't mention the question's names or IDs before any model reads them | `ideas.py` (`prefilter`) |
+| Question router | Software versions, fundraising filings and filing calculations go to an "official source first" loop | `sources.py`, `agent_v2.py` |
+
+### Effort presets
+
+| | low | medium | high |
+|---|---|---|---|
+| Planner | off | up to 8 searches | up to 8, deep search allowed |
+| Extra research rounds | 0 | 2 | 3 |
+| Reviewer rounds | 0 | 0 | 2 |
+| Reader / writer | Haiku 5.5 / Opus 5.5 | Haiku 5.5 / Opus 5.5 | Haiku 5.5 / Opus 5.5 |
+| Spend cap per question | $0.05 | $0.25 | $1.00 |
+
+Only **medium** was benchmarked in its final form. Low was benchmarked with the first version (94% on the 30 sample tasks, $0.026, 10s). High has not been benchmarked.
+
+## Results
+
+### 1. Customer-style questions (199)
+
+A balanced sample of 200 from our 499-question benchmark of real customer use: sales research, investor research, finance, news, recruiting, compliance, long-tail and honesty checks. Exa completed 199 before the key ran out of credit.
+
+| | Exa Agent | Linkup Agent (average of 2 runs) |
+|---|---|---|
+| Answers correct | 92.1% | **97.2%** (97.4 and 96.9) |
+| Questions fully right | 171 | **184–185** |
+| Answers containing a made-up fact | 26 | **8–14** |
+| Honesty questions handled right (46) | 30 | **45** |
+| Cited page really contains the stated value | 85% | **90%** |
+| Answer fields with no source | 21 | **0** |
+| Cost per question | $0.100 | **$0.077** |
+| Typical time / slowest 10% | 16s / 35s | 16s / 33–41s |
+
+By kind of question:
+
+| | Exa | Ours |
+|---|---|---|
+| Ordinary answerable (134) | 97% | 97% |
+| Answer is not public (23) | 64% | **97%** |
+| Question contains a false fact (23) | 90% | **98%** |
+| Half-answerable (19) | 93% | **100%** |
+
+The whole lead comes from honesty. Without those questions it is a tie.
+
+### 2. The 30 sample tasks from the brief
+
+| | Correct | Cost | Typical time |
+|---|---|---|---|
+| Exa Agent | 89% | $0.100 | 19s |
+| Linkup Agent, final version | 95% | **$0.040** | 14s |
+| Linkup Agent, previous default (Sonnet reads), 2 runs | **100% / 96%** | $0.096 | 13–14s |
+
+One question is worth about 3 points here, so these are all within noise of each other except Exa. On the 3 impossible questions, Exa gave a specific answer to 2 of them; ours declined all 3.
+
+### 3. Hard official-database questions
+
+491 questions that a normal search agent (Claude with plain web search) got wrong, with answers taken straight from official databases. This benchmark was built to be hard for us (see [Benchmarks](#the-benchmarks)).
+
+Full run, 490 questions, with the earlier version (Sonnet reads, Opus writes, question router):
+
+| | Exa Agent | Linkup Agent |
+|---|---|---|
+| Answers correct | **74.4%** | 65.0% |
+| Questions fully right | **318** | 245 |
+| Answers containing a made-up fact | 149 | **117** |
+| Cost per question | $0.100 | $0.125 |
+| Typical time / slowest 10% | 26s / 68s | **16s / 25s** |
+| Searches per question | 12 | 5 |
+
+Final version on a 150-question practice subset (chosen to be harder than the full set):
+
+| | Exa | Earlier version (2 runs) | Final version |
+|---|---|---|---|
+| Answers correct | **69%** | 56% / 52% | 55% |
+| Cost per question | $0.100 | $0.12 | **$0.091** |
+| Typical time | 29s | 17–19s | 25s |
+
+The final version did not move accuracy here; it made us cheaper. The final version has not been run on all 490.
+
+Where the 9.5-point gap comes from:
+
+| Question type | Exa | Ours | Points it costs us |
+|---|---|---|---|
+| "Find all" lists | 45% | 25% | 2.4 |
+| French company register | 100% | 68% | 1.3 |
+| US federal contracts | 92% | 81% | 1.0 |
+| Calculations across filings | 95% | 72% | 0.9 |
+| EU tenders | 80% | 75% | 0.7 |
+| NIH grants | 38% | 31% | 0.6 |
+| Everything else | | | 2.6 |
+
+## Why we win, why we lose
+
+### Why we win
+1. **We don't guess.** The writer may only use evidence whose quote was found on the page, and an empty field is allowed. That one rule produces the honesty lead (97% vs 64% on "not public" questions) and the lower made-up-fact count.
+2. **Every field has a checkable source.** We store the exact quote, so citations hold up more often (90% vs 85%), and no field is left without a source (Exa: 21).
+3. **Cost.** A cheap model reads and a strong model writes: $0.077 against Exa's fixed $0.100.
+
+### Why we lose (from the traces)
+
+We reviewed all 149 hard questions where Exa beat the earlier version, and tagged each from our trace:
+
+| Cause | Share of the 149 losses | Type |
+|---|---|---|
+| Exa cited the official database | 84% | — |
+| We never opened a page; answered from search previews | 70% | Harness |
+| We stopped as soon as every field had *some* answer | 69% | Harness |
+| Official record was in our results, but we answered from a copy | 39% (58) | Reading |
+| The official source never appeared in any Linkup result | 26% (39) | Retrieval |
+| We had the right value in evidence and wrote a different one | 26% (38) | Reasoning |
+
+"Find all" questions returned 1.7 items on average when 4.9 existed.
+
+### Linkup's index vs Exa's
+
+We then tested Linkup directly, with no agent involved (`bench/probe_linkup.py`, 95 questions whose answer lives on one known official page):
+
+| Official source | Record found by normal search | Found searching only that site | Found by its own ID |
+|---|---|---|---|
+| PyPI | 100% | 100% | 95% |
+| ClinicalTrials.gov | 71% | 86% | 86% |
+| SEC filings | 29% | 43% | 71% |
+| FDA device database | 0% | 0% | 0% |
+| EU tenders (TED) | 0% | 0% | 0% |
+| USAspending | 0% | 0% | 0% |
+| NIH RePORTER | 0% | 0% | 0% |
+| French company register | 0% | 0% | 0% |
+| GLEIF ownership | 0% | 0% | 0% |
+| **All 95** | **27%** | **29%** | **31%** |
+
+- **It is not a ranking problem.** Restricting the search to the official site barely helps, and even the record's own ID finds nothing on six of nine sources.
+- **It is a coverage problem.** The missing sources are "databases behind a search box": record pages built on request, drawn with JavaScript, with no ordinary links pointing to them.
+- **Copies fill the gap.** In 58% of questions a third-party site holding the record did appear, often with rounded or outdated values.
+- **Exa reaches these records.** It cited them in 84% of our losses, and runs 12 searches per question to our 5. We could not test Exa's search directly: all four keys were spent on agent runs.
+- **Where Linkup's index is ahead:** we have no clean measurement. On ordinary answerable questions the two agents tie, and our speed and honesty leads come from the harness, not the index.
+
+**Linkup's page opener can read most of these pages** when given the address, but only with the right setting (one page per site tested):
+
+| Site | Basic mode | Pro mode |
+|---|---|---|
+| French company register | error | works (0.8s) |
+| NIH RePORTER | opens without the grant data | works with JavaScript (17s) |
+| GLEIF | nearly empty | works with JavaScript (30s) |
+| ClinicalTrials.gov | works with JavaScript | works |
+| EU tenders | inconsistent | inconsistent (the notice body loads late) |
+| USAspending | error | error (its data address works) |
+
+### The harness change worth the most
+- **Already in:** writing only from verified quotes. It is the source of every lead we have over Exa.
+- **Next:** getting from a question to the official record's address. Search doesn't supply it, and the page opener can't use what it isn't given. Site memory is our first version of that step.
+
+## What Linkup should build next
+
+1. **Site memory: save how to reach each database, not its contents.** Our agent keeps a few bytes per website: which opening mode works, and how record addresses are built (for example, "clinical trial pages are `clinicaltrials.gov/study/` plus the trial number"). It learned 72 sites and 43 address patterns from about 250 questions. With the opener, result filter and quick guess also switched on, it lifted the French register from 60% to 86%, startup filings from 86% to 100% and clinical trials from 79% to 90% on the practice set. Built into Linkup, shared across all customers, this would grow with use and never go stale. Nothing is stored except the route.
+2. **Add every page a customer opens to the search index.** Linkup can't crawl every database, and doesn't need to: pages that customers' agents fetch are the pages that matter. Index them on the way through.
+3. **Cover official databases in search.** Either index the big public registries (EU tenders, USAspending, NIH, FDA, company registers) or connect to their public data feeds. This is the gap that costs us the hard benchmark.
+4. **Make the page opener step up by itself.** Today the caller must know to ask for pro mode or JavaScript. The opener should detect a block page or an empty frame and retry, wait for late-loading content, and accept raw data formats (it currently rejects JSON).
+5. **Per-field sources in structured search output.** Linkup's structured output returns one flat source list; Exa returns sources per field. We had to build that ourselves.
+6. **A "search only official sources" switch** that prefers registries and government sites over sites that copy them.
+
+## Every experiment we ran
+
+Each row is one change, tested against the version before it. "Hard" is the 150-question practice set unless stated; "everyday" is the 30 sample tasks. Identical runs on the hard set differ by about ±4 points, so anything inside that band counts as no change.
+
+| # | Experiment | Idea came from | Result | Kept? |
+|---|---|---|---|---|
+| 1 | First version: plan only when needed, quote-checked evidence, Haiku reads, Opus writes | Google's PaperOrchestra paper; competitor write-ups | Everyday 91–94% vs Exa 89–91% | Yes (the base) |
+| 2 | Model pairs: 8 reader/writer combinations including GPT‑5.6 | — | Sonnet reader + Opus writer best (98% everyday). Other writers skip citing a quarter to a third of fields. GPT via ChatGPT login is 2–4× slower | Sonnet/Opus, later replaced by #14 |
+| 3 | "Official source first" loop with trust levels and a fact cache | Loss analysis | Recovered 34% → 54% on lost questions, but 81% → 73% on questions we had been winning; cost $0.18 | Only via the router (#5) |
+| 4 | Easy/hard picker, stop early, answer from cache | Loss analysis | Worse on both sets; the cache let stale facts through (made-up facts 33 → 52) | No |
+| 5 | Question router: official-source loop only for 3 question types | #3's per-type results | Hard full set 63% → 65%; everyday 98% → 100% | Yes |
+| 6 | Quick guess, then check: strict / fuzzy / loose | Speculative decoding (Leviathan et al.) | Fuzzy: everyday 100% at $0.074 (−23%). Loose: cheaper but 93%. No effect on hard | Fuzzy kept |
+| 7 | Count copycat sites as one source | Truth-discovery papers (Dong et al.) | 53%, cost +30% | No |
+| 8 | Check every part of the question before stopping | Budget-aware agent papers | 55%, cost and time nearly doubled | No |
+| 9 | Open promising pages more often | Corrective-RAG papers | 54%, cost +20% | No |
+| 10 | Writer picks from a ranked table of candidate answers | Search-o1, RARR | 53% | No |
+| 11 | Drop search results that don't mention the question's names | Cascade ranking, prompt compression | Same accuracy; everyday cost −14% | Yes |
+| 12 | "Find all": search several slices in parallel | WideSearch, high-recall search | Lists 25% vs 13–24%, at 3× the cost | Kept for list questions only |
+| 13 | Remove waits between steps, resend slow searches | "The Tail at Scale" | 56%, no speed gain measured | No |
+| 14 | Spend like Exa: Haiku reader, about twice the searches, one more round | Exa's own usage (12 searches, 35s) | Same accuracy, cost −40% | Yes |
+| 15 | Smarter page opener (basic → JavaScript → pro) | Probe of Linkup's opener | 54% alone; needed for site memory | Yes |
+| 16 | Site memory | The probe, and a suggestion to save what we learn about each site | Clear gains on 3 databases, flat overall | Yes |
+| 17 | Learned router trained on our own results | RouteLLM, Adaptive-RAG | Not testable: the data we had was biased to questions we'd lost | — |
+
+The plain reading: a dozen changes to how the agent works all landed in the same 52–56% band on the hard set. That is what pointed us at search coverage rather than agent design.
+
+We read 94 papers for experiments 6–17 (inference, agents and retrieval, classic search). Notes and links are in `.context/papers/` (not part of the repo by default).
+
+### Model pairs (the 30 sample tasks, first version)
+
+| Reader → writer | Low effort | Medium effort | Cost (medium) |
+|---|---|---|---|
+| Haiku → Haiku | 87% | 95% | $0.016 |
+| Haiku → Sonnet | 91% | 96% | $0.028 |
+| Haiku → Opus | 94% | 91% | $0.045 |
+| Haiku → Fable | 92% | 100% | $0.074 |
+| Sonnet → Sonnet | 96% | 98% | $0.078 |
+| Sonnet → Opus | 97% | 98% | $0.092 |
+| Haiku → GPT‑5.6 Sol | 92% | 97% | $0.014 + ChatGPT plan |
+| GPT‑5.6 Luna → Sol | 93% | 94% | ChatGPT plan |
+
+## The benchmarks
+
+| File | Questions | What it is |
+|---|---|---|
+| `bench/tasks.csv` | 30 | The sample tasks from the brief |
+| `bench/tasks_v2.csv` | 499 | Customer-style questions by user type, weighted toward recent facts (38%) and honesty (30%) |
+| `bench/tasks_v2_sample200.csv` | 200 | The balanced sample we ran against Exa |
+| `bench/tasks_v3.csv` | 491 | Hard questions: a normal search agent got every one wrong; answers pulled from official databases |
+| `bench/tasks_practice.csv` | 150 | Subset of the hard set used for quick tests |
+
+How they were built and graded:
+- **Customer-style (v2):** we first researched who pays for Exa, Parallel, Tavily and similar tools, and what they ask (`bench/BENCHMARK.md`). Claude wrote the questions; recent-event questions were grounded with Anthropic's web search, which favours neither Linkup nor Exa.
+- **Hard (v3):** records were pulled straight from public databases (SEC, FDA, ClinicalTrials.gov, USAspending, EU tenders, NIH, PyPI, GitHub, the French register, GLEIF), so each answer is exact. Every question was then tried by Claude with ordinary web search and dropped if it was answered (`bench/build_db_tasks.py`, `bench/BENCHMARK_v3.md`).
+- **Grading:** a blind grader compares each answer field to the answer key without knowing which agent wrote it. Short exact answers are checked by code first (it agreed with the AI grader on 286 of 289). Answer keys for v2 were built by Claude Opus with Anthropic's web search.
+- **Citation check:** `bench/citations.py` opens each cited page and checks the stated value is on it.
+
+### Choices that help us (the "grey area")
+- **We built the customer benchmark, and 23% of the sample is honesty questions,** which is where we lead. On answerable questions alone it is a tie. We report both.
+- **We also built a benchmark designed to be hard for us** and report the loss in full.
+- **"Same effort" is by label, not by work.** Exa's medium costs a fixed $0.10; ours averages $0.077 on customer questions and $0.091–0.125 on hard ones. Exa runs 12 searches and about 35s per hard question; we run 5–8 and 17–25s.
+- **Site memory was warmed on 100 hard questions outside the practice set** before testing, and carried into the customer run. It stores routes to websites, never answers.
+- **Hand corrections on the 30-task set:** two of Exa's grades were raised to half credit, and one wrong answer key was rebuilt (`results/overrides.json`).
+
+### Caveats
+- **Claude grades, and Claude writes our answers.** Grading is blind and against fixed keys, but bias is possible. We did not validate the grader against human labels beyond spot checks of lost questions.
+- **199 of 499 customer questions.** Finishing the rest on Exa needs about $30 of Exa credit.
+- **The hard set is noisy and ageing.** Identical runs differ by about ±4 points on 150 questions, and some answers (latest software versions, open tenders) have changed since the keys were built on 1 December 2026.
+- **Small samples in places:** 30 sample tasks, 2–19 questions per source in the probe, one page per site in the opener test.
+- **Exa's search was never tested directly,** only through Exa Agent.
+- **High effort is unbenchmarked,** and the final version has not been run on the full 490 hard questions.
+
+## Cost and time
+
+Per question, final version at medium effort:
+
+| | Cost | Typical time | Searches | Page opens |
+|---|---|---|---|---|
+| Customer-style | $0.077 | 16s | 4.6 | 0.4 |
+| Everyday (30 tasks) | $0.040 | 14s | 1.9 | 0.4 |
+| Hard (practice) | $0.091 | 25s | 7.7 | 2.7 |
+| Exa Agent, any | $0.100 (fixed) | 16–29s | 12 | — |
+
+About 80% of our cost is the Claude models and 20% is Linkup.
+
+Whole project, all experiments:
+
+| Item | Amount |
+|---|---|
+| Our agent, 5,709 runs | $690 at list price: Claude $529, Linkup $161 (29,817 searches, 9,093 page opens; Linkup credit was provided) |
+| Exa Agent, 749 runs | $73 across four free keys |
+| Building the benchmarks | about $250 |
+| Answer keys and grading | about $130 |
+
+## Reproducing
+
+```bash
+# our agent ("v4b" is the shipped default configuration) and Exa on the customer sample
+uv run python bench/run.py --tasks bench/tasks_v2_sample200.csv --systems linkup --efforts medium \
+    --combos v4b --results results_v2 --sitemem .cache/site_memory.sqlite
+uv run python bench/run.py --tasks bench/tasks_v2_sample200.csv --systems exa --efforts medium \
+    --combos default --results results_v2
+uv run python bench/judge.py --results results_v2          # answer keys (first time) + grading
+uv run python bench/citations.py --results results_v2 --systems exa_medium,linkup_medium_v4b
+
+# hard practice set against Exa's saved answers (about 5 minutes, about $15)
+bench/quick.sh v4b mytag
+
+# direct test of Linkup search and page opening on official records (about $3)
+uv run python bench/probe_linkup.py
+```
+
+Runs are resumable: finished questions are skipped. Exa keys are read as `EXA_API_KEY`, `EXA_API_KEY2`, … and used in order as credit runs out.
+
+## Repository map
+
+```
+src/linkup_agent/
+  agent.py        the default research loop, presets wiring, run_agent()
+  agent_spec.py   quick guess, then check
+  agent_v2.py     "official source first" loop (used for 3 question types)
+  sitemem.py      site memory
+  ideas.py        optional features: page opener ladder, result filter, list slices, and the ones we dropped
+  sources.py      trust levels, official-site map, question router
+  ledger.py       sources and quote-checked evidence
+  linkup.py       Linkup /search and /fetch client       llm.py  Claude client
+  presets.py      effort recipes                          trace.py  cost and timing
+bench/            benchmark builders, runner, grader, citation check, probes
+results/          30 sample tasks: raw runs with traces, answer keys, grades
+results_v2/       customer-style benchmark
+results_v3/       hard benchmark, loss analysis (losses.csv, loss_diagnosis.md)
+results_probe/    direct Linkup test        results_drafters/  quick-guess accuracy
+tests/            offline tests with fake Linkup and fake Claude
+```
+
+## Not done yet
+
+- The full coding-agent session transcripts still need to be added to the repo, as the brief asks.
+- Nothing has been run at high effort.
+- "Find all" questions remain our weakest type (25% vs Exa's 45%).

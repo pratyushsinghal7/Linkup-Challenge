@@ -1,0 +1,759 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Based on the verified evidence, only one Brigham and Women's Hospital NIH award could be identified: the **Cardiovascular Research Training Program (T32)**, with **Mark W. Feinberg** as principal investigator [E1].\n\nCaveats:\n- The evidence does not show this award's notice date, so it could not be verified that it falls between September 17 and October 31, 2026.\n- The evidence also does not confirm that this is a new award rather than a renewal.\n- A T32 is an institutional training grant, not a research project grant.\n- No other Brigham and Women's Hospital awards in this date range could be verified, so this list is likely incomplete.",
+  "structured": {
+    "grants": [
+      {
+        "pi_name": "Mark W. Feinberg"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "grants[0].pi_name",
+      "citations": [
+        {
+          "url": "https://reporter.nih.gov/project-details/11196802",
+          "title": "RePORT ⟩ RePORTER",
+          "excerpt": "FEINBERG, MARK W",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.078118,
+  "wallSeconds": 12.488961624912918,
+  "raw": {
+    "id": "run_1c0a3855e915",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Which new NIH research grants were awarded to Brigham and Women's Hospital with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "Based on the verified evidence, only one Brigham and Women's Hospital NIH award could be identified: the **Cardiovascular Research Training Program (T32)**, with **Mark W. Feinberg** as principal investigator [E1].\n\nCaveats:\n- The evidence does not show this award's notice date, so it could not be verified that it falls between September 17 and October 31, 2026.\n- The evidence also does not confirm that this is a new award rather than a renewal.\n- A T32 is an institutional training grant, not a research project grant.\n- No other Brigham and Women's Hospital awards in this date range could be verified, so this list is likely incomplete.",
+      "structured": {
+        "grants": [
+          {
+            "pi_name": "Mark W. Feinberg"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "grants[0].pi_name",
+          "citations": [
+            {
+              "url": "https://reporter.nih.gov/project-details/11196802",
+              "title": "RePORT ⟩ RePORTER",
+              "excerpt": "FEINBERG, MARK W",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 7,
+      "searches": 5,
+      "fetches": 0,
+      "inputTokens": 19224,
+      "outputTokens": 848
+    },
+    "costDollars": {
+      "llm": 0.053118,
+      "search": 0.025,
+      "fetch": 0.0,
+      "total": 0.078118
+    },
+    "durationMs": 12488,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 3,
+          "durationMs": 1383,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants were awarded to Brigham and Women's Hospital with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 9,
+          "urls": [
+            "https://reporter.nih.gov/project-details/7335058",
+            "https://reporter.nih.gov/PISearch/2052802",
+            "https://reporter.nih.gov/project-details/10894129",
+            "https://reporter.nih.gov/project-details/11082995",
+            "https://reporter.nih.gov/project-details/10278178",
+            "https://reporter.nih.gov/project-details/11257771",
+            "https://reporter.nih.gov/project-details/11430219",
+            "https://reporter.nih.gov/project-details/11184513",
+            "https://reporter.nih.gov/project-details/11141362"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2879,
+          "costDollars": 0.004732,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 866,
+          "outputTokens": 300,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2879,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards Brigham and Women's Hospital project start date September October 2026 principal investigator",
+            "Brigham and Women's Hospital NIH grant awarded October 2026 principal investigator new R01 award notice",
+            "Brigham and Women's Hospital researcher receives NIH grant announced September 2026",
+            "USAspending or NIH award notice date 2026 BRIGHAM AND WOMEN'S HOSPITAL, INC. new grant PI"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2880,
+          "durationMs": 1470,
+          "costDollars": 0.005,
+          "query": "USAspending or NIH award notice date 2026 BRIGHAM AND WOMEN'S HOSPITAL, INC. new grant PI",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://specstream.ai/data/research-funding/topic/migraines",
+            "https://www.trialticker.com/organizations/brigham-and-women-s-hospital",
+            "https://fedspendmap.com/state/massachusetts/2026-07/",
+            "https://fedspendmap.com/state/massachusetts/2026-03/",
+            "https://fedspendmap.com/recipient/qn6ms4vn7bd1-brigham-womens-hospital-inc/",
+            "https://fedspendmap.com/state/massachusetts/2026-05/",
+            "https://fedspendmap.com/state/massachusetts/2026-09/",
+            "https://fedspendmap.com/state/massachusetts/2026-02/",
+            "https://fedspendmap.com/state/massachusetts/2026-06/",
+            "https://welltoldgrants.com/recipients/massachusetts/brigham-womens-hospital-inc-qn6ms4vn7bd1/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2880,
+          "durationMs": 1525,
+          "costDollars": 0.005,
+          "query": "Brigham and Women's Hospital researcher receives NIH grant announced September 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.brighamandwomens.org/neurology/movement-disorders/research",
+            "https://www.hhmglobal.com/industry-updates/press-releases/brigham-and-womens-hospital-researchers-receive-nih-awards-to-encourage-high-risk-research-and-inno",
+            "https://trial.medpath.com/news/tiziana-life-sciences-announces-4-million-grant-awarded-by-nih-to-study-anti-cd3-in",
+            "https://commonfund.nih.gov/earlyindependence/fundedresearch",
+            "https://report.nih.gov/award/index.cfm?ot=IH&fy=1993&orgid=1080401&om=n",
+            "https://www.brighamandwomens.org/obgyn/family-planning/family-planning-research",
+            "https://www.uclahealth.org/news/release/dr-joosun-shin-receives-nih-grant-develop-ai-diagnostic-tool",
+            "https://commonfund.nih.gov/newinnovator/fundedresearch",
+            "https://www.stocktitan.net/news/RENB/lunai-bioworks-subsidiary-bio-symetrics-and-brigham-and-women-s-qmksej31e5ih.html",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=MA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2880,
+          "durationMs": 1545,
+          "costDollars": 0.005,
+          "query": "Brigham and Women's Hospital NIH grant awarded October 2026 principal investigator new R01 award notice",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://commonfund.nih.gov/TRA/fundedresearch",
+            "https://www.brighamandwomens.org/about-bwh/newsroom/awards-honors-grants-detail?id=3824",
+            "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/neurology",
+            "https://www.brighamandwomens.org/about-bwh/newsroom/awards-honors-grants",
+            "https://conductscience.com/sciencedex/institutions/brigham-and-women-s-hospital/departments/internal-medicine",
+            "https://welltoldgrants.com/grants/par-24-289-ancillary-studies-to-ongoing-clinical-projects-r01-clinical/",
+            "https://welltoldgrants.com/grants/pas-22-096-stimulating-hematology-investigation-new-endeavors-shine/",
+            "https://www.gotgrant.com/nofo/pa-25-301",
+            "https://welltoldgrants.com/grants/rfa-mh-22-185-nimh-biobehavioral-research-awards-for-innovative-new/",
+            "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/internal-medicine"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2879,
+          "durationMs": 2887,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards Brigham and Women's Hospital project start date September October 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://report.nih.gov/award/index.cfm",
+            "https://federalreporter.nih.gov/Projects/Details/?ItemNum=69897&MA%24OrgCountry=&US=&filters=%24OrgState&navigation=True&page=699&pageSize=100&projectId=843027&searchId=b850241613a74a58962c0bd1a1edd5d4&searchMode=Advanced&sortField=Fy&sortOrder=asc&totalItems=78664",
+            "https://reporter.nih.gov/project-details/10019484",
+            "https://reporter.nih.gov/project-details/11196802",
+            "https://reporter.nih.gov/project-details/11330221&gsessionid=RYxbHn6uHbOkBqoZx7pesBkIcttUggIRt1EhJZ3oR-l7cOrJ3Nf8hQ",
+            "https://reporter.nih.gov/project-details/11426745",
+            "https://reporter.nih.gov/project-details/11196802",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+            "https://www.brighamandwomens.org/about-bwh/newsroom/awards-honors-grants-detail",
+            "https://www.brighamandwomens.org/about-bwh/newsroom/awards-honors-grants"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 5767,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 17
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5767,
+          "durationMs": 1302,
+          "costDollars": 0.00812,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4005,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5769,
+          "durationMs": 1390,
+          "costDollars": 0.005166,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2528,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5769,
+          "durationMs": 1400,
+          "costDollars": 0.007428,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3659,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5770,
+          "durationMs": 1461,
+          "costDollars": 0.008738,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3869,
+          "outputTokens": 100,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5771,
+          "durationMs": 1521,
+          "costDollars": 0.006554,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3222,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7292,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 7292,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 7292,
+          "durationMs": 5196,
+          "costDollars": 0.01238,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1075,
+          "outputTokens": 404,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to Brigham and Women's Hospital with a notice date between 2026-09-17 and 2026-10-31"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards Brigham and Women's Hospital project start date September October 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "Brigham and Women's Hospital NIH grant awarded October 2026 principal investigator new R01 award notice",
+            "depth": "standard"
+          },
+          {
+            "q": "Brigham and Women's Hospital researcher receives NIH grant announced September 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "USAspending or NIH award notice date 2026 BRIGHAM AND WOMEN'S HOSPITAL, INC. new grant PI",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants were awarded to Brigham and Women's Hospital with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards Brigham and Women's Hospital project start date September October 2026 principal investigator",
+        "Brigham and Women's Hospital NIH grant awarded October 2026 principal investigator new R01 award notice",
+        "Brigham and Women's Hospital researcher receives NIH grant announced September 2026",
+        "USAspending or NIH award notice date 2026 BRIGHAM AND WOMEN'S HOSPITAL, INC. new grant PI"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "grants[].pi_name",
+          "value": "Mark W. Feinberg",
+          "source_id": "S13",
+          "url": "https://reporter.nih.gov/project-details/11196802",
+          "quote": "FEINBERG, MARK W",
+          "entity": "Cardiovascular Research Training Program (T32) at Brigham and Women's Hospital",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/project-details/7335058",
+          "title": "magnetic sector field high resolution mass spectrometer",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://reporter.nih.gov/PISearch/2052802",
+          "title": "costenbader, karen h",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://reporter.nih.gov/project-details/10894129",
+          "title": "Harnessing the repetitive genome for cancer immunotherapy",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://reporter.nih.gov/project-details/11082995",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/project-details/10278178",
+          "title": "Pooled analysis of multiple sclerosis findings on multi- ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://reporter.nih.gov/project-details/11257771",
+          "title": "360° Collaborative Hub for AI in TMD Research ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://reporter.nih.gov/project-details/11430219",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://reporter.nih.gov/project-details/11184513",
+          "title": "Plans4Care: Personalized Dementia Care On-Demand",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://reporter.nih.gov/project-details/11141362",
+          "title": "Mass General Brigham Interdisciplinary Clinical Pain ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://report.nih.gov/award/index.cfm",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://federalreporter.nih.gov/Projects/Details/?ItemNum=69897&MA%24OrgCountry=&US=&filters=%24OrgState&navigation=True&page=699&pageSize=100&projectId=843027&searchId=b850241613a74a58962c0bd1a1edd5d4&searchMode=Advanced&sortField=Fy&sortOrder=asc&totalItems=78664",
+          "title": "Federal RePORTER - Project Details",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://reporter.nih.gov/project-details/10019484",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://reporter.nih.gov/project-details/11196802",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://reporter.nih.gov/project-details/11330221&gsessionid=RYxbHn6uHbOkBqoZx7pesBkIcttUggIRt1EhJZ3oR-l7cOrJ3Nf8hQ",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://reporter.nih.gov/project-details/11426745",
+          "title": "Project Details",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.brighamandwomens.org/about-bwh/newsroom/awards-honors-grants-detail",
+          "title": "BWH Awards, Honors & Grants - Brigham and Women's Hospital",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.brighamandwomens.org/about-bwh/newsroom/awards-honors-grants",
+          "title": "Awards, Honors & Grants News - Brigham and Women's Hospital",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://commonfund.nih.gov/TRA/fundedresearch",
+          "title": "NIH Director's Transformative Research Award",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.brighamandwomens.org/about-bwh/newsroom/awards-honors-grants-detail?id=3824",
+          "title": "BWH Awards, Honors & Grants - Brigham and Women's Hospital",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/neurology",
+          "title": "Neurology at Mass General Brigham: NIH Principal Investigators, FY2026 | ConductScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://conductscience.com/sciencedex/institutions/brigham-and-women-s-hospital/departments/internal-medicine",
+          "title": "Internal Medicine at Brigham and Women's Hospital: NIH Principal Investigators, FY2026 | ConductScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://welltoldgrants.com/grants/par-24-289-ancillary-studies-to-ongoing-clinical-projects-r01-clinical/",
+          "title": "PAR-24-289: Ancillary Studies to Ongoing Clinical Projects (R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://welltoldgrants.com/grants/pas-22-096-stimulating-hematology-investigation-new-endeavors-shine/",
+          "title": "PAS-22-096: Stimulating Hematology Investigation: New Endeavors (SHINE) (R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://www.gotgrant.com/nofo/pa-25-301",
+          "title": "PA-25-301 (R01) Due Feb 5, 2027: NIH Research Project Grant | GotGrant",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://welltoldgrants.com/grants/rfa-mh-22-185-nimh-biobehavioral-research-awards-for-innovative-new/",
+          "title": "RFA-MH-22-185: NIMH Biobehavioral Research Awards for Innovative New Scientists (NIMH BRAINS) (R01 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/internal-medicine",
+          "title": "Internal Medicine at Mass General Brigham: NIH Principal Investigators, FY2026 | ConductScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.brighamandwomens.org/neurology/movement-disorders/research",
+          "title": "Basic Science and Translational Research | Brigham and Women's Hospital",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://www.hhmglobal.com/industry-updates/press-releases/brigham-and-womens-hospital-researchers-receive-nih-awards-to-encourage-high-risk-research-and-inno",
+          "title": "Brigham and Women’s Hospital Researchers Receive NIH Awards to Encourage High-Risk Research and Inno",
+          "kind": "snippet",
+          "published": "2009-09-23"
+        },
+        {
+          "id": "S30",
+          "url": "https://trial.medpath.com/news/tiziana-life-sciences-announces-4-million-grant-awarded-by-nih-to-study-anti-cd3-in",
+          "title": "NIH Awards $4 Million Grant to Tiziana Life Sciences for Alzheimer&#x27;s Disease Research - MedPath Trial",
+          "kind": "snippet",
+          "published": "2024-09-21"
+        },
+        {
+          "id": "S31",
+          "url": "https://commonfund.nih.gov/earlyindependence/fundedresearch",
+          "title": "2026 NIH Director's Early Independence Award (DP5)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://report.nih.gov/award/index.cfm?ot=IH&fy=1993&orgid=1080401&om=n",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.brighamandwomens.org/obgyn/family-planning/family-planning-research",
+          "title": "Family Planning Research | Brigham and Women's Hospital",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.uclahealth.org/news/release/dr-joosun-shin-receives-nih-grant-develop-ai-diagnostic-tool",
+          "title": "Dr. Joosun Shin receives NIH grant to develop AI diagnostic tool to advance dyspnea care for people who smoke | UCLA Health",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://commonfund.nih.gov/newinnovator/fundedresearch",
+          "title": "NIH Director's New Innovator Award",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.stocktitan.net/news/RENB/lunai-bioworks-subsidiary-bio-symetrics-and-brigham-and-women-s-qmksej31e5ih.html",
+          "title": "Lunai Bioworks Secures $1.85M NIH Grant for AI-Driven AUD Research | RENB Stock News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=MA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://specstream.ai/data/research-funding/topic/migraines",
+          "title": "Migraines: 12 NIH awards ($5.7M) to 11 organizations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://www.trialticker.com/organizations/brigham-and-women-s-hospital",
+          "title": "Brigham and Women&#x27;s Hospital · Clinical Trials &amp; Pipeline | trialticker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://fedspendmap.com/state/massachusetts/2026-07/",
+          "title": "New federal awards in Massachusetts, July 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://fedspendmap.com/state/massachusetts/2026-03/",
+          "title": "New federal awards in Massachusetts, March 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://fedspendmap.com/recipient/qn6ms4vn7bd1-brigham-womens-hospital-inc/",
+          "title": "Brigham &amp; Womens Hospital Inc federal awards, FY2026: $395M",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://fedspendmap.com/state/massachusetts/2026-05/",
+          "title": "New federal awards in Massachusetts, May 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://fedspendmap.com/state/massachusetts/2026-09/",
+          "title": "New federal awards in Massachusetts, September 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://fedspendmap.com/state/massachusetts/2026-02/",
+          "title": "New federal awards in Massachusetts, February 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://fedspendmap.com/state/massachusetts/2026-06/",
+          "title": "New federal awards in Massachusetts, June 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://welltoldgrants.com/recipients/massachusetts/brigham-womens-hospital-inc-qn6ms4vn7bd1/",
+          "title": "Brigham &amp; Womens Hospital Inc: federal grants received",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 1,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "388",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants were awarded to Brigham and Women's Hospital with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "sonnet-opus-hybrid",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"ASHENBERG, ORR ; BATCHELOR, TRACY T\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a past window."
+}

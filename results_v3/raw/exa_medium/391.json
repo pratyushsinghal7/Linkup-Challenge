@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Amounts reported as sold in each company's most recent SEC Form D private offering, in the requested order.",
+  "structured": {
+    "rows": [
+      {
+        "company": "Elvictor Group, Inc.",
+        "amount_raised_usd": "$200,000"
+      },
+      {
+        "company": "Great Many, Inc.",
+        "amount_raised_usd": "$7,799,984"
+      },
+      {
+        "company": "ARKS Bespoke Holdings LLC",
+        "amount_raised_usd": "$4,800,000"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0]",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1741489/000121390026124036/primary_doc.xml",
+          "title": "Elvictor Group, Inc. Form D"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1]",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/primary_doc.xml",
+          "title": "Great Many, Inc. Form D"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2]",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2163147/000216314726000001/primary_doc.xml",
+          "title": "ARKS Bespoke Holdings LLC Form D"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 38.76367595884949,
+  "raw": {
+    "id": "agent_run_f57d193e8a14487d9d1c86f291715100",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T14:32:45.846Z",
+    "completedAt": "2026-12-02T14:33:23.537Z",
+    "request": {
+      "query": "For each of the three companies listed in the rows, what amount did it report raising in its most recent private fundraise, as disclosed in its SEC filings? Please give the amount in USD for each one, in order: [0].amount_raised_usd, [1].amount_raised_usd, and [2].amount_raised_usd.",
+      "input": {
+        "data": [
+          {
+            "company": "Elvictor Group, Inc."
+          },
+          {
+            "company": "Great Many, Inc."
+          },
+          {
+            "company": "ARKS Bespoke Holdings LLC"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Amounts reported as sold in each company's most recent SEC Form D private offering, in the requested order.",
+      "structured": {
+        "rows": [
+          {
+            "company": "Elvictor Group, Inc.",
+            "amount_raised_usd": "$200,000"
+          },
+          {
+            "company": "Great Many, Inc.",
+            "amount_raised_usd": "$7,799,984"
+          },
+          {
+            "company": "ARKS Bespoke Holdings LLC",
+            "amount_raised_usd": "$4,800,000"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0]",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1741489/000121390026124036/primary_doc.xml",
+              "title": "Elvictor Group, Inc. Form D"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1]",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/primary_doc.xml",
+              "title": "Great Many, Inc. Form D"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2]",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2163147/000216314726000001/primary_doc.xml",
+              "title": "ARKS Bespoke Holdings LLC Form D"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "391",
+  "category": "enrichment_rows",
+  "task": "For each of the three companies listed in the rows, what amount did it report raising in its most recent private fundraise, as disclosed in its SEC filings? Please give the amount in USD for each one, in order: [0].amount_raised_usd, [1].amount_raised_usd, and [2].amount_raised_usd.",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Elvictor Group, Inc.\"}, {\"company\": \"Great Many, Inc.\"}, {\"company\": \"ARKS Bespoke Holdings LLC\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$200,000\", \"[1].amount_raised_usd\": \"$7,799,984\", \"[2].amount_raised_usd\": \"$4,800,000\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/1741489/000121390026124036/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2163147/000216314726000001/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

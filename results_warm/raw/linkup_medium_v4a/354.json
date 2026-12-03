@@ -1,0 +1,1046 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.14738,
+  "wallSeconds": 32.8840450826101,
+  "raw": {
+    "id": "run_c3896556f965",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Which new NIH research grants were awarded to the Veterans Affairs Medical Center San Francisco with notice dates between November 1, 2026 and December 1, 2026, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+spec",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 11,
+      "searches": 8,
+      "fetches": 1,
+      "inputTokens": 44870,
+      "outputTokens": 764
+    },
+    "costDollars": {
+      "llm": 0.09738,
+      "search": 0.04,
+      "fetch": 0.01,
+      "total": 0.14738
+    },
+    "durationMs": 32883,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 2978,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants were awarded to the Veterans Affairs Medical Center San Francisco with notice dates between November 1, 2026 and December 1, 2026, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-16-088.html",
+            "https://beta.nih.gov/allofus/about/partners",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC5864235/",
+            "https://reporter.nih.gov/project-details/11246600",
+            "https://reporter.nih.gov/advanced-search",
+            "https://report.nih.gov/award/index.cfm",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12210143/",
+            "https://agingresearch.news/organisation/us-department-of-veterans-affairs",
+            "https://academic.oup.com/endo/article-abstract/141/11/4021/2987575?redirectedFrom=fulltext",
+            "https://pubmed.ncbi.nlm.nih.gov/25347255/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3620,
+          "costDollars": 0.005796,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1123,
+          "outputTokens": 355,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3620,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards San Francisco VA Medical Center organization project start notice date November 2026 principal investigator",
+            "Veterans Affairs Medical Center San Francisco NIH grant awarded November 2026 principal investigator",
+            "San Francisco VA Health Care System researcher receives new NIH grant award 2026 NIAID NIA NIMH NHLBI",
+            "NIH awards to SAN FRANCISCO VA MEDICAL CENTER fiscal year 2027 new project list PI"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3622,
+          "durationMs": 1468,
+          "costDollars": 0.005,
+          "query": "Veterans Affairs Medical Center San Francisco NIH grant awarded November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://explore.moonbase.biz/awards/NIH_11052075",
+            "https://explore.moonbase.biz/awards/NIH_10976415",
+            "https://explore.moonbase.biz/awards/NIH_11049017",
+            "https://explore.moonbase.biz/awards/NIH_11044126",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC5864235/",
+            "https://explore.moonbase.biz/awards/NIH_10994495",
+            "https://explore.moonbase.biz/awards/NIH_11191405",
+            "https://explore.moonbase.biz/awards/NIH_11006236",
+            "https://pubmed.ncbi.nlm.nih.gov/25347255/",
+            "https://explore.moonbase.biz/awards/NIH_10798850"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3621,
+          "durationMs": 1665,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards San Francisco VA Medical Center organization project start notice date November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-16-088.html",
+            "https://www.ncbi.nlm.nih.gov/books/NBK615669/",
+            "https://apify.com/one_dollar_store/nih-reporter-grants",
+            "https://apify.com/scrapers_lat/usa-nih-reporter-scraper",
+            "https://apify.com/transparent_meteorite/nih-research-grants-awarded",
+            "https://apify.com/nexgenwatch/nih-reporter-grant-award-delta",
+            "https://www.va.gov/san-francisco-health-care/about-us/",
+            "https://medicine.ucsf.edu/chairs-corner/dom-sfvahcs-2026",
+            "https://grantsights.com/blog/nih-k99-r00-winners-award-history",
+            "https://www.va.gov/san-francisco-health-care/news-releases/san-francisco-va-medical-center-to-receive-infrastructure-improvements/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3622,
+          "durationMs": 1733,
+          "costDollars": 0.005,
+          "query": "NIH awards to SAN FRANCISCO VA MEDICAL CENTER fiscal year 2027 new project list PI",
+          "depth": "standard",
+          "results": 8,
+          "urls": [
+            "https://casrai.org/guides/nih-award-search-nih-reporter",
+            "https://www.va.gov/san-francisco-health-care/about-us/",
+            "https://news.va.gov/press-room/va-awards-35-million-contract-for-san-francisco-facility-upgrades/",
+            "https://www.va.gov/san-francisco-health-care/news-releases/san-francisco-va-medical-center-to-receive-infrastructure-improvements/",
+            "https://www.nature.com/nature-index/institution-outputs/united-states-of-america-usa/san-francisco-va-medical-center-sfvamc/51ad578b140ba03119000000",
+            "https://grantmetric.com/insights/nih-grants-2026",
+            "https://factanker.com/record/nih-funding-by-state-university-county-2015-2026",
+            "https://www.va.gov/files/2025-03/SFVAHCS%20Fact%20Sheet%20FY24.pdf"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3622,
+          "durationMs": 2572,
+          "costDollars": 0.005,
+          "query": "San Francisco VA Health Care System researcher receives new NIH grant award 2026 NIAID NIA NIMH NHLBI",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.linkedin.com/in/thomas-rotering",
+            "https://grants.nih.gov/funding/explore-nih-opportunities",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+            "https://www.linkedin.com/in/sara-peracca",
+            "https://lakeconews.com/en/news/veterans/84445-san-francisco-va-health-care-system-receives-funding-for-continued-infrastructure-improvements",
+            "https://grantedai.com/blog/nih-13686-new-awards-fy2026-21-percent-rise",
+            "https://reporter.nih.gov/",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://www.va.gov/san-francisco-health-care/research/",
+            "https://www.nhlbi.nih.gov/grants-and-training/funding-opportunities-and-contacts/all-funding-opportunity-announcements"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 6251,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 10,
+          "kept": 33,
+          "trimmed": 0,
+          "keys": [
+            "2026",
+            "affairs",
+            "center",
+            "december",
+            "francisco",
+            "medical",
+            "november",
+            "san",
+            "veterans"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 6251,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 3
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6252,
+          "durationMs": 1381,
+          "costDollars": 0.006158,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3024,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6253,
+          "durationMs": 1470,
+          "costDollars": 0.007436,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3663,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6253,
+          "durationMs": 2099,
+          "costDollars": 0.007428,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3659,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6252,
+          "durationMs": 4791,
+          "costDollars": 0.00641,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3150,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6252,
+          "durationMs": 5056,
+          "costDollars": 0.005996,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2943,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 11310,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "grants[].pi_name"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 11310,
+          "durationMs": 2683,
+          "costDollars": 0.007432,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2166,
+          "outputTokens": 310,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 13993,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No verified evidence yet. The RePORTER project page is the only candidate with an NIH record for the VA SF organization, so fetch it to see its format and dates. Also try different angles, such as USAspending and RePORTER project number searches.",
+          "queries": [
+            "reporter.nih.gov project-details VETERANS AFFAIRS MED CTR SAN FRANCISCO 2026 new award Notice of Award date November 2026",
+            "USAspending NIH grant recipient \"VETERANS AFFAIRS MED CTR SAN FRANCISCO\" action date November 2026",
+            "\"SAN FRANCISCO VA\" NIH R01 awarded November 2026 principal investigator announcement"
+          ],
+          "fetch": [
+            "https://reporter.nih.gov/project-details/11246600"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13994,
+          "durationMs": 1622,
+          "costDollars": 0.005,
+          "query": "\"SAN FRANCISCO VA\" NIH R01 awarded November 2026 principal investigator announcement",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/10589239",
+            "https://medicine.ucsf.edu/chairs-corner/dom-sfvahcs-2026",
+            "https://medicine.ucsf.edu/chairs-corner/dom-sfva-steadfast-through-change",
+            "https://www.ncbi.nlm.nih.gov/books/NBK615669/",
+            "https://www.va.gov/san-francisco-health-care/research/",
+            "https://grantsights.com/blog/nih-grant-deadlines",
+            "https://grantsights.com/blog/nih-grants-complete-guide",
+            "https://researchgold.org/blog/nih-r01-grant-guide",
+            "https://www.findmymoney.app/opportunities/nih-r01-research-project-grant/",
+            "https://grantsights.com/blog/nih-dp2-new-innovator-winners-award-history"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13994,
+          "durationMs": 2138,
+          "costDollars": 0.005,
+          "query": "USAspending NIH grant recipient \"VETERANS AFFAIRS MED CTR SAN FRANCISCO\" action date November 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://explore.moonbase.biz/awards/NIH_10976415",
+            "https://explore.moonbase.biz/awards/NIH_11049017",
+            "https://explore.moonbase.biz/awards/NIH_11044126",
+            "https://explore.moonbase.biz/awards/NIH_10994495",
+            "https://agingresearch.news/organisation/veterans-affairs-med-ctr-san-francisco",
+            "https://explore.moonbase.biz/awards/NIH_11121723",
+            "https://explore.moonbase.biz/awards/NIH_10854253",
+            "https://explore.moonbase.biz/awards/NIH_11052075",
+            "https://explore.moonbase.biz/awards/NIH_11000442",
+            "https://explore.moonbase.biz/awards/NIH_10798850"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13993,
+          "durationMs": 2485,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project-details VETERANS AFFAIRS MED CTR SAN FRANCISCO 2026 new award Notice of Award date November 2026",
+          "depth": "standard",
+          "results": 9,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11246600",
+            "https://iadrp.nia.nih.gov/project/blrd-research-career-scientist-award-application-41",
+            "https://reporter.nih.gov/search/qT5Tz_iNV0Sb9T-9kRczFw/project-details/10919766",
+            "https://grants.nih.gov/grants/policy/nihgps/HTML5/section_5/5_the_notice_of_award.htm",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://www.va.gov/san-francisco-health-care/news-releases/",
+            "https://report.nih.gov/award/index.cfm?ot=RI",
+            "https://www.research.va.gov/programs/tech_transfer/whats_new.cfm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:pro:js",
+          "startMs": 13995,
+          "durationMs": 15604,
+          "costDollars": 0.01,
+          "url": "https://reporter.nih.gov/project-details/11246600",
+          "renderJs": true,
+          "mode": "pro",
+          "chars": 22636
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 29600,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/project-details/11246600",
+          "usedMode": "pro",
+          "js": true,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 29629,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 3,
+          "kept": 20,
+          "trimmed": 0,
+          "keys": [
+            "2026",
+            "affairs",
+            "center",
+            "december",
+            "francisco",
+            "medical",
+            "november",
+            "san",
+            "veterans"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 29631,
+          "durationMs": 1713,
+          "costDollars": 0.002868,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1379,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 29631,
+          "durationMs": 1836,
+          "costDollars": 0.008106,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3998,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 29629,
+          "durationMs": 2589,
+          "costDollars": 0.034328,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 17109,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 29630,
+          "durationMs": 3253,
+          "costDollars": 0.005422,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2656,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 32883,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "grants[].pi_name"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 32883,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 32883,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to the San Francisco VA Medical Center with a notice date between 2026-11-01 and 2026-12-01"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards San Francisco VA Medical Center organization project start notice date November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "Veterans Affairs Medical Center San Francisco NIH grant awarded November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "San Francisco VA Health Care System researcher receives new NIH grant award 2026 NIAID NIA NIMH NHLBI",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH awards to SAN FRANCISCO VA MEDICAL CENTER fiscal year 2027 new project list PI",
+            "depth": "standard"
+          }
+        ],
+        "official_sites": [
+          "reporter.nih.gov",
+          "nih.gov",
+          "sfvahcs.org"
+        ],
+        "direct_urls": []
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants were awarded to the Veterans Affairs Medical Center San Francisco with notice dates between November 1, 2026 and December 1, 2026, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards San Francisco VA Medical Center organization project start notice date November 2026 principal investigator",
+        "Veterans Affairs Medical Center San Francisco NIH grant awarded November 2026 principal investigator",
+        "San Francisco VA Health Care System researcher receives new NIH grant award 2026 NIAID NIA NIMH NHLBI",
+        "NIH awards to SAN FRANCISCO VA MEDICAL CENTER fiscal year 2027 new project list PI",
+        "reporter.nih.gov project-details VETERANS AFFAIRS MED CTR SAN FRANCISCO 2026 new award Notice of Award date November 2026",
+        "USAspending NIH grant recipient \"VETERANS AFFAIRS MED CTR SAN FRANCISCO\" action date November 2026",
+        "\"SAN FRANCISCO VA\" NIH R01 awarded November 2026 principal investigator announcement"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-16-088.html",
+          "title": "NOT-OD-16-088: Notice of Intent to Release Names of NIH-Funded Research Project Personnel in the NIH Research Portfolio Online Reporting Tools Expenditures and Results (RePORTER) System",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://beta.nih.gov/allofus/about/partners",
+          "title": "Partners | All of Us | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5864235/",
+          "title": "Guidelines on experimental methods to assess mitochondrial dysfunction in cellular models of neurodegenerative diseases - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://reporter.nih.gov/project-details/11246600",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://report.nih.gov/award/index.cfm",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12210143/",
+          "title": "FDA Authorization of Therapeutic Devices Under the Breakthrough Devices Program - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://agingresearch.news/organisation/us-department-of-veterans-affairs",
+          "title": "US Department of Veterans Affairs: aging research, grants and trials",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://academic.oup.com/endo/article-abstract/141/11/4021/2987575?redirectedFrom=fulltext",
+          "title": "Up-Regulation of Peroxisome Proliferator-Activated Receptors (PPAR-α) and PPAR-γ Messenger Ribonucleic Acid Expression in the Liver in Murine Obesity: Troglitazone Induces Expression of PPAR-γ-Responsive Adipose Tissue-Specific Genes in the Liver of Obese Diabetic Mice**This work was supported by grants from the Research Service of the Department of Veterans Affairs (to C.G. and K.R.F.), NIH Grant DK-49448 (to C.G.), and Merck Research Laboratories (to L.H.T. and K.N.). | Endocrinology | Oxford Academic",
+          "kind": "snippet",
+          "published": "2000-11-01"
+        },
+        {
+          "id": "S10",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25347255/",
+          "title": "Dementia risk after traumatic brain injury vs nonbrain trauma: the role of age and severity - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK615669/",
+          "title": "Planning Committee and Speaker Biographies - Approaches to Address Unmet Research Needs in Traumatic Brain Injury Among Older Adults - NCBI Bookshelf",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://apify.com/one_dollar_store/nih-reporter-grants",
+          "title": "NIH RePORTER Scraper &amp; API: Research Grants, No Login · Apify",
+          "kind": "snippet",
+          "published": "2026-10-20"
+        },
+        {
+          "id": "S13",
+          "url": "https://apify.com/scrapers_lat/usa-nih-reporter-scraper",
+          "title": "NIH Research Grants &amp; Funding Scraper · Apify",
+          "kind": "snippet",
+          "published": "2026-07-16"
+        },
+        {
+          "id": "S14",
+          "url": "https://apify.com/transparent_meteorite/nih-research-grants-awarded",
+          "title": "NIH Research Grants Awarded Tracker: NIH Grants Scraper · Apify",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S15",
+          "url": "https://apify.com/nexgenwatch/nih-reporter-grant-award-delta",
+          "title": "NIH RePORTER Grant Awards Scraper | NexGen Watch · Apify",
+          "kind": "snippet",
+          "published": "2026-07-25"
+        },
+        {
+          "id": "S16",
+          "url": "https://www.va.gov/san-francisco-health-care/about-us/",
+          "title": "About us | VA San Francisco health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://medicine.ucsf.edu/chairs-corner/dom-sfvahcs-2026",
+          "title": "Department of Medicine at SFVAHCS | 2026 Update | Department of Medicine",
+          "kind": "snippet",
+          "published": "2026-09-01"
+        },
+        {
+          "id": "S18",
+          "url": "https://grantsights.com/blog/nih-k99-r00-winners-award-history",
+          "title": "NIH K99/R00 Winners and Award History 2026",
+          "kind": "snippet",
+          "published": "2026-10-13"
+        },
+        {
+          "id": "S19",
+          "url": "https://www.va.gov/san-francisco-health-care/news-releases/san-francisco-va-medical-center-to-receive-infrastructure-improvements/",
+          "title": "San Francisco VA Medical Center to receive infrastructure improvements | VA San Francisco health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://explore.moonbase.biz/awards/NIH_11052075",
+          "title": "The Effects of Orexin Antagonism on Fear Extinction in PTSD — Inslicht, Sabra, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://explore.moonbase.biz/awards/NIH_10976415",
+          "title": "Improving dermatology access by direct-to-patient teledermatology and computer-assisted diagnosis — Oh, Dennis H, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://explore.moonbase.biz/awards/NIH_11049017",
+          "title": "Transforming Research and Clinical Knowledge in Older Veterans with Acute Traumatic Brain Injury (TRACK-VA) — Mukherjee, Pratik, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://explore.moonbase.biz/awards/NIH_11044126",
+          "title": "Endogenous stem cells promote regeneration of muscle in rotator cuff repair — Feeley, Brian, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://explore.moonbase.biz/awards/NIH_10994495",
+          "title": "Leveraging VA National Data, Expert Consensus, and Veteran Input to Develop and Refine a Pragmatic Trial Protocol Comparing Integrated Interventions to Address Co-Occurring Pain and PTSD in Veterans — Seal, Karen H, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://explore.moonbase.biz/awards/NIH_11191405",
+          "title": "Brief Behavioral Treatment for Insomnia in Veterans with Posttraumatic Stress Disorder — Maguen, Shira, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://explore.moonbase.biz/awards/NIH_11006236",
+          "title": "Clinical outcomes for asynchronous teledermatology — Oh, Dennis H, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://explore.moonbase.biz/awards/NIH_10798850",
+          "title": "Examining ketamine effects on depression, neuroplasticity, and inflammation in Veterans with Parkinson&#x27;s disease — Bradley, Ellen R, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.linkedin.com/in/thomas-rotering",
+          "title": "Thomas Rotering",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://grants.nih.gov/funding/explore-nih-opportunities",
+          "title": "Explore NIH Grant Opportunities | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+          "title": "Year: 2026 | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.linkedin.com/in/sara-peracca",
+          "title": "Sara Peracca",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://lakeconews.com/en/news/veterans/84445-san-francisco-va-health-care-system-receives-funding-for-continued-infrastructure-improvements",
+          "title": "San Francisco VA Health Care System receives funding for continued infrastructure improvements - Lake County News,California",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://grantedai.com/blog/nih-13686-new-awards-fy2026-21-percent-rise",
+          "title": "NIH Made 13,686 New Awards in FY2026, Up 21 Percent. Here Is Why Total Grants Still Fell. | Granted AI",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S34",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.va.gov/san-francisco-health-care/research/",
+          "title": "Research | VA San Francisco health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://www.nhlbi.nih.gov/grants-and-training/funding-opportunities-and-contacts/all-funding-opportunity-announcements",
+          "title": "All Funding Opportunities | NHLBI, NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://casrai.org/guides/nih-award-search-nih-reporter",
+          "title": "NIH RePORTER: How to Search Awards by PI &amp; Project — CASRAI",
+          "kind": "snippet",
+          "published": "2026-07-18"
+        },
+        {
+          "id": "S39",
+          "url": "https://news.va.gov/press-room/va-awards-35-million-contract-for-san-francisco-facility-upgrades/",
+          "title": "VA Awards $35 Million Contract for San Francisco Facility Upgrades - VA News",
+          "kind": "snippet",
+          "published": "2006-03-16"
+        },
+        {
+          "id": "S40",
+          "url": "https://www.nature.com/nature-index/institution-outputs/united-states-of-america-usa/san-francisco-va-medical-center-sfvamc/51ad578b140ba03119000000",
+          "title": "San Francisco VA Medical Center (SFVAMC) | Research profile | Nature Index",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://grantmetric.com/insights/nih-grants-2026",
+          "title": "NIH Grants 2026: Deadlines &amp; Award Types | GrantMetric",
+          "kind": "snippet",
+          "published": "2026-03-18"
+        },
+        {
+          "id": "S42",
+          "url": "https://factanker.com/record/nih-funding-by-state-university-county-2015-2026",
+          "title": "Which U.S. universities, states and counties get the most NIH funding? NIH awards by fiscal year 2015–2026",
+          "kind": "snippet",
+          "published": "2026-10-25"
+        },
+        {
+          "id": "S43",
+          "url": "https://www.va.gov/files/2025-03/SFVAHCS%20Fact%20Sheet%20FY24.pdf",
+          "title": "$1.231 billion $96.3 million 111 120 110,764 8,452 940,212 671,817 13,008",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://iadrp.nia.nih.gov/project/blrd-research-career-scientist-award-application-41",
+          "title": "BLRD RESEARCH CAREER SCIENTIST AWARD APPLICATION | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://reporter.nih.gov/search/qT5Tz_iNV0Sb9T-9kRczFw/project-details/10919766",
+          "title": "RePORT RePORTER - National Institutes of Health (NIH)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://grants.nih.gov/grants/policy/nihgps/HTML5/section_5/5_the_notice_of_award.htm",
+          "title": "5 Notice of Award",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S48",
+          "url": "https://www.va.gov/san-francisco-health-care/news-releases/",
+          "title": "News releases | VA San Francisco health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S49",
+          "url": "https://report.nih.gov/award/index.cfm?ot=RI",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S50",
+          "url": "https://www.research.va.gov/programs/tech_transfer/whats_new.cfm",
+          "title": "What's New in the VA Technology Transfer Program",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S51",
+          "url": "https://agingresearch.news/organisation/veterans-affairs-med-ctr-san-francisco",
+          "title": "Veterans Affairs Med Ctr San Francisco: aging research, grants and…",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S52",
+          "url": "https://explore.moonbase.biz/awards/NIH_11121723",
+          "title": "Suvorexant: A Dual Orexin Receptor Antagonist for Treating Sleep Disturbance inPosttraumatic Stress — Inslicht, Sabra, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S53",
+          "url": "https://explore.moonbase.biz/awards/NIH_10854253",
+          "title": "Advancing Health Equity by Understanding the Impact of Race on PTSD Symptom Improvement Following Evidence-Based Psychotherapy — Maguen, Shira, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S54",
+          "url": "https://explore.moonbase.biz/awards/NIH_11000442",
+          "title": "A Randomized, Controlled Trial of a Modified Sleep and Circadian Intervention for Veterans with PTSD: Advancing Psychosocial Rehabilitation Through Sleep Health — Richards, Anne, VETERANS AFFAIRS MED CTR SAN FRANCISCO | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S55",
+          "url": "https://reporter.nih.gov/project-details/10589239",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S56",
+          "url": "https://medicine.ucsf.edu/chairs-corner/dom-sfva-steadfast-through-change",
+          "title": "DOM at SFVA: Steadfast Through Change | Department of Medicine",
+          "kind": "snippet",
+          "published": "2025-11-10"
+        },
+        {
+          "id": "S57",
+          "url": "https://grantsights.com/blog/nih-grant-deadlines",
+          "title": "NIH Deadlines 2026-2027: Standard Due Dates for R01, R21",
+          "kind": "snippet",
+          "published": "2026-11-02"
+        },
+        {
+          "id": "S58",
+          "url": "https://grantsights.com/blog/nih-grants-complete-guide",
+          "title": "NIH Grants 2026 | R01, K Awards, R21, R35, SBIR",
+          "kind": "snippet",
+          "published": "2026-04-04"
+        },
+        {
+          "id": "S59",
+          "url": "https://researchgold.org/blog/nih-r01-grant-guide",
+          "title": "NIH R01 Grant: Eligibility, Review, and Application Guide | Research Gold",
+          "kind": "snippet",
+          "published": "2026-05-13"
+        },
+        {
+          "id": "S60",
+          "url": "https://www.findmymoney.app/opportunities/nih-r01-research-project-grant/",
+          "title": "Research Project Grant (R01) | NIH | No universal award amount",
+          "kind": "snippet",
+          "published": "2026-07-31"
+        },
+        {
+          "id": "S61",
+          "url": "https://grantsights.com/blog/nih-dp2-new-innovator-winners-award-history",
+          "title": "NIH New Innovator Award (DP2) Winners 2026",
+          "kind": "snippet",
+          "published": "2026-10-13"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "grants[].pi_name"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "354",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants were awarded to the Veterans Affairs Medical Center San Francisco with notice dates between November 1, 2026 and December 1, 2026, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "v4a",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"BRADLEY, ELLEN R; FERGUSON, ADAM R; KIM, TIFFANY YOUNGUN\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a recent window."
+}

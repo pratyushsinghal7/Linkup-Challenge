@@ -1,0 +1,1070 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "budget_reached",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.209038,
+  "wallSeconds": 37.87557320808992,
+  "raw": {
+    "id": "run_a7187a1476cd",
+    "status": "completed",
+    "stopReason": "budget_reached",
+    "query": "Which new NIH research grants were awarded to Sloan-Kettering Institute for Cancer Research with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 10,
+      "searches": 11,
+      "fetches": 7,
+      "inputTokens": 69579,
+      "outputTokens": 888
+    },
+    "costDollars": {
+      "llm": 0.148038,
+      "search": 0.055,
+      "fetch": 0.006,
+      "total": 0.209038
+    },
+    "durationMs": 37875,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2,
+          "durationMs": 2079,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants were awarded to Sloan-Kettering Institute for Cancer Research with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/project-details/10513913"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2659,
+          "costDollars": 0.00627,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1190,
+          "outputTokens": 389,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2659,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "subject": "Sloan-Kettering Institute for Cancer Research",
+          "official": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ],
+          "queries": [
+            "NIH RePORTER new awards Sloan-Kettering Institute for Cancer Research project start September October 2026 principal investigator",
+            "Sloan-Kettering Institute for Cancer Research new NIH grant award notice date 2026 type 1 principal investigator",
+            "USAspending NIH awards recipient Sloan Kettering Institute for Cancer Research action date October 2026 new grant",
+            "Memorial Sloan Kettering researcher receives new NIH R01 grant awarded fall 2026"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 3887,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants were awarded to Sloan-Kettering Institute for Cancer Research with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://welltoldgrants.com/grants/pa-25-253-exploratory-grants-in-cancer-control-r21-clinical-trial/",
+            "https://welltoldgrants.com/grants/rfa-ca-24-011-advanced-development-and-validation-of-emerging-biospecimen/",
+            "https://welltoldgrants.com/grants/par-25-243-basic-research-in-cancer-health-disparities-r01-clinical/",
+            "https://welltoldgrants.com/grants/par-21-329-clinical-characterization-of-cancer-therapy-induced-adverse/",
+            "https://reporter.nih.gov/project-details/9204728",
+            "https://manusights.com/blog/nih-grant-submission-dates",
+            "https://dctd.cancer.gov/research/spores/state/sloan-kettering-prostate",
+            "https://explore.moonbase.biz/awards/NIH_11055427",
+            "https://explore.moonbase.biz/awards/NIH_11143865",
+            "https://welltoldgrants.com/grants/par-21-279-cancer-research-education-grants-program-research/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3894,
+          "durationMs": 1714,
+          "costDollars": 0.005,
+          "query": "Memorial Sloan Kettering researcher receives new NIH R01 grant awarded fall 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.trialticker.com/organizations/memorial-sloan-kettering-cancer-center",
+            "https://welltoldgrants.com/grants/par-25-106-innovative-research-in-cancer-nanotechnology-ircn-r01/",
+            "https://www.publicnow.com/view/F23F538BCB591D26D736B8C36BBFD76B0E6EC00B",
+            "https://www.linkedin.com/in/franklin-torres-728b80a",
+            "https://fundingradar.org/org/sloan-kettering-inst-can-research-38630",
+            "https://welltoldgrants.com/grants/par-25-167-cancer-prevention-and-control-clinical-trials-grant-program/",
+            "https://www.mskcc.org/news/news-releases?page=29",
+            "https://www.mskcc.org/research-advantage/awards-honors",
+            "https://www.mskcc.org/news/news-releases?page=2",
+            "https://www.wikiwand.com/en/Memorial_Sloan_Kettering_Cancer_Center"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3893,
+          "durationMs": 1871,
+          "costDollars": 0.005,
+          "query": "USAspending NIH awards recipient Sloan Kettering Institute for Cancer Research action date October 2026 new grant",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://fedspendmap.com/recipient/kukxrcz6nzc2-sloan-kettering-institute-for-cancer-research/",
+            "https://www.highergov.com/grant/R01CA251591/",
+            "https://www.usaspending.gov/award/ASST_NON_UG1CA233290_075",
+            "https://welltoldgrants.com/recipients/new-york/sloan-kettering-institute-for-cancer-research-kukxrcz6nzc2/",
+            "https://fundingradar.org/org/sloan-kettering-inst-can-research-38630",
+            "https://welltoldgrants.com/research/institutions/new-york/sloan-kettering-institute-for-cancer-research/",
+            "https://welltoldgrants.com/grants/par-21-279-cancer-research-education-grants-program-research/",
+            "https://www.usaspending.gov/award/CONT_AWD_75N92019P00092_7529_-NONE-_-NONE-",
+            "https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/fox-in-the-henhouse-dod-r&e-investigative-report-data.xlsx",
+            "https://www.highergov.com/grant/R21CA277833/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3894,
+          "durationMs": 2623,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards Sloan-Kettering Institute for Cancer Research project start September October 2026 principal investigator",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3891,
+          "durationMs": 2990,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards Sloan-Kettering Institute for Cancer Research project start September October 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/project-details/11264392",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+            "https://report.nih.gov/award/index.cfm?ic=NIDDK",
+            "https://reporter.nih.gov/advanced-search",
+            "https://report.nih.gov/award/index.cfm?ot=RI%22",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2026&ic=&orgid=&ot=&pid=&rfa=&state=NY",
+            "https://federalreporter.nih.gov/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3892,
+          "durationMs": 8922,
+          "costDollars": 0.005,
+          "query": "Sloan-Kettering Institute for Cancer Research new NIH grant award notice date 2026 type 1 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://explore.moonbase.biz/awards/NIH_11159688",
+            "https://welltoldgrants.com/grants/rfa-ca-23-006-revision-applications-for-incorporation-of-novel-nci/",
+            "https://explore.moonbase.biz/awards/NIH_11056155",
+            "https://reporter.nih.gov/project-details/11264392",
+            "https://welltoldgrants.com/grants/par-25-106-innovative-research-in-cancer-nanotechnology-ircn-r01/",
+            "https://welltoldgrants.com/grants/par-25-171-cancer-tissue-engineering-collaborative-enabling-biomimetic/",
+            "https://fedspendmap.com/recipient/kukxrcz6nzc2-sloan-kettering-institute-for-cancer-research/",
+            "https://explore.moonbase.biz/awards/NIH_11041175",
+            "https://welltoldgrants.com/grants/par-25-129-biology-of-bladder-cancer-r01-clinical-trial-optional/",
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 12818,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 24,
+          "skipped": 16
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 12825,
+          "durationMs": 1310,
+          "costDollars": 0.00874,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4315,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 12818,
+          "durationMs": 1370,
+          "costDollars": 0.006618,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3254,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 12823,
+          "durationMs": 1375,
+          "costDollars": 0.005656,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2773,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 12826,
+          "durationMs": 1438,
+          "costDollars": 0.007316,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3603,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 14264,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 24
+        },
+        {
+          "kind": "decision",
+          "step": "extract:copycat-fallback",
+          "startMs": 14264,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "count": 4
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14264,
+          "durationMs": 1421,
+          "costDollars": 0.005894,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2892,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 15686,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 4
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 15687,
+          "durationMs": 390,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/project-details/11264392",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 15686,
+          "durationMs": 405,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/advanced-search",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 16091,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/advanced-search",
+          "renderJs": true,
+          "chars": 34514,
+          "cached": true
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 16077,
+          "durationMs": 1943,
+          "costDollars": 0.005,
+          "url": "https://reporter.nih.gov/project-details/11264392",
+          "renderJs": true,
+          "chars": 14841
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18021,
+          "durationMs": 1280,
+          "costDollars": 0.052616,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 26253,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 19301,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 19301,
+          "durationMs": 3626,
+          "costDollars": 0.009158,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2524,
+          "outputTokens": 411,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 22927,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No verified evidence yet for any grant or PI. Need RePORTER and USAspending records for Sloan-Kettering Institute for Cancer Research with new awards (type 1) in the Sept 17 - Oct 31, 2026 window. Trying different angles and fetching candidate pages that list FY2026 awards.",
+          "listMode": true,
+          "queries": [
+            "reporter.nih.gov projects Sloan-Kettering Inst Can Research fiscal year 2026 new award notice date 2026-09 OR 2026-10 Type 1",
+            "usaspending.gov Sloan-Kettering Institute for Cancer Research National Institutes of Health new grant action date 2026-09 2026-10",
+            "\"Sloan-Kettering Inst Can Research\" 2026 R01 OR R21 OR R37 OR K99 new project award PI"
+          ],
+          "fetch": [
+            "https://welltoldgrants.com/grants/rfa-ca-24-011-advanced-development-and-validation-of-emerging-biospecimen/",
+            "https://fundingradar.org/org/sloan-kettering-inst-can-research-38630"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:list",
+          "startMs": 22930,
+          "durationMs": 141,
+          "costDollars": 0.0,
+          "url": "https://welltoldgrants.com/grants/rfa-ca-24-011-advanced-development-and-validation-of-emerging-biospecimen/",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_TARGET_UNREACHABLE\",\"details\":[],\"message\":\"The target URL could not be reached (connection failed or timed out)\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:list",
+          "startMs": 22930,
+          "durationMs": 1165,
+          "costDollars": 0.001,
+          "url": "https://fundingradar.org/org/sloan-kettering-inst-can-research-38630",
+          "renderJs": false,
+          "chars": 9348
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 22928,
+          "durationMs": 1715,
+          "costDollars": 0.005,
+          "query": "\"Sloan-Kettering Inst Can Research\" 2026 R01 OR R21 OR R37 OR K99 new project award PI",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 22928,
+          "durationMs": 1985,
+          "costDollars": 0.005,
+          "query": "usaspending.gov Sloan-Kettering Institute for Cancer Research National Institutes of Health new grant action date 2026-09 2026-10",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 22927,
+          "durationMs": 2077,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov projects Sloan-Kettering Inst Can Research fiscal year 2026 new award notice date 2026-09 OR 2026-10 Type 1",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 22929,
+          "durationMs": 2703,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov projects Sloan-Kettering Inst Can Research fiscal year 2026 new award notice date 2026-09 OR 2026-10 Type 1",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://report.nih.gov/",
+            "https://reporter.nih.gov/project_info_description.cfm?aid=7059291",
+            "https://reporter.nih.gov/",
+            "https://grants.nih.gov/policy-and-compliance/policy-topics/nih-fiscal-policies/nih-fiscal-policy-notices",
+            "https://reporter.nih.gov/advanced-search",
+            "https://www.rdworldonline.com/nih-new-grants-fiscal-2026-total-awards/",
+            "https://grantsights.com/blog/nih-just-in-time-guide",
+            "https://www.aamc.org/about-us/biomedical-research/publication/tracking-nih-awards-fy-2026-0",
+            "https://www.aamc.org/about-us/biomedical-research/publication/tracking-nih-funding-fy-2026",
+            "https://grantprobe.com/articles/nih-standard-due-dates-funding-cycles-2026"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:list:renderJs",
+          "startMs": 23071,
+          "durationMs": 11306,
+          "costDollars": 0.0,
+          "url": "https://welltoldgrants.com/grants/rfa-ca-24-011-advanced-development-and-validation-of-emerging-biospecimen/",
+          "renderJs": true,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_TARGET_UNREACHABLE\",\"details\":[],\"message\":\"The target URL could not be reached (connection failed or timed out)\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 34379,
+          "durationMs": 1138,
+          "costDollars": 0.005012,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2451,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 34378,
+          "durationMs": 3496,
+          "costDollars": 0.040758,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 20324,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 37874,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 11
+        },
+        {
+          "kind": "decision",
+          "step": "list:round",
+          "startMs": 37874,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "round": 1,
+          "newItems": 0,
+          "total": 0
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 37874,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "85% of budget spent; answering now"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 37874,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to Sloan-Kettering Institute for Cancer Research with notice/award date between 2026-09-17 and 2026-10-31"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards Sloan-Kettering Institute for Cancer Research project start September October 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "Sloan-Kettering Institute for Cancer Research new NIH grant award notice date 2026 type 1 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "USAspending NIH awards recipient Sloan Kettering Institute for Cancer Research action date October 2026 new grant",
+            "depth": "standard"
+          },
+          {
+            "q": "Memorial Sloan Kettering researcher receives new NIH R01 grant awarded fall 2026",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Sloan-Kettering Institute for Cancer Research",
+        "official_sites": [
+          "reporter.nih.gov",
+          "usaspending.gov",
+          "grants.nih.gov"
+        ],
+        "date_from": "2026-09-17"
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants were awarded to Sloan-Kettering Institute for Cancer Research with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards Sloan-Kettering Institute for Cancer Research project start September October 2026 principal investigator",
+        "Sloan-Kettering Institute for Cancer Research new NIH grant award notice date 2026 type 1 principal investigator",
+        "USAspending NIH awards recipient Sloan Kettering Institute for Cancer Research action date October 2026 new grant",
+        "Memorial Sloan Kettering researcher receives new NIH R01 grant awarded fall 2026",
+        "reporter.nih.gov projects Sloan-Kettering Inst Can Research fiscal year 2026 new award notice date 2026-09 OR 2026-10 Type 1",
+        "usaspending.gov Sloan-Kettering Institute for Cancer Research National Institutes of Health new grant action date 2026-09 2026-10",
+        "\"Sloan-Kettering Inst Can Research\" 2026 R01 OR R21 OR R37 OR K99 new project award PI"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "Advanced Projects Search",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://reporter.nih.gov/project-details/10513913",
+          "title": "Metropolitan AntiViral Drug Accelerator - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://welltoldgrants.com/grants/pa-25-253-exploratory-grants-in-cancer-control-r21-clinical-trial/",
+          "title": "PA-25-253: Exploratory Grants in Cancer Control (R21 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://welltoldgrants.com/grants/rfa-ca-24-011-advanced-development-and-validation-of-emerging-biospecimen/",
+          "title": "RFA-CA-24-011: Advanced Development and Validation of Emerging Biospecimen Science Technologies for Basic and Clinical Cancer Research (R33 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://welltoldgrants.com/grants/par-25-243-basic-research-in-cancer-health-disparities-r01-clinical/",
+          "title": "PAR-25-243: Basic Research in Cancer Health Disparities (R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://welltoldgrants.com/grants/par-21-329-clinical-characterization-of-cancer-therapy-induced-adverse/",
+          "title": "PAR-21-329: Clinical Characterization of Cancer Therapy-induced Adverse Sequelae and Mechanism-based Interventional Strategies (R01 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://reporter.nih.gov/project-details/9204728",
+          "title": "Cancer Center Support Grant",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://manusights.com/blog/nih-grant-submission-dates",
+          "title": "NIH Submission Deadlines (2026): Standard Due Dates",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://dctd.cancer.gov/research/spores/state/sloan-kettering-prostate",
+          "title": "SPORE Prostate Cancer, Sloan Kettering Institute for Cancer Research - NCI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://explore.moonbase.biz/awards/NIH_11055427",
+          "title": "Flow Cytometry — Gardner, Rui, SLOAN-KETTERING INST CAN RESEARCH | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://explore.moonbase.biz/awards/NIH_11143865",
+          "title": "Annotating Cancer Biology through Non-Invasive Molecular Imaging — Lewis, Jason S., SLOAN-KETTERING INST CAN RESEARCH | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://welltoldgrants.com/grants/par-21-279-cancer-research-education-grants-program-research/",
+          "title": "PAR-21-279: Cancer Research Education Grants Program - Research Experiences (R25 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://reporter.nih.gov/project-details/11264392",
+          "title": "Cancer Center Support Grant",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://report.nih.gov/award/index.cfm?ic=NIDDK",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://report.nih.gov/award/index.cfm?ot=RI%22",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2026&ic=&orgid=&ot=&pid=&rfa=&state=NY",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://federalreporter.nih.gov/",
+          "title": "Federal RePORTER - Smart Search: Find federal agencies scientific awards data from this easy to use seamless search interface.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://explore.moonbase.biz/awards/NIH_11159688",
+          "title": "Molecular origins and impact of APOBEC3 mutagenesis in cancer — Maciejowski, John, SLOAN-KETTERING INST CAN RESEARCH | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://welltoldgrants.com/grants/rfa-ca-23-006-revision-applications-for-incorporation-of-novel-nci/",
+          "title": "RFA-CA-24-012: Revision Applications for Incorporation of Novel NCI-Supported Technology to Accelerate Cancer Research (R01 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://explore.moonbase.biz/awards/NIH_11056155",
+          "title": "Origins and functions of pancreatic cancer-associated fibroblasts — Sherman, Mara H., SLOAN-KETTERING INST CAN RESEARCH | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://welltoldgrants.com/grants/par-25-106-innovative-research-in-cancer-nanotechnology-ircn-r01/",
+          "title": "PAR-25-106: Innovative Research in Cancer Nanotechnology (IRCN; R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://welltoldgrants.com/grants/par-25-171-cancer-tissue-engineering-collaborative-enabling-biomimetic/",
+          "title": "PAR-25-171: Cancer Tissue Engineering Collaborative: Enabling Biomimetic Tissue-Engineered Technologies for Cancer Research (R01 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://fedspendmap.com/recipient/kukxrcz6nzc2-sloan-kettering-institute-for-cancer-research/",
+          "title": "Sloan-Kettering Institute for Cancer Research federal awards",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://explore.moonbase.biz/awards/NIH_11041175",
+          "title": "Investigating hypoxia as a determinant of malignant fates in pancreas cancer — Tammela, Tuomas, SLOAN-KETTERING INST CAN RESEARCH | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://welltoldgrants.com/grants/par-25-129-biology-of-bladder-cancer-r01-clinical-trial-optional/",
+          "title": "PAR-25-129: Biology of Bladder Cancer (R01 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes",
+          "title": "Notices of NIH Policy Changes | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://www.highergov.com/grant/R01CA251591/",
+          "title": "Grant R01CA251591 Sloan-Kettering Institute For Cancer Research",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://www.usaspending.gov/award/ASST_NON_UG1CA233290_075",
+          "title": "GRANT to SLOAN-KETTERING INSTITUTE FOR CANCER RESEARCH | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://welltoldgrants.com/recipients/new-york/sloan-kettering-institute-for-cancer-research-kukxrcz6nzc2/",
+          "title": "Sloan-Kettering Institute for Cancer Research: federal grants received",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://fundingradar.org/org/sloan-kettering-inst-can-research-38630",
+          "title": "Sloan-Kettering Inst Can Research — federal research funding | FundingRadar",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://welltoldgrants.com/research/institutions/new-york/sloan-kettering-institute-for-cancer-research/",
+          "title": "NIH and NSF funding at Sloan Kettering Institute For Cancer Research",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75N92019P00092_7529_-NONE-_-NONE-",
+          "title": "CONTRACT to SLOAN-KETTERING INSTITUTE FOR CANCER RESEARCH | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/fox-in-the-henhouse-dod-r&e-investigative-report-data.xlsx",
+          "title": "DOD Grant Data-USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.highergov.com/grant/R21CA277833/",
+          "title": "Grant R21CA277833 Sloan-Kettering Institute For Cancer Research",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://www.trialticker.com/organizations/memorial-sloan-kettering-cancer-center",
+          "title": "Memorial Sloan Kettering Cancer Center · Clinical Trials &amp; Pipeline | trialticker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://www.publicnow.com/view/F23F538BCB591D26D736B8C36BBFD76B0E6EC00B",
+          "title": "Memorial Sloan-Kettering Cancer Center (via Public) / MSK Awards and Appointments October 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://www.linkedin.com/in/franklin-torres-728b80a",
+          "title": "Franklin Torres",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://welltoldgrants.com/grants/par-25-167-cancer-prevention-and-control-clinical-trials-grant-program/",
+          "title": "PAR-25-167: Cancer Prevention and Control Clinical Trials Grant Program (R01 Clinical Trial Required)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://www.mskcc.org/news/news-releases?page=29",
+          "title": "Newsroom: Press Releases | Memorial Sloan Kettering Cancer Center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://www.mskcc.org/research-advantage/awards-honors",
+          "title": "Research Awards & Honors | Memorial Sloan Kettering Cancer Center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://www.mskcc.org/news/news-releases?page=2",
+          "title": "Newsroom: Press Releases | Memorial Sloan Kettering Cancer Center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://www.wikiwand.com/en/Memorial_Sloan_Kettering_Cancer_Center",
+          "title": "Memorial Sloan Kettering Cancer Center - Wikiwand",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://report.nih.gov/",
+          "title": "NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://reporter.nih.gov/project_info_description.cfm?aid=7059291",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://grants.nih.gov/policy-and-compliance/policy-topics/nih-fiscal-policies/nih-fiscal-policy-notices",
+          "title": "NIH Fiscal Policy Notices | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S48",
+          "url": "https://www.rdworldonline.com/nih-new-grants-fiscal-2026-total-awards/",
+          "title": "NIH new grants rose in fiscal 2026 as total awards fell",
+          "kind": "snippet",
+          "published": "2026-10-30"
+        },
+        {
+          "id": "S49",
+          "url": "https://grantsights.com/blog/nih-just-in-time-guide",
+          "title": "NIH Just-in-Time (JIT) 2026: What It Is and How to Respond | Grantsights",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S50",
+          "url": "https://www.aamc.org/about-us/biomedical-research/publication/tracking-nih-awards-fy-2026-0",
+          "title": "Tracking NIH Awards in FY 2026: Oct. 1 - Mar. 20 | AAMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S51",
+          "url": "https://www.aamc.org/about-us/biomedical-research/publication/tracking-nih-funding-fy-2026",
+          "title": "Tracking NIH Funding in FY 2026 | AAMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S52",
+          "url": "https://grantprobe.com/articles/nih-standard-due-dates-funding-cycles-2026",
+          "title": "NIH R01 and R21 Deadlines 2026: Funding Cycles | GrantProbe",
+          "kind": "snippet",
+          "published": "2026-06-10"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "grants[].pi_name"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "authority": [
+          "reporter.nih.gov",
+          "usaspending.gov",
+          "grants.nih.gov"
+        ],
+        "listTask": true,
+        "subject": "Sloan-Kettering Institute for Cancer Research",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 4,
+          "unknown": 30,
+          "reputable": 0,
+          "official": 18
+        },
+        "cacheHits": {
+          "search": 2,
+          "page": 20,
+          "fact": 2,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "390",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants were awarded to Sloan-Kettering Institute for Cancer Research with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"ABDEL-WAHAB, OMAR ; ADUSUMILLI, PRASAD S.; AL-AHMADIE, HIKMAT ; BAYLIES, MARY K; BOCHNER, BERNARD ; BRAUNSTEIN, LIOR Z\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a past window."
+}

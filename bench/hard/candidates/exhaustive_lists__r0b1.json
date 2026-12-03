@@ -1,0 +1,61 @@
+[
+ {
+  "task": "For our pharma market tracker, I need every new drug the FDA approved for the first time in September 2026. Use the FDA's own 'Novel Drug Approvals' list from its drug review center (CDER), not biologics approved by CBER. List each brand name and its active ingredient.",
+  "output_fields": [
+   "items[].brand_name",
+   "items[].active_ingredient"
+  ],
+  "gold": [
+   {
+    "field": "items[].brand_name",
+    "value": "Zanvastro; Etcamah; Isembyld; Pixclara; Onswik; Lyrfigtu; Juvmo; Atebrioz; Emcitate"
+   },
+   {
+    "field": "items[].active_ingredient",
+    "value": "zilganersen; camizestrant; apitegromab-mstn; floretyrosine F 18; insulin efsitora alfa-gobe; lirafugratinib; tavapadon; zilurgisertib; tiratricol"
+   }
+  ],
+  "acceptable_variants": "The four-letter biologic suffix may be omitted (apitegromab; insulin efsitora alfa or efsitora). For floretyrosine F 18, accept F-18 floretyrosine or [18F]FET / fluoroethyl-L-tyrosine. Brand names may be in any letter case. Items may be in any order.",
+  "source_urls": [
+   "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026"
+  ],
+  "evidence_quote": "| 43. | Juvmo | tavapadon | 9/25/2026 | To treat Parkinson's disease in adults |",
+  "published_date": "2026-11-24",
+  "why_hard": "News coverage focuses on the big launches (Juvmo, Etcamah, Isembyld). The imaging agent (Pixclara), the ultra-rare disease drug (Emcitate) and the same-day approvals (Onswik and Lyrfigtu on 9/23; Juvmo and Atebrioz on 9/25) are easy to miss in snippets. Getting all nine requires opening the FDA table and filtering rows 37-45 by date.",
+  "customer_segment": "market research",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "exhaustive_lists",
+  "slice": "regulatory approvals or licenses in a period"
+ },
+ {
+  "task": "We're mapping upcoming EU launches. List every new medicine that the EMA's human medicines committee (CHMP) recommended for marketing authorisation at its October 2026 and November 2026 meetings. Include biosimilars and hybrid applications, but leave out anything the committee called a generic. Give the brand name and active substance for each.",
+  "output_fields": [
+   "items[].brand_name",
+   "items[].active_substance"
+  ],
+  "gold": [
+   {
+    "field": "items[].brand_name",
+    "value": "Rasonque; Foundayo; Yuviwel; Fovlussea; Neuzafy; Kizfizo; Aumseqa; Baxfendy; Zybrivo; Garzulys; Donrafylix"
+   },
+   {
+    "field": "items[].active_substance",
+    "value": "daraxonrasib; orforglipron; navepegritide; ranibizumab; filgrastim; temozolomide; aumolertinib; baxdrostat; sintilimab; insulin aspart; insulin aspart"
+   }
+  ],
+  "acceptable_variants": "Items may be in any order. The answer must exclude the generics (Fondaparinux sodium Evumed, Ruxolitinib Krka), extensions of existing medicines, products refused after re-examination (Yartemlea, KemSu, Meplyffa) and the dapivirine ring assessed for use outside the EU.",
+  "source_urls": [
+   "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-12-15-october-2026",
+   "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-9-12-november-2026"
+  ],
+  "evidence_quote": "EMA's human medicines committee (CHMP) recommended six medicines for approval at its October 2026 meeting. / EMA's human medicines committee (CHMP) recommended seven medicines for approval at its November 2026 meeting.",
+  "published_date": "2026-11-13 (approximate; estimated from search-result page age, not confirmed on the pages. October page approximately 2026-10-16)",
+  "why_hard": "The answer must be combined from two meeting pages. Snippets and trade press highlight headline drugs (Rasonque, Foundayo, Baxfendy) and drop the biosimilars and the hybrid application (Kizfizo). Applying the generic exclusion requires reading how the committee classified each product.",
+  "customer_segment": "investors",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "exhaustive_lists",
+  "slice": "regulatory approvals or licenses in a period"
+ }
+]

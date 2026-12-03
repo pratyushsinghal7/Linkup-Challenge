@@ -1,0 +1,931 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.203726,
+  "wallSeconds": 22.707505667116493,
+  "raw": {
+    "id": "run_7f4e90ff3d2c",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Can you find the NIH grant number and total award amount in USD for the project titled 'Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity' led by Daniel Gorelick at Baylor College of Medicine?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 8,
+      "searches": 7,
+      "fetches": 8,
+      "inputTokens": 73618,
+      "outputTokens": 649
+    },
+    "costDollars": {
+      "llm": 0.153726,
+      "search": 0.035,
+      "fetch": 0.015,
+      "total": 0.203726
+    },
+    "durationMs": 22707,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3,
+          "durationMs": 2116,
+          "costDollars": 0.005,
+          "query": "Can you find the NIH grant number and total award amount in USD for the project titled 'Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity' led by Daniel Gorelick at Baylor College of Medicine?",
+          "depth": "standard",
+          "results": 9,
+          "urls": [
+            "https://reporter.nih.gov/project-details/9515023",
+            "https://reporter.nih.gov/project-details/7792425",
+            "https://reporter.nih.gov/search/KLw_3FCa20yH1_p3V-tu-A/project-details/10881663",
+            "https://reporter.nih.gov/project-details/11006726",
+            "https://reporter.nih.gov/project-details/7244138",
+            "https://reporter.nih.gov/project-details/7734585",
+            "https://reporter.nih.gov/project-details/8761922",
+            "https://reporter.nih.gov/project-details/7337978",
+            "https://reporter.nih.gov/project-details/10940433"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 2729,
+          "costDollars": 0.005,
+          "query": "Can you find the NIH grant number and total award amount in USD for the project titled 'Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity' led by Daniel Gorelick at Baylor College of Medicine?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.niehs.nih.gov/research/supported/training/ones/alumni/index.cfm",
+            "https://www.bcm.edu/people-search/daniel-gorelick-22208",
+            "http://grantome.com/grant/NIH/R01-ES026337-02S1",
+            "https://cebs.niehs.nih.gov/cebs/paper/3863",
+            "https://digitalcommons.library.tmc.edu/baylor_docs/index.20.html",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC2572005/",
+            "http://grantome.com/grant/NIH/R01-ES026337-02S1",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC4612346",
+            "https://pubmed.ncbi.nlm.nih.gov/24454361/",
+            "https://pubmed.ncbi.nlm.nih.gov/31878777/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3083,
+          "costDollars": 0.005538,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1229,
+          "outputTokens": 308,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3083,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "lookup",
+          "slots": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "subject": "Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity",
+          "official": [
+            "reporter.nih.gov"
+          ],
+          "queries": [
+            "NIH RePORTER Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity Gorelick Baylor College of Medicine project number total cost"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3083,
+          "durationMs": 1944,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity Gorelick Baylor College of Medicine project number total cost",
+          "depth": "standard",
+          "results": 9,
+          "urls": [
+            "https://www.niehs.nih.gov/research/supported/training/ones/alumni/index.cfm",
+            "https://www.bcm.edu/people-search/daniel-gorelick-22208",
+            "http://grantome.com/grant/NIH/R01-ES026337-02S1",
+            "https://digitalcommons.library.tmc.edu/baylor_docs/index.20.html",
+            "https://search.emarefa.net/ar/detail/BIM-459869-the-aryl-hydrocarbon-receptor-protein-interaction-network-ah",
+            "https://fitforthem.unipa.it/rep:6533b83afe1ef96bd12a7ae7",
+            "https://biosig.lab.uq.edu.au/toxcsm/nr_ahr",
+            "https://studylib.net/doc/10471254/ligand-specific-transcriptional-mechanisms-underlie-aryl-...",
+            "https://diagenode.com/cn/publications/view/1825"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 5029,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 12,
+          "skipped": 11
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5032,
+          "durationMs": 1218,
+          "costDollars": 0.009144,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4517,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5030,
+          "durationMs": 1344,
+          "costDollars": 0.009112,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4501,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6374,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "read": 12
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 6375,
+          "durationMs": 813,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/project-details/9515023",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 6375,
+          "durationMs": 1426,
+          "costDollars": 0.0,
+          "url": "https://www.niehs.nih.gov/research/supported/training/ones/alumni/index.cfm",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_TARGET_NOT_FOUND\",\"details\":[],\"message\":\"The target URL was not found\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 7801,
+          "durationMs": 877,
+          "costDollars": 0.0,
+          "url": "https://www.niehs.nih.gov/research/supported/training/ones/alumni/index.cfm",
+          "renderJs": true,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_TARGET_NOT_FOUND\",\"details\":[],\"message\":\"The target URL was not found\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 7188,
+          "durationMs": 1945,
+          "costDollars": 0.005,
+          "url": "https://reporter.nih.gov/project-details/9515023",
+          "renderJs": true,
+          "chars": 14841
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 9134,
+          "durationMs": 1582,
+          "costDollars": 0.027238,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 13564,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10716,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "read": 1
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 10716,
+          "durationMs": 3011,
+          "costDollars": 0.006776,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2013,
+          "outputTokens": 275,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 13727,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No evidence yet for the target project. None of the candidate snippets match the title or Gorelick. Need targeted searches for the specific project, likely an NIH R01 or R21 from NIEHS.",
+          "listMode": false,
+          "queries": [
+            "Gorelick Daniel Baylor College of Medicine aryl hydrocarbon receptor cofactor interactions toxicity R01 reporter.nih.gov",
+            "\"Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity\"",
+            "Daniel Gorelick zebrafish AHR cofactor NIEHS grant R01ES 2020 2021 project details"
+          ],
+          "fetch": []
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13727,
+          "durationMs": 1538,
+          "costDollars": 0.005,
+          "query": "Gorelick Daniel Baylor College of Medicine aryl hydrocarbon receptor cofactor interactions toxicity R01 reporter.nih.gov",
+          "depth": "standard",
+          "results": 8,
+          "urls": [
+            "https://reporter.nih.gov/project-details/10940433",
+            "https://reporter.nih.gov/project-details/9515023",
+            "https://reporter.nih.gov/project-details/8376884",
+            "https://reporter.nih.gov/search/KLw_3FCa20yH1_p3V-tu-A/project-details/10881663",
+            "https://reporter.nih.gov/project-details/11006726",
+            "https://reporter.nih.gov/project-details/7792425",
+            "https://reporter.nih.gov/project-details/8926338",
+            "https://reporter.nih.gov/project-details/10620290"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13728,
+          "durationMs": 1557,
+          "costDollars": 0.005,
+          "query": "\"Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity\"",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "http://grantome.com/grant/NIH/R01-ES026337-02S1",
+            "https://search.emarefa.net/ar/detail/BIM-459869-the-aryl-hydrocarbon-receptor-protein-interaction-network-ah",
+            "https://search.emarefa.net/en/detail/BIM-459869-the-aryl-hydrocarbon-receptor-protein-interaction-network-ah",
+            "https://superfund.oregonstate.edu/our-research/publications/ligand-specific-transcriptional-mechanisms-underlie-aryl-hydrocarbon",
+            "https://www.bcm.edu/people-search/daniel-gorelick-22208",
+            "https://fitforthem.unipa.it/rep:6533b83afe1ef96bd12a7ae7",
+            "https://studylib.net/doc/10471256/ligand-specific-transcriptional-mechanisms-underlie-aryl-...",
+            "https://studylib.net/doc/10471254/ligand-specific-transcriptional-mechanisms-underlie-aryl-...",
+            "https://grokipedia.com/page/Aryl_hydrocarbon_receptor",
+            "https://agsci.oregonstate.edu/publication/zebrafish-danio-rerio-aryl-hydrocarbon-receptor-type-1-novel-vertebrate-receptor"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13728,
+          "durationMs": 1805,
+          "costDollars": 0.005,
+          "query": "Gorelick Daniel Baylor College of Medicine aryl hydrocarbon receptor cofactor interactions toxicity R01 reporter.nih.gov",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "http://grantome.com/grant/NIH/R01-ES026337-02S1",
+            "https://tools.niehs.nih.gov/srp/programs/view.cfm?Project_ID=P42ES0277255786",
+            "https://pubmed.ncbi.nlm.nih.gov/37205451/",
+            "https://www.bcm.edu/people-search/daniel-gorelick-22208",
+            "https://digitalcommons.library.tmc.edu/baylor_docs/index.20.html",
+            "https://digitalcommons.library.uab.edu/cgi/viewcontent.cgi?article=13635&context=all-news",
+            "https://www.biorxiv.org/content/10.1101/2023.05.01.538985v1.full",
+            "https://journals.biologists.com/bio/article/12/7/bio060074/324875/Introducing-Daniel-Gorelick-a-new-Editor-in-Chief",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC9039345/",
+            "https://fundingradar.org/award/3022258"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13729,
+          "durationMs": 2049,
+          "costDollars": 0.005,
+          "query": "Daniel Gorelick zebrafish AHR cofactor NIEHS grant R01ES 2020 2021 project details",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.bcm.edu/people-search/daniel-gorelick-22208",
+            "https://bcm.edu/people/view/daniel-gorelick-ph-d/adf329f5-9546-11e7-bca3-005056a012ee",
+            "https://digitalcommons.library.uab.edu/cgi/viewcontent.cgi?article=13635&context=all-news",
+            "https://www.bcm.edu/research/faculty-labs/dan-gorelick-lab/projects",
+            "https://toxchange.toxicology.org/blogs/matthew-campen/2026/05/07/daniel-a-gorelick-amie-k-lund-fjodor-melnikov-and",
+            "https://www.researchgate.net/profile/Daniel-Gorelick",
+            "https://journals.biologists.com/dev/article/151/23/dev204541/363245/The-people-behind-the-papers-Vahid-Zadmajid-and",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13035081/",
+            "https://www.bcm.edu/research/faculty-labs/dan-gorelick-lab",
+            "https://www.izfs.org/education/webinars/webinars-archive"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 15784,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 12,
+          "skipped": 21
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 15786,
+          "durationMs": 1788,
+          "costDollars": 0.008794,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4342,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 15784,
+          "durationMs": 2304,
+          "costDollars": 0.034376,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 17133,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 18088,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "read": 12
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 18090,
+          "durationMs": 423,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/search/KLw_3FCa20yH1_p3V-tu-A/project-details/10881663",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 18088,
+          "durationMs": 511,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/project-details/7792425",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 18514,
+          "durationMs": 1790,
+          "costDollars": 0.005,
+          "url": "https://reporter.nih.gov/search/KLw_3FCa20yH1_p3V-tu-A/project-details/10881663",
+          "renderJs": true,
+          "chars": 14924
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 18599,
+          "durationMs": 2516,
+          "costDollars": 0.005,
+          "url": "https://reporter.nih.gov/project-details/7792425",
+          "renderJs": true,
+          "chars": 14841
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21116,
+          "durationMs": 1590,
+          "costDollars": 0.052748,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 26319,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 22706,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 22706,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 22706,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "lookup",
+        "slots": [
+          {
+            "name": "project_number",
+            "description": "NIH project/grant number (e.g., R01ES...) for the project 'Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity'"
+          },
+          {
+            "name": "award_amount_usd",
+            "description": "Total award amount in USD for this NIH project led by Daniel Gorelick at Baylor College of Medicine"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity Gorelick Baylor College of Medicine project number total cost",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity",
+        "official_sites": [
+          "reporter.nih.gov"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "project_number": "string; project number",
+        "award_amount_usd": "string; award amount usd"
+      },
+      "queries": [
+        "Can you find the NIH grant number and total award amount in USD for the project titled 'Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity' led by Daniel Gorelick at Baylor College of Medicine?",
+        "NIH RePORTER Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity Gorelick Baylor College of Medicine project number total cost",
+        "Gorelick Daniel Baylor College of Medicine aryl hydrocarbon receptor cofactor interactions toxicity R01 reporter.nih.gov",
+        "\"Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity\"",
+        "Daniel Gorelick zebrafish AHR cofactor NIEHS grant R01ES 2020 2021 project details"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/project-details/9515023",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://reporter.nih.gov/project-details/7792425",
+          "title": "Computational Modeling of Mammalian Biomolecular Responses",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://reporter.nih.gov/search/KLw_3FCa20yH1_p3V-tu-A/project-details/10881663",
+          "title": "Xenobiotic Receptors in Mediating the ... - NIH RePORTER",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://reporter.nih.gov/project-details/11006726",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/project-details/7244138",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://reporter.nih.gov/project-details/7734585",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://reporter.nih.gov/project-details/8761922",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://reporter.nih.gov/project-details/7337978",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://reporter.nih.gov/project-details/10940433",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.niehs.nih.gov/research/supported/training/ones/alumni/index.cfm",
+          "title": "Grantees - Outstanding New Environmental Scientist (ONES) Alumni",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.bcm.edu/people-search/daniel-gorelick-22208",
+          "title": "Daniel A Gorelick, Ph.D.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "http://grantome.com/grant/NIH/R01-ES026337-02S1",
+          "title": "Investigating aryl hydrocarbon receptor-cofactor interactions that mediate toxicity - Daniel Gorelick",
+          "kind": "snippet",
+          "published": "2017-09-01"
+        },
+        {
+          "id": "S13",
+          "url": "https://cebs.niehs.nih.gov/cebs/paper/3863",
+          "title": "Screening a Mouse Liver Gene Expression Compendium Identifies Modulators of the Aryl hydrocarbon Receptor (AhR)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://digitalcommons.library.tmc.edu/baylor_docs/index.20.html",
+          "title": "Baylor College of Medicine Faculty and Staff Publications | Baylor College of Medicine | The Texas Medical Center Library",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2572005/",
+          "title": "The Search for Endogenous Activators of the Aryl Hydrocarbon Receptor - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4612346",
+          "title": "Ligand-Specific Transcriptional Mechanisms Underlie Aryl Hydrocarbon Receptor-Mediated Developmental Toxicity of Oxygenated PAHs - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24454361/",
+          "title": "The Aryl-Hydrocarbon Receptor Protein Interaction Network (AHR-PIN) as Identified by Tandem Affinity Purification (TAP) and Mass Spectrometry - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31878777/",
+          "title": "Regulation of Aryl Hydrocarbon Receptor Signaling Pathway and Dioxin Toxicity by Novel Agonists and Antagonists - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://search.emarefa.net/ar/detail/BIM-459869-the-aryl-hydrocarbon-receptor-protein-interaction-network-ah",
+          "title": "The Aryl-Hydrocarbon Receptor Protein Interaction Network (AHR-PIN)&lrm; as Identified by Tandem Affinity Purification (TAP)&lrm; and Mass Spectrometry",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://fitforthem.unipa.it/rep:6533b83afe1ef96bd12a7ae7",
+          "title": "Aryl hydrocarbon receptor activation by cAMP vs. dioxin: divergent signaling pathways.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://biosig.lab.uq.edu.au/toxcsm/nr_ahr",
+          "title": "toxCSM | NR-AhR",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://studylib.net/doc/10471254/ligand-specific-transcriptional-mechanisms-underlie-aryl-...",
+          "title": "Ligand-Specific Transcriptional Mechanisms Underlie Aryl Hydrocarbon Receptor-Mediated Developmental Toxicity of",
+          "kind": "snippet",
+          "published": "2016-05-23"
+        },
+        {
+          "id": "S23",
+          "url": "https://diagenode.com/cn/publications/view/1825",
+          "title": "Hypoxia perturbs aryl hydrocarbon receptor signaling and CYP1A1 expression induced by PCB 126 in human skin and liver-derived cell lines.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://reporter.nih.gov/project-details/8376884",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://reporter.nih.gov/project-details/8926338",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://reporter.nih.gov/project-details/10620290",
+          "title": "Training Program in Investigative Gastroenterology",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://tools.niehs.nih.gov/srp/programs/view.cfm?Project_ID=P42ES0277255786",
+          "title": "Project Publications: Baylor College of Medicine: Research Experience and Training Coordination Core (RETCC)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37205451/",
+          "title": "Functional genomic analysis of non-canonical DNA regulatory elements of the aryl hydrocarbon receptor - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://digitalcommons.library.uab.edu/cgi/viewcontent.cgi?article=13635&context=all-news",
+          "title": "Page 1 of 3 The University of Alabama at Birmingham UAB News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://www.biorxiv.org/content/10.1101/2023.05.01.538985v1.full",
+          "title": "Functional genomic analysis of non-canonical DNA regulatory elements of the aryl hydrocarbon receptor | bioRxiv",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://journals.biologists.com/bio/article/12/7/bio060074/324875/Introducing-Daniel-Gorelick-a-new-Editor-in-Chief",
+          "title": "Introducing Daniel Gorelick – a new Editor-in-Chief for Biology Open | Biology Open | The Company of Biologists",
+          "kind": "snippet",
+          "published": "2023-07-28"
+        },
+        {
+          "id": "S32",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9039345/",
+          "title": "The aryl hydrocarbon receptor: a predominant mediator for the toxicity of emerging dioxin-like compounds - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://fundingradar.org/award/3022258",
+          "title": "Plausible Causative Mechanism for Dolutegravir Developmental Toxicity | FundingRadar",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://search.emarefa.net/en/detail/BIM-459869-the-aryl-hydrocarbon-receptor-protein-interaction-network-ah",
+          "title": "The Aryl-Hydrocarbon Receptor Protein Interaction Network (AHR-PIN)&lrm; as Identified by Tandem Affinity Purification (TAP)&lrm; and Mass Spectrometry",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://superfund.oregonstate.edu/our-research/publications/ligand-specific-transcriptional-mechanisms-underlie-aryl-hydrocarbon",
+          "title": "Ligand-Specific Transcriptional Mechanisms Underlie Aryl Hydrocarbon Receptor-Mediated Developmental Toxicity of Oxygenated PAHs. | The Superfund Research Center | Oregon State University",
+          "kind": "snippet",
+          "published": "2025-06-23"
+        },
+        {
+          "id": "S36",
+          "url": "https://studylib.net/doc/10471256/ligand-specific-transcriptional-mechanisms-underlie-aryl-...",
+          "title": "Ligand-specific transcriptional mechanisms underlie aryl hydrocarbon receptor-mediated",
+          "kind": "snippet",
+          "published": "2016-05-23"
+        },
+        {
+          "id": "S37",
+          "url": "https://grokipedia.com/page/Aryl_hydrocarbon_receptor",
+          "title": "Aryl hydrocarbon receptor — Grokipedia",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://agsci.oregonstate.edu/publication/zebrafish-danio-rerio-aryl-hydrocarbon-receptor-type-1-novel-vertebrate-receptor",
+          "title": "The zebrafish (Danio rerio) aryl hydrocarbon receptor type 1 is a novel vertebrate receptor. | College of Agricultural Sciences",
+          "kind": "snippet",
+          "published": "2017-07-13"
+        },
+        {
+          "id": "S39",
+          "url": "https://bcm.edu/people/view/daniel-gorelick-ph-d/adf329f5-9546-11e7-bca3-005056a012ee",
+          "title": "Daniel A Gorelick | BCM",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://www.bcm.edu/research/faculty-labs/dan-gorelick-lab/projects",
+          "title": "Gorelick Lab Projects | BCM",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://toxchange.toxicology.org/blogs/matthew-campen/2026/05/07/daniel-a-gorelick-amie-k-lund-fjodor-melnikov-and",
+          "title": "Daniel A. Gorelick, Amie K. Lund, Fjodor Melnikov, and Alison Pecquet Elected to the SOT Nominating Committee",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://www.researchgate.net/profile/Daniel-Gorelick",
+          "title": "Daniel GORELICK | Assistant Professor | Ph.D. | Baylor College of Medicine, Houston | BCM | Department of Molecular & Cellular Biology | Research profile",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://journals.biologists.com/dev/article/151/23/dev204541/363245/The-people-behind-the-papers-Vahid-Zadmajid-and",
+          "title": "The people behind the papers – Vahid Zadmajid and Daniel Gorelick | Development | The Company of Biologists",
+          "kind": "snippet",
+          "published": "2024-11-29"
+        },
+        {
+          "id": "S44",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13035081/",
+          "title": "Using fish models to understand the role of aryl hydrocarbon receptor (AHR)-interacting protein (AIP) in controlling sensitivity and resistance to dioxin-like compounds in vivo - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://www.bcm.edu/research/faculty-labs/dan-gorelick-lab",
+          "title": "Dan Gorelick Lab | BCM",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://www.izfs.org/education/webinars/webinars-archive",
+          "title": "Webinars Archive | IZFS - International Zebrafish Society",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "project_number",
+          "award_amount_usd"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "authority": [
+          "reporter.nih.gov"
+        ],
+        "listTask": false,
+        "subject": "Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 24,
+          "reputable": 0,
+          "official": 22
+        },
+        "cacheHits": {
+          "search": 0,
+          "page": 5,
+          "fact": 0,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "296",
+  "category": "nih_grants",
+  "task": "Can you find the NIH grant number and total award amount in USD for the project titled 'Investigating Aryl Hydrocarbon Receptor-Cofactor Interactions That Mediate Toxicity' led by Daniel Gorelick at Baylor College of Medicine?",
+  "output_fields": "project_number, award_amount_usd",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "biotech BD / academic partnerships",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"project_number\": \"5R01ES026337-09\", \"award_amount_usd\": \"$489,981\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://reporter.nih.gov/project-details/5R01ES026337-09",
+  "why_hard": "New award (weeks old), only in NIH RePORTER."
+}

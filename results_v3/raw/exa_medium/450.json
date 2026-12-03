@@ -1,0 +1,130 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "As of September 30, 2026, Zomedica reported non-current lease obligations of $923,000, versus $1,648,000 at September 30, 2025. The year-over-year change was (923,000 − 1,648,000) / 1,648,000 = -43.99%, rounded to -44.0%.",
+  "structured": {
+    "yoy_change_pct": "-44.0%",
+    "latest_value_usd": "$923,000"
+  },
+  "grounding": [
+    {
+      "field": "structured.latest_value_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1684144/000110465926122658/zom-20260930x10q.htm",
+          "title": "Zomedica Corp. Form 10-Q for the period ended September 30, 2026"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.yoy_change_pct",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1684144/000110465926122658/zom-20260930x10q.htm",
+          "title": "Zomedica Corp. Form 10-Q for the period ended September 30, 2026"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1684144/000110465925106266/zom-20250930x10q.htm",
+          "title": "Zomedica Corp. Form 10-Q for the period ended September 30, 2025"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 25.345154457725585,
+  "raw": {
+    "id": "agent_run_bedd8c7f22bd49ba899f4f6034672c9c",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:23:07.834Z",
+    "completedAt": "2026-12-02T15:23:30.238Z",
+    "request": {
+      "query": "What were Zomedica Corp. (ZOMDF)'s non-current operating lease liabilities at its most recent balance-sheet date, in USD, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "yoy_change_pct": {
+            "type": "string",
+            "description": "yoy change pct"
+          },
+          "latest_value_usd": {
+            "type": "string",
+            "description": "latest value usd"
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "As of September 30, 2026, Zomedica reported non-current lease obligations of $923,000, versus $1,648,000 at September 30, 2025. The year-over-year change was (923,000 − 1,648,000) / 1,648,000 = -43.99%, rounded to -44.0%.",
+      "structured": {
+        "yoy_change_pct": "-44.0%",
+        "latest_value_usd": "$923,000"
+      },
+      "grounding": [
+        {
+          "field": "structured.latest_value_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1684144/000110465926122658/zom-20260930x10q.htm",
+              "title": "Zomedica Corp. Form 10-Q for the period ended September 30, 2026"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.yoy_change_pct",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1684144/000110465926122658/zom-20260930x10q.htm",
+              "title": "Zomedica Corp. Form 10-Q for the period ended September 30, 2026"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1684144/000110465925106266/zom-20250930x10q.htm",
+              "title": "Zomedica Corp. Form 10-Q for the period ended September 30, 2025"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "450",
+  "category": "multi_hop_computed",
+  "task": "What were Zomedica Corp. (ZOMDF)'s non-current operating lease liabilities at its most recent balance-sheet date, in USD, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$923,000\", \"yoy_change_pct\": \"-44.0%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1684144&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

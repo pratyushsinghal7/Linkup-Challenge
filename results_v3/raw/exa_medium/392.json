@@ -1,0 +1,198 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The most recent FDA 510(k) clearances identified for the three rows, in the requested order, are K262922, K260730, and K260586.",
+  "structured": {
+    "rows": [
+      {
+        "device": "Premium Flexible Face Mask (MJ-500E,MK-460,MK-530)",
+        "company": "Shenzhen Kaiyan Medical Equipment Co., Ltd.",
+        "k_number": "K262922"
+      },
+      {
+        "device": "Mix2Vial® transfer device",
+        "company": "West Pharma. Services IL, Ltd.",
+        "k_number": "K260730"
+      },
+      {
+        "device": "Nimbl™ Pneumatic Compression System",
+        "company": "Tactile Medical",
+        "k_number": "K260586"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262922",
+          "title": "FDA 510(k) Premarket Notification"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260730",
+          "title": "FDA 510(k) Premarket Notification"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260586",
+          "title": "FDA 510(k) Premarket Notification"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 19.39524450013414,
+  "raw": {
+    "id": "agent_run_360af8d43ef94184972d943ed184600a",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:16:22.781Z",
+    "completedAt": "2026-12-02T15:16:40.734Z",
+    "request": {
+      "query": "Could you look up the most recent FDA 510(k) clearance for each of the three company and device pairs in the attached rows and give me the k_number for each one, in the same order as the rows: the first row's k_number, the second row's k_number, and the third row's k_number?",
+      "input": {
+        "data": [
+          {
+            "device": "Premium Flexible Face Mask (MJ-500E,MK-460,MK-530)",
+            "company": "Shenzhen Kaiyan Medical Equipment Co., Ltd."
+          },
+          {
+            "device": "Mix2Vial® transfer device",
+            "company": "West Pharma. Services IL, Ltd."
+          },
+          {
+            "device": "Nimbl Pneumatic Compression System",
+            "company": "Tactile Medical"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "device": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "k_number": {
+                  "type": "string",
+                  "description": "k number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "The most recent FDA 510(k) clearances identified for the three rows, in the requested order, are K262922, K260730, and K260586.",
+      "structured": {
+        "rows": [
+          {
+            "device": "Premium Flexible Face Mask (MJ-500E,MK-460,MK-530)",
+            "company": "Shenzhen Kaiyan Medical Equipment Co., Ltd.",
+            "k_number": "K262922"
+          },
+          {
+            "device": "Mix2Vial® transfer device",
+            "company": "West Pharma. Services IL, Ltd.",
+            "k_number": "K260730"
+          },
+          {
+            "device": "Nimbl™ Pneumatic Compression System",
+            "company": "Tactile Medical",
+            "k_number": "K260586"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262922",
+              "title": "FDA 510(k) Premarket Notification"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260730",
+              "title": "FDA 510(k) Premarket Notification"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260586",
+              "title": "FDA 510(k) Premarket Notification"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "392",
+  "category": "enrichment_rows",
+  "task": "Could you look up the most recent FDA 510(k) clearance for each of the three company and device pairs in the attached rows and give me the k_number for each one, in the same order as the rows: the first row's k_number, the second row's k_number, and the third row's k_number?",
+  "output_fields": "k_number",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "medtech sales enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Shenzhen Kaiyan Medical Equipment Co., Ltd.\", \"device\": \"Premium Flexible Face Mask (MJ-500E,MK-460,MK-530)\"}, {\"company\": \"West Pharma. Services IL, Ltd.\", \"device\": \"Mix2Vial\\u00ae transfer device\"}, {\"company\": \"Tactile Medical\", \"device\": \"Nimbl\\u0099 Pneumatic Compression System\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].k_number\": \"K262922\", \"[1].k_number\": \"K260730\", \"[2].k_number\": \"K260586\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262922 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260730 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260586",
+  "why_hard": "Three recent clearances at once."
+}

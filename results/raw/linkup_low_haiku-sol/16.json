@@ -1,0 +1,298 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Stripe’s current CTO could not be verified. Rahul Patil became CTO in August 2024 [E5], but the most recent evidence says Stripe’s former CTO left in October 2025 and that Stripe names no current CTO [E6].",
+  "structured": {
+    "name": null
+  },
+  "grounding": [],
+  "costDollars": 0.005868,
+  "wallSeconds": 7.05794299999252,
+  "raw": {
+    "id": "run_236a1e2a11f7",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Who is the CTO of Stripe?",
+    "effort": "low",
+    "preset": "low@v1[worker=claude-haiku-5-5+synth=gpt-5.6-sol]",
+    "output": {
+      "text": "Stripe’s current CTO could not be verified. Rahul Patil became CTO in August 2024 [E5], but the most recent evidence says Stripe’s former CTO left in October 2025 and that Stripe names no current CTO [E6].",
+      "structured": {
+        "name": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 3,
+      "searches": 1,
+      "fetches": 0,
+      "inputTokens": 23510,
+      "outputTokens": 686
+    },
+    "costDollars": {
+      "llm": 0.000868,
+      "search": 0.005,
+      "fetch": 0.0,
+      "total": 0.005868
+    },
+    "durationMs": 7057,
+    "trace": {
+      "presetConfig": {
+        "name": "low@v1[worker=claude-haiku-5-5+synth=gpt-5.6-sol]",
+        "plan": false,
+        "max_plan_queries": 0,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 10,
+        "snippet_chars": 2500,
+        "page_chars": 12000,
+        "gap_rounds": 0,
+        "max_gap_queries": 0,
+        "max_fetches_per_round": 0,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "gpt-5.6-sol",
+        "synth_effort": "low",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.05,
+        "row_concurrency": 8
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "plan:skipped",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "low@v1[worker=claude-haiku-5-5+synth=gpt-5.6-sol]: search the task directly"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 0,
+          "durationMs": 962,
+          "costDollars": 0.005,
+          "query": "Who is the CTO of Stripe?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.clay.com/dossier/stripe-executives",
+            "https://me.sh/profile/rahul-patil-b4c2b981",
+            "https://stripe.com/sessions/2026/opening-remarks-and-product",
+            "https://www.financemagnates.com/executives/stripe-promotes-rahul-patil-to-chief-technology-officer-david-singleton-departs/",
+            "https://www.bizkonnect.ai/executives/jvangael",
+            "https://seedtable.com/people/claire-hughes-johnson-b2691355",
+            "https://hraness.com/stripe/history/executives-and-team",
+            "https://stripe.com/at/newsroom/news/eileen-omara-named-vice-chair-of-stripe-tyler-bryson-appointed-chief-revenue-officer",
+            "https://stripe.com/newsroom/information",
+            "https://angld.ai/company-hiring/stripe"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 964,
+          "durationMs": 1652,
+          "costDollars": 0.000369,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2133,
+          "outputTokens": 311,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 962,
+          "durationMs": 2312,
+          "costDollars": 0.000499,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3488,
+          "outputTokens": 301,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 3274,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 6,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 3276,
+          "durationMs": 3780,
+          "costDollars": 0.0,
+          "model": "gpt-5.6-sol",
+          "effort": "low",
+          "inputTokens": 17889,
+          "outputTokens": 74,
+          "billing": "chatgpt-subscription",
+          "error": null
+        }
+      ],
+      "plan": null,
+      "slots": {
+        "name": "string; name"
+      },
+      "queries": [
+        "Who is the CTO of Stripe?"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "name",
+          "value": "Rahul Patil (promoted to CTO; later left Stripe for Anthropic per S7; as of 2024 promotion)",
+          "source_id": "S7",
+          "url": "https://hraness.com/stripe/history/executives-and-team",
+          "quote": "Stripe promoted Rahul Patil from head of engineering to chief technology officer.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "name",
+          "value": "David Singleton (CTO per S6 snapshot; predates Rahul Patil's 2024 succession)",
+          "source_id": "S6",
+          "url": "https://seedtable.com/people/claire-hughes-johnson-b2691355",
+          "quote": "[David Singleton](https://seedtable.com/people/david-singleton-d68294ad)CTO· Stripecto",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "name",
+          "value": "Rahul Patil (CTO since August 2024)",
+          "source_id": "S2",
+          "url": "https://me.sh/profile/rahul-patil-b4c2b981",
+          "quote": "Rahul Patil is currently the Chief Technology Officer (CTO) at Stripe, having been promoted to this position in August 2024.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "name",
+          "value": "David Singleton (CTO per S1; source S1 undated)",
+          "source_id": "S1",
+          "url": "https://www.clay.com/dossier/stripe-executives",
+          "quote": "David Singleton, the Chief Technology Officer at Stripe, is responsible for overseeing the company's technology strategy",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "name",
+          "value": "Rahul Patil (promoted to CTO, replacing David Singleton; as of 2024-08-27)",
+          "source_id": "S4",
+          "url": "https://www.financemagnates.com/executives/stripe-promotes-rahul-patil-to-chief-technology-officer-david-singleton-departs/",
+          "quote": "Stripe has promoted Rahul Patil to the new Chief Technology Officer, replacing David Singleton.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "name",
+          "value": "No current CTO named; former CTO left in October 2025 (as of 2026-11-15)",
+          "source_id": "S10",
+          "url": "https://angld.ai/company-hiring/stripe",
+          "quote": "Stripe names no current CTO, COO or Chief Product Officer, and its former CTO left in October 2025.",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.clay.com/dossier/stripe-executives",
+          "title": "10 Stripe Executives &amp; Org Chart | Clay",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://me.sh/profile/rahul-patil-b4c2b981",
+          "title": "Rahul Patil - LinkedIn, Facebook - Mesh",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://stripe.com/sessions/2026/opening-remarks-and-product",
+          "title": "Opening remarks and product keynote | Stripe Sessions",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.financemagnates.com/executives/stripe-promotes-rahul-patil-to-chief-technology-officer-david-singleton-departs/",
+          "title": "Stripe Promotes Rahul Patil to Chief Technology Officer, David Singleton Departs",
+          "kind": "snippet",
+          "published": "2024-08-27"
+        },
+        {
+          "id": "S5",
+          "url": "https://www.bizkonnect.ai/executives/jvangael",
+          "title": "Jurgen Van Gael - CTO &amp; Board Member, Stripe Payments UK Ltd at StripeProfile &amp; Network | Bizkonnect",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://seedtable.com/people/claire-hughes-johnson-b2691355",
+          "title": "Claire Hughes Johnson — Profile | Seedtable",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://hraness.com/stripe/history/executives-and-team",
+          "title": "Stripe executives and team: 14 sourced events",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://stripe.com/at/newsroom/news/eileen-omara-named-vice-chair-of-stripe-tyler-bryson-appointed-chief-revenue-officer",
+          "title": "Eileen O’Mara wird stellvertretende Vorsitzende von Stripe und Tyler Bryson neuer Chief Revenue Officer",
+          "kind": "snippet",
+          "published": "2026-06-22"
+        },
+        {
+          "id": "S9",
+          "url": "https://stripe.com/newsroom/information",
+          "title": "Stripe Newsroom | Information and assets",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://angld.ai/company-hiring/stripe",
+          "title": "Stripe Org Chart and 181 Engineering Jobs, Analyzed | angld.ai",
+          "kind": "snippet",
+          "published": "2026-11-15"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 6,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "16",
+  "category": "people",
+  "task": "Who is the CTO of Stripe?",
+  "output_fields": "name",
+  "effort": "low",
+  "combo": "haiku-sol"
+}

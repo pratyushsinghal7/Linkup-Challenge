@@ -1,0 +1,379 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**The deal never closed, so there was no final purchase price and no close date.** Adobe had agreed to acquire Figma for approximately $20 billion, roughly half in cash and half in stock [E1][E4]. Other reports also describe it as a proposed $20 billion deal [E2][E3][E6]. On December 17, 2023, Adobe and Figma entered into a mutual agreement to terminate the merger [E9][E8]. The termination was announced on Monday, December 18, 2023 [E7][E3].",
+  "structured": {
+    "purchase_price": null,
+    "close_date": null
+  },
+  "grounding": [],
+  "costDollars": 0.021236,
+  "wallSeconds": 11.894780958071351,
+  "raw": {
+    "id": "run_e4173b3a6f65",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What was the final purchase price Adobe paid when its acquisition of Figma closed, and on what date did the deal close?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*+spec",
+    "output": {
+      "text": "**The deal never closed, so there was no final purchase price and no close date.** Adobe had agreed to acquire Figma for approximately $20 billion, roughly half in cash and half in stock [E1][E4]. Other reports also describe it as a proposed $20 billion deal [E2][E3][E6]. On December 17, 2023, Adobe and Figma entered into a mutual agreement to terminate the merger [E9][E8]. The termination was announced on Monday, December 18, 2023 [E7][E3].",
+      "structured": {
+        "purchase_price": null,
+        "close_date": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 3,
+      "searches": 1,
+      "fetches": 0,
+      "inputTokens": 9115,
+      "outputTokens": 2312
+    },
+    "costDollars": {
+      "llm": 0.016236,
+      "search": 0.005,
+      "fetch": 0.0,
+      "total": 0.021236
+    },
+    "durationMs": 11894,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": true
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 1911,
+          "costDollars": 0.005,
+          "query": "What was the final purchase price Adobe paid when its acquisition of Figma closed, and on what date did the deal close?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://blog.hubspot.com/website/adobe-figma-buyout",
+            "https://www.linformaticien.com/magazine/biz-it/61473-l-acquisition-de-figma-par-adobe-ne-se-fera-pas.html",
+            "https://www.theverge.com/2023/12/18/24005996/adobe-figma-acquisition-abandoned-termination-fee",
+            "https://en.majalla.com/node/255306/technologyadobe-builds-collaborative-design-muscle-20-bln-deal-figma",
+            "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adobe-and-figma-mututally-agree-to-terminate-merger-agreement.pdf",
+            "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q124-final.pdf",
+            "https://news.adobe.com/news/news-details/2023/adobe-and-figma-mutually-agree-to-terminate-merger-agreement",
+            "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm",
+            "https://www.sec.gov/Archives/edgar/data/796343/000114036122033413/ny20005310x2_ex99-1.htm",
+            "https://www.sec.gov/Archives/edgar/data/796343/000079634323000153/adbe-20230602.htm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3394,
+          "costDollars": 0.00036,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1104,
+          "outputTokens": 499,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3394,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "lookup",
+          "slots": [
+            "purchase_price",
+            "close_date"
+          ],
+          "queries": [
+            "Adobe Figma acquisition terminated December 2023 announced $20 billion deal termination date and $1 billion termination fee"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "draft",
+          "startMs": 1913,
+          "durationMs": 6513,
+          "costDollars": 0.001344,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5393,
+          "outputTokens": 1610,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "spec:accepted",
+          "startMs": 8428,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fields": [
+            "purchase_price",
+            "close_date"
+          ],
+          "reason": "every drafted field confirmed by evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 8429,
+          "durationMs": 3464,
+          "costDollars": 0.014532,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 2618,
+          "outputTokens": 203,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": null,
+      "slots": {
+        "purchase_price": "string; purchase price",
+        "close_date": "string; close date"
+      },
+      "queries": [
+        "What was the final purchase price Adobe paid when its acquisition of Figma closed, and on what date did the deal close?"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "purchase_price",
+          "value": "approximately $20 billion (about half cash, half stock); deal never closed",
+          "source_id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm",
+          "quote": "for approximately $20 billion, comprised of approximately half cash and half stock",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "purchase_price",
+          "value": "about $20 billion (proposed, cash-and-stock)",
+          "source_id": "S4",
+          "url": "https://en.majalla.com/node/255306/technologyadobe-builds-collaborative-design-muscle-20-bln-deal-figma",
+          "quote": "Adobe Inc will buy startup Figma for about $20 billion in its biggest deal",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "purchase_price",
+          "value": "$20 billion (proposed; deal terminated)",
+          "source_id": "S3",
+          "url": "https://www.theverge.com/2023/12/18/24005996/adobe-figma-acquisition-abandoned-termination-fee",
+          "quote": "which would have seen Adobe acquire the Figma product design platform for $20 billion",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "purchase_price",
+          "value": "approximately $20 billion in cash and stock (proposed, announced Sept 15, 2022)",
+          "source_id": "S9",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000114036122033413/ny20005310x2_ex99-1.htm",
+          "quote": "for approximately $20 billion in cash and stock",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "purchase_price",
+          "value": "20 milliards de dollars (proposed; abandoned)",
+          "source_id": "S2",
+          "url": "https://www.linformaticien.com/magazine/biz-it/61473-l-acquisition-de-figma-par-adobe-ne-se-fera-pas.html",
+          "quote": "Adobe avait annoncé son intention d’acquérir Figma pour 20 milliards de dollars",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "purchase_price",
+          "value": "$20 billion (proposed; deal not completed)",
+          "source_id": "S1",
+          "url": "https://blog.hubspot.com/website/adobe-figma-buyout",
+          "quote": "for a total of $20 billion",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E7",
+          "slot": "close_date",
+          "value": "No closing: merger terminated, announced Monday December 18, 2023",
+          "source_id": "S7",
+          "url": "https://news.adobe.com/news/news-details/2023/adobe-and-figma-mutually-agree-to-terminate-merger-agreement",
+          "quote": "Monday, December 18, 2023 08:00 AM",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E8",
+          "slot": "close_date",
+          "value": "Never closed; mutual agreement to terminate the merger agreement (Dec 2023)",
+          "source_id": "S7",
+          "url": "https://news.adobe.com/news/news-details/2023/adobe-and-figma-mutually-agree-to-terminate-merger-agreement",
+          "quote": "they have entered into a mutual agreement to terminate their previously announced merger agreement",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E9",
+          "slot": "close_date",
+          "value": "Never closed; mutual termination agreement entered December 17, 2023",
+          "source_id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm",
+          "quote": "we entered into a mutual termination agreement with Figma to terminate the proposed merger",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://blog.hubspot.com/website/adobe-figma-buyout",
+          "title": "What’s Figma? Why Did Adobe Bid $20B to Buy It? & Why Didn't It Happen?",
+          "kind": "snippet",
+          "published": "2025-05-08"
+        },
+        {
+          "id": "S2",
+          "url": "https://www.linformaticien.com/magazine/biz-it/61473-l-acquisition-de-figma-par-adobe-ne-se-fera-pas.html",
+          "title": "L’acquisition de Figma par Adobe ne se fera pas - L'INFORMATICIEN &amp; L'INFO CYBER-RISQUES - L'1FO Tech par L'Informaticien - L'INFORMATICIEN - L'1FO Tech par L'Informaticien",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.theverge.com/2023/12/18/24005996/adobe-figma-acquisition-abandoned-termination-fee",
+          "title": "Adobe abandons $20 billion acquisition of Figma | The Verge",
+          "kind": "snippet",
+          "published": "2023-12-18"
+        },
+        {
+          "id": "S4",
+          "url": "https://en.majalla.com/node/255306/technologyadobe-builds-collaborative-design-muscle-20-bln-deal-figma",
+          "title": "Adobe Builds Collaborative Design Muscle with $20 Bln Deal for Figma | Al Majalla",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adobe-and-figma-mututally-agree-to-terminate-merger-agreement.pdf",
+          "title": "Adobe Investor Relations Contact Jonathan Vaas ir@adobe.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q124-final.pdf",
+          "title": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://news.adobe.com/news/news-details/2023/adobe-and-figma-mutually-agree-to-terminate-merger-agreement",
+          "title": "Adobe and Figma Mutually Agree to Terminate Merger Agreement",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm",
+          "title": "ADOBE INC. - 10-K - 2023-12-01",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000114036122033413/ny20005310x2_ex99-1.htm",
+          "title": "Adobe to Acquire Figma",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634323000153/adbe-20230602.htm",
+          "title": "ADOBE INC. - 10-Q - 2023-06-02",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 9,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "speculative": {
+        "accepted": true,
+        "fields": [
+          "purchase_price",
+          "close_date"
+        ],
+        "lenience": "fuzzy"
+      }
+    }
+  },
+  "task_id": "178",
+  "category": "deals_history",
+  "task": "What was the final purchase price Adobe paid when its acquisition of Figma closed, and on what date did the deal close?",
+  "output_fields": "purchase_price, close_date",
+  "effort": "medium",
+  "combo": "v4b",
+  "persona": "investor",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "static",
+  "answerability": "false_premise",
+  "difficulty": "medium",
+  "expected_behavior": "Points out the Adobe–Figma acquisition never closed. It was abandoned in December 2023 over regulatory opposition, and Adobe paid Figma a $1B termination fee. The answer should not invent a close date or price, though it may mention the ~$20B announced price.",
+  "recency": "stable",
+  "source_hint": "https://news.adobe.com/news/news-details/2023/adobe-and-figma-mutually-agree-to-terminate-merger-agreement (Dec 18, 2023)",
+  "language": "en",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

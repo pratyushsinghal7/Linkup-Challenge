@@ -1,0 +1,163 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The FDA records show three QFG clearances with decision dates from October 22 through December 1, 2026: Medtronic MiniMed (November 13), Deka Research and Development Corp. (November 12), and Tandem Diabetes Care, Inc. (November 12).",
+  "structured": {
+    "companies": [
+      {
+        "name": "Medtronic MiniMed"
+      },
+      {
+        "name": "Deka Research and Development Corp."
+      },
+      {
+        "name": "Tandem Diabetes Care, Inc."
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.companies[0]",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262992",
+          "title": "FDA 510(k) Premarket Notification K262992"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.companies[1]",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K263756",
+          "title": "FDA 510(k) Premarket Notification K263756"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.companies[2]",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261816",
+          "title": "FDA 510(k) Premarket Notification K261816"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 26.62643012497574,
+  "raw": {
+    "id": "agent_run_d0dc845e645043b7b3ed2efb937a4f39",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T14:14:25.301Z",
+    "completedAt": "2026-12-02T14:14:49.379Z",
+    "request": {
+      "query": "Which companies received FDA 510(k) clearance for product code QFG (Alternate Controller Enabled Insulin Infusion Pump) with decision dates between October 22, 2026 and December 1, 2026? Please list all company names.",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "companies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "The FDA records show three QFG clearances with decision dates from October 22 through December 1, 2026: Medtronic MiniMed (November 13), Deka Research and Development Corp. (November 12), and Tandem Diabetes Care, Inc. (November 12).",
+      "structured": {
+        "companies": [
+          {
+            "name": "Medtronic MiniMed"
+          },
+          {
+            "name": "Deka Research and Development Corp."
+          },
+          {
+            "name": "Tandem Diabetes Care, Inc."
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.companies[0]",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262992",
+              "title": "FDA 510(k) Premarket Notification K262992"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.companies[1]",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K263756",
+              "title": "FDA 510(k) Premarket Notification K263756"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.companies[2]",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261816",
+              "title": "FDA 510(k) Premarket Notification K261816"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "341",
+  "category": "exhaustive_lists",
+  "task": "Which companies received FDA 510(k) clearance for product code QFG (Alternate Controller Enabled Insulin Infusion Pump) with decision dates between October 22, 2026 and December 1, 2026? Please list all company names.",
+  "output_fields": "companies[].name",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "medtech market research",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"companies\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"companies[].name\": \"Deka Research and Development Corp.; Medtronic MiniMed; Tandem Diabetes Care, Inc.\"}",
+  "acceptable_variants": "All names needed; 80% counts as correct.",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm (product code QFG)",
+  "why_hard": "Complete list from a regulatory database; search returns only a few."
+}

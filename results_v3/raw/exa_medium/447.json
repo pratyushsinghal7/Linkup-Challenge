@@ -1,0 +1,130 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Noodles & Company reported long-term debt, net of $100.236 million as of September 29, 2026, versus $108.158 million as of September 30, 2025. The year-over-year change was calculated as (100.236 − 108.158) / 108.158 = −7.3%.",
+  "structured": {
+    "yoy_change_pct": "-7.3%",
+    "latest_value_usd": "$100,236,000"
+  },
+  "grounding": [
+    {
+      "field": "structured.latest_value_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1275158/000127515826000059/ndls-20260929.htm",
+          "title": "Noodles & Co Form 10-Q for the period ended September 29, 2026"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.yoy_change_pct",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1275158/000127515826000059/ndls-20260929.htm",
+          "title": "Noodles & Co Form 10-Q for the period ended September 29, 2026"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1275158/000127515825000102/ndls-20250930.htm",
+          "title": "Noodles & Co Form 10-Q for the period ended September 30, 2025"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 28.36029470898211,
+  "raw": {
+    "id": "agent_run_0d1e99e0e4364d528d8d7882b48ab437",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:22:40.258Z",
+    "completedAt": "2026-12-02T15:23:06.672Z",
+    "request": {
+      "query": "What was Noodles & Company (NDLS) long-term debt, non-current portion, on its most recent balance sheet date, and what was the percentage change compared with the same balance sheet date one year earlier?",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "yoy_change_pct": {
+            "type": "string",
+            "description": "yoy change pct"
+          },
+          "latest_value_usd": {
+            "type": "string",
+            "description": "latest value usd"
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Noodles & Company reported long-term debt, net of $100.236 million as of September 29, 2026, versus $108.158 million as of September 30, 2025. The year-over-year change was calculated as (100.236 − 108.158) / 108.158 = −7.3%.",
+      "structured": {
+        "yoy_change_pct": "-7.3%",
+        "latest_value_usd": "$100,236,000"
+      },
+      "grounding": [
+        {
+          "field": "structured.latest_value_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1275158/000127515826000059/ndls-20260929.htm",
+              "title": "Noodles & Co Form 10-Q for the period ended September 29, 2026"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.yoy_change_pct",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1275158/000127515826000059/ndls-20260929.htm",
+              "title": "Noodles & Co Form 10-Q for the period ended September 29, 2026"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1275158/000127515825000102/ndls-20250930.htm",
+              "title": "Noodles & Co Form 10-Q for the period ended September 30, 2025"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "447",
+  "category": "multi_hop_computed",
+  "task": "What was Noodles & Company (NDLS) long-term debt, non-current portion, on its most recent balance sheet date, and what was the percentage change compared with the same balance sheet date one year earlier?",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$100,236,000\", \"yoy_change_pct\": \"-7.3%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1275158&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

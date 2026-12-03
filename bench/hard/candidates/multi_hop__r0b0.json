@@ -1,0 +1,108 @@
+[
+ {
+  "task": "The company that owns the developer of the Terraform infrastructure-as-code tool later bought a data-streaming platform company. Which company did it buy, what cash price per share did it pay, and how many days passed between announcing and completing that deal?",
+  "output_fields": [
+   "acquired_company",
+   "cash_price_per_share_usd",
+   "days_announcement_to_completion"
+  ],
+  "gold": [
+   {
+    "field": "acquired_company",
+    "value": "Confluent, Inc."
+   },
+   {
+    "field": "cash_price_per_share_usd",
+    "value": "31.00"
+   },
+   {
+    "field": "days_announcement_to_completion",
+    "value": "99"
+   }
+  ],
+  "acceptable_variants": "Confluent; $31 or 31; 99 days (accept 100 only if the answer explicitly counts both end dates inclusively)",
+  "source_urls": [
+   "https://newsroom.ibm.com/2026-03-17-ibm-completes-acquisition-of-confluent,-making-real-time-data-the-engine-of-enterprise-ai-and-agents",
+   "https://www.confluent.io/press-release/ibm-to-acquire-confluent-to-create-smart-data-platform-for-enterprise/",
+   "https://www.sec.gov/Archives/edgar/data/51143/000005114325000032/ibm-20250331.htm"
+  ],
+  "evidence_quote": "IBM has acquired all of the issued and outstanding common shares of Confluent for $31 per share in cash | ARMONK, NY and MOUNTAIN VIEW, CA, Dec. 8, 2025 | On February 27, 2025, the company completed the acquisition of all of the outstanding shares of HashiCorp. [Chain: Terraform -> HashiCorp -> IBM; Confluent announced 2025-12-08, completed 2026-03-17 = 99 days. The HashiCorp quote is from the IBM 10-Q search snippet only; that page was not opened.]",
+  "published_date": "2026-03-17",
+  "why_hard": "Neither IBM nor Confluent is named. The agent must resolve Terraform to HashiCorp to IBM, identify IBM's later data-streaming acquisition, pull the announcement and completion dates from two separate press releases, and compute the day count.",
+  "customer_segment": "investors, analysts, consultants",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "multi_hop",
+  "slice": "corporate ownership and acquirer chains"
+ },
+ {
+  "task": "Kellogg Company split into two listed companies in 2023: a global snacks business and a North American cereal business. Both were later sold. Who bought each one, and how many days apart did the two deals complete?",
+  "output_fields": [
+   "snacks_company_acquirer",
+   "cereal_company_acquirer",
+   "days_between_completions"
+  ],
+  "gold": [
+   {
+    "field": "snacks_company_acquirer",
+    "value": "Mars, Incorporated"
+   },
+   {
+    "field": "cereal_company_acquirer",
+    "value": "Ferrero Group"
+   },
+   {
+    "field": "days_between_completions",
+    "value": "76"
+   }
+  ],
+  "acceptable_variants": "Mars; Ferrero or Ferrero International; 76 days",
+  "source_urls": [
+   "https://newsroom.kellanova.com/2025-12-11-MARS-COMPLETES-ACQUISITION-OF-KELLANOVA",
+   "https://newsroom.wkkellogg.com/2025-09-26-FERRERO-COMPLETES-ACQUISITION-OF-WK-KELLOGG-CO"
+  ],
+  "evidence_quote": "The transaction received Kellanova shareowner approval on November 1, 2024. | previously announced on July 10, 2025, and approved by WK Kellogg Co shareowners on September 19, 2025 [Kellanova/Mars completed 2025-12-11; WK Kellogg/Ferrero completed 2025-09-26; gap = 76 days]",
+  "published_date": "2025-12-11",
+  "why_hard": "Neither spin-off is named. The agent must identify Kellanova and WK Kellogg Co, trace two separate acquisitions with their own completion releases, and subtract the completion dates.",
+  "customer_segment": "investors, analysts, consultants",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "multi_hop",
+  "slice": "corporate ownership and acquirer chains"
+ },
+ {
+  "task": "A Kentucky-based printer maker that a Chinese-led consortium took private in 2016 was sold in 2025 to a US document-technology company. Who bought it, which parties sold it, and what was the deal value including net debt and assumed liabilities?",
+  "output_fields": [
+   "acquirer",
+   "sellers[].name",
+   "transaction_value_usd_billion"
+  ],
+  "gold": [
+   {
+    "field": "acquirer",
+    "value": "Xerox Holdings Corporation"
+   },
+   {
+    "field": "sellers[].name",
+    "value": "Ninestar Corporation; PAG Asia Capital; Shanghai Shouda Investment Centre"
+   },
+   {
+    "field": "transaction_value_usd_billion",
+    "value": "1.5"
+   }
+  ],
+  "acceptable_variants": "Xerox; Ninestar (formerly Apex Technology); PAG; $1.5bn or $1.5 billion",
+  "source_urls": [
+   "https://investors.xerox.com/news-releases/news-release-details/xerox-completes-acquisition-lexmark-uniting-two-industry-leaders",
+   "https://www.willkie.com/news/2025/07/xerox-completes-the-acquisition-of-lexmark"
+  ],
+  "evidence_quote": "from Ninestar Corporation, PAG Asia Capital, and Shanghai Shouda Investment Centre | valued at $1.5 billion inclusive of net debt and assumed liabilities",
+  "published_date": "2025-07-01",
+  "why_hard": "Lexmark must be identified from indirect clues. Most snippets name only Ninestar as the seller, so the full three-party seller list requires the primary release, and the deal value is in a second source.",
+  "customer_segment": "investors, analysts, consultants",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "multi_hop",
+  "slice": "corporate ownership and acquirer chains"
+ }
+]

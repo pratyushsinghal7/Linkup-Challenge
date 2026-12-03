@@ -1,0 +1,2025 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**Row 0:** **Xtravaganza Development Ltd Liability Co: $0 raised.** Its original Form D, signed 2025-11-26, reports a Total Amount Sold of $0 against a total offering amount of $5,500,000 [E1].\n\nOnly one company was included in the input, so amounts for the other two rows cannot be given.\n\n**Row 1:** **DIVIROD, Inc.: $2,150,000** reported sold in its most recent Form D filing, an amendment (Form D/A) filed Nov 17, 2026, against a $2,500,000 offering, leaving $350,000 remaining [E13]. A second source also gives $2.15M sold of $2.5M offered on an amendment [E10].\n\nOther sources show this same filing rounded to $2.1M [E1][E3] or $2.2M [E2][E7][E14]. The exact figure is $2,150,000. The $2 million figure dated June 1, 2026 [E4] comes from an earlier filing. Older filings reported $1.6M (May 15, 2025) [E5] and $1.4M (Sep 23, 2024) [E6]. All of these sources are third-party aggregators, not the SEC filing itself.\n\n**Second and third rows:** only one row (DIVIROD, Inc.) was included in the input, so amounts for the other two companies could not be determined.\n\n**Row 2:** **Levering Holdings, Inc. reported raising $15,641,674** in its most recent Form D, filed Nov 16, 2026 [E4]. Other aggregators show the same figure rounded to $15.6 million, sold out of a $16M offering [E1][E2][E5]. TechEchelon describes this as the only Form D on record for the company [E2].\n\nCaveats:\n- All of these sources are third-party aggregators (unknown trust), not the SEC filing itself. The exact figure was not checked directly against EDGAR.\n- The task mentions three rows, but only one row (Levering Holdings, Inc.) was provided. The other two companies could not be identified or verified.",
+  "structured": [
+    {
+      "amount_raised_usd": "$0"
+    },
+    {
+      "amount_raised_usd": "$2,150,000"
+    },
+    {
+      "amount_raised_usd": "$15,641,674"
+    }
+  ],
+  "grounding": [
+    {
+      "field": "[0].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744025000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Total Amount Sold\n\n$0\n\nUSD",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "[1].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://specstream.ai/data/form-d/company/divirod-inc-1733728",
+          "title": "DIVIROD, Inc.: Form D filings, $2 million raised (2026)",
+          "excerpt": "[Nov 17, 2026](/data/form-d/day/2026-11-17)\n\nAmendment\n\n$2,500,000\n\n$2,150,000\n\n$350,000\n\n5\n\nSep 6, 2024",
+          "evidenceId": "E13"
+        },
+        {
+          "url": "https://www.tinytechfund.com/people/michael-dyson",
+          "title": "Michael Dyson, Director at DIVIROD (raised $2.1M) | tinytech",
+          "excerpt": "$2.15M  \nsold of $2.5M offered  \nReported on an amendment to an earlier filing.",
+          "evidenceId": "E10"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "[2].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://streetzero.com/deals/levering-holdings-inc-eeae61",
+          "title": "Levering Holdings, Inc. Funding: Raised $16M (Form D, Nov 2026) | StreetZero",
+          "excerpt": "**$15,641,674**",
+          "evidenceId": "E4"
+        },
+        {
+          "url": "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+          "title": "Levering Holdings, Inc. funding: $15.6M round filed Nov. 16, 2026 · Quiet Rounds · TechEchelon",
+          "excerpt": "Levering Holdings, Inc. reported $15.6M sold of a $16M offering in a Form D filed Nov. 16, 2026.",
+          "evidenceId": "E2"
+        },
+        {
+          "url": "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+          "title": "Find startups that just raised money, straight from SEC Form D filings (a free-data take on funding alerts) - DEV Community",
+          "excerpt": "Company: Levering Holdings, Inc.; City: San Jose; Sold / offered: $15.6M / $16.0M; Investors: 7;",
+          "evidenceId": "E5"
+        },
+        {
+          "url": "https://specstream.ai/data/form-d/company/above-data-inc-1995105",
+          "title": "Above Data, Inc. funding: $1.3 million raised, Form D (2023)",
+          "excerpt": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.284252,
+  "wallSeconds": 19.095416832715273,
+  "raw": {
+    "id": "run_0c5c848048fd",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "**Row 0:** **Xtravaganza Development Ltd Liability Co: $0 raised.** Its original Form D, signed 2025-11-26, reports a Total Amount Sold of $0 against a total offering amount of $5,500,000 [E1].\n\nOnly one company was included in the input, so amounts for the other two rows cannot be given.\n\n**Row 1:** **DIVIROD, Inc.: $2,150,000** reported sold in its most recent Form D filing, an amendment (Form D/A) filed Nov 17, 2026, against a $2,500,000 offering, leaving $350,000 remaining [E13]. A second source also gives $2.15M sold of $2.5M offered on an amendment [E10].\n\nOther sources show this same filing rounded to $2.1M [E1][E3] or $2.2M [E2][E7][E14]. The exact figure is $2,150,000. The $2 million figure dated June 1, 2026 [E4] comes from an earlier filing. Older filings reported $1.6M (May 15, 2025) [E5] and $1.4M (Sep 23, 2024) [E6]. All of these sources are third-party aggregators, not the SEC filing itself.\n\n**Second and third rows:** only one row (DIVIROD, Inc.) was included in the input, so amounts for the other two companies could not be determined.\n\n**Row 2:** **Levering Holdings, Inc. reported raising $15,641,674** in its most recent Form D, filed Nov 16, 2026 [E4]. Other aggregators show the same figure rounded to $15.6 million, sold out of a $16M offering [E1][E2][E5]. TechEchelon describes this as the only Form D on record for the company [E2].\n\nCaveats:\n- All of these sources are third-party aggregators (unknown trust), not the SEC filing itself. The exact figure was not checked directly against EDGAR.\n- The task mentions three rows, but only one row (Levering Holdings, Inc.) was provided. The other two companies could not be identified or verified.",
+      "structured": [
+        {
+          "amount_raised_usd": "$0"
+        },
+        {
+          "amount_raised_usd": "$2,150,000"
+        },
+        {
+          "amount_raised_usd": "$15,641,674"
+        }
+      ],
+      "grounding": [
+        {
+          "field": "[0].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744025000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Total Amount Sold\n\n$0\n\nUSD",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "[1].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://specstream.ai/data/form-d/company/divirod-inc-1733728",
+              "title": "DIVIROD, Inc.: Form D filings, $2 million raised (2026)",
+              "excerpt": "[Nov 17, 2026](/data/form-d/day/2026-11-17)\n\nAmendment\n\n$2,500,000\n\n$2,150,000\n\n$350,000\n\n5\n\nSep 6, 2024",
+              "evidenceId": "E13"
+            },
+            {
+              "url": "https://www.tinytechfund.com/people/michael-dyson",
+              "title": "Michael Dyson, Director at DIVIROD (raised $2.1M) | tinytech",
+              "excerpt": "$2.15M  \nsold of $2.5M offered  \nReported on an amendment to an earlier filing.",
+              "evidenceId": "E10"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "[2].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://streetzero.com/deals/levering-holdings-inc-eeae61",
+              "title": "Levering Holdings, Inc. Funding: Raised $16M (Form D, Nov 2026) | StreetZero",
+              "excerpt": "**$15,641,674**",
+              "evidenceId": "E4"
+            },
+            {
+              "url": "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+              "title": "Levering Holdings, Inc. funding: $15.6M round filed Nov. 16, 2026 · Quiet Rounds · TechEchelon",
+              "excerpt": "Levering Holdings, Inc. reported $15.6M sold of a $16M offering in a Form D filed Nov. 16, 2026.",
+              "evidenceId": "E2"
+            },
+            {
+              "url": "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+              "title": "Find startups that just raised money, straight from SEC Form D filings (a free-data take on funding alerts) - DEV Community",
+              "excerpt": "Company: Levering Holdings, Inc.; City: San Jose; Sold / offered: $15.6M / $16.0M; Investors: 7;",
+              "evidenceId": "E5"
+            },
+            {
+              "url": "https://specstream.ai/data/form-d/company/above-data-inc-1995105",
+              "title": "Above Data, Inc. funding: $1.3 million raised, Form D (2023)",
+              "excerpt": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 24,
+      "searches": 12,
+      "fetches": 4,
+      "inputTokens": 68721,
+      "outputTokens": 5419
+    },
+    "costDollars": {
+      "llm": 0.220252,
+      "search": 0.06,
+      "fetch": 0.004,
+      "total": 0.284252
+    },
+    "durationMs": 19095,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "questionType": "fundraising_filing",
+          "agent": "v2b"
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 4,
+          "durationMs": 765,
+          "costDollars": 0.005,
+          "row": "0",
+          "query": "Xtravaganza Development Ltd Liability Co For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+          "depth": "standard",
+          "results": 3,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2097440/000209744025000001/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/0002097440-26-000001-index.htm"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 1463,
+          "costDollars": 0.004254,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1262,
+          "outputTokens": 173,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 1463,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "mode": "lookup",
+          "slots": [
+            "amount_raised_usd"
+          ],
+          "subject": "Xtravaganza Development Ltd Liability Co",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "Xtravaganza Development Ltd Liability Co Form D total amount sold SEC filing"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 3,
+          "durationMs": 1497,
+          "costDollars": 0.005,
+          "row": "0",
+          "query": "Xtravaganza Development Ltd Liability Co For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://filingflow.app/companies/0002154257",
+            "https://filingflow.app/companies/0002159436",
+            "https://filingflow.app/companies/0002160996",
+            "https://filingflow.app/companies/0002164534",
+            "https://filingflow.app/companies/0002160596",
+            "https://filingflow.app/companies/0002163295",
+            "https://filingflow.app/companies/0002157937",
+            "https://filingflow.app/companies/0001950530",
+            "https://filingflow.app/companies/0002164317",
+            "https://filingflow.app/companies/0001991048"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 1500,
+          "durationMs": 771,
+          "costDollars": 0.005,
+          "row": "0",
+          "query": "Xtravaganza Development Ltd Liability Co Form D total amount sold SEC filing",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://filingflow.app/companies/0002164317",
+            "https://filingflow.app/companies/0002164534",
+            "https://filingflow.app/companies/0002157937",
+            "https://filingflow.app/companies/0002163295",
+            "https://filingflow.app/companies/0001991048",
+            "https://filingflow.app/companies/0002154257",
+            "https://filingflow.app/companies/0002159436",
+            "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/0002097440-26-000001-index.htm",
+            "https://filingflow.app/companies/0002160596",
+            "https://www.bizprofile.net/ny/new-york/xtravaganza-development-limited-liability"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2274,
+          "durationMs": 1163,
+          "costDollars": 0.005066,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2478,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2273,
+          "durationMs": 1356,
+          "costDollars": 0.006988,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3439,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2275,
+          "durationMs": 1384,
+          "costDollars": 0.002924,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1407,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 3659,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "verified": 0,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 14
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 3659,
+          "durationMs": 159,
+          "costDollars": 0.001,
+          "row": "0",
+          "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/0002097440-26-000001-index.htm",
+          "renderJs": false,
+          "chars": 1607
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 3660,
+          "durationMs": 164,
+          "costDollars": 0.001,
+          "row": "0",
+          "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744025000001/xslFormDX01/primary_doc.xml",
+          "renderJs": false,
+          "chars": 10657
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 3825,
+          "durationMs": 1574,
+          "costDollars": 0.013476,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 6098,
+          "outputTokens": 128,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 5401,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "verified": 1,
+          "unconfirmed": [],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 5401,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 5401,
+          "durationMs": 3119,
+          "costDollars": 0.008788,
+          "row": "0",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1327,
+          "outputTokens": 174,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "questionType": "fundraising_filing",
+          "agent": "v2b"
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3,
+          "durationMs": 862,
+          "costDollars": 0.005,
+          "row": "1",
+          "query": "DIVIROD, Inc. For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+          "depth": "standard",
+          "results": 8,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/1733728/000173372822000003/xslFormDX08/primary_doc.xml",
+            "https://www.sec.gov/about/divisions-offices/division-corporation-finance/frequently-asked-questions-answers-form-d",
+            "https://www.sec.gov/submit-filings/forms-index/form-d",
+            "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-d-offerings",
+            "https://www.sec.gov/search-filings",
+            "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d",
+            "https://www.sec.gov/files/formd.pdf",
+            "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-d-offerings/regulation-d-offerings-total-amount-raised-issuer-type"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 3,
+          "durationMs": 1458,
+          "costDollars": 0.005,
+          "row": "1",
+          "query": "DIVIROD, Inc. For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://globaldealflow.com/companies/divirod-inc-83a7e92f9f55",
+            "https://pitchbook.com/profiles/company/226548-73",
+            "https://tracxn.com/d/companies/divirod/__-PodvomZvTEm1EezcRLzB4w9Z2fPpjpbpb0oe4me_OA",
+            "https://www.techechelon.com/rounds/divirod-inc-1733728",
+            "https://specstream.ai/data/form-d/company/stava-haus-llc-2146566",
+            "https://globaldealflow.com/people/antonio-javier-marti-canales-ce8e97a5951e",
+            "https://specstream.ai/data/form-d/company/moonraker-mining-i-llc-2160242",
+            "https://specstream.ai/data/form-d/company/fulfilld-corp-1880276",
+            "https://specstream.ai/data/form-d/company/delightree-inc-2017930",
+            "https://specstream.ai/data/form-d/company/earlytrade-us-holdings-corp-2127695"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 1477,
+          "costDollars": 0.004068,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1254,
+          "outputTokens": 156,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 1477,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "mode": "lookup",
+          "slots": [
+            "amount_raised_usd"
+          ],
+          "subject": "DIVIROD, Inc.",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "DIVIROD, Inc. Form D SEC filing total amount sold offering"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 1477,
+          "durationMs": 751,
+          "costDollars": 0.005,
+          "row": "1",
+          "query": "DIVIROD, Inc. Form D SEC filing total amount sold offering",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.techechelon.com/rounds/divirod-inc-1733728",
+            "https://specstream.ai/data/form-d/company/divirod-inc-1733728",
+            "https://fundraisingfox.com/companies/divirod",
+            "https://www.streetinsider.com/SEC+Filings/Form+D+DIVIROD,+Inc./23750812.html",
+            "https://globaldealflow.com/deals/divirod-inc-2024",
+            "https://globaldealflow.com/deals/divirod-inc",
+            "https://filingflow.app/companies/0001733728",
+            "https://globaldealflow.com/deals/divirod-inc-2026",
+            "https://globaldealflow.com/deals/divirod-inc-us",
+            "https://www.tinytechfund.com/people/michael-dyson"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2231,
+          "durationMs": 1391,
+          "costDollars": 0.005054,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2472,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2234,
+          "durationMs": 1394,
+          "costDollars": 0.00214,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1015,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2232,
+          "durationMs": 1839,
+          "costDollars": 0.009476,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4003,
+          "outputTokens": 147,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2233,
+          "durationMs": 3139,
+          "costDollars": 0.011036,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3058,
+          "outputTokens": 492,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2233,
+          "durationMs": 4477,
+          "costDollars": 0.011614,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1977,
+          "outputTokens": 766,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6710,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "verified": 12,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 25
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 6710,
+          "durationMs": 3055,
+          "costDollars": 0.009296,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 3283,
+          "outputTokens": 273,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 9765,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "done": false,
+          "reason": "Third-party aggregators disagree on the Nov 17, 2026 Form D amendment amount ($2.1M, $2.15M, $2.2M). The official SEC filing is needed to settle the exact amount sold. Also, the task mentions three rows but only DIVIROD is provided, so only that one can be resolved.",
+          "listMode": false,
+          "queries": [
+            "sec.gov DIVIROD, Inc. Form D/A November 2026 total amount sold",
+            "sec.gov Archives edgar data 1733728 Form D DIVIROD"
+          ],
+          "fetch": [
+            "https://www.techechelon.com/rounds/divirod-inc-1733728",
+            "https://specstream.ai/data/form-d/company/divirod-inc-1733728"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 9767,
+          "durationMs": 372,
+          "costDollars": 0.001,
+          "row": "1",
+          "url": "https://specstream.ai/data/form-d/company/divirod-inc-1733728",
+          "renderJs": false,
+          "chars": 17941
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 9766,
+          "durationMs": 564,
+          "costDollars": 0.001,
+          "row": "1",
+          "url": "https://www.techechelon.com/rounds/divirod-inc-1733728",
+          "renderJs": false,
+          "chars": 4872
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 9765,
+          "durationMs": 657,
+          "costDollars": 0.005,
+          "row": "1",
+          "query": "sec.gov DIVIROD, Inc. Form D/A November 2026 total amount sold",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2159048/000215904826000005/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/Archives/edgar/data/1733728/000173372822000003/xslFormDX08/primary_doc.xml"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 9766,
+          "durationMs": 1617,
+          "costDollars": 0.005,
+          "row": "1",
+          "query": "sec.gov DIVIROD, Inc. Form D/A November 2026 total amount sold",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2159048/000215904826000005/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/Archives/edgar/data/1733728/000173372822000003/xslFormDX08/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 9766,
+          "durationMs": 1687,
+          "costDollars": 0.005,
+          "row": "1",
+          "query": "sec.gov Archives edgar data 1733728 Form D DIVIROD",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/1733728/000173372818000001/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/Archives/edgar/data/1733728/000173372820000001/0001733728-20-000001-index.htm",
+            "https://www.sec.gov/search-filings",
+            "https://www.sec.gov/info/smallbus/cfformd.htm",
+            "https://sec-api.io/",
+            "https://www.sec.gov/edgar/search/",
+            "https://github.com/datasets/edgar",
+            "https://www.sec.gov/submit-filings",
+            "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
+            "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 11456,
+          "durationMs": 1413,
+          "costDollars": 0.004562,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2226,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 11457,
+          "durationMs": 1486,
+          "costDollars": 0.002468,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1179,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 11455,
+          "durationMs": 2841,
+          "costDollars": 0.024542,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 10756,
+          "outputTokens": 303,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 14299,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "verified": 2,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 14
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 14299,
+          "durationMs": 4794,
+          "costDollars": 0.025756,
+          "row": "1",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 4239,
+          "outputTokens": 440,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "questionType": "fundraising_filing",
+          "agent": "v2b"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 769,
+          "costDollars": 0.005,
+          "row": "2",
+          "query": "Levering Holdings, Inc. For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+            "https://fundraisingfox.com/companies/levering-holdings",
+            "https://streetzero.com/deals/levering-holdings-inc-eeae61",
+            "https://specstream.ai/data/form-d/company/highlight-holding-inc-2040303",
+            "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+            "https://specstream.ai/data/form-d/company/campfire-software-inc-2081415",
+            "https://specstream.ai/data/form-d/company/caban-systems-holding-inc-2061108",
+            "https://specstream.ai/data/form-d/company/above-data-inc-1995105",
+            "https://specstream.ai/data/form-d/company/realkey-inc-1651878",
+            "https://aum13f.com/fund/levering-holdings-inc"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 1448,
+          "costDollars": 0.00407,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1255,
+          "outputTokens": 156,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 1448,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "mode": "lookup",
+          "slots": [
+            "amount_raised_usd"
+          ],
+          "subject": "Levering Holdings, Inc.",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "Levering Holdings, Inc. Form D total amount sold offering SEC filing"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3,
+          "durationMs": 2089,
+          "costDollars": 0.005,
+          "row": "2",
+          "query": "Levering Holdings, Inc. For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+          "depth": "standard",
+          "results": 6,
+          "urls": [
+            "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+            "https://www.sec.gov/edgar/search/",
+            "https://www.edgarcompany.sec.gov/",
+            "https://www.sec.gov/search-filings",
+            "https://www.sec.gov/files/Form_D.pdf",
+            "https://www.sec.gov/search-filings/edgar-search-assistance"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2093,
+          "durationMs": 772,
+          "costDollars": 0.005,
+          "row": "2",
+          "query": "Levering Holdings, Inc. Form D total amount sold offering SEC filing",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+            "https://fundraisingfox.com/companies/levering-holdings",
+            "https://specstream.ai/data/form-d/company/kitchenoid-inc-2156301",
+            "https://specstream.ai/data/form-d/company/fred-global-asset-management-service-inc-2022165",
+            "https://specstream.ai/data/form-d/company/larkspire-inc-2158123",
+            "https://specstream.ai/data/form-d/company/flipur-technologies-inc-2146624",
+            "https://specstream.ai/data/form-d/company/mobix-labs-inc-1855467",
+            "https://specstream.ai/data/form-d/company/tribble-inc-1977918",
+            "https://specstream.ai/data/form-d/company/highlight-holding-inc-2040303",
+            "https://specstream.ai/data/form-d/company/uptimeai-inc-1841405"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2869,
+          "durationMs": 1710,
+          "costDollars": 0.004202,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1386,
+          "outputTokens": 143,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2867,
+          "durationMs": 2941,
+          "costDollars": 0.009296,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3283,
+          "outputTokens": 273,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2868,
+          "durationMs": 3359,
+          "costDollars": 0.008662,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2041,
+          "outputTokens": 458,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2868,
+          "durationMs": 4727,
+          "costDollars": 0.011738,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1824,
+          "outputTokens": 809,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7595,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "verified": 13,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 22
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 7595,
+          "durationMs": 4903,
+          "costDollars": 0.00808,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 3285,
+          "outputTokens": 151,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 12498,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "done": true,
+          "reason": "Multiple independent aggregators (specstream.ai, techechelon.com, streetzero.com, dev.to) agree that Levering Holdings, Inc. sold about $15.6M (exactly $15,641,674) of a $16M offering in a Form D filed Nov 16, 2026, its only Form D. This is consistent and further searching is unlikely to change the answer.",
+          "listMode": false,
+          "queries": [],
+          "fetch": []
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 12498,
+          "durationMs": 3255,
+          "costDollars": 0.022696,
+          "row": "2",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 4174,
+          "outputTokens": 300,
+          "stopReason": "end_turn"
+        }
+      ],
+      "rows": [
+        {
+          "input": {
+            "company": "Xtravaganza Development Ltd Liability Co"
+          },
+          "plan": {
+            "mode": "lookup",
+            "slots": [
+              {
+                "name": "amount_raised_usd",
+                "description": "Total amount sold/raised in the most recent Form D offering by Xtravaganza Development Ltd Liability Co, in USD"
+              }
+            ],
+            "queries": [
+              {
+                "q": "Xtravaganza Development Ltd Liability Co Form D total amount sold SEC filing",
+                "depth": "standard"
+              }
+            ],
+            "subject": "Xtravaganza Development Ltd Liability Co",
+            "official_sites": [
+              "sec.gov"
+            ],
+            "date_from": ""
+          },
+          "slots": {
+            "amount_raised_usd": "string; amount raised usd"
+          },
+          "queries": [
+            "Xtravaganza Development Ltd Liability Co For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+            "Xtravaganza Development Ltd Liability Co Form D total amount sold SEC filing"
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "slot": "amount_raised_usd",
+              "value": "$0 (Total Amount Sold, per original Form D signed 2025-11-26; total offering amount $5,500,000)",
+              "source_id": "S1",
+              "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744025000001/xslFormDX01/primary_doc.xml",
+              "quote": "Total Amount Sold\n\n$0\n\nUSD",
+              "entity": "Xtravaganza Development Ltd Liability Co",
+              "match": "exact"
+            }
+          ],
+          "rejectedEvidence": [],
+          "sources": [
+            {
+              "id": "S1",
+              "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744025000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "kind": "page",
+              "published": null
+            },
+            {
+              "id": "S2",
+              "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D/A",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S3",
+              "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/0002097440-26-000001-index.htm",
+              "title": "EDGAR Filing Documents for 0002097440-26-000001",
+              "kind": "page",
+              "published": null
+            },
+            {
+              "id": "S4",
+              "url": "https://filingflow.app/companies/0002154257",
+              "title": "IT&#x27;S A FLEX Ltd LIABILITY Co — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S5",
+              "url": "https://filingflow.app/companies/0002159436",
+              "title": "Terribly Kind People Ltd Liability Co — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S6",
+              "url": "https://filingflow.app/companies/0002160996",
+              "title": "Igloo Group Holdings, L.P. — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S7",
+              "url": "https://filingflow.app/companies/0002164534",
+              "title": "Parallel Distribution, Inc. — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S8",
+              "url": "https://filingflow.app/companies/0002160596",
+              "title": "MOG DEVELOPMENT Ltd LIABILITY Co — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S9",
+              "url": "https://filingflow.app/companies/0002163295",
+              "title": "R0 Intermediate Holdings, LLC — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S10",
+              "url": "https://filingflow.app/companies/0002157937",
+              "title": "Smash IP Holdings LLC — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S11",
+              "url": "https://filingflow.app/companies/0001950530",
+              "title": "Eagle Family Foods Group Management Holdings, LLC — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S12",
+              "url": "https://filingflow.app/companies/0002164317",
+              "title": "POP Family Investors, LLC — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S13",
+              "url": "https://filingflow.app/companies/0001991048",
+              "title": "Graphene Manufacturing Group Ltd. — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S14",
+              "url": "https://www.bizprofile.net/ny/new-york/xtravaganza-development-limited-liability",
+              "title": "Xtravaganza Development Limited Liability Company New York, NY - filing information",
+              "kind": "snippet",
+              "published": null
+            }
+          ],
+          "metrics": {
+            "verifiedEvidence": 1,
+            "rejectedEvidence": 0,
+            "missingSlots": [],
+            "ungroundedFields": [],
+            "schemaErrors": []
+          },
+          "v2": {
+            "route": "hard",
+            "authority": [
+              "sec.gov"
+            ],
+            "listTask": false,
+            "subject": "Xtravaganza Development Ltd Liability Co",
+            "confirmed": [
+              "amount_raised_usd"
+            ],
+            "sourceTiers": {
+              "copycat": 0,
+              "unknown": 11,
+              "reputable": 0,
+              "official": 3
+            },
+            "cacheHits": null
+          },
+          "stopReason": "schema_satisfied"
+        },
+        {
+          "input": {
+            "company": "DIVIROD, Inc."
+          },
+          "plan": {
+            "mode": "lookup",
+            "slots": [
+              {
+                "name": "amount_raised_usd",
+                "description": "Total amount sold/raised in the most recent Form D private offering filed by DIVIROD, Inc., in USD"
+              }
+            ],
+            "queries": [
+              {
+                "q": "DIVIROD, Inc. Form D SEC filing total amount sold offering",
+                "depth": "standard"
+              }
+            ],
+            "subject": "DIVIROD, Inc.",
+            "official_sites": [
+              "sec.gov"
+            ],
+            "date_from": ""
+          },
+          "slots": {
+            "amount_raised_usd": "string; amount raised usd"
+          },
+          "queries": [
+            "DIVIROD, Inc. For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+            "DIVIROD, Inc. Form D SEC filing total amount sold offering",
+            "sec.gov DIVIROD, Inc. Form D/A November 2026 total amount sold",
+            "sec.gov Archives edgar data 1733728 Form D DIVIROD"
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "slot": "amount_raised_usd",
+              "value": "$2.1M sold (most recent Form D amendment filed Nov. 17, 2026; offering $2.5M)",
+              "source_id": "S12",
+              "url": "https://www.techechelon.com/rounds/divirod-inc-1733728",
+              "quote": "DIVIROD, Inc. reported $2.1M sold of a $2.5M offering in a Form D amendment filed Nov. 17, 2026.",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E2",
+              "slot": "amount_raised_usd",
+              "value": "$2.2M (Form D filed Nov 17, 2026, the newest filing listed)",
+              "source_id": "S25",
+              "url": "https://globaldealflow.com/deals/divirod-inc-2026",
+              "quote": "Amount raised $2.2M",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E3",
+              "slot": "amount_raised_usd",
+              "value": "$2.1M (filing dated Nov 17, 2026, per the listing and page title)",
+              "source_id": "S14",
+              "url": "https://globaldealflow.com/people/antonio-javier-marti-canales-ce8e97a5951e",
+              "quote": "DIVIROD, Inc. raised $2.1MDIVIROD, Inc.· Director· Nov 17, 2026Company raise",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E4",
+              "slot": "amount_raised_usd",
+              "value": "$2 million (Form D filed June 1, 2026)",
+              "source_id": "S19",
+              "url": "https://specstream.ai/data/form-d/company/divirod-inc-1733728",
+              "quote": "The latest, on June 1, 2026, reports $2 million sold of a $2 million offering to 5 investors.",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E5",
+              "slot": "amount_raised_usd",
+              "value": "$1.6M (Form D filed May 15, 2025, an older filing)",
+              "source_id": "S23",
+              "url": "https://globaldealflow.com/deals/divirod-inc",
+              "quote": "Amount raised $1.6M",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E6",
+              "slot": "amount_raised_usd",
+              "value": "$1.4M (Form D filed Sep 23, 2024, an older filing)",
+              "source_id": "S22",
+              "url": "https://globaldealflow.com/deals/divirod-inc-2024",
+              "quote": "Amount raised $1.4M",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E7",
+              "slot": "amount_raised_usd",
+              "value": "$2.2 million (Form D filed Nov 17, 2026)",
+              "source_id": "S17",
+              "url": "https://specstream.ai/data/form-d/company/delightree-inc-2017930",
+              "quote": "[DIVIROD, Inc.](https://specstream.ai/data/form-d/company/divirod-inc-1733728)$2.2 million · Nov 17, 2026",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E8",
+              "slot": "amount_raised_usd",
+              "value": "$2.2 million (Form D filed Nov 17, 2026)",
+              "source_id": "S13",
+              "url": "https://specstream.ai/data/form-d/company/stava-haus-llc-2146566",
+              "quote": "[DIVIROD, Inc.](https://specstream.ai/data/form-d/company/divirod-inc-1733728)$2.2 million · Nov 17, 2026",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E9",
+              "slot": "amount_raised_usd",
+              "value": "$2.2 million (Form D filed Nov 17, 2026)",
+              "source_id": "S16",
+              "url": "https://specstream.ai/data/form-d/company/fulfilld-corp-1880276",
+              "quote": "[DIVIROD, Inc.](https://specstream.ai/data/form-d/company/divirod-inc-1733728)$2.2 million · Nov 17, 2026",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E10",
+              "slot": "amount_raised_usd",
+              "value": "$2.15M sold of $2.5M offered (amendment filed Nov 17, 2026)",
+              "source_id": "S27",
+              "url": "https://www.tinytechfund.com/people/michael-dyson",
+              "quote": "$2.15M  \nsold of $2.5M offered  \nReported on an amendment to an earlier filing.",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E11",
+              "slot": "amount_raised_usd",
+              "value": "$2.2 million (Form D filed Nov 17, 2026)",
+              "source_id": "S18",
+              "url": "https://specstream.ai/data/form-d/company/earlytrade-us-holdings-corp-2127695",
+              "quote": "[DIVIROD, Inc.](https://specstream.ai/data/form-d/company/divirod-inc-1733728)$2.2 million · Nov 17, 2026",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E12",
+              "slot": "amount_raised_usd",
+              "value": "$2.2 million (Form D filed Nov 17, 2026)",
+              "source_id": "S15",
+              "url": "https://specstream.ai/data/form-d/company/moonraker-mining-i-llc-2160242",
+              "quote": "[DIVIROD, Inc.](https://specstream.ai/data/form-d/company/divirod-inc-1733728)$2.2 million · Nov 17, 2026",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E13",
+              "slot": "amount_raised_usd",
+              "value": "$2,150,000 sold (latest Form D/A filed Nov 17, 2026; offering $2,500,000)",
+              "source_id": "S19",
+              "url": "https://specstream.ai/data/form-d/company/divirod-inc-1733728",
+              "quote": "[Nov 17, 2026](/data/form-d/day/2026-11-17)\n\nAmendment\n\n$2,500,000\n\n$2,150,000\n\n$350,000\n\n5\n\nSep 6, 2024",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E14",
+              "slot": "amount_raised_usd",
+              "value": "$2.2 million sold of a $2.5 million offering (latest filing Nov 17, 2026, rounded)",
+              "source_id": "S19",
+              "url": "https://specstream.ai/data/form-d/company/divirod-inc-1733728",
+              "quote": "The latest, on November 17, 2026, reports $2.2 million sold of a $2.5 million offering to 5 investors.",
+              "entity": "DIVIROD, Inc.",
+              "match": "exact"
+            }
+          ],
+          "rejectedEvidence": [],
+          "sources": [
+            {
+              "id": "S1",
+              "url": "https://www.sec.gov/Archives/edgar/data/1733728/000173372822000003/xslFormDX08/primary_doc.xml",
+              "title": "SEC FORM D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S2",
+              "url": "https://www.sec.gov/about/divisions-offices/division-corporation-finance/frequently-asked-questions-answers-form-d",
+              "title": "SEC.gov | Frequently Asked Questions and Answers on Form D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S3",
+              "url": "https://www.sec.gov/submit-filings/forms-index/form-d",
+              "title": "SEC.gov | Form D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S4",
+              "url": "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-d-offerings",
+              "title": "SEC.gov | Regulation D Offerings",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S5",
+              "url": "https://www.sec.gov/search-filings",
+              "title": "SEC.gov | Search Filings",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S6",
+              "url": "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d",
+              "title": "SEC.gov | What is Form D?",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S7",
+              "url": "https://www.sec.gov/files/formd.pdf",
+              "title": "Form D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S8",
+              "url": "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-d-offerings/regulation-d-offerings-total-amount-raised-issuer-type",
+              "title": "SEC.gov | Regulation D Offerings: Total Amount Raised by Issuer Type",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S9",
+              "url": "https://globaldealflow.com/companies/divirod-inc-83a7e92f9f55",
+              "title": "DIVIROD, Inc. | Global Deal Flow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S10",
+              "url": "https://pitchbook.com/profiles/company/226548-73",
+              "title": "Divirod 2026 Company Profile: Valuation, Funding & Investors | PitchBook",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S11",
+              "url": "https://tracxn.com/d/companies/divirod/__-PodvomZvTEm1EezcRLzB4w9Z2fPpjpbpb0oe4me_OA",
+              "title": "Divirod - 2026 Company Profile, Team, Funding & Competitors - Tracxn",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S12",
+              "url": "https://www.techechelon.com/rounds/divirod-inc-1733728",
+              "title": "DIVIROD, Inc. funding: $2.1M round update filed Nov. 17, 2026 · Quiet Rounds · TechEchelon",
+              "kind": "page",
+              "published": null
+            },
+            {
+              "id": "S13",
+              "url": "https://specstream.ai/data/form-d/company/stava-haus-llc-2146566",
+              "title": "STAVA HAUS LLC funding: $25,000 raised, Form D (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S14",
+              "url": "https://globaldealflow.com/people/antonio-javier-marti-canales-ce8e97a5951e",
+              "title": "Antonio Javier Marti Canales | Global Deal Flow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S15",
+              "url": "https://specstream.ai/data/form-d/company/moonraker-mining-i-llc-2160242",
+              "title": "Moonraker Mining I, LLC funding: $824,980 raised, Form D (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S16",
+              "url": "https://specstream.ai/data/form-d/company/fulfilld-corp-1880276",
+              "title": "Fulfilld Corp. funding: $2.5 million raised, Form D (2024)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S17",
+              "url": "https://specstream.ai/data/form-d/company/delightree-inc-2017930",
+              "title": "Delightree Inc. funding: $14 million raised, Form D (2025)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S18",
+              "url": "https://specstream.ai/data/form-d/company/earlytrade-us-holdings-corp-2127695",
+              "title": "Earlytrade US Holdings Corp. funding: $16.8 million raised, Form D (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S19",
+              "url": "https://specstream.ai/data/form-d/company/divirod-inc-1733728",
+              "title": "DIVIROD, Inc.: Form D filings, $2 million raised (2026)",
+              "kind": "page",
+              "published": null
+            },
+            {
+              "id": "S20",
+              "url": "https://fundraisingfox.com/companies/divirod",
+              "title": "Divirod — Investors &amp; Founders | Fundraising Fox",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S21",
+              "url": "https://www.streetinsider.com/SEC+Filings/Form+D+DIVIROD,+Inc./23750812.html",
+              "title": "Form D DIVIROD, Inc.",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S22",
+              "url": "https://globaldealflow.com/deals/divirod-inc-2024",
+              "title": "DIVIROD, Inc. raised $1.4M | Global Deal Flow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S23",
+              "url": "https://globaldealflow.com/deals/divirod-inc",
+              "title": "DIVIROD, Inc. raised $1.6M | Global Deal Flow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S24",
+              "url": "https://filingflow.app/companies/0001733728",
+              "title": "DIVIROD, Inc. — SEC Form D Filings | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S25",
+              "url": "https://globaldealflow.com/deals/divirod-inc-2026",
+              "title": "DIVIROD, Inc. raised $2.1M | Global Deal Flow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S26",
+              "url": "https://globaldealflow.com/deals/divirod-inc-us",
+              "title": "DIVIROD, Inc. raised $2.0M | Global Deal Flow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S27",
+              "url": "https://www.tinytechfund.com/people/michael-dyson",
+              "title": "Michael Dyson, Director at DIVIROD (raised $2.1M) | tinytech",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S28",
+              "url": "https://www.sec.gov/Archives/edgar/data/2159048/000215904826000005/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D/A",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S29",
+              "url": "https://www.sec.gov/Archives/edgar/data/1733728/000173372818000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S30",
+              "url": "https://www.sec.gov/Archives/edgar/data/1733728/000173372820000001/0001733728-20-000001-index.htm",
+              "title": "EDGAR Filing Documents for 0001733728-20-000001",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S31",
+              "url": "https://www.sec.gov/info/smallbus/cfformd.htm",
+              "title": "SEC.gov | Form D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S32",
+              "url": "https://sec-api.io/",
+              "title": "SEC EDGAR Filings API",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S33",
+              "url": "https://www.sec.gov/edgar/search/",
+              "title": "SEC.gov | EDGAR Full Text Search",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S34",
+              "url": "https://github.com/datasets/edgar",
+              "title": "GitHub - datasets/edgar: Securities and Exchange Commission (SEC) EDGAR database which contains regulatory filings from publicly-traded US corporations. · GitHub",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S35",
+              "url": "https://www.sec.gov/submit-filings",
+              "title": "SEC.gov | Submit Filings",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S36",
+              "url": "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
+              "title": "SEC.gov | Form D Data Sets",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S37",
+              "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+              "title": "SEC.gov | Filing a Form D Notice",
+              "kind": "snippet",
+              "published": null
+            }
+          ],
+          "metrics": {
+            "verifiedEvidence": 14,
+            "rejectedEvidence": 0,
+            "missingSlots": [],
+            "ungroundedFields": [],
+            "schemaErrors": []
+          },
+          "v2": {
+            "route": "hard",
+            "authority": [
+              "sec.gov"
+            ],
+            "listTask": false,
+            "subject": "DIVIROD, Inc.",
+            "confirmed": [],
+            "sourceTiers": {
+              "copycat": 2,
+              "unknown": 18,
+              "reputable": 0,
+              "official": 17
+            },
+            "cacheHits": null
+          },
+          "stopReason": "schema_satisfied"
+        },
+        {
+          "input": {
+            "company": "Levering Holdings, Inc."
+          },
+          "plan": {
+            "mode": "lookup",
+            "slots": [
+              {
+                "name": "amount_raised_usd",
+                "description": "Total amount sold/raised in the most recent Form D offering by Levering Holdings, Inc., in USD"
+              }
+            ],
+            "queries": [
+              {
+                "q": "Levering Holdings, Inc. Form D total amount sold offering SEC filing",
+                "depth": "standard"
+              }
+            ],
+            "subject": "Levering Holdings, Inc.",
+            "official_sites": [
+              "sec.gov"
+            ],
+            "date_from": ""
+          },
+          "slots": {
+            "amount_raised_usd": "string; amount raised usd"
+          },
+          "queries": [
+            "Levering Holdings, Inc. For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+            "Levering Holdings, Inc. Form D total amount sold offering SEC filing"
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million (Form D, Nov 16, 2026)",
+              "source_id": "S8",
+              "url": "https://specstream.ai/data/form-d/company/above-data-inc-1995105",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E2",
+              "slot": "amount_raised_usd",
+              "value": "$15.6M sold (of a $16M offering), Form D filed Nov. 16, 2026 (only Form D on record)",
+              "source_id": "S1",
+              "url": "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+              "quote": "Levering Holdings, Inc. reported $15.6M sold of a $16M offering in a Form D filed Nov. 16, 2026.",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E3",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million, Nov 16, 2026",
+              "source_id": "S23",
+              "url": "https://specstream.ai/data/form-d/company/uptimeai-inc-1841405",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E4",
+              "slot": "amount_raised_usd",
+              "value": "$15,641,674",
+              "source_id": "S3",
+              "url": "https://streetzero.com/deals/levering-holdings-inc-eeae61",
+              "quote": "**$15,641,674**",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E5",
+              "slot": "amount_raised_usd",
+              "value": "$15.6M sold (of $16.0M offered), Form D filed Nov 2026",
+              "source_id": "S5",
+              "url": "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+              "quote": "Company: Levering Holdings, Inc.; City: San Jose; Sold / offered: $15.6M / $16.0M; Investors: 7;",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E6",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million (Nov 16, 2026)",
+              "source_id": "S4",
+              "url": "https://specstream.ai/data/form-d/company/highlight-holding-inc-2040303",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E7",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million (Nov 16, 2026)",
+              "source_id": "S19",
+              "url": "https://specstream.ai/data/form-d/company/larkspire-inc-2158123",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E8",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million (Form D dated Nov 16, 2026)",
+              "source_id": "S21",
+              "url": "https://specstream.ai/data/form-d/company/mobix-labs-inc-1855467",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E9",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million (Form D dated Nov 16, 2026)",
+              "source_id": "S6",
+              "url": "https://specstream.ai/data/form-d/company/campfire-software-inc-2081415",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E10",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million (Form D dated Nov 16, 2026)",
+              "source_id": "S9",
+              "url": "https://specstream.ai/data/form-d/company/realkey-inc-1651878",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E11",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million (Form D dated Nov 16, 2026)",
+              "source_id": "S18",
+              "url": "https://specstream.ai/data/form-d/company/fred-global-asset-management-service-inc-2022165",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E12",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million (Form D dated Nov 16, 2026)",
+              "source_id": "S20",
+              "url": "https://specstream.ai/data/form-d/company/flipur-technologies-inc-2146624",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E13",
+              "slot": "amount_raised_usd",
+              "value": "$15.6 million (Form D dated Nov 16, 2026)",
+              "source_id": "S22",
+              "url": "https://specstream.ai/data/form-d/company/tribble-inc-1977918",
+              "quote": "[Levering Holdings, Inc.](https://specstream.ai/data/form-d/company/levering-holdings-inc-2164258)$15.6 million · Nov 16, 2026",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            }
+          ],
+          "rejectedEvidence": [],
+          "sources": [
+            {
+              "id": "S1",
+              "url": "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+              "title": "Levering Holdings, Inc. funding: $15.6M round filed Nov. 16, 2026 · Quiet Rounds · TechEchelon",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S2",
+              "url": "https://fundraisingfox.com/companies/levering-holdings",
+              "title": "Levering Holdings — Investors &amp; Founders | Fundraising Fox",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S3",
+              "url": "https://streetzero.com/deals/levering-holdings-inc-eeae61",
+              "title": "Levering Holdings, Inc. Funding: Raised $16M (Form D, Nov 2026) | StreetZero",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S4",
+              "url": "https://specstream.ai/data/form-d/company/highlight-holding-inc-2040303",
+              "title": "Highlight Holding Inc.: Form D filing, $10.1 million raised (2024)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S5",
+              "url": "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+              "title": "Find startups that just raised money, straight from SEC Form D filings (a free-data take on funding alerts) - DEV Community",
+              "kind": "snippet",
+              "published": "2026-11-17"
+            },
+            {
+              "id": "S6",
+              "url": "https://specstream.ai/data/form-d/company/campfire-software-inc-2081415",
+              "title": "Campfire Software, Inc. funding: $57.3 million raised, Form D (2025)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S7",
+              "url": "https://specstream.ai/data/form-d/company/caban-systems-holding-inc-2061108",
+              "title": "Caban Systems Holding, Inc.: Form D filing, $122.7 million raised (2025)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S8",
+              "url": "https://specstream.ai/data/form-d/company/above-data-inc-1995105",
+              "title": "Above Data, Inc. funding: $1.3 million raised, Form D (2023)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S9",
+              "url": "https://specstream.ai/data/form-d/company/realkey-inc-1651878",
+              "title": "REALKEY, INC. funding: $2 million raised, Form D (2023)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S10",
+              "url": "https://aum13f.com/fund/levering-holdings-inc",
+              "title": "Levering Holdings Inc | AUM 13F",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S11",
+              "url": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+              "title": "SEC.gov | Accessing EDGAR Data",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S12",
+              "url": "https://www.sec.gov/edgar/search/",
+              "title": "SEC.gov | EDGAR Full Text Search",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S13",
+              "url": "https://www.edgarcompany.sec.gov/",
+              "title": "SEC-EDGAR",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S14",
+              "url": "https://www.sec.gov/search-filings",
+              "title": "SEC.gov | Search Filings",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S15",
+              "url": "https://www.sec.gov/files/Form_D.pdf",
+              "title": "Form D Data Contents 1 Overview 2 Scope 3 Organization",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S16",
+              "url": "https://www.sec.gov/search-filings/edgar-search-assistance",
+              "title": "SEC.gov | EDGAR Search Assistance",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S17",
+              "url": "https://specstream.ai/data/form-d/company/kitchenoid-inc-2156301",
+              "title": "Kitchenoid Inc: Form D offering (2026) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S18",
+              "url": "https://specstream.ai/data/form-d/company/fred-global-asset-management-service-inc-2022165",
+              "title": "Fred Global Asset Management Service Inc: Form D offering (2024)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S19",
+              "url": "https://specstream.ai/data/form-d/company/larkspire-inc-2158123",
+              "title": "Larkspire, Inc.: Form D offering (2026) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S20",
+              "url": "https://specstream.ai/data/form-d/company/flipur-technologies-inc-2146624",
+              "title": "Flipur Technologies, Inc: Form D offering (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S21",
+              "url": "https://specstream.ai/data/form-d/company/mobix-labs-inc-1855467",
+              "title": "MOBIX LABS, INC: Form D offering (2024) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S22",
+              "url": "https://specstream.ai/data/form-d/company/tribble-inc-1977918",
+              "title": "Tribble Inc.: Form D offering (2023) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S23",
+              "url": "https://specstream.ai/data/form-d/company/uptimeai-inc-1841405",
+              "title": "UptimeAI Inc.: Form D offering (2024) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            }
+          ],
+          "metrics": {
+            "verifiedEvidence": 13,
+            "rejectedEvidence": 0,
+            "missingSlots": [],
+            "ungroundedFields": [],
+            "schemaErrors": []
+          },
+          "v2": {
+            "route": "hard",
+            "authority": [
+              "sec.gov"
+            ],
+            "listTask": false,
+            "subject": "Levering Holdings, Inc.",
+            "confirmed": [],
+            "sourceTiers": {
+              "copycat": 1,
+              "unknown": 16,
+              "reputable": 0,
+              "official": 6
+            },
+            "cacheHits": null
+          },
+          "stopReason": "schema_satisfied"
+        }
+      ]
+    }
+  },
+  "task_id": "414",
+  "category": "enrichment_rows",
+  "task": "For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "sonnet-opus-hybrid",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Xtravaganza Development Ltd Liability Co\"}, {\"company\": \"DIVIROD, Inc.\"}, {\"company\": \"Levering Holdings, Inc.\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$450,000\", \"[1].amount_raised_usd\": \"$2,150,000\", \"[2].amount_raised_usd\": \"$15,641,674\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/primary_doc.xml https://www.sec.gov/Archives/edgar/data/1733728/000173372826000004/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

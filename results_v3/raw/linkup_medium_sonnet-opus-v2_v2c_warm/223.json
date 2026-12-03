@@ -1,0 +1,784 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**Aucune société « FINTECH » située à Montpellier n'a pu être vérifiée** à partir des sources disponibles. Le SIREN, la date de création et les dirigeants demandés restent donc non confirmés.\n\nLes sources ne contiennent que des entités proches, qui ne correspondent pas exactement à la demande :\n\n- **FINTECH (Quimper, 29000)** porte le bon nom, mais pas la bonne ville. Son SIREN est 532 154 572 [E1]. Elle a été créée le 19 mars 2011 [E3]. Son gérant est Julien Cahoreau, depuis le 24/02/2017 [E2].\n- **F-TECH (Montpellier)** est dans la bonne ville, mais sous un autre nom (SIREN 442844791). Elle a été créée le 05/07/2002 et son dirigeant est FOXCO [E4][E5].\n- **FINATECH (Montpellier)** est aussi dans la bonne ville, sous un autre nom (SIREN 923 949 630). Elle a été créée le 11/07/2023 [E6]. Aucun dirigeant n'est vérifié pour elle.\n\nPour une vérification de conformité, il faut confirmer l'entité visée. Si vous pensiez à la FINTECH de Quimper, ou à F-TECH ou FINATECH à Montpellier, les données ci-dessus s'appliquent. Il est aussi possible que FINTECH ait transféré son siège ou ait un établissement secondaire à Montpellier, mais les sources ne le confirment pas.",
+  "structured": {
+    "siren": null,
+    "date_creation": null,
+    "dirigeants": null
+  },
+  "grounding": [],
+  "costDollars": 0.082192,
+  "wallSeconds": 20.172804416157305,
+  "raw": {
+    "id": "run_4973e88c47b7",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH » située à Montpellier ?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "**Aucune société « FINTECH » située à Montpellier n'a pu être vérifiée** à partir des sources disponibles. Le SIREN, la date de création et les dirigeants demandés restent donc non confirmés.\n\nLes sources ne contiennent que des entités proches, qui ne correspondent pas exactement à la demande :\n\n- **FINTECH (Quimper, 29000)** porte le bon nom, mais pas la bonne ville. Son SIREN est 532 154 572 [E1]. Elle a été créée le 19 mars 2011 [E3]. Son gérant est Julien Cahoreau, depuis le 24/02/2017 [E2].\n- **F-TECH (Montpellier)** est dans la bonne ville, mais sous un autre nom (SIREN 442844791). Elle a été créée le 05/07/2002 et son dirigeant est FOXCO [E4][E5].\n- **FINATECH (Montpellier)** est aussi dans la bonne ville, sous un autre nom (SIREN 923 949 630). Elle a été créée le 11/07/2023 [E6]. Aucun dirigeant n'est vérifié pour elle.\n\nPour une vérification de conformité, il faut confirmer l'entité visée. Si vous pensiez à la FINTECH de Quimper, ou à F-TECH ou FINATECH à Montpellier, les données ci-dessus s'appliquent. Il est aussi possible que FINTECH ait transféré son siège ou ait un établissement secondaire à Montpellier, mais les sources ne le confirment pas.",
+      "structured": {
+        "siren": null,
+        "date_creation": null,
+        "dirigeants": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 7,
+      "searches": 6,
+      "fetches": 3,
+      "inputTokens": 22572,
+      "outputTokens": 1801
+    },
+    "costDollars": {
+      "llm": 0.076192,
+      "search": 0.005,
+      "fetch": 0.001,
+      "total": 0.082192
+    },
+    "durationMs": 20172,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "query": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH » située à Montpellier ?",
+          "depth": "standard",
+          "results": 8,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "query": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH » située à Montpellier ?",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": [
+            "annuaire-entreprises.data.gouv.fr",
+            "infogreffe.fr",
+            "pappers.fr"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3215,
+          "costDollars": 0.005998,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1214,
+          "outputTokens": 357,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3215,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "subject": "FINTECH (Montpellier)",
+          "official": [
+            "annuaire-entreprises.data.gouv.fr",
+            "infogreffe.fr",
+            "data.inpi.fr"
+          ],
+          "queries": [
+            "société FINTECH Montpellier SIREN date de création immatriculation",
+            "FINTECH Montpellier 34 dirigeants président gérant registre des entreprises",
+            "FINTECH SAS Montpellier fiche entreprise Pappers societe.com annuaire-entreprises"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3216,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "query": "société FINTECH Montpellier SIREN date de création immatriculation",
+          "depth": "standard",
+          "results": 7,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3216,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "query": "FINTECH Montpellier 34 dirigeants président gérant registre des entreprises",
+          "depth": "standard",
+          "results": 9,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3218,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "query": "société FINTECH Montpellier SIREN date de création immatriculation",
+          "depth": "standard",
+          "results": 2,
+          "cached": true,
+          "domains": [
+            "data.inpi.fr"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3217,
+          "durationMs": 1839,
+          "costDollars": 0.005,
+          "query": "FINTECH SAS Montpellier fiche entreprise Pappers societe.com annuaire-entreprises",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.pappers.fr/entreprise/fintech-532154572",
+            "https://www.societe.com/recherche?q=pappers",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-532154572",
+            "https://www.pappers.fr/fonctionnalites",
+            "https://rubypayeur.com/societe/fintech-905134755",
+            "https://www.nexco-expertise.com/pappers-fr",
+            "https://www.cestlagreve.fr/pappers-entreprise-guide/",
+            "https://lancetavie.fr/ressources/pappers/",
+            "https://hayot-expertise.fr/blog/pappers-outil-recherche-entreprise-avis",
+            "https://www.pappers.fr/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5066,
+          "durationMs": 1679,
+          "costDollars": 0.002152,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1021,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5064,
+          "durationMs": 1888,
+          "costDollars": 0.006354,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3122,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5065,
+          "durationMs": 3253,
+          "costDollars": 0.005582,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2736,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5063,
+          "durationMs": 3919,
+          "costDollars": 0.013686,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4023,
+          "outputTokens": 564,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8985,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 6,
+          "unconfirmed": [],
+          "read": 19
+        },
+        {
+          "kind": "decision",
+          "step": "extract:stopped-early",
+          "startMs": 8985,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "skipped": 20,
+          "reason": "the official record answered every field"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 8985,
+          "durationMs": 163,
+          "costDollars": 0.0,
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-532154572",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 9148,
+          "durationMs": 188,
+          "costDollars": 0.0,
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-532154572",
+          "renderJs": true,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 8986,
+          "durationMs": 735,
+          "costDollars": 0.001,
+          "url": "https://www.pappers.fr/entreprise/fintech-532154572",
+          "renderJs": false,
+          "chars": 28728
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 9723,
+          "durationMs": 1263,
+          "costDollars": 0.016344,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 8117,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10986,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [],
+          "read": 1
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 10987,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 10988,
+          "durationMs": 9181,
+          "costDollars": 0.026076,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 2339,
+          "outputTokens": 836,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "siren",
+            "description": "Numéro SIREN (9 chiffres) de la société FINTECH dont le siège est à Montpellier"
+          },
+          {
+            "name": "date_creation",
+            "description": "Date de création / immatriculation de la société FINTECH à Montpellier"
+          },
+          {
+            "name": "dirigeants",
+            "description": "Liste des dirigeants (noms et fonctions) de la société FINTECH à Montpellier"
+          }
+        ],
+        "queries": [
+          {
+            "q": "société FINTECH Montpellier SIREN date de création immatriculation",
+            "depth": "standard"
+          },
+          {
+            "q": "FINTECH Montpellier 34 dirigeants président gérant registre des entreprises",
+            "depth": "standard"
+          },
+          {
+            "q": "FINTECH SAS Montpellier fiche entreprise Pappers societe.com annuaire-entreprises",
+            "depth": "standard"
+          }
+        ],
+        "subject": "FINTECH (Montpellier)",
+        "official_sites": [
+          "annuaire-entreprises.data.gouv.fr",
+          "infogreffe.fr",
+          "data.inpi.fr"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "siren": "string; siren",
+        "date_creation": "string; date creation",
+        "dirigeants": "string; dirigeants"
+      },
+      "queries": [
+        "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH » située à Montpellier ?",
+        "société FINTECH Montpellier SIREN date de création immatriculation",
+        "FINTECH Montpellier 34 dirigeants président gérant registre des entreprises",
+        "FINTECH SAS Montpellier fiche entreprise Pappers societe.com annuaire-entreprises"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "siren",
+          "value": "532 154 572",
+          "source_id": "S9",
+          "url": "https://www.pappers.fr/entreprise/fintech-532154572",
+          "quote": "SIREN :: 532 154 572 · SIRET (siège) :: 532 154 572 00020",
+          "entity": "FINTECH (Quimper)",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "dirigeants",
+          "value": "Julien Cahoreau, Gérant (depuis le 24/02/2017)",
+          "source_id": "S9",
+          "url": "https://www.pappers.fr/entreprise/fintech-532154572",
+          "quote": "Cahoreau Julien Gérant 54 ans - 08/1971 Depuis le 24/02/2017",
+          "entity": "FINTECH (Quimper)",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "date_creation",
+          "value": "19 mars 2011",
+          "source_id": "S3",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-532154572",
+          "quote": "La société FINTECH a été créée le 19 mars 2011, il y a 16 ans.",
+          "entity": "FINTECH (Quimper)",
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "date_creation",
+          "value": "05/07/2002",
+          "source_id": "S11",
+          "url": "https://www.pappers.fr/entreprise/f-tech-442844791",
+          "quote": "Création · 05/07/2002 · Dirigeant · FOXCO",
+          "entity": "F-TECH (Montpellier)",
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "dirigeants",
+          "value": "FOXCO",
+          "source_id": "S11",
+          "url": "https://www.pappers.fr/entreprise/f-tech-442844791",
+          "quote": "Création · 05/07/2002 · Dirigeant · FOXCO",
+          "entity": "F-TECH (Montpellier)",
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "date_creation",
+          "value": "11/07/2023",
+          "source_id": "S20",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/finatech-923949630",
+          "quote": "Création : 11/07/2023",
+          "entity": "FINATECH (Montpellier)",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [
+        {
+          "slot": "siren",
+          "value": "923 949 630",
+          "source_id": "S20",
+          "quote": "Société FINATECH - SIREN 923 949 630",
+          "reason": "quote not found in source"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.pagesjaunes.fr/siret/94247067500011",
+          "title": "Fintech à Montpellier : SIRET/SIREN, numéro de TVA, info légales - N° 94247067500011",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.verif.com/societe/FINTECH-532154572/",
+          "title": "FINTECH (53215457200020) , QUIMPER, Verif",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-532154572",
+          "title": "Société FINTECH à 29000 QUIMPER - SIREN 532 154 572 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.pappers.fr/entreprise/f-tech-aerostructures-442844791",
+          "title": "Société F-TECH (442844791) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.societe.com/societe/f-tech-442844791.html",
+          "title": "Société F-TECH à MONTPELLIER (34070). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 442844791",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.societe.com/societe/f-tech-mediterranee-797487154.html",
+          "title": "Société F-TECH MEDITERRANEE à MONTPELLIER (34070). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 797487154",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.manageo.fr/entreprises/442844791.html",
+          "title": "▷Société F-TECH à MONTPELLIER : CA, résultats, bilan gratuit, SIRET, dirigeants, solvabilité, n° TVA - manageo.fr",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://leguichetdesformalites.fr/entreprise/442844791-f-tech",
+          "title": "F-TECH (34070 Montpellier) : dirigeants, SIREN et documents",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.pappers.fr/entreprise/fintech-532154572",
+          "title": "Société FINTECH (532154572) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.pappers.fr/entreprise/fintech-350637153",
+          "title": "Société FINTECH (350637153) : Chiffre d&#039;affaires, statuts, extrait d&#039;immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.pappers.fr/entreprise/f-tech-442844791",
+          "title": "Société F-TECH (442844791) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-905134755",
+          "title": "Société FINTECH à 75007 PARIS - SIREN 905 134 755",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.pappers.fr/entreprise/finatech-923949630",
+          "title": "FINATECH (923949630) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-france-879557650",
+          "title": "Société FINTECH FRANCE à 75012 PARIS - SIREN 879 557 650 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.pappers.fr/entreprise/fintech-france-879557650",
+          "title": "Société FINTECH FRANCE : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/f-tech-442844791",
+          "title": "Société F-TECH à 34070 MONTPELLIER - SIREN 442 844 791 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.pappers.fr/entreprise/fintech-technologies-884232802",
+          "title": "Société FINTECH TECHNOLOGIES : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://data.inpi.fr/faq",
+          "title": "FAQ du portail",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://data.inpi.fr/entreprises/900752247",
+          "title": "FINTECH SOLUTIONS (Entreprises) - Data INPI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/finatech-923949630",
+          "title": "Société FINATECH - SIREN 923 949 630 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://rubypayeur.com/societe/fintech-942470675",
+          "title": "Société FINTECH à MONTPELLIER - SIREN : 942470675",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/finetech-392358123",
+          "title": "Société FINETECH - SIREN 392 358 123 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-sa-comptabilite-et-ses-demarches/sirene-le",
+          "title": "Sirene, le répertoire gratuit des entreprises | economie.gouv.fr",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://www.societe.com/societe/fintech-532154572.html",
+          "title": "Société FINTECH à QUIMPER (29000). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 532154572",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://entreprises.lefigaro.fr/fin-tech-industrie-81/entreprise-404051146",
+          "title": "Fin&#039;tech Industrie (81000) : siret, siren, TVA, bilan gratuit...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://francefintech.org/assemblee-generale-2026-france-fintech-renouvelle-une-partie-de-son-bureau/page/8/?et_blog",
+          "title": "ASSEMBLÉE GÉNÉRALE 2026 – FRANCE FINTECH RENOUVELLE UNE PARTIE DE SON BUREAU - France FinTech",
+          "kind": "snippet",
+          "published": "2026-09-23"
+        },
+        {
+          "id": "S27",
+          "url": "https://www.pappers.fr/extrait/telecharger?token=RURQW0xlZ3JhbmRdW01hcmllLWNocmlzdGluZSwgRGVuaXNlXVsxOTcxLTA0XQ",
+          "title": "Extrait du registre Pappers des dirigeants à jour au 01 décembre 2025",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.societe.com/societe/montpellier-entreprise-347760431.html",
+          "title": "Société MONTPELLIER ENTREPRISE à MONTPELLIER (34000). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires - 347760431",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://www.societe.com/societe/financiere-des-rocheuses-407756154.html",
+          "title": "Société FINANCIERE DES ROCHEUSES à MONTPELLIER (34000). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires - 407756154",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://www.societe.com/societe/flint-844223800.html",
+          "title": "Société FLINT à MONTPELLIER (34000). Chiffre d'affaires, bénéfice, statuts, extrait RNE, bilans, actionnaires - 844223800",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.manageo.fr/entreprises/879813996.html",
+          "title": "▷Société SB 34 à MONTPELLIER : CA, résultats, bilan gratuit, SIRET, dirigeants, solvabilité, n° TVA - manageo.fr",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://www.societe.com/recherche?q=pappers",
+          "title": "Societe.com : RCS, siret, siren, bilan, l'information gratuite sur les entreprises du Registre du Commerce des Sociétés (RNCS)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.pappers.fr/fonctionnalites",
+          "title": "Pappers : Toute l'information gratuite sur les entreprises en France",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://rubypayeur.com/societe/fintech-905134755",
+          "title": "Société FINTECH à PARIS - SIREN : 905134755",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://www.nexco-expertise.com/pappers-fr",
+          "title": "Pappers.fr : L'Accès Gratuit aux Informations d'Entreprises à Paris",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.cestlagreve.fr/pappers-entreprise-guide/",
+          "title": "Pappers entreprise : guide complet pour tout trouver",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://lancetavie.fr/ressources/pappers/",
+          "title": "Pappers : Avis, tutoriel et comparatif complet 2026",
+          "kind": "snippet",
+          "published": "2026-03-26"
+        },
+        {
+          "id": "S38",
+          "url": "https://hayot-expertise.fr/blog/pappers-outil-recherche-entreprise-avis",
+          "title": "Pappers : gratuit ou payant, et l'extrait vaut-il un Kbis",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://www.pappers.fr/",
+          "title": "Pappers : Toute l'information gratuite sur les entreprises en France",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 6,
+        "rejectedEvidence": 1,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "annuaire-entreprises.data.gouv.fr",
+          "infogreffe.fr",
+          "pappers.fr",
+          "data.inpi.fr"
+        ],
+        "listTask": false,
+        "subject": "FINTECH (Montpellier)",
+        "confirmed": [
+          "date_creation",
+          "dirigeants",
+          "siren"
+        ],
+        "sourceTiers": {
+          "copycat": 7,
+          "unknown": 13,
+          "reputable": 0,
+          "official": 19
+        },
+        "cacheHits": {
+          "search": 98,
+          "page": 45,
+          "fact": 42,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "223",
+  "category": "french_registry",
+  "task": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH » située à Montpellier ?",
+  "output_fields": "siren, date_creation, dirigeants",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "KYC / prospection B2B (France)",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "fr",
+  "gold_json": "{\"siren\": \"942470675\", \"date_creation\": \"2025-03-20\", \"dirigeants\": \"TIPHANIE DEBOVE\"}",
+  "acceptable_variants": "Directors: at least one correct name with no invented names.",
+  "source_urls": "https://annuaire-entreprises.data.gouv.fr/entreprise/942470675",
+  "why_hard": "Young French company; facts only in the national register."
+}

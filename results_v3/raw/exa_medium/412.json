@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Amounts are the SEC Form D/A “Total Amount Sold” reported in each company’s most recent filing.",
+  "structured": {
+    "rows": [
+      {
+        "company": "Levering Holdings, Inc.",
+        "amount_raised_usd": "15641674"
+      },
+      {
+        "company": "Yaven, Inc.",
+        "amount_raised_usd": "250000"
+      },
+      {
+        "company": "Xtravaganza Development Ltd Liability Co",
+        "amount_raised_usd": "450000"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2146457/000214645726000002/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D/A"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 22.177937208209187,
+  "raw": {
+    "id": "agent_run_2c8384d85d8a4dd08b8367729b2ad6ac",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:18:51.451Z",
+    "completedAt": "2026-12-02T15:19:11.141Z",
+    "request": {
+      "query": "For each of the three companies in the attached rows, could you look up the amount each one reported raising in its most recent private fundraise according to its SEC disclosure (Form D filing), and give me the amount_raised_usd for entries [0], [1], and [2]?",
+      "input": {
+        "data": [
+          {
+            "company": "Levering Holdings, Inc."
+          },
+          {
+            "company": "Yaven, Inc."
+          },
+          {
+            "company": "Xtravaganza Development Ltd Liability Co"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Amounts are the SEC Form D/A “Total Amount Sold” reported in each company’s most recent filing.",
+      "structured": {
+        "rows": [
+          {
+            "company": "Levering Holdings, Inc.",
+            "amount_raised_usd": "15641674"
+          },
+          {
+            "company": "Yaven, Inc.",
+            "amount_raised_usd": "250000"
+          },
+          {
+            "company": "Xtravaganza Development Ltd Liability Co",
+            "amount_raised_usd": "450000"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2146457/000214645726000002/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D/A"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "412",
+  "category": "enrichment_rows",
+  "task": "For each of the three companies in the attached rows, could you look up the amount each one reported raising in its most recent private fundraise according to its SEC disclosure (Form D filing), and give me the amount_raised_usd for entries [0], [1], and [2]?",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Levering Holdings, Inc.\"}, {\"company\": \"Yaven, Inc.\"}, {\"company\": \"Xtravaganza Development Ltd Liability Co\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$15,641,674\", \"[1].amount_raised_usd\": \"$250,000\", \"[2].amount_raised_usd\": \"$450,000\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2146457/000214645726000002/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

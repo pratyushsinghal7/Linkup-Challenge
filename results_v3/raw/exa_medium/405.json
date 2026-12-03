@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Amounts are the amounts sold reported in each company's most recent SEC Form D disclosure.",
+  "structured": {
+    "rows": [
+      {
+        "company": "TIS Invesco, LP",
+        "amount_raised_usd": "11400000"
+      },
+      {
+        "company": "Levering Holdings, Inc.",
+        "amount_raised_usd": "15641674"
+      },
+      {
+        "company": "Palomma Holdings Ltd",
+        "amount_raised_usd": "13970235"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2166013/000216601326000001/primary_doc.xml",
+          "title": "TIS Invesco, LP Form D"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml",
+          "title": "Levering Holdings, Inc. Form D"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2161280/000123191926001566/primary_doc.xml",
+          "title": "Palomma Holdings Ltd Form D"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 22.175203874707222,
+  "raw": {
+    "id": "agent_run_2688f11764ec4642bb27faffd19e0995",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:18:03.849Z",
+    "completedAt": "2026-12-02T15:18:23.000Z",
+    "request": {
+      "query": "For each of the three companies listed in the rows (indexed 0, 1, and 2), what amount did it report raising in its most recent private fundraise according to its SEC disclosure? Please give the amount in USD for each, as amount_raised_usd for [0], [1], and [2].",
+      "input": {
+        "data": [
+          {
+            "company": "TIS Invesco, LP"
+          },
+          {
+            "company": "Levering Holdings, Inc."
+          },
+          {
+            "company": "Palomma Holdings Ltd"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Amounts are the amounts sold reported in each company's most recent SEC Form D disclosure.",
+      "structured": {
+        "rows": [
+          {
+            "company": "TIS Invesco, LP",
+            "amount_raised_usd": "11400000"
+          },
+          {
+            "company": "Levering Holdings, Inc.",
+            "amount_raised_usd": "15641674"
+          },
+          {
+            "company": "Palomma Holdings Ltd",
+            "amount_raised_usd": "13970235"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2166013/000216601326000001/primary_doc.xml",
+              "title": "TIS Invesco, LP Form D"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml",
+              "title": "Levering Holdings, Inc. Form D"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2161280/000123191926001566/primary_doc.xml",
+              "title": "Palomma Holdings Ltd Form D"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "405",
+  "category": "enrichment_rows",
+  "task": "For each of the three companies listed in the rows (indexed 0, 1, and 2), what amount did it report raising in its most recent private fundraise according to its SEC disclosure? Please give the amount in USD for each, as amount_raised_usd for [0], [1], and [2].",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"TIS Invesco, LP\"}, {\"company\": \"Levering Holdings, Inc.\"}, {\"company\": \"Palomma Holdings Ltd\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$11,400,000\", \"[1].amount_raised_usd\": \"$15,641,674\", \"[2].amount_raised_usd\": \"$13,970,235\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2166013/000216601326000001/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2161280/000123191926001566/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

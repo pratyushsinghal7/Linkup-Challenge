@@ -1,0 +1,130 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Box reported accounts receivable, net of $229.479 million as of October 31, 2026, versus $204.928 million as of October 31, 2025. The year-over-year change is (229,479 − 204,928) / 204,928 = 11.98%.",
+  "structured": {
+    "yoy_change_pct": "11.98% increase",
+    "latest_value_usd": "$229,479,000 (as of October 31, 2026)"
+  },
+  "grounding": [
+    {
+      "field": "structured.latest_value_usd",
+      "citations": [
+        {
+          "url": "https://www.boxinvestorrelations.com/news-and-media/news/press-release-details/2026/Box-Reports-Third-Quarter-Fiscal-2027-Financial-Results/default.aspx",
+          "title": "Box Reports Third Quarter Fiscal 2027 Financial Results"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.yoy_change_pct",
+      "citations": [
+        {
+          "url": "https://www.boxinvestorrelations.com/news-and-media/news/press-release-details/2026/Box-Reports-Third-Quarter-Fiscal-2027-Financial-Results/default.aspx",
+          "title": "Box Reports Third Quarter Fiscal 2027 Financial Results"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312525306665/box-20251031.htm",
+          "title": "Box, Inc. Form 10-Q for the quarter ended October 31, 2025"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 28.414901791140437,
+  "raw": {
+    "id": "agent_run_77d1d361a8e0412ebe907d112a8dad48",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:23:08.652Z",
+    "completedAt": "2026-12-02T15:23:33.624Z",
+    "request": {
+      "query": "What was Box, Inc. (NYSE: BOX)'s net accounts receivable, current, as of its most recent balance-sheet date, and what was the percentage change in that figure compared with the same balance-sheet date one year earlier?",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "yoy_change_pct": {
+            "type": "string",
+            "description": "yoy change pct"
+          },
+          "latest_value_usd": {
+            "type": "string",
+            "description": "latest value usd"
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Box reported accounts receivable, net of $229.479 million as of October 31, 2026, versus $204.928 million as of October 31, 2025. The year-over-year change is (229,479 − 204,928) / 204,928 = 11.98%.",
+      "structured": {
+        "yoy_change_pct": "11.98% increase",
+        "latest_value_usd": "$229,479,000 (as of October 31, 2026)"
+      },
+      "grounding": [
+        {
+          "field": "structured.latest_value_usd",
+          "citations": [
+            {
+              "url": "https://www.boxinvestorrelations.com/news-and-media/news/press-release-details/2026/Box-Reports-Third-Quarter-Fiscal-2027-Financial-Results/default.aspx",
+              "title": "Box Reports Third Quarter Fiscal 2027 Financial Results"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.yoy_change_pct",
+          "citations": [
+            {
+              "url": "https://www.boxinvestorrelations.com/news-and-media/news/press-release-details/2026/Box-Reports-Third-Quarter-Fiscal-2027-Financial-Results/default.aspx",
+              "title": "Box Reports Third Quarter Fiscal 2027 Financial Results"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1372612/000119312525306665/box-20251031.htm",
+              "title": "Box, Inc. Form 10-Q for the quarter ended October 31, 2025"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "451",
+  "category": "multi_hop_computed",
+  "task": "What was Box, Inc. (NYSE: BOX)'s net accounts receivable, current, as of its most recent balance-sheet date, and what was the percentage change in that figure compared with the same balance-sheet date one year earlier?",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$213,682,000\", \"yoy_change_pct\": \"+12.7%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1372612&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

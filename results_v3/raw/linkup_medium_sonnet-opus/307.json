@@ -1,0 +1,710 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**Award amount: about $532K (USD)**; the formal NIH project number could not be verified.\n\n- **Award amount:** The R01 grant \"Depositing Histones onto HCMV\" to Robert F. Kalejta at the University of Wisconsin-Madison is listed at **$532K**. It was funded by NIAID and dated Nov 20, 2026 [E1]. One listing describes this as the first-year award [E2]. The source rounds the figure, so the exact dollar amount was not available.\n- **Project number:** The evidence gives only an NIH RePORTER project-details ID, **11430069** (reporter.nih.gov/project-details/11430069) [E3]. This is a RePORTER record ID, not the formal NIH project number (the activity code/institute/serial format), so the formal number could not be confirmed. Looking up that RePORTER record should show the full project number.",
+  "structured": {
+    "project_number": null,
+    "award_amount_usd": "$532K"
+  },
+  "grounding": [
+    {
+      "field": "award_amount_usd",
+      "citations": [
+        {
+          "url": "https://grantee.app/funding/programs/nih-r01",
+          "title": "NIH R01 Grants: Recently Funded Projects and Award Sizes | Grantee",
+          "excerpt": "Depositing Histones onto HCMV · Robert F Kalejta · University of Wisconsin-Madison, WI · NIAID · $532K · Nov 20, 2026",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.124388,
+  "wallSeconds": 21.92532475013286,
+  "raw": {
+    "id": "run_1ea9bdadafe1",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Our business development team is following up with Robert F. Kalejta at the University of Wisconsin-Madison, who recently received a new NIH grant titled 'Depositing Histones onto HCMV'. Can you find the project number and the award amount in USD for this grant?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+    "output": {
+      "text": "**Award amount: about $532K (USD)**; the formal NIH project number could not be verified.\n\n- **Award amount:** The R01 grant \"Depositing Histones onto HCMV\" to Robert F. Kalejta at the University of Wisconsin-Madison is listed at **$532K**. It was funded by NIAID and dated Nov 20, 2026 [E1]. One listing describes this as the first-year award [E2]. The source rounds the figure, so the exact dollar amount was not available.\n- **Project number:** The evidence gives only an NIH RePORTER project-details ID, **11430069** (reporter.nih.gov/project-details/11430069) [E3]. This is a RePORTER record ID, not the formal NIH project number (the activity code/institute/serial format), so the formal number could not be confirmed. Looking up that RePORTER record should show the full project number.",
+      "structured": {
+        "project_number": null,
+        "award_amount_usd": "$532K"
+      },
+      "grounding": [
+        {
+          "field": "award_amount_usd",
+          "citations": [
+            {
+              "url": "https://grantee.app/funding/programs/nih-r01",
+              "title": "NIH R01 Grants: Recently Funded Projects and Award Sizes | Grantee",
+              "excerpt": "Depositing Histones onto HCMV · Robert F Kalejta · University of Wisconsin-Madison, WI · NIAID · $532K · Nov 20, 2026",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 9,
+      "searches": 6,
+      "fetches": 1,
+      "inputTokens": 36063,
+      "outputTokens": 1361
+    },
+    "costDollars": {
+      "llm": 0.093388,
+      "search": 0.03,
+      "fetch": 0.001,
+      "total": 0.124388
+    },
+    "durationMs": 21925,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3331,
+          "costDollars": 0.004932,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 906,
+          "outputTokens": 312,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3331,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "queries": [
+            "NIH RePORTER \"Depositing Histones onto HCMV\" Kalejta project number",
+            "Kalejta University of Wisconsin-Madison NIH grant Depositing Histones onto HCMV award amount total cost",
+            "Depositing Histones onto HCMV R01 NIAID Kalejta funding fiscal year"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 3354,
+          "costDollars": 0.005,
+          "query": "Our business development team is following up with Robert F. Kalejta at the University of Wisconsin-Madison, who recently received a new NIH grant titled 'Depositing Histones onto HCMV'. Can you find the project number and the award amount in USD for this grant?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grantee.app/funding/programs/nih-r01",
+            "https://news.wisc.edu/wisconsin-scientists-land-major-infectious-disease-awards/",
+            "https://mcardle.wisc.edu/faculty/rob-kalejta/",
+            "https://news.wisc.edu/virus-mimics-human-protein-to-hijack-cell-division-machinery/",
+            "https://pubmed.ncbi.nlm.nih.gov/35344424/",
+            "https://www.merckmillipore.com/EC/en/tech-docs/paper/986379",
+            "https://grantee.app/funding/programs/nih-r01",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12691832/",
+            "https://pubmed.ncbi.nlm.nih.gov/35344424/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC10470543/"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3356,
+          "durationMs": 1869,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER \"Depositing Histones onto HCMV\" Kalejta project number",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grantee.app/funding/programs/nih-r01",
+            "https://www.nccih.nih.gov/health/finding-information-about-nih-funded-research-on-nih-reporter",
+            "https://casrai.org/guides/nih-award-search-nih-reporter",
+            "https://mcardle.wisc.edu/faculty/rob-kalejta/",
+            "https://link.springer.com/article/10.1038/s41598-019-55508-w",
+            "https://apify.com/nexgenwatch/nih-reporter-grant-award-delta",
+            "https://jmicrobiol.or.kr/journal/view.php?number=3067",
+            "https://epigenie.com/epigenetics-goes-viral-herpes-the-histone-hijacker/",
+            "https://www.omicsdi.org/dataset/geo/GSE97041",
+            "https://documentsdelivered.com/source/036/653/036653530.php"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3357,
+          "durationMs": 2144,
+          "costDollars": 0.005,
+          "query": "Kalejta University of Wisconsin-Madison NIH grant Depositing Histones onto HCMV award amount total cost",
+          "depth": "standard",
+          "results": 8,
+          "urls": [
+            "https://grantee.app/funding/programs/nih-r01",
+            "https://mcardle.wisc.edu/faculty/rob-kalejta/",
+            "https://news.wisc.edu/wisconsin-scientists-land-major-infectious-disease-awards/",
+            "https://news.wisc.edu/virus-mimics-human-protein-to-hijack-cell-division-machinery/",
+            "https://specstream.ai/data/research-funding/organization/university-of-wisconsin-madison-lclsjagtnzq7",
+            "https://specstream.ai/data/research-funding/topic/allergic-rhinitis-hay-fever",
+            "https://apify.com/transparent_meteorite/nih-research-grants-awarded",
+            "https://specstream.ai/data/research-funding/topic/valley-fever"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3357,
+          "durationMs": 2927,
+          "costDollars": 0.005,
+          "query": "Depositing Histones onto HCMV R01 NIAID Kalejta funding fiscal year",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grantee.app/funding/programs/nih-r01",
+            "https://mcardle.wisc.edu/faculty/rob-kalejta/",
+            "https://beta.nih.gov/niaid/funding/overview-r01-process",
+            "https://epigenie.com/epigenetics-goes-viral-herpes-the-histone-hijacker/",
+            "https://grantee.app/funding/programs/nih-r01",
+            "https://mcardle.wisc.edu/faculty/rob-kalejta/",
+            "https://documentsdelivered.com/source/036/653/036653530.php",
+            "https://reporter.nih.gov/project-details/6632908",
+            "https://reporter.nih.gov/project-details/7919346",
+            "https://reporter.nih.gov/project-details/6632291"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6288,
+          "durationMs": 1453,
+          "costDollars": 0.009366,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4628,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6290,
+          "durationMs": 1458,
+          "costDollars": 0.005936,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2913,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6290,
+          "durationMs": 1492,
+          "costDollars": 0.007872,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3881,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6287,
+          "durationMs": 2175,
+          "costDollars": 0.012624,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5632,
+          "outputTokens": 136,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8463,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "rejected": 0,
+          "missingSlots": [
+            "project_number"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 8463,
+          "durationMs": 2995,
+          "costDollars": 0.0067,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2390,
+          "outputTokens": 192,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 11458,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "Award amount found ($532K) but project number is still missing. The grantee.app listing may include a project number on the page, and NIH RePORTER may list it.",
+          "queries": [
+            "\"Depositing Histones onto HCMV\" R01AI project number 2026 reporter.nih.gov",
+            "\"Depositing Histones onto HCMV\" grant Kalejta 1R01AI"
+          ],
+          "fetch": [
+            "https://grantee.app/funding/programs/nih-r01"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 11459,
+          "durationMs": 328,
+          "costDollars": 0.001,
+          "url": "https://grantee.app/funding/programs/nih-r01",
+          "renderJs": false,
+          "chars": 17213
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11459,
+          "durationMs": 1652,
+          "costDollars": 0.005,
+          "query": "\"Depositing Histones onto HCMV\" grant Kalejta 1R01AI",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grantee.app/funding/programs/nih-r01",
+            "https://mcardle.wisc.edu/faculty/rob-kalejta/",
+            "https://news.wisc.edu/virus-mimics-human-protein-to-hijack-cell-division-machinery/",
+            "https://www.technology.org/2015/12/07/how-cells-are-foiled-by-a-herpesvirus-family-member-in-the-virus-host-arms-race/",
+            "https://knowledge.lonza.com/citation?id=4540",
+            "https://link.springer.com/article/10.1038/s41467-025-68063-y",
+            "https://epigenie.com/epigenetics-goes-viral-herpes-the-histone-hijacker/",
+            "https://link.springer.com/article/10.1038/s41598-019-55508-w",
+            "https://inflames.utu.fi/ads/grants-available-for-human-cytomegalovirus-hcmv-research/",
+            "https://jmicrobiol.or.kr/journal/view.php?number=3067"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11458,
+          "durationMs": 1825,
+          "costDollars": 0.005,
+          "query": "\"Depositing Histones onto HCMV\" R01AI project number 2026 reporter.nih.gov",
+          "depth": "standard",
+          "results": 5,
+          "urls": [
+            "https://grantee.app/funding/programs/nih-r01",
+            "https://epigenie.com/epigenetics-goes-viral-herpes-the-histone-hijacker/",
+            "https://research.monash.edu/en/persons/rommel-mathias/",
+            "https://profiles.ucdavis.edu/peter.barry",
+            "https://explore.moonbase.biz/awards/NIH_11005730"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13286,
+          "durationMs": 1613,
+          "costDollars": 0.006026,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2958,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13286,
+          "durationMs": 2849,
+          "costDollars": 0.024628,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 11249,
+          "outputTokens": 213,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 16138,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 16138,
+          "durationMs": 5787,
+          "costDollars": 0.015304,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1506,
+          "outputTokens": 464,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "project_number",
+            "description": "NIH project number (e.g., R01 grant number) for the grant 'Depositing Histones onto HCMV' awarded to Robert F. Kalejta at University of Wisconsin-Madison"
+          },
+          {
+            "name": "award_amount_usd",
+            "description": "Award amount in USD (total cost or funding) for the NIH grant 'Depositing Histones onto HCMV' to Robert Kalejta"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER \"Depositing Histones onto HCMV\" Kalejta project number",
+            "depth": "standard"
+          },
+          {
+            "q": "Kalejta University of Wisconsin-Madison NIH grant Depositing Histones onto HCMV award amount total cost",
+            "depth": "standard"
+          },
+          {
+            "q": "Depositing Histones onto HCMV R01 NIAID Kalejta funding fiscal year",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "project_number": "string; project number",
+        "award_amount_usd": "string; award amount usd"
+      },
+      "queries": [
+        "Our business development team is following up with Robert F. Kalejta at the University of Wisconsin-Madison, who recently received a new NIH grant titled 'Depositing Histones onto HCMV'. Can you find the project number and the award amount in USD for this grant?",
+        "NIH RePORTER \"Depositing Histones onto HCMV\" Kalejta project number",
+        "Kalejta University of Wisconsin-Madison NIH grant Depositing Histones onto HCMV award amount total cost",
+        "Depositing Histones onto HCMV R01 NIAID Kalejta funding fiscal year",
+        "\"Depositing Histones onto HCMV\" R01AI project number 2026 reporter.nih.gov",
+        "\"Depositing Histones onto HCMV\" grant Kalejta 1R01AI"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "award_amount_usd",
+          "value": "$532K (about 532,000 USD), NIAID, dated Nov 20, 2026",
+          "source_id": "S1",
+          "url": "https://grantee.app/funding/programs/nih-r01",
+          "quote": "Depositing Histones onto HCMV · Robert F Kalejta · University of Wisconsin-Madison, WI · NIAID · $532K · Nov 20, 2026",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "award_amount_usd",
+          "value": "$532K (first-year award, NIAID, Nov 20, 2026)",
+          "source_id": "S1",
+          "url": "https://grantee.app/funding/programs/nih-r01",
+          "quote": "Robert F Kalejta · University of Wisconsin-Madison, WI · NIAID · $532K · Nov 20, 2026",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "project_number",
+          "value": "11430069 (NIH RePORTER project-details ID; formal project number not shown)",
+          "source_id": "S1",
+          "url": "https://grantee.app/funding/programs/nih-r01",
+          "quote": "[Depositing Histones onto HCMV](https://reporter.nih.gov/project-details/11430069)",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://grantee.app/funding/programs/nih-r01",
+          "title": "NIH R01 Grants: Recently Funded Projects and Award Sizes | Grantee",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://news.wisc.edu/wisconsin-scientists-land-major-infectious-disease-awards/",
+          "title": "Wisconsin scientists land major infectious disease awards &#8211; UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://mcardle.wisc.edu/faculty/rob-kalejta/",
+          "title": "Rob Kalejta &#8211; McArdle Laboratory for Cancer Research &#8211; UW–Madison",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://news.wisc.edu/virus-mimics-human-protein-to-hijack-cell-division-machinery/",
+          "title": "Virus mimics human protein to hijack cell division machinery &#8211; UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35344424/",
+          "title": "Human cytomegalovirus lytic infection inhibits replication-dependent histone synthesis and requires stem loop binding protein function - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.merckmillipore.com/EC/en/tech-docs/paper/986379",
+          "title": "Canonical and Variant Forms of Histone H3 Are Deposited onto the Human Cytomegalovirus Genome during Lytic and Latent Infections. | Merck",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12691832/",
+          "title": "Lytic or Latent Phase in Human Cytomegalovirus Infection: An Epigenetic Trigger - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10470543/",
+          "title": "Chromatin control of human cytomegalovirus infection - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.nccih.nih.gov/health/finding-information-about-nih-funded-research-on-nih-reporter",
+          "title": "Finding Information About NIH-Funded Research on NIH RePORTER | NCCIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://casrai.org/guides/nih-award-search-nih-reporter",
+          "title": "NIH RePORTER: How to Search Awards by PI &amp; Project — CASRAI",
+          "kind": "snippet",
+          "published": "2026-07-18"
+        },
+        {
+          "id": "S11",
+          "url": "https://link.springer.com/article/10.1038/s41598-019-55508-w",
+          "title": "Characterization of a live-attenuated HCMV-based vaccine platform | Scientific Reports | Springer Nature Link",
+          "kind": "snippet",
+          "published": "2019-12-17"
+        },
+        {
+          "id": "S12",
+          "url": "https://apify.com/nexgenwatch/nih-reporter-grant-award-delta",
+          "title": "NIH RePORTER Grant Awards Scraper | NexGen Watch · Apify",
+          "kind": "snippet",
+          "published": "2026-07-25"
+        },
+        {
+          "id": "S13",
+          "url": "https://jmicrobiol.or.kr/journal/view.php?number=3067",
+          "title": "Inhibitory effects of acetyl-11-keto-β-boswellic acid (AKBA) on human cytomegalovirus (HCMV) in vitro",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://epigenie.com/epigenetics-goes-viral-herpes-the-histone-hijacker/",
+          "title": "Epigenetics goes Viral: Herpes the Histone Hijacker",
+          "kind": "snippet",
+          "published": "2013-07-25"
+        },
+        {
+          "id": "S15",
+          "url": "https://www.omicsdi.org/dataset/geo/GSE97041",
+          "title": "GSE97041 - Epigenetically repressing human cytomegalovirus lytic infection and reactivation from latency in THP-1 model by targeting H3K9 and H3K27 histone demethylases - OmicsDI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://documentsdelivered.com/source/036/653/036653530.php",
+          "title": "in vivo analysis of protein sumoylation induced by a viral protein: Detection of HCMV pp71-induced Daxx sumoylation",
+          "kind": "snippet",
+          "published": "2011-01-01"
+        },
+        {
+          "id": "S17",
+          "url": "https://specstream.ai/data/research-funding/organization/university-of-wisconsin-madison-lclsjagtnzq7",
+          "title": "University of Wisconsin-Madison: 1,889 NIH and NSF awards",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://specstream.ai/data/research-funding/topic/allergic-rhinitis-hay-fever",
+          "title": "Allergic Rhinitis: 17 NIH awards to 14 organizations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://apify.com/transparent_meteorite/nih-research-grants-awarded",
+          "title": "NIH Research Grants Awarded Tracker: NIH Grants Scraper · Apify",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S20",
+          "url": "https://specstream.ai/data/research-funding/topic/valley-fever",
+          "title": "Valley Fever: 46 NIH awards ($74.5M) to 29 organizations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://beta.nih.gov/niaid/funding/overview-r01-process",
+          "title": "Overview of R01 Process and Due Dates | NIAID | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://reporter.nih.gov/project-details/6632908",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://reporter.nih.gov/project-details/7919346",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://reporter.nih.gov/project-details/6632291",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://research.monash.edu/en/persons/rommel-mathias/",
+          "title": "Rommel Mathias - Monash University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://profiles.ucdavis.edu/peter.barry",
+          "title": "Peter Barry | UC Davis Profiles",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://explore.moonbase.biz/awards/NIH_11005730",
+          "title": "Targeting Nuclear HSF1 as a Novel Anti-HCMV Strategy — Chan, Gary Ching Tao, UPSTATE MEDICAL UNIVERSITY | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.technology.org/2015/12/07/how-cells-are-foiled-by-a-herpesvirus-family-member-in-the-virus-host-arms-race/",
+          "title": "How cells are foiled by a herpesvirus family member in the virus-host arms race - Technology Org",
+          "kind": "snippet",
+          "published": "2015-12-07"
+        },
+        {
+          "id": "S29",
+          "url": "https://knowledge.lonza.com/citation?id=4540",
+          "title": "citations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://link.springer.com/article/10.1038/s41467-025-68063-y",
+          "title": "Viral entry shapes HCMV latency establishment | Nature Communications | Springer Nature Link",
+          "kind": "snippet",
+          "published": "2025-12-29"
+        },
+        {
+          "id": "S31",
+          "url": "https://inflames.utu.fi/ads/grants-available-for-human-cytomegalovirus-hcmv-research/",
+          "title": "Grants available for Human Cytomegalovirus (HCMV) research &#8211; InFLAMES Research Flagship",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 3,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "307",
+  "category": "nih_grants",
+  "task": "Our business development team is following up with Robert F. Kalejta at the University of Wisconsin-Madison, who recently received a new NIH grant titled 'Depositing Histones onto HCMV'. Can you find the project number and the award amount in USD for this grant?",
+  "output_fields": "project_number, award_amount_usd",
+  "effort": "medium",
+  "combo": "sonnet-opus",
+  "persona": "biotech BD / academic partnerships",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"project_number\": \"1R01AI201323-01\", \"award_amount_usd\": \"$532,383\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://reporter.nih.gov/project-details/1R01AI201323-01",
+  "why_hard": "New award (weeks old), only in NIH RePORTER."
+}

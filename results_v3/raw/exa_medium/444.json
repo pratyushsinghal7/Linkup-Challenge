@@ -1,0 +1,130 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "As of September 30, 2026, Blueport Acquisition Ltd. reported $4,680 in cash and cash equivalents (cash of $4,680 and no cash equivalents). On September 30, 2025, it reported $5,000, so the year-over-year change was (4,680 − 5,000) / 5,000 = -6.4%.",
+  "structured": {
+    "yoy_change_pct": "-6.4%",
+    "latest_value_usd": "$4,680"
+  },
+  "grounding": [
+    {
+      "field": "structured.latest_value_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2064177/000118518526005211/bpac10q093026.htm",
+          "title": "Blueport Acquisition Ltd Form 10-Q for the period ended September 30, 2026"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.yoy_change_pct",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2064177/000118518526005211/bpac10q093026.htm",
+          "title": "Blueport Acquisition Ltd Form 10-Q for the period ended September 30, 2026"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2064177/000118518525002088/bpac10q093025.htm",
+          "title": "Blueport Acquisition Ltd Form 10-Q for the period ended September 30, 2025"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 28.41797870816663,
+  "raw": {
+    "id": "agent_run_2cb87512bcdf4152890c4a8a9718fd85",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:22:19.817Z",
+    "completedAt": "2026-12-02T15:22:47.356Z",
+    "request": {
+      "query": "What were Blueport Acquisition Ltd (BPAC)'s cash and cash equivalents in USD at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "yoy_change_pct": {
+            "type": "string",
+            "description": "yoy change pct"
+          },
+          "latest_value_usd": {
+            "type": "string",
+            "description": "latest value usd"
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "As of September 30, 2026, Blueport Acquisition Ltd. reported $4,680 in cash and cash equivalents (cash of $4,680 and no cash equivalents). On September 30, 2025, it reported $5,000, so the year-over-year change was (4,680 − 5,000) / 5,000 = -6.4%.",
+      "structured": {
+        "yoy_change_pct": "-6.4%",
+        "latest_value_usd": "$4,680"
+      },
+      "grounding": [
+        {
+          "field": "structured.latest_value_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2064177/000118518526005211/bpac10q093026.htm",
+              "title": "Blueport Acquisition Ltd Form 10-Q for the period ended September 30, 2026"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.yoy_change_pct",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2064177/000118518526005211/bpac10q093026.htm",
+              "title": "Blueport Acquisition Ltd Form 10-Q for the period ended September 30, 2026"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2064177/000118518525002088/bpac10q093025.htm",
+              "title": "Blueport Acquisition Ltd Form 10-Q for the period ended September 30, 2025"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "444",
+  "category": "multi_hop_computed",
+  "task": "What were Blueport Acquisition Ltd (BPAC)'s cash and cash equivalents in USD at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$4,680\", \"yoy_change_pct\": \"-6.4%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2064177&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

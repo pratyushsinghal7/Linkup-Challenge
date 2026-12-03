@@ -1,0 +1,218 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Most recent publicly announced funding rounds as of 2026-12-03.",
+  "structured": {
+    "rows": [
+      {
+        "domain": "clay.com",
+        "company": "Clay",
+        "round_date": "2026-09-09",
+        "latest_round": "Series D",
+        "round_amount_usd": "$115 million"
+      },
+      {
+        "domain": "attio.com",
+        "company": "Attio",
+        "round_date": "2025-08-26",
+        "latest_round": "Series B",
+        "round_amount_usd": "$52 million"
+      },
+      {
+        "domain": "vanta.com",
+        "company": "Vanta",
+        "round_date": "2025-07-23",
+        "latest_round": "Series D",
+        "round_amount_usd": "$150 million"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0]",
+      "citations": [
+        {
+          "url": "https://www.clay.com/blog/series-d",
+          "title": "Clay raises $115M to be the AI growth engine for every company"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1]",
+      "citations": [
+        {
+          "url": "https://attio.com/blog/attio-raises-52m-series-b",
+          "title": "Attio raises $52m Series B"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2]",
+      "citations": [
+        {
+          "url": "https://www.vanta.com/resources/vanta-announces-series-d",
+          "title": "Helping businesses earn and prove trust: Announcing Vanta’s $150 million Series D"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 19.181706834118813,
+  "raw": {
+    "id": "agent_run_0e763d690c75487bac0b221042111f9f",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T20:36:28.415Z",
+    "completedAt": "2026-12-03T20:36:45.640Z",
+    "request": {
+      "query": "For each of these GTM/security SaaS startups, find their most recent publicly announced funding round: round name (e.g. Series C), amount raised in USD, and the announcement date.",
+      "input": {
+        "data": [
+          {
+            "domain": "clay.com",
+            "company": "Clay"
+          },
+          {
+            "domain": "attio.com",
+            "company": "Attio"
+          },
+          {
+            "domain": "vanta.com",
+            "company": "Vanta"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "round_date": {
+                  "type": "string",
+                  "description": "round date"
+                },
+                "latest_round": {
+                  "type": "string",
+                  "description": "latest round"
+                },
+                "round_amount_usd": {
+                  "type": "string",
+                  "description": "round amount usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Most recent publicly announced funding rounds as of 2026-12-03.",
+      "structured": {
+        "rows": [
+          {
+            "domain": "clay.com",
+            "company": "Clay",
+            "round_date": "2026-09-09",
+            "latest_round": "Series D",
+            "round_amount_usd": "$115 million"
+          },
+          {
+            "domain": "attio.com",
+            "company": "Attio",
+            "round_date": "2025-08-26",
+            "latest_round": "Series B",
+            "round_amount_usd": "$52 million"
+          },
+          {
+            "domain": "vanta.com",
+            "company": "Vanta",
+            "round_date": "2025-07-23",
+            "latest_round": "Series D",
+            "round_amount_usd": "$150 million"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0]",
+          "citations": [
+            {
+              "url": "https://www.clay.com/blog/series-d",
+              "title": "Clay raises $115M to be the AI growth engine for every company"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1]",
+          "citations": [
+            {
+              "url": "https://attio.com/blog/attio-raises-52m-series-b",
+              "title": "Attio raises $52m Series B"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2]",
+          "citations": [
+            {
+              "url": "https://www.vanta.com/resources/vanta-announces-series-d",
+              "title": "Helping businesses earn and prove trust: Announcing Vanta’s $150 million Series D"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "147",
+  "category": "enrichment",
+  "task": "For each of these GTM/security SaaS startups, find their most recent publicly announced funding round: round name (e.g. Series C), amount raised in USD, and the announcement date.",
+  "output_fields": "latest_round, round_amount_usd, round_date",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales_gtm",
+  "schema_json": "",
+  "input_data_json": "[{\"company\":\"Clay\",\"domain\":\"clay.com\"},{\"company\":\"Attio\",\"domain\":\"attio.com\"},{\"company\":\"Vanta\",\"domain\":\"vanta.com\"}]",
+  "freshness": "fast",
+  "answerability": "answerable",
+  "difficulty": "medium",
+  "expected_behavior": "",
+  "recency": "changes_often",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

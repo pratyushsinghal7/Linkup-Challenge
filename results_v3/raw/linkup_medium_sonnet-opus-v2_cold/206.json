@@ -1,0 +1,791 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.11696,
+  "wallSeconds": 17.06249037478119,
+  "raw": {
+    "id": "run_afd50f0bcd1a",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH SERVICES » située à GARGES-LES-GONESSE ?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 7,
+      "searches": 10,
+      "fetches": 6,
+      "inputTokens": 28740,
+      "outputTokens": 748
+    },
+    "costDollars": {
+      "llm": 0.06496,
+      "search": 0.05,
+      "fetch": 0.002,
+      "total": 0.11696
+    },
+    "durationMs": 17062,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3,
+          "durationMs": 1249,
+          "costDollars": 0.005,
+          "query": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH SERVICES » située à GARGES-LES-GONESSE ?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-905134755",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-532154572"
+          ],
+          "domains": [
+            "annuaire-entreprises.data.gouv.fr",
+            "infogreffe.fr",
+            "pappers.fr"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 1957,
+          "costDollars": 0.005,
+          "query": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH SERVICES » située à GARGES-LES-GONESSE ?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.pappers.fr/entreprise/afone-participations-411068737",
+            "https://sanscravate.fr/pappers-quest-ce-que-cest-et-comment-ca-fonctionne/",
+            "https://politique.pappers.fr/question/carences-letat-moyens-dedies-lutte-contre-cybercriminalite-QSN417232?q=",
+            "https://www.jaimelesstartups.fr/pappers-base-de-donnee-sur-les-entreprises/",
+            "https://www.pappers.fr/entreprise/fintech-532154572",
+            "https://www.pappers.fr/entreprise/winnov-316720333",
+            "https://www.pappers.fr/classements/ile-de-france/val-doise/garges-les-gonesse",
+            "https://www.pappers.fr/entreprise/fintech-france-879557650",
+            "https://www.pappers.fr/entreprise/fintech-technologies-884232802",
+            "https://www.societe.com/entreprises/39_BOULEVARD%20DE%20LA%20MUETTE/95140_GARGES%20LES%20GONESSE.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3381,
+          "costDollars": 0.006374,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1227,
+          "outputTokens": 392,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3381,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "subject": "FINTECH SERVICES",
+          "official": [
+            "annuaire-entreprises.data.gouv.fr",
+            "pappers.fr",
+            "societe.com"
+          ],
+          "queries": [
+            "FINTECH SERVICES Garges-lès-Gonesse SIREN société fiche entreprise",
+            "FINTECH SERVICES 95140 Garges-lès-Gonesse date de création immatriculation RCS",
+            "FINTECH SERVICES Garges-lès-Gonesse dirigeants président gérant"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3382,
+          "durationMs": 923,
+          "costDollars": 0.005,
+          "query": "FINTECH SERVICES 95140 Garges-lès-Gonesse date de création immatriculation RCS",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.societe.com/societe/95-services-791968597.html",
+            "https://okredo.com/pl-pl/firma/fintech-services-spolka-z-ograniczona-odpowiedzialnoscia-w-likwidacji-krs-0000691713"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3382,
+          "durationMs": 1028,
+          "costDollars": 0.005,
+          "query": "FINTECH SERVICES Garges-lès-Gonesse dirigeants président gérant",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3383,
+          "durationMs": 1620,
+          "costDollars": 0.005,
+          "query": "FINTECH SERVICES Garges-lès-Gonesse SIREN société fiche entreprise",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://www.societe.com/"
+          ],
+          "domains": [
+            "societe.com"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3381,
+          "durationMs": 1993,
+          "costDollars": 0.005,
+          "query": "FINTECH SERVICES Garges-lès-Gonesse SIREN société fiche entreprise",
+          "depth": "standard",
+          "results": 5,
+          "urls": [
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-905134755",
+            "https://okredo.com/pl-pl/firma/fintech-services-spolka-z-ograniczona-odpowiedzialnoscia-w-likwidacji-krs-0000691713",
+            "https://www.service-public.gouv.fr/particuliers/vosdroits/R60912",
+            "https://avis-situation-sirene.insee.fr/",
+            "https://entreprises.lefigaro.fr/nd-95/entreprise-831352760"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 5376,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 12,
+          "skipped": 6
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5376,
+          "durationMs": 1356,
+          "costDollars": 0.004138,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2014,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5378,
+          "durationMs": 2825,
+          "costDollars": 0.006214,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3052,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8203,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "read": 12
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 8203,
+          "durationMs": 173,
+          "costDollars": 0.0,
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-905134755",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 8204,
+          "durationMs": 184,
+          "costDollars": 0.0,
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-532154572",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 8376,
+          "durationMs": 214,
+          "costDollars": 0.0,
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-905134755",
+          "renderJs": true,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 8388,
+          "durationMs": 211,
+          "costDollars": 0.0,
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-532154572",
+          "renderJs": true,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 8599,
+          "durationMs": 2665,
+          "costDollars": 0.007672,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2331,
+          "outputTokens": 301,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 11264,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "Aucune preuve vérifiée pour la société « FINTECH SERVICES » à Garges-lès-Gonesse. Les pages candidates concernent d'autres entités (FINTECH, FINTECH FRANCE, etc.). Il faut cibler l'annuaire officiel et d'autres registres avec des formulations différentes.",
+          "listMode": false,
+          "queries": [
+            "\"FINTECH SERVICES\" annuaire-entreprises.data.gouv.fr 95140 Garges-lès-Gonesse",
+            "\"FINTECH SERVICES\" SAS Garges-lès-Gonesse pappers",
+            "\"FINTECH SERVICES\" societe.com Garges-lès-Gonesse 95140 siret"
+          ],
+          "fetch": []
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11266,
+          "durationMs": 1650,
+          "costDollars": 0.005,
+          "query": "\"FINTECH SERVICES\" societe.com Garges-lès-Gonesse 95140 siret",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://www.societe.com/entreprises/39_BOULEVARD%20DE%20LA%20MUETTE/95140_GARGES%20LES%20GONESSE.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11266,
+          "durationMs": 1738,
+          "costDollars": 0.005,
+          "query": "\"FINTECH SERVICES\" SAS Garges-lès-Gonesse pappers",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11265,
+          "durationMs": 1810,
+          "costDollars": 0.005,
+          "query": "\"FINTECH SERVICES\" annuaire-entreprises.data.gouv.fr 95140 Garges-lès-Gonesse",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.pappers.fr/classements/ile-de-france/val-doise/garges-les-gonesse",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-france-879557650"
+          ],
+          "domains": [
+            "annuaire-entreprises.data.gouv.fr",
+            "infogreffe.fr",
+            "pappers.fr",
+            "societe.com"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11265,
+          "durationMs": 2204,
+          "costDollars": 0.005,
+          "query": "\"FINTECH SERVICES\" annuaire-entreprises.data.gouv.fr 95140 Garges-lès-Gonesse",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.telephone.city/ville/garges-les-gonesse-36156.html",
+            "https://www.pagesjaunes.fr/annuaire/garges-les-gonesse-95",
+            "https://www.eterritoire.fr/territoires/ile-de-france/val-d-oise/garges-les-gonesse/95268/36461?annuaire=tous&p=2",
+            "https://www.eterritoire.fr/territoires/ile-de-france/val-d-oise/garges-les-gonesse/95268/36461?annuaire=&p=61",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-905134755",
+            "https://www.annuaire-mairie.fr/entreprise-activites-financieres-assurance-garges-les-gonesse.html",
+            "https://www.eterritoire.fr/territoires/ile-de-france/val-d-oise/garges-les-gonesse/95268/36461?annuaire=&n1=J",
+            "https://www.annuaire-administration.com/commune/garges-les-gonesse-95140.html",
+            "https://www.eterritoire.fr/territoires/ile-de-france/val-d-oise/garges-les-gonesse/95268/36461?annuaire=&n1=K&nj=5498",
+            "https://www.mesfinancesprecieuses.fr/garges-les-gonesse/profil"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13474,
+          "durationMs": 1409,
+          "costDollars": 0.004906,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2398,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13471,
+          "durationMs": 1601,
+          "costDollars": 0.00436,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2125,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 15072,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "read": 10
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 15073,
+          "durationMs": 405,
+          "costDollars": 0.001,
+          "url": "https://www.societe.com/entreprises/39_BOULEVARD%20DE%20LA%20MUETTE/95140_GARGES%20LES%20GONESSE.html",
+          "renderJs": false,
+          "chars": 57254
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 15072,
+          "durationMs": 694,
+          "costDollars": 0.001,
+          "url": "https://www.pappers.fr/classements/ile-de-france/val-doise/garges-les-gonesse",
+          "renderJs": false,
+          "chars": 17894
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 15767,
+          "durationMs": 1293,
+          "costDollars": 0.031296,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 15593,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 17061,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 17061,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 17061,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "siren",
+            "description": "Numéro SIREN (9 chiffres) de la société FINTECH SERVICES située à Garges-lès-Gonesse"
+          },
+          {
+            "name": "date_creation",
+            "description": "Date de création / immatriculation de la société FINTECH SERVICES à Garges-lès-Gonesse"
+          },
+          {
+            "name": "dirigeants",
+            "description": "Liste des dirigeants (nom, fonction) de la société FINTECH SERVICES à Garges-lès-Gonesse"
+          }
+        ],
+        "queries": [
+          {
+            "q": "FINTECH SERVICES Garges-lès-Gonesse SIREN société fiche entreprise",
+            "depth": "standard"
+          },
+          {
+            "q": "FINTECH SERVICES 95140 Garges-lès-Gonesse date de création immatriculation RCS",
+            "depth": "standard"
+          },
+          {
+            "q": "FINTECH SERVICES Garges-lès-Gonesse dirigeants président gérant",
+            "depth": "standard"
+          }
+        ],
+        "subject": "FINTECH SERVICES",
+        "official_sites": [
+          "annuaire-entreprises.data.gouv.fr",
+          "pappers.fr",
+          "societe.com"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "siren": "string; siren",
+        "date_creation": "string; date creation",
+        "dirigeants": "string; dirigeants"
+      },
+      "queries": [
+        "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH SERVICES » située à GARGES-LES-GONESSE ?",
+        "FINTECH SERVICES Garges-lès-Gonesse SIREN société fiche entreprise",
+        "FINTECH SERVICES 95140 Garges-lès-Gonesse date de création immatriculation RCS",
+        "FINTECH SERVICES Garges-lès-Gonesse dirigeants président gérant",
+        "\"FINTECH SERVICES\" annuaire-entreprises.data.gouv.fr 95140 Garges-lès-Gonesse",
+        "\"FINTECH SERVICES\" SAS Garges-lès-Gonesse pappers",
+        "\"FINTECH SERVICES\" societe.com Garges-lès-Gonesse 95140 siret"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-905134755",
+          "title": "Société FINTECH à 75007 PARIS - SIREN 905 134 755",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-532154572",
+          "title": "Société FINTECH à 29000 QUIMPER - SIREN 532 154 572 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.pappers.fr/entreprise/afone-participations-411068737",
+          "title": "Société AFONE PARTICIPATIONS : Chiffre d&#039;affaires, statuts, extrait d&#039;immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://sanscravate.fr/pappers-quest-ce-que-cest-et-comment-ca-fonctionne/",
+          "title": "Pappers : Avis, Fiabilité Et Analyse Indépendante",
+          "kind": "snippet",
+          "published": "2026-08-08"
+        },
+        {
+          "id": "S5",
+          "url": "https://politique.pappers.fr/question/carences-letat-moyens-dedies-lutte-contre-cybercriminalite-QSN417232?q=",
+          "title": "Question de M. Pierre Charon au gouvernement, le 7 juillet 2022.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.jaimelesstartups.fr/pappers-base-de-donnee-sur-les-entreprises/",
+          "title": "Pappers : découvrez les coulisses de la startup",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.pappers.fr/entreprise/fintech-532154572",
+          "title": "Société FINTECH (532154572) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.pappers.fr/entreprise/winnov-316720333",
+          "title": "Société WINNOV (316720333) : Chiffre d&#039;affaires, statuts, extrait d&#039;immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.pappers.fr/classements/ile-de-france/val-doise/garges-les-gonesse",
+          "title": "Garges-lès-Gonesse (95140) : classement des entreprises",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.pappers.fr/entreprise/fintech-france-879557650",
+          "title": "Société FINTECH FRANCE : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.pappers.fr/entreprise/fintech-technologies-884232802",
+          "title": "Société FINTECH TECHNOLOGIES : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.societe.com/entreprises/39_BOULEVARD%20DE%20LA%20MUETTE/95140_GARGES%20LES%20GONESSE.html",
+          "title": "Les entreprises 39 Boulevard De La Muette 95140 Garges Les Gonesse sur Societe.com",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.societe.com/",
+          "title": "Societe.com : RCS, siret, siren, bilan, l'information gratuite sur les entreprises du Registre du Commerce des Sociétés (RNCS)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://okredo.com/pl-pl/firma/fintech-services-spolka-z-ograniczona-odpowiedzialnoscia-w-likwidacji-krs-0000691713",
+          "title": "FINTECH SERVICES sp. z o.o. w likwidacji, Warszawa – NIP 5223099162, KRS 0000691713 | Okredo",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R60912",
+          "title": "Annuaire des entreprises : rechercher toutes les informations d'une entreprise | Service Public",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://avis-situation-sirene.insee.fr/",
+          "title": "Accueil | Avis de situation Sirene | Insee",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://entreprises.lefigaro.fr/nd-95/entreprise-831352760",
+          "title": "Entreprise 831352760 : siret, siren, TVA, adresse...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.societe.com/societe/95-services-791968597.html",
+          "title": "Société 95 SERVICES à GARGES-LES-GONESSE (95140). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires - 791968597",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/fintech-france-879557650",
+          "title": "Société FINTECH FRANCE à 75012 PARIS - SIREN 879 557 650 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.telephone.city/ville/garges-les-gonesse-36156.html",
+          "title": "Annuaire Garges-lès-Gonesse 95140 commerces et services sur Telephone city®",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://www.pagesjaunes.fr/annuaire/garges-les-gonesse-95",
+          "title": "Annuaire Garges lès Gonesse (95140) - PagesJaunes",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://www.eterritoire.fr/territoires/ile-de-france/val-d-oise/garges-les-gonesse/95268/36461?annuaire=tous&p=2",
+          "title": "Garges-lès-Gonesse (95140) - Annuaire",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://www.eterritoire.fr/territoires/ile-de-france/val-d-oise/garges-les-gonesse/95268/36461?annuaire=&p=61",
+          "title": "Garges-lès-Gonesse (95140) - Annuaire",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://www.annuaire-mairie.fr/entreprise-activites-financieres-assurance-garges-les-gonesse.html",
+          "title": "Finance et assurance à Garges-lès-Gonesse",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://www.eterritoire.fr/territoires/ile-de-france/val-d-oise/garges-les-gonesse/95268/36461?annuaire=&n1=J",
+          "title": "Garges-lès-Gonesse (95140) - Annuaire Information et communication",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://www.annuaire-administration.com/commune/garges-les-gonesse-95140.html",
+          "title": "Commune de Garges-lès-Gonesse (code postal 95140)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://www.eterritoire.fr/territoires/ile-de-france/val-d-oise/garges-les-gonesse/95268/36461?annuaire=&n1=K&nj=5498",
+          "title": "Garges-lès-Gonesse (95140) - Annuaire Finance, assurance / SARL unipersonnelle",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.mesfinancesprecieuses.fr/garges-les-gonesse/profil",
+          "title": "Les meilleurs prestataires spécialisés en finance à Garges-lès-gonesse dans le Val d'Oise",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "siren",
+          "date_creation",
+          "dirigeants"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "authority": [
+          "annuaire-entreprises.data.gouv.fr",
+          "infogreffe.fr",
+          "pappers.fr",
+          "societe.com"
+        ],
+        "listTask": false,
+        "subject": "FINTECH SERVICES",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 13,
+          "reputable": 0,
+          "official": 15
+        },
+        "cacheHits": {
+          "search": 0,
+          "page": 5,
+          "fact": 0,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "206",
+  "category": "french_registry",
+  "task": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « FINTECH SERVICES » située à GARGES-LES-GONESSE ?",
+  "output_fields": "siren, date_creation, dirigeants",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "KYC / prospection B2B (France)",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "fr",
+  "gold_json": "{\"siren\": \"982687980\", \"date_creation\": \"2024-01-02\", \"dirigeants\": \"AHMED BOUAJAJA\"}",
+  "acceptable_variants": "Directors: at least one correct name with no invented names.",
+  "source_urls": "https://annuaire-entreprises.data.gouv.fr/entreprise/982687980",
+  "why_hard": "Young French company; facts only in the national register."
+}

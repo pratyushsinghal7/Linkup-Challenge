@@ -1,0 +1,1076 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The grant's project number is **F32AI186297** [E1]. Its total award amount is **$229,956**, which is the grand total of all awards across FY2024–FY2027 as listed by HHS TAGGS [E3].\n\nA less authoritative aggregator site lists a smaller figure, $76,780 [E2]. That number covers only the fiscal year 2026 F32 award to Boston Children's Hospital, not the overall total. I used the TAGGS grand total because TAGGS is the more trusted source and the question asks for the total award.",
+  "structured": {
+    "project_number": "F32AI186297",
+    "award_amount_usd": "$229,956"
+  },
+  "grounding": [
+    {
+      "field": "project_number",
+      "citations": [
+        {
+          "url": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+          "title": "Award Information | HHS TAGGS",
+          "excerpt": "**Award Number:**F32AI186297",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "award_amount_usd",
+      "citations": [
+        {
+          "url": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+          "title": "Award Information | HHS TAGGS",
+          "excerpt": "Grand Total All Awards = $229,956",
+          "evidenceId": "E3"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.143364,
+  "wallSeconds": 24.302260249853134,
+  "raw": {
+    "id": "run_a55f491c5b71",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Can you find the NIH grant titled 'Understanding the role of transmembrane proteins for Plasmodium cell division' awarded to Peter S. Back at Boston Children's Hospital, and tell me its project number and total award amount in USD?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "The grant's project number is **F32AI186297** [E1]. Its total award amount is **$229,956**, which is the grand total of all awards across FY2024–FY2027 as listed by HHS TAGGS [E3].\n\nA less authoritative aggregator site lists a smaller figure, $76,780 [E2]. That number covers only the fiscal year 2026 F32 award to Boston Children's Hospital, not the overall total. I used the TAGGS grand total because TAGGS is the more trusted source and the question asks for the total award.",
+      "structured": {
+        "project_number": "F32AI186297",
+        "award_amount_usd": "$229,956"
+      },
+      "grounding": [
+        {
+          "field": "project_number",
+          "citations": [
+            {
+              "url": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+              "title": "Award Information | HHS TAGGS",
+              "excerpt": "**Award Number:**F32AI186297",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "award_amount_usd",
+          "citations": [
+            {
+              "url": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+              "title": "Award Information | HHS TAGGS",
+              "excerpt": "Grand Total All Awards = $229,956",
+              "evidenceId": "E3"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 13,
+      "searches": 8,
+      "fetches": 1,
+      "inputTokens": 46633,
+      "outputTokens": 1381
+    },
+    "costDollars": {
+      "llm": 0.113364,
+      "search": 0.03,
+      "fetch": 0.0,
+      "total": 0.143364
+    },
+    "durationMs": 24302,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "query": "Can you find the NIH grant titled 'Understanding the role of transmembrane proteins for Plasmodium cell division' awarded to Peter S. Back at Boston Children's Hospital, and tell me its project number and total award amount in USD?",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "query": "Can you find the NIH grant titled 'Understanding the role of transmembrane proteins for Plasmodium cell division' awarded to Peter S. Back at Boston Children's Hospital, and tell me its project number and total award amount in USD?",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3863,
+          "costDollars": 0.006666,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1218,
+          "outputTokens": 423,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3863,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "subject": "Understanding the role of transmembrane proteins for Plasmodium cell division (Peter S. Back)",
+          "official": [
+            "reporter.nih.gov",
+            "grants.nih.gov"
+          ],
+          "queries": [
+            "NIH RePORTER 'Understanding the role of transmembrane proteins for Plasmodium cell division' Peter S. Back Boston Children's Hospital project number",
+            "Peter Back Boston Children's Hospital Plasmodium cell division transmembrane proteins grant award amount total cost",
+            "Peter S. Back Plasmodium transmembrane proteins cell division fellowship NIH NIAID Boston Children's Hospital"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3867,
+          "durationMs": 1736,
+          "costDollars": 0.005,
+          "query": "Peter S. Back Plasmodium transmembrane proteins cell division fellowship NIH NIAID Boston Children's Hospital",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://pubmed.ncbi.nlm.nih.gov/42135436/",
+            "https://www.linkedin.com/in/peter-back-87a236199",
+            "https://www.linkedin.com/in/peter-s-back",
+            "https://www.researchgate.net/publication/400935969_Transmembrane_proteins_mediate_basal_complex_assembly_and_individual_daughter_cell_formation_in_malaria_parasites",
+            "https://www.researchgate.net/publication/333139330_An_essential_contractile_ring_protein_controls_cell_division_in_Plasmodium_falciparum",
+            "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12915615/",
+            "https://www.researchgate.net/publication/376631987_Atlas_of_Plasmodium_falciparum_intraerythrocytic_development_using_expansion_microscopy",
+            "https://www.researchgate.net/publication/342026056_Three-dimensional_ultrastructure_of_Plasmodium_falciparum_throughout_cytokinesis",
+            "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3002809"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3867,
+          "durationMs": 1882,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER 'Understanding the role of transmembrane proteins for Plasmodium cell division' Peter S. Back Boston Children's Hospital project number",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grants.nih.gov/grants/guide/rfa-files/rfa-ai-21-075.html",
+            "https://grants.nih.gov/grants/guide/pa-files/PA-96-048.html",
+            "https://grants.nih.gov/grants/guide/rfa-files/RFA-AI-23-055.html",
+            "https://grants.nih.gov/grants/guide/rfa-files/RFA-AI-93-016.html",
+            "https://grants.nih.gov/grants/guide/rfa-files/RFA-TW-00-006.html",
+            "https://grants.nih.gov/grants/guide/rfa-files/RFA-AI-17-036.html",
+            "https://grants.nih.gov/grants/guide/pa-files/PA-96-067.html",
+            "https://grants.nih.gov/grants/guide/rfa-files/RFA-AI-01-007.html",
+            "https://grants.nih.gov/grants/guide/historical/1991_09_06_Vol_20_No_33_I.pdf",
+            "https://grants.nih.gov/grants/guide/notice-files/NOT-AI-16-066.html"
+          ],
+          "domains": [
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3865,
+          "durationMs": 2591,
+          "costDollars": 0.005,
+          "query": "Peter Back Boston Children's Hospital Plasmodium cell division transmembrane proteins grant award amount total cost",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://welltoldgrants.com/grants/pa-23-262-ruth-l-kirschstein-national-research-service-award-nrsa/",
+            "https://micron.hms.harvard.edu/micron-open-house-symposium-2025",
+            "https://mesamalaria.org/mesa-track/understanding-the-role-of-transmembrane-proteins-for-plasmodium-cell-division/",
+            "https://connects.catalyst.harvard.edu/Profiles/display/Person/212224",
+            "https://mesamalaria.org/mesa-track/understanding-the-role-of-transmembrane-proteins-for-plasmodium-cell-division/",
+            "https://www.linkedin.com/in/peter-back-87a236199",
+            "https://www.linkedin.com/in/peter-s-back",
+            "https://reporter.nih.gov/project-details/10823867&gsessionid=R1TdPL8A1aFs6XZ4Ao8-9UUA51fLWb2F8ifhA5mcMhVOZWZOBAsnRw",
+            "https://reporter.nih.gov/project-details/9624685&gsessionid=s_XXAmSTCa8OAhPBKb4ofi4ouDSBpcYvyLplRUdahWNJoZp6EeiQ4Q",
+            "https://reporter.nih.gov/project-details/10431788"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3864,
+          "durationMs": 2671,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER 'Understanding the role of transmembrane proteins for Plasmodium cell division' Peter S. Back Boston Children's Hospital project number",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12915615/",
+            "https://mesamalaria.org/mesa-track/understanding-the-role-of-transmembrane-proteins-for-plasmodium-cell-division/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465100/",
+            "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+            "https://www.researchgate.net/publication/400935969_Transmembrane_proteins_mediate_basal_complex_assembly_and_individual_daughter_cell_formation_in_malaria_parasites",
+            "https://www.dvorinlab.org/publications",
+            "https://pubmed.ncbi.nlm.nih.gov/31097714/",
+            "https://reporter.nih.gov/project-details/2765340",
+            "https://annualreport.nichd.nih.gov/2019/zimmerberg.html",
+            "https://explore.moonbase.biz/awards/NIH_11057713"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6547,
+          "durationMs": 1444,
+          "costDollars": 0.008138,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4014,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6548,
+          "durationMs": 1727,
+          "costDollars": 0.003616,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1753,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6545,
+          "durationMs": 2027,
+          "costDollars": 0.010604,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5247,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8572,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "read": 15
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 8576,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 1
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8581,
+          "durationMs": 1557,
+          "costDollars": 0.008156,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4023,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8576,
+          "durationMs": 1932,
+          "costDollars": 0.008912,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4136,
+          "outputTokens": 64,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8580,
+          "durationMs": 2115,
+          "costDollars": 0.009208,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4549,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8578,
+          "durationMs": 2255,
+          "costDollars": 0.009266,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3873,
+          "outputTokens": 152,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8582,
+          "durationMs": 2945,
+          "costDollars": 0.00699,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3440,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 11527,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "read": 30
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 11527,
+          "durationMs": 2546,
+          "costDollars": 0.007616,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2593,
+          "outputTokens": 243,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 14073,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "Project number F32AI186297 comes from TAGGS (reputable), but the award amount comes only from an unknown site and covers a single fiscal year (FY2026), not a total. The RePORTER page for project 11179108 should give the official number and the amounts. Fetching it and the TAGGS page should confirm both.",
+          "listMode": false,
+          "queries": [
+            "reporter.nih.gov project-details 11179108 F32AI186297"
+          ],
+          "fetch": [
+            "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 14075,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "url": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+          "renderJs": false,
+          "chars": 15027,
+          "cached": true
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 14073,
+          "durationMs": 1201,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project-details 11179108 F32AI186297",
+          "depth": "standard",
+          "results": 7,
+          "urls": [
+            "https://grants.nih.gov/grants/funding/ac_search_results.htm?Search_Type=Activity&text_curr=f32",
+            "https://grants.nih.gov/funding/activity-codes/F32",
+            "https://reporter.nih.gov/project-details/10471118",
+            "https://reporter.nih.gov/search/mlEe6XUSQUmFf4bU75mdJw/project-details/10852132",
+            "https://grants.nih.gov/grants/guide/pa-files/PA-99-025.html",
+            "https://grants.nih.gov/grants/guide/pa-files/PA-03-067.html",
+            "https://grants.nih.gov/grants/guide/pa-files/PA-00-104.html"
+          ],
+          "domains": [
+            "reporter.nih.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 14074,
+          "durationMs": 1250,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project-details 11179108 F32AI186297",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://reporter.nih.gov/project-details/6724875",
+            "https://reporter.nih.gov/project-details/10162262"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 15326,
+          "durationMs": 2715,
+          "costDollars": 0.018878,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 8689,
+          "outputTokens": 150,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 18047,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "unconfirmed": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "read": 6
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18047,
+          "durationMs": 1531,
+          "costDollars": 0.002738,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1314,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 19578,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "project_number",
+            "award_amount_usd"
+          ],
+          "read": 4
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 19578,
+          "durationMs": 4723,
+          "costDollars": 0.012576,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1784,
+          "outputTokens": 272,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "project_number",
+            "description": "NIH project number (e.g., F32/K99/R00 grant number) for the grant 'Understanding the role of transmembrane proteins for Plasmodium cell division' awarded to Peter S. Back at Boston Children's Hospital"
+          },
+          {
+            "name": "award_amount_usd",
+            "description": "Total award amount in USD for that NIH grant (total cost, specifying fiscal year or cumulative if multiple)"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER 'Understanding the role of transmembrane proteins for Plasmodium cell division' Peter S. Back Boston Children's Hospital project number",
+            "depth": "standard"
+          },
+          {
+            "q": "Peter Back Boston Children's Hospital Plasmodium cell division transmembrane proteins grant award amount total cost",
+            "depth": "standard"
+          },
+          {
+            "q": "Peter S. Back Plasmodium transmembrane proteins cell division fellowship NIH NIAID Boston Children's Hospital",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Understanding the role of transmembrane proteins for Plasmodium cell division (Peter S. Back)",
+        "official_sites": [
+          "reporter.nih.gov",
+          "grants.nih.gov"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "project_number": "string; project number",
+        "award_amount_usd": "string; award amount usd"
+      },
+      "queries": [
+        "Can you find the NIH grant titled 'Understanding the role of transmembrane proteins for Plasmodium cell division' awarded to Peter S. Back at Boston Children's Hospital, and tell me its project number and total award amount in USD?",
+        "NIH RePORTER 'Understanding the role of transmembrane proteins for Plasmodium cell division' Peter S. Back Boston Children's Hospital project number",
+        "Peter Back Boston Children's Hospital Plasmodium cell division transmembrane proteins grant award amount total cost",
+        "Peter S. Back Plasmodium transmembrane proteins cell division fellowship NIH NIAID Boston Children's Hospital",
+        "reporter.nih.gov project-details 11179108 F32AI186297"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "project_number",
+          "value": "F32AI186297",
+          "source_id": "S1",
+          "url": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+          "quote": "**Award Number:**F32AI186297",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "award_amount_usd",
+          "value": "$76,780 (fiscal year 2026, F32, Boston Children's Hospital)",
+          "source_id": "S37",
+          "url": "https://welltoldgrants.com/grants/pa-23-262-ruth-l-kirschstein-national-research-service-award-nrsa/",
+          "quote": "| [Understanding the role of transmembrane proteins for Plasmodium cell division](https://reporter.nih.gov/project-details/11179108) F32 | Boston Children's Hospital | 2026 | $76,780 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "award_amount_usd",
+          "value": "$229,956 (grand total of all awards, FY2024-FY2027, as of 12/2/2026)",
+          "source_id": "S1",
+          "url": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+          "quote": "Grand Total All Awards = $229,956",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://taggs.hhs.gov/Detail/AwardDetail?arg_AwardNum=F32AI186297&arg_ProgOfficeCode=104",
+          "title": "Award Information | HHS TAGGS",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://mesamalaria.org/mesa-track/understanding-the-role-of-transmembrane-proteins-for-plasmodium-cell-division/",
+          "title": "Understanding the role of transmembrane proteins for Plasmodium cell division - MESA",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://mesamalaria.org/mesa-track/transfection-technologies-investigating-role-and-antimalarial-potential-gpcr-proteins/",
+          "title": "Transfection technologies for investigating the role and antimalarial potential of GPCR-like proteins in Plasmodium - MESA",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://mesamalaria.org/mesa-track/elucidation-function-ron3-specific-ion-channel-formation-mechanism-erythrocyte-stage/",
+          "title": "Elucidation of the function of RON3 in the specific ion channel formation mechanism of erythrocyte stage Plasmodium - MESA",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://mesamalaria.org/resource-hub/9th-international-conference-on-plasmodium-vivax-research-icpvr-2025-abstract-book/",
+          "title": "9th International Conference on Plasmodium vivax Research (ICPvR 2025) Abstract Book - MESA",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://mesamalaria.org/mesa-track/role-of-micrornas-in-malaria-and-sickle-cell-severity/",
+          "title": "Role of MicroRNAs in malaria and sickle cell severity - MESA",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://mesamalaria.org/mesa-track/the-role-of-calcium-in-the-activation-of-the-fis1-and-drp1-genes-in-the-mitochondrial-division-in-p-falciparum-wt-and-in-the-pfpk7-kinase-knockout-parasite/",
+          "title": "The role of calcium in the activation of the FIS1 and DRP1 genes in the mitochondrial division in P. falciparum (WT) and in the PfPK7 kinase knockout parasite - MESA",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://mesamalaria.org/mesa-track/analysis-of-parasitophorous-vacuole-membrane-protein-in-hemoglobin-transport-and-metabolism-of-malarial-parasites/",
+          "title": "Analysis of parasitophorous vacuole membrane protein in hemoglobin transport and metabolism of malarial parasites - MESA",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://explore.moonbase.biz/awards/NIH_11057713",
+          "title": "Spatial, temporal, and functional study of the basal complex in Plasmodium falciparum — Dvorin, Jeffrey D, BOSTON CHILDREN&#x27;S HOSPITAL | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://specstream.ai/data/research-funding/topic/malaria",
+          "title": "Malaria: 641 NIH awards ($758.7M) to 178 organizations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://reporter.nih.gov/project-details/10823867",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://reporter.nih.gov/project-details/10736484",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://reporter.nih.gov/project-details/7259599",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://reporter.nih.gov/project-details/9644485",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://reporter.nih.gov/project-details/2765340",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://reporter.nih.gov/project-details/10887212",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://reporter.nih.gov/project-details/10738791",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://reporter.nih.gov/project-details/10910015",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://reporter.nih.gov/project-details/9378775",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://reporter.nih.gov/search/FrVaicRfy0eV_PfUqdprcg/project-details/10910015",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/rfa-ai-21-075.html",
+          "title": "Expired RFA-AI-21-075: Identification and Characterization of Persistence Mechanisms of Select Protozoan Pathogens (R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://grants.nih.gov/grants/guide/pa-files/PA-96-048.html",
+          "title": "NIH Guide: EXPANDED RESEARCH ON EMERGING DISEASES",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-AI-23-055.html",
+          "title": "Expired RFA-AI-23-055: Research Tools for Difficult to Culture Eukaryotic Pathogens (R61/R33 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-AI-93-016.html",
+          "title": "NIH Guide: AID/NIAID PROGRAM: FUNDAMENTAL MALARIA VACCINE STUDIES",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-TW-00-006.html",
+          "title": "RFA-TW-00-006: INTERNATIONAL MALARIA RESEARCH TRAINING PROGRAM AWARD",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-AI-17-036.html",
+          "title": "Expired RFA-AI-17-036: Repurposing Target-Based Pharmaceutical Libraries for Discovery of Therapeutics against Eukaryotic Pathogens (R21/R33)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://grants.nih.gov/grants/guide/pa-files/PA-96-067.html",
+          "title": "NIH Guide: MOLECULAR CORRELATES OF PATHOGENESIS IN PARASITIC DISEASES",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-AI-01-007.html",
+          "title": "Expired RFA-AI-01-007: MALARIA VACCINE DEVELOPMENT: UNDERSTANDING MALARIAL ANEMIA",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://grants.nih.gov/grants/guide/historical/1991_09_06_Vol_20_No_33_I.pdf",
+          "title": "NIH Guide - Vol. 20, No. 33, Part I - September 6, 1991",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://grants.nih.gov/grants/guide/notice-files/NOT-AI-16-066.html",
+          "title": "NOT-AI-16-066: Request for Proposal (RFP) Announcement: Structural Genomics Centers for Infectious Diseases, RFP-NIAID-DMID-NIHAI2016061",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12915615/",
+          "title": "Transmembrane proteins mediate basal complex assembly and individual daughter cell formation in malaria parasites - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465100/",
+          "title": "Malaria Cytoskeletal Proteins Require Alveolin–Alveolin Interactions for Differential Localization: Recruitment and Organization of Alveolin Proteins - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.researchgate.net/publication/400935969_Transmembrane_proteins_mediate_basal_complex_assembly_and_individual_daughter_cell_formation_in_malaria_parasites",
+          "title": "(PDF) Transmembrane proteins mediate basal complex assembly and individual daughter cell formation in malaria parasites",
+          "kind": "snippet",
+          "published": "2026-02-18"
+        },
+        {
+          "id": "S34",
+          "url": "https://www.dvorinlab.org/publications",
+          "title": "Publications | Dvorin Laboratory",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31097714/",
+          "title": "An essential contractile ring protein controls cell division in Plasmodium falciparum - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://annualreport.nichd.nih.gov/2019/zimmerberg.html",
+          "title": "2019 Annual Report of the Division of Intramural Research, NICHD | Joshua Zimmerberg, MD, PhD",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://welltoldgrants.com/grants/pa-23-262-ruth-l-kirschstein-national-research-service-award-nrsa/",
+          "title": "PA-23-262: Ruth L. Kirschstein National Research Service Award (NRSA) Individual Postdoctoral Fellowship (Parent F32)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://micron.hms.harvard.edu/micron-open-house-symposium-2025",
+          "title": "MicRoN Open House & Symposium 2025 | Micron",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://connects.catalyst.harvard.edu/Profiles/display/Person/212224",
+          "title": "Peter Back | Harvard Catalyst Profiles | Harvard Catalyst",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://www.linkedin.com/in/peter-back-87a236199",
+          "title": "Peter Back",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://www.linkedin.com/in/peter-s-back",
+          "title": "Peter Back",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://reporter.nih.gov/project-details/10823867&gsessionid=R1TdPL8A1aFs6XZ4Ao8-9UUA51fLWb2F8ifhA5mcMhVOZWZOBAsnRw",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://reporter.nih.gov/project-details/9624685&gsessionid=s_XXAmSTCa8OAhPBKb4ofi4ouDSBpcYvyLplRUdahWNJoZp6EeiQ4Q",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://reporter.nih.gov/project-details/10431788",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42135436/",
+          "title": "The apical polar ring is essential during the blood stage of Plasmodium falciparum - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://www.researchgate.net/publication/333139330_An_essential_contractile_ring_protein_controls_cell_division_in_Plasmodium_falciparum",
+          "title": "(PDF) An essential contractile ring protein controls cell division in Plasmodium falciparum",
+          "kind": "snippet",
+          "published": "2019-05-16"
+        },
+        {
+          "id": "S47",
+          "url": "https://www.researchgate.net/publication/376631987_Atlas_of_Plasmodium_falciparum_intraerythrocytic_development_using_expansion_microscopy",
+          "title": "(PDF) Atlas of Plasmodium falciparum intraerythrocytic development using expansion microscopy",
+          "kind": "snippet",
+          "published": "2023-12-18"
+        },
+        {
+          "id": "S48",
+          "url": "https://www.researchgate.net/publication/342026056_Three-dimensional_ultrastructure_of_Plasmodium_falciparum_throughout_cytokinesis",
+          "title": "(PDF) Three-dimensional ultrastructure of Plasmodium falciparum throughout cytokinesis",
+          "kind": "snippet",
+          "published": "2020-06-08"
+        },
+        {
+          "id": "S49",
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3002809",
+          "title": "Alveolin proteins in the Toxoplasma inner membrane complex form a highly interconnected structure that maintains parasite shape and replication | PLOS Biology",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S50",
+          "url": "https://grants.nih.gov/grants/funding/ac_search_results.htm?Search_Type=Activity&text_curr=f32",
+          "title": "Activity Codes | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S51",
+          "url": "https://grants.nih.gov/funding/activity-codes/F32",
+          "title": "Postdoctoral Individual National Research Service Award (F32) | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S52",
+          "url": "https://reporter.nih.gov/project-details/10471118",
+          "title": "Bridge2AI: Salutogenesis Data Generation Project",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S53",
+          "url": "https://reporter.nih.gov/search/mlEe6XUSQUmFf4bU75mdJw/project-details/10852132",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S54",
+          "url": "https://grants.nih.gov/grants/guide/pa-files/PA-99-025.html",
+          "title": "PA-99-025: NIH NATIONAL RESEARCH SERVICE AWARDS FOR INDIVIDUAL POSTDOCTORAL FELLOWS (F32)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S55",
+          "url": "https://grants.nih.gov/grants/guide/pa-files/PA-03-067.html",
+          "title": "Expired PA-03-067: RUTH L. KIRSCHSTEIN NATIONAL RESEARCH SERVICE AWARDS FOR INDIVIDUAL POSTDOCTORAL FELLOWS (F32)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S56",
+          "url": "https://grants.nih.gov/grants/guide/pa-files/PA-00-104.html",
+          "title": "Expired PA-00-104: NATIONAL RESEARCH SERVICE AWARDS FOR INDIVIDUAL POSTDOCTORAL FELLOWS (F32)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S57",
+          "url": "https://reporter.nih.gov/project-details/6724875",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S58",
+          "url": "https://reporter.nih.gov/project-details/10162262",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 3,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "reporter.nih.gov",
+          "grants.nih.gov"
+        ],
+        "listTask": false,
+        "subject": "Understanding the role of transmembrane proteins for Plasmodium cell division (Peter S. Back)",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 3,
+          "unknown": 17,
+          "reputable": 18,
+          "official": 20
+        },
+        "cacheHits": {
+          "search": 213,
+          "page": 84,
+          "fact": 82,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "335",
+  "category": "nih_grants",
+  "task": "Can you find the NIH grant titled 'Understanding the role of transmembrane proteins for Plasmodium cell division' awarded to Peter S. Back at Boston Children's Hospital, and tell me its project number and total award amount in USD?",
+  "output_fields": "project_number, award_amount_usd",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "biotech BD / academic partnerships",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"project_number\": \"5F32AI186297-03\", \"award_amount_usd\": \"$79,348\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://reporter.nih.gov/project-details/5F32AI186297-03",
+  "why_hard": "New award (weeks old), only in NIH RePORTER."
+}

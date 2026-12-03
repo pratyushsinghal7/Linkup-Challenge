@@ -1,0 +1,1237 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "budget_reached",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.177312,
+  "wallSeconds": 22.337202833034098,
+  "raw": {
+    "id": "run_df20676baf34",
+    "status": "completed",
+    "stopReason": "budget_reached",
+    "query": "Can you list every new NIH research grant awarded to the VA Eastern Colorado Health Care System with a notice date between November 1, 2026 and December 1, 2026, and give the principal investigator name for each one?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 17,
+      "searches": 11,
+      "fetches": 3,
+      "inputTokens": 60306,
+      "outputTokens": 870
+    },
+    "costDollars": {
+      "llm": 0.129312,
+      "search": 0.045,
+      "fetch": 0.003,
+      "total": 0.177312
+    },
+    "durationMs": 22336,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "query": "Can you list every new NIH research grant awarded to the VA Eastern Colorado Health Care System with a notice date between November 1, 2026 and December 1, 2026, and give the principal investigator name for each one?",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "query": "Can you list every new NIH research grant awarded to the VA Eastern Colorado Health Care System with a notice date between November 1, 2026 and December 1, 2026, and give the principal investigator name for each one?",
+          "depth": "standard",
+          "results": 0,
+          "cached": true,
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2902,
+          "costDollars": 0.006178,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1189,
+          "outputTokens": 380,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2902,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "subject": "VA Eastern Colorado Health Care System",
+          "official": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "research.va.gov"
+          ],
+          "queries": [
+            "NIH RePORTER new awards organization VA Eastern Colorado Health Care System fiscal year 2027 principal investigator",
+            "VA Eastern Colorado Health Care System Aurora Denver NIH grant award notice November 2026 project leader",
+            "USAspending NIH assistance award recipient Eastern Colorado Health Care System Department of Veterans Affairs action date November 2026",
+            "Rocky Mountain Regional VA Medical Center researcher awarded new NIH grant November 2026"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2904,
+          "durationMs": 1553,
+          "costDollars": 0.005,
+          "query": "Rocky Mountain Regional VA Medical Center researcher awarded new NIH grant November 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://paltc26.eventscribe.net/fsPopup.asp?PresenterId=2252815&mode=presenterinfo",
+            "https://medschool.cuanschutz.edu/pulmonary/affiliates/rocky-mountain-regional-va-medical-center",
+            "https://explore.moonbase.biz/awards/NIH_10951543",
+            "https://www.va.gov/eastern-colorado-health-care/events/90804/",
+            "https://medschool.cuanschutz.edu/gastroenterology/clinic-information/veterans-affairs-medical-center",
+            "https://www.hsrd.research.va.gov/for_researchers/directory/program.cfm?program=10",
+            "https://www.va.gov/eastern-colorado-health-care/locations/rocky-mountain-regional-va-medical-center/",
+            "https://www.military.com/benefits/veterans-health-care/va-clinic-gave-veterans-glp-1s-weight-loss-year-later-everything-improved.html",
+            "https://www.va.gov/eastern-colorado-health-care/news-releases/rocky-mountain-regional-va-medical-center-earns-certification-for-improving-surgical-outcomes-for-aging/",
+            "https://theprowersjournal.com/2024/08/va-to-expand-cancer-care-in-colorado-springs/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2903,
+          "durationMs": 1588,
+          "costDollars": 0.005,
+          "query": "USAspending NIH assistance award recipient Eastern Colorado Health Care System Department of Veterans Affairs action date November 2026",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://www.usaspending.gov/award/CONT_AWD_36C25918C0153_3600_-NONE-_-NONE-"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2903,
+          "durationMs": 1606,
+          "costDollars": 0.005,
+          "query": "VA Eastern Colorado Health Care System Aurora Denver NIH grant award notice November 2026 project leader",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/10179487",
+            "https://explore.moonbase.biz/awards/NIH_11052545",
+            "https://explore.moonbase.biz/awards/NIH_11092874",
+            "https://news.cuanschutz.edu/cctsi/university-of-colorado-anschutz-medical-campus-receives-54-million-from-nih",
+            "https://explore.moonbase.biz/awards/NIH_10928774",
+            "https://explore.moonbase.biz/awards/NIH_10922332",
+            "https://www.nwd.usace.army.mil/Media/News-Stories/Article/984419/aurora-co-va-health-center-project-nears-80-percent-completion-focusing-on-the/",
+            "https://www.va.gov/eastern-colorado-health-care/news-releases/va-eastern-colorado-health-care-system-receives-funding-for-continued-infrastructure-improvements/",
+            "https://explore.moonbase.biz/awards/NIH_11197591",
+            "https://explore.moonbase.biz/awards/NIH_11141543"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2902,
+          "durationMs": 1923,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards organization VA Eastern Colorado Health Care System fiscal year 2027 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/matchmaker/gA8MzKyPQUmdZhU80qP__A/projects",
+            "https://www.va.gov/eastern-colorado-health-care/staff-profiles/cory-christiansen/",
+            "https://www.va.gov/eastern-colorado-health-care/staff-profiles/russell-glasgow/",
+            "https://www.va.gov/eastern-colorado-health-care/staff-profiles/daniel-matlock/",
+            "https://www.va.gov/eastern-colorado-health-care/staff-profiles/joshua-yarrow/",
+            "https://www.va.gov/eastern-colorado-health-care/staff-profiles/michael-bade/",
+            "https://reporter.nih.gov/project-details/10922332&gsessionid=N-bGTz-xiEkfFRDuBABg3vIonGOfeic9ntlotqr-psAK936bSzWurA",
+            "https://casrai.org/guides/nih-award-search-nih-reporter",
+            "https://www.va.gov/eastern-colorado-health-care/staff-profiles/jennifer-stevens-lapsley/",
+            "https://explore.moonbase.biz/awards/NIH_11050223"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2905,
+          "durationMs": 2521,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards organization VA Eastern Colorado Health Care System fiscal year 2027 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.ascb.org/science-policy/senate-fy2027-nih-funding-report/",
+            "https://fabbs.org/news/2026/11/senate-republicans-recommend-budget-increase-for-nih-level-funding-for-ies-in-fy27-lhhs-appropriations-bill/",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141709551",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141707831",
+            "https://casrai.org/news/nih-multi-year-funding-expanded-reporting-gold-standard-science-2026",
+            "https://wisevoter.com/world/us/2026/12/02/senate-draft-caps-nih-multiyear-grant-funding",
+            "https://www.rdworldonline.com/senate-nih-upfront-funding-cap-fiscal-2027/",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710580",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710032",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141709207"
+          ],
+          "domains": [
+            "usaspending.gov",
+            "research.va.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5433,
+          "durationMs": 1308,
+          "costDollars": 0.0062,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3045,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5435,
+          "durationMs": 1326,
+          "costDollars": 0.00455,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2220,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5432,
+          "durationMs": 1346,
+          "costDollars": 0.009516,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4703,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5437,
+          "durationMs": 1415,
+          "costDollars": 0.003674,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1782,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6852,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 23
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6856,
+          "durationMs": 1094,
+          "costDollars": 0.007906,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3898,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6857,
+          "durationMs": 1342,
+          "costDollars": 0.005144,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2517,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6854,
+          "durationMs": 1439,
+          "costDollars": 0.008622,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4256,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8293,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 16
+        },
+        {
+          "kind": "decision",
+          "step": "extract:copycat-fallback",
+          "startMs": 8293,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "count": 10
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8296,
+          "durationMs": 1062,
+          "costDollars": 0.007192,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3541,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8294,
+          "durationMs": 1363,
+          "costDollars": 0.008348,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4119,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9658,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 10
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 9658,
+          "durationMs": 865,
+          "costDollars": 0.001,
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026/04/nih-awards-by-month",
+          "renderJs": false,
+          "chars": 9017
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 9659,
+          "durationMs": 2051,
+          "costDollars": 0.001,
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2026&ic=&orgid=&ot=&pid=&rfa=&state=NY",
+          "renderJs": false,
+          "chars": 186844
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 11714,
+          "durationMs": 1139,
+          "costDollars": 0.025586,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 12738,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 12853,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 12854,
+          "durationMs": 3247,
+          "costDollars": 0.007942,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2346,
+          "outputTokens": 325,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 16102,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No evidence yet for any grant. Need RePORTER or USAspending records for new NIH awards to the VA Eastern Colorado Health Care System dated Nov 2026. Candidate pages are generic or staff profiles, so I will try more specific queries on official databases.",
+          "listMode": true,
+          "queries": [
+            "reporter.nih.gov project search org name \"EASTERN COLORADO HEALTH CARE SYSTEM\" VA Office of Research and Development new award 2026",
+            "usaspending.gov recipient \"VA EASTERN COLORADO HEALTH CARE SYSTEM\" National Institutes of Health grant 2026",
+            "\"Eastern Colorado Health Care System\" NIH R01 awarded 2026 Veterans Affairs principal investigator new grant"
+          ],
+          "fetch": [
+            "https://report.nih.gov/"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:list",
+          "startMs": 16104,
+          "durationMs": 920,
+          "costDollars": 0.001,
+          "url": "https://report.nih.gov/",
+          "renderJs": false,
+          "chars": 6139
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 16103,
+          "durationMs": 2141,
+          "costDollars": 0.005,
+          "query": "usaspending.gov recipient \"VA EASTERN COLORADO HEALTH CARE SYSTEM\" National Institutes of Health grant 2026",
+          "depth": "standard",
+          "results": 4,
+          "urls": [
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141709692",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710032",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710583",
+            "https://www.hsrd.research.va.gov/research/portfolio_description.cfm?Sulu=20"
+          ],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "research.va.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 16102,
+          "durationMs": 2183,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project search org name \"EASTERN COLORADO HEALTH CARE SYSTEM\" VA Office of Research and Development new award 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141707831",
+            "https://www.research.va.gov/isrm/rrdt/staff.cfm",
+            "https://www.hsrd.research.va.gov/research/portfolio_description.cfm?Sulu=1",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710032",
+            "https://www.hsrd.research.va.gov/research/current.cfm",
+            "https://www.hsrd.research.va.gov/publications/management_briefs/default.cfm?ManagementBriefsMenu=eBrief-no257",
+            "https://www.hsrd.research.va.gov/publications/management_briefs/default.cfm?ManagementBriefsMenu=eBrief-no247",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141709692",
+            "https://www.hsrd.research.va.gov/research/portfolio_description.cfm?Sulu=23",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710019"
+          ],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "research.va.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 16104,
+          "durationMs": 2320,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project search org name \"EASTERN COLORADO HEALTH CARE SYSTEM\" VA Office of Research and Development new award 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://report.nih.gov/award/index.cfm",
+            "https://www.va.gov/eastern-colorado-health-care/about-us/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://research.cuanschutz.edu/comirb/home/va-denver",
+            "https://www.va.gov/eastern-colorado-health-care/news-releases/va-eastern-colorado-health-care-system-receives-funding-for-continued-infrastructure-improvements/",
+            "https://www.va.gov/eastern-colorado-health-care/research/",
+            "https://www.va.gov/eastern-colorado-health-care/news-releases/va-eastern-colorado-health-care-system-receives-funding-for-continued-infrastructure-improvements-0/",
+            "https://www.va.gov/eastern-colorado-health-care/news-releases/va-eastern-colorado-health-care-system-upgrades-infrastructure/",
+            "https://www.va.gov/eastern-colorado-health-care/news-releases/va-eastern-colorado-health-care-system-receive-top-marks-in-2026-cms-report/",
+            "https://dri-va.org/opportunities/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 16103,
+          "durationMs": 2746,
+          "costDollars": 0.005,
+          "query": "\"Eastern Colorado Health Care System\" NIH R01 awarded 2026 Veterans Affairs principal investigator new grant",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "research.va.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18854,
+          "durationMs": 1307,
+          "costDollars": 0.00618,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3035,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18854,
+          "durationMs": 1360,
+          "costDollars": 0.004006,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1948,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18855,
+          "durationMs": 1374,
+          "costDollars": 0.002516,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1203,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18853,
+          "durationMs": 2151,
+          "costDollars": 0.01111,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5500,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 21004,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 20
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21005,
+          "durationMs": 1331,
+          "costDollars": 0.004642,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2266,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 22336,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 3
+        },
+        {
+          "kind": "decision",
+          "step": "list:round",
+          "startMs": 22336,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "round": 1,
+          "newItems": 0,
+          "total": 0
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 22336,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "85% of budget spent; answering now"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 22336,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to the VA Eastern Colorado Health Care System with a notice/award date between 2026-11-01 and 2026-12-01"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards organization VA Eastern Colorado Health Care System fiscal year 2027 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "VA Eastern Colorado Health Care System Aurora Denver NIH grant award notice November 2026 project leader",
+            "depth": "standard"
+          },
+          {
+            "q": "USAspending NIH assistance award recipient Eastern Colorado Health Care System Department of Veterans Affairs action date November 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "Rocky Mountain Regional VA Medical Center researcher awarded new NIH grant November 2026",
+            "depth": "standard"
+          }
+        ],
+        "subject": "VA Eastern Colorado Health Care System",
+        "official_sites": [
+          "reporter.nih.gov",
+          "usaspending.gov",
+          "research.va.gov"
+        ],
+        "date_from": "2026-11-01"
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Can you list every new NIH research grant awarded to the VA Eastern Colorado Health Care System with a notice date between November 1, 2026 and December 1, 2026, and give the principal investigator name for each one?",
+        "NIH RePORTER new awards organization VA Eastern Colorado Health Care System fiscal year 2027 principal investigator",
+        "VA Eastern Colorado Health Care System Aurora Denver NIH grant award notice November 2026 project leader",
+        "USAspending NIH assistance award recipient Eastern Colorado Health Care System Department of Veterans Affairs action date November 2026",
+        "Rocky Mountain Regional VA Medical Center researcher awarded new NIH grant November 2026",
+        "reporter.nih.gov project search org name \"EASTERN COLORADO HEALTH CARE SYSTEM\" VA Office of Research and Development new award 2026",
+        "usaspending.gov recipient \"VA EASTERN COLORADO HEALTH CARE SYSTEM\" National Institutes of Health grant 2026",
+        "\"Eastern Colorado Health Care System\" NIH R01 awarded 2026 Veterans Affairs principal investigator new grant"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "Advanced Projects Search",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://reporter.nih.gov/matchmaker/gA8MzKyPQUmdZhU80qP__A/projects",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026/04/nih-awards-by-month",
+          "title": "NIH Awards by Month | Grants & Funding",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2026&ic=&orgid=&ot=&pid=&rfa=&state=NY",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://report.nih.gov/",
+          "title": "Home | RePORT - NIH",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://orip.nih.gov/division-comparative-medicine/search-awarded-grants",
+          "title": "Search Awarded Grants | Office of Research Infrastructure Programs (ORIP) – DPCPSI – NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://explore.moonbase.biz/awards/NIH_10988225",
+          "title": "Optimizing Gait Rehabilitation for Veterans with Non-Traumatic Lower Limb Amputation — Christiansen, Cory L, VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+          "title": "NIH Extramural Nexus (News) | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://explore.moonbase.biz/awards/NIH_10950304",
+          "title": "Development of DksA-targeted Antibiotics for Treatment of Gram-negative Infections — Vazquez-Torres, Andres, VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/cory-christiansen/",
+          "title": "Cory Christiansen | VA Eastern Colorado Health Care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2025-10-23"
+        },
+        {
+          "id": "S11",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/russell-glasgow/",
+          "title": "Russell Glasgow | VA Eastern Colorado Health Care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2025-10-23"
+        },
+        {
+          "id": "S12",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/daniel-matlock/",
+          "title": "Daniel Matlock | VA Eastern Colorado Health Care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2025-10-23"
+        },
+        {
+          "id": "S13",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/joshua-yarrow/",
+          "title": "Joshua Yarrow | VA Eastern Colorado Health Care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2025-10-23"
+        },
+        {
+          "id": "S14",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/michael-bade/",
+          "title": "Michael Bade | VA Eastern Colorado Health Care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2025-04-25"
+        },
+        {
+          "id": "S15",
+          "url": "https://reporter.nih.gov/project-details/10922332&gsessionid=N-bGTz-xiEkfFRDuBABg3vIonGOfeic9ntlotqr-psAK936bSzWurA",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://casrai.org/guides/nih-award-search-nih-reporter",
+          "title": "NIH RePORTER: How to Search Awards by PI &amp; Project — CASRAI",
+          "kind": "snippet",
+          "published": "2026-07-18"
+        },
+        {
+          "id": "S17",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/jennifer-stevens-lapsley/",
+          "title": "Jennifer Stevens-Lapsley | VA Eastern Colorado Health Care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2025-10-23"
+        },
+        {
+          "id": "S18",
+          "url": "https://explore.moonbase.biz/awards/NIH_11050223",
+          "title": "Determining the Validity and Reliability of the Recurrent Urinary Tract Infection Impact Questionnaire in Veterans with Neurogenic Bladder — Fitzpatrick, Margaret A, VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://reporter.nih.gov/project-details/10179487",
+          "title": "Triple Aim QUERI Program",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://explore.moonbase.biz/awards/NIH_11052545",
+          "title": "Multicomponent Telerehabilitation to Engage Veterans in Effective Self-Management of ComplexHealth Conditions — Stevens-Lapsley, Jennifer E., VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://explore.moonbase.biz/awards/NIH_11092874",
+          "title": "Research Career Scientist — Weir, Richard Fergus Ffrench, VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://news.cuanschutz.edu/cctsi/university-of-colorado-anschutz-medical-campus-receives-54-million-from-nih",
+          "title": "University of Colorado Anschutz Medical Campus Receives $54 Million From NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://explore.moonbase.biz/awards/NIH_10928774",
+          "title": "Palliative Care as a Parkinson&#x27;s Disease Standard of Care — Levy, Cari Renee, VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://explore.moonbase.biz/awards/NIH_10922332",
+          "title": "BCCMA: Recovery of Aged Muscle After Disuse Atrophy (REMEDY): Exercise and Monitoring with Post-Hospitalization Muscle Atrophy to Sustain Intrinsic Capacity and Strength (EMPHASIS) — Harris-Love, Michael, VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://www.nwd.usace.army.mil/Media/News-Stories/Article/984419/aurora-co-va-health-center-project-nears-80-percent-completion-focusing-on-the/",
+          "title": "Aurora, CO VA Health Center project nears 80 percent completion; focusing on the task at hand > Northwestern Division > News Stories - Northwestern Division",
+          "kind": "snippet",
+          "published": "2016-10-24"
+        },
+        {
+          "id": "S26",
+          "url": "https://www.va.gov/eastern-colorado-health-care/news-releases/va-eastern-colorado-health-care-system-receives-funding-for-continued-infrastructure-improvements/",
+          "title": "VA Eastern Colorado Health Care System receives funding for continued infrastructure improvements | VA Eastern Colorado health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://explore.moonbase.biz/awards/NIH_11197591",
+          "title": "Preventing Suicide Among Female and Male Veterans Not Receiving VHA Services — Monteith, Lindsey Lih, VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://explore.moonbase.biz/awards/NIH_11141543",
+          "title": "Developing a Shared Decision-Making Support Tool to Promote Evidence-based Treatment for Veterans with Post-concussive Sleep Conditions — Kinney, Adam, VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_36C25918C0153_3600_-NONE-_-NONE-",
+          "title": "CONTRACT to BAYAUD ENTERPRISES, INC. | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://paltc26.eventscribe.net/fsPopup.asp?PresenterId=2252815&mode=presenterinfo",
+          "title": "2026 PALTmed Annual Conference",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://medschool.cuanschutz.edu/pulmonary/affiliates/rocky-mountain-regional-va-medical-center",
+          "title": "Division of Pulmonary Rocky Mountain Regional VA Medical Center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://explore.moonbase.biz/awards/NIH_10951543",
+          "title": "BLRD Research Career Scientist Award Application — Colgan, Sean P, VA EASTERN COLORADO HEALTH CARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.va.gov/eastern-colorado-health-care/events/90804/",
+          "title": "Research Days | VA Eastern Colorado health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://medschool.cuanschutz.edu/gastroenterology/clinic-information/veterans-affairs-medical-center",
+          "title": "Rocky Mountain Regional VA Medical Center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://www.hsrd.research.va.gov/for_researchers/directory/program.cfm?program=10",
+          "title": "HSR National Directory - Search by Location - VA.gov",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.va.gov/eastern-colorado-health-care/locations/rocky-mountain-regional-va-medical-center/",
+          "title": "Rocky Mountain Regional VA Medical Center | VA Eastern Colorado health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://www.military.com/benefits/veterans-health-care/va-clinic-gave-veterans-glp-1s-weight-loss-year-later-everything-improved.html",
+          "title": "A VA Clinic Gave Veterans GLP-1s for Weight Loss. A Year Later, Everything Improved",
+          "kind": "snippet",
+          "published": "2026-04-14"
+        },
+        {
+          "id": "S38",
+          "url": "https://www.va.gov/eastern-colorado-health-care/news-releases/rocky-mountain-regional-va-medical-center-earns-certification-for-improving-surgical-outcomes-for-aging/",
+          "title": "Rocky Mountain Regional VA Medical Center earns certification for improving surgical outcomes for aging Veterans | VA Eastern Colorado health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://theprowersjournal.com/2024/08/va-to-expand-cancer-care-in-colorado-springs/",
+          "title": "VA to expand cancer care in Colorado Springs : The Prowers Journal",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://www.ascb.org/science-policy/senate-fy2027-nih-funding-report/",
+          "title": "Senate FY2027 NIH Funding: What's in the Committee Report | ASCB",
+          "kind": "snippet",
+          "published": "2026-11-20"
+        },
+        {
+          "id": "S41",
+          "url": "https://fabbs.org/news/2026/11/senate-republicans-recommend-budget-increase-for-nih-level-funding-for-ies-in-fy27-lhhs-appropriations-bill/",
+          "title": "Senate Republicans Recommend Budget Increase for NIH, Level Funding for IES in FY27 LHHS Appropriations Bill – FABBS",
+          "kind": "snippet",
+          "published": "2026-11-25"
+        },
+        {
+          "id": "S42",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141709551",
+          "title": "CDA 22-012 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-11-04"
+        },
+        {
+          "id": "S43",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141707831",
+          "title": "CDA 20-073 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-11-04"
+        },
+        {
+          "id": "S44",
+          "url": "https://casrai.org/news/nih-multi-year-funding-expanded-reporting-gold-standard-science-2026",
+          "title": "NIH Multi-Year Funding: 2026 Data and RePORTER — CASRAI",
+          "kind": "snippet",
+          "published": "2026-12-02"
+        },
+        {
+          "id": "S45",
+          "url": "https://wisevoter.com/world/us/2026/12/02/senate-draft-caps-nih-multiyear-grant-funding",
+          "title": "Senate Draft Caps NIH Multiyear Grant Funding | Wisevoter",
+          "kind": "snippet",
+          "published": "2026-12-02"
+        },
+        {
+          "id": "S46",
+          "url": "https://www.rdworldonline.com/senate-nih-upfront-funding-cap-fiscal-2027/",
+          "title": "Senate bill would keep NIH cap on upfront grant funding",
+          "kind": "snippet",
+          "published": "2026-12-01"
+        },
+        {
+          "id": "S47",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710580",
+          "title": "HSR5-008-24W &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-11-24"
+        },
+        {
+          "id": "S48",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710032",
+          "title": "CDA 24-112 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-11-04"
+        },
+        {
+          "id": "S49",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141709207",
+          "title": "CDA 20-275 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-11-04"
+        },
+        {
+          "id": "S50",
+          "url": "https://report.nih.gov/award/index.cfm",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S51",
+          "url": "https://www.va.gov/eastern-colorado-health-care/about-us/",
+          "title": "About us | VA Eastern Colorado health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S52",
+          "url": "https://research.cuanschutz.edu/comirb/home/va-denver",
+          "title": "VA Denver | COMIRB",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S53",
+          "url": "https://www.va.gov/eastern-colorado-health-care/research/",
+          "title": "Research | VA Eastern Colorado health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S54",
+          "url": "https://www.va.gov/eastern-colorado-health-care/news-releases/va-eastern-colorado-health-care-system-receives-funding-for-continued-infrastructure-improvements-0/",
+          "title": "VA Eastern Colorado Health Care System receives funding for continued infrastructure improvements | VA Eastern Colorado health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S55",
+          "url": "https://www.va.gov/eastern-colorado-health-care/news-releases/va-eastern-colorado-health-care-system-upgrades-infrastructure/",
+          "title": "VA Eastern Colorado Health Care System upgrades infrastructure | VA Eastern Colorado health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2026-02-27"
+        },
+        {
+          "id": "S56",
+          "url": "https://www.va.gov/eastern-colorado-health-care/news-releases/va-eastern-colorado-health-care-system-receive-top-marks-in-2026-cms-report/",
+          "title": "VA Eastern Colorado Health Care System receive top marks in 2026 CMS report | VA Eastern Colorado health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2026-05-19"
+        },
+        {
+          "id": "S57",
+          "url": "https://dri-va.org/opportunities/",
+          "title": "Research Funding | Funding Opportunities",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S58",
+          "url": "https://www.research.va.gov/isrm/rrdt/staff.cfm",
+          "title": "RRDT Staff",
+          "kind": "snippet",
+          "published": "2026-11-02"
+        },
+        {
+          "id": "S59",
+          "url": "https://www.hsrd.research.va.gov/research/portfolio_description.cfm?Sulu=1",
+          "title": "Health Care Organization and Implementation",
+          "kind": "snippet",
+          "published": "2026-11-01"
+        },
+        {
+          "id": "S60",
+          "url": "https://www.hsrd.research.va.gov/research/current.cfm",
+          "title": "Current HSR Studies",
+          "kind": "snippet",
+          "published": "2026-11-02"
+        },
+        {
+          "id": "S61",
+          "url": "https://www.hsrd.research.va.gov/publications/management_briefs/default.cfm?ManagementBriefsMenu=eBrief-no257",
+          "title": "Management Briefs eBrief-no257 --",
+          "kind": "snippet",
+          "published": "2026-11-23"
+        },
+        {
+          "id": "S62",
+          "url": "https://www.hsrd.research.va.gov/publications/management_briefs/default.cfm?ManagementBriefsMenu=eBrief-no247",
+          "title": "Management Briefs eBrief-no247 --",
+          "kind": "snippet",
+          "published": "2026-11-02"
+        },
+        {
+          "id": "S63",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141709692",
+          "title": "CDA 21-015 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-11-04"
+        },
+        {
+          "id": "S64",
+          "url": "https://www.hsrd.research.va.gov/research/portfolio_description.cfm?Sulu=23",
+          "title": "Career Development",
+          "kind": "snippet",
+          "published": "2026-11-01"
+        },
+        {
+          "id": "S65",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710019",
+          "title": "RCS 23-080 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-11-24"
+        },
+        {
+          "id": "S66",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710583",
+          "title": "HSR1-024-24W &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-11-04"
+        },
+        {
+          "id": "S67",
+          "url": "https://www.hsrd.research.va.gov/research/portfolio_description.cfm?Sulu=20",
+          "title": "Healthcare Informatics",
+          "kind": "snippet",
+          "published": "2026-11-01"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "grants[].pi_name"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "reporter.nih.gov",
+          "usaspending.gov",
+          "research.va.gov"
+        ],
+        "listTask": true,
+        "subject": "VA Eastern Colorado Health Care System",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 10,
+          "unknown": 14,
+          "reputable": 4,
+          "official": 39
+        },
+        "cacheHits": {
+          "search": 246,
+          "page": 101,
+          "fact": 82,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "368",
+  "category": "exhaustive_lists",
+  "task": "Can you list every new NIH research grant awarded to the VA Eastern Colorado Health Care System with a notice date between November 1, 2026 and December 1, 2026, and give the principal investigator name for each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"FONTAINE, ARJUN K; HARRIS-LOVE, MICHAEL ; JANI, ALKESH HARIHAR\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a recent window."
+}

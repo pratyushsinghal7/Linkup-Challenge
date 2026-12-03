@@ -1,0 +1,693 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Classic Legacy Partners, LLC's Form D lists a **total offering amount of $589,000 USD** [E1], and the industry group checked in the filing is **\"Other\"** [E2]. Both values come from the SEC Form D on EDGAR. The evidence does not include a filing date, so I could not confirm from it that the notice was filed within the last two weeks.",
+  "structured": {
+    "total_offering_usd": "$589,000",
+    "industry": "Other"
+  },
+  "grounding": [
+    {
+      "field": "total_offering_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Total Offering Amount · $589,000 · USD · or Indefinite",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "industry",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "X\n\nOther\n\n5\\. Issuer Size",
+          "evidenceId": "E2"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.076872,
+  "wallSeconds": 15.463789207860827,
+  "raw": {
+    "id": "run_910a017becac",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Classic Legacy Partners, LLC of Chicago, Illinois filed a fundraising notice (Form D) with the SEC within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in that filing?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+spec",
+    "output": {
+      "text": "Classic Legacy Partners, LLC's Form D lists a **total offering amount of $589,000 USD** [E1], and the industry group checked in the filing is **\"Other\"** [E2]. Both values come from the SEC Form D on EDGAR. The evidence does not include a filing date, so I could not confirm from it that the notice was filed within the last two weeks.",
+      "structured": {
+        "total_offering_usd": "$589,000",
+        "industry": "Other"
+      },
+      "grounding": [
+        {
+          "field": "total_offering_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Total Offering Amount · $589,000 · USD · or Indefinite",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "industry",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "X\n\nOther\n\n5\\. Issuer Size",
+              "evidenceId": "E2"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 7,
+      "searches": 5,
+      "fetches": 2,
+      "inputTokens": 18325,
+      "outputTokens": 816
+    },
+    "costDollars": {
+      "llm": 0.049872,
+      "search": 0.025,
+      "fetch": 0.002,
+      "total": 0.076872
+    },
+    "durationMs": 15463,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "fundraising_filing",
+          "agent": "v2b"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 6,
+          "durationMs": 1334,
+          "costDollars": 0.005,
+          "query": "Classic Legacy Partners, LLC of Chicago, Illinois filed a fundraising notice (Form D) with the SEC within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in that filing?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/0002167008-26-000001-index.htm"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 3,
+          "durationMs": 1903,
+          "costDollars": 0.005,
+          "query": "Classic Legacy Partners, LLC of Chicago, Illinois filed a fundraising notice (Form D) with the SEC within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in that filing?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/0002167008-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2946,
+          "costDollars": 0.005548,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1214,
+          "outputTokens": 312,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2946,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "total_offering_usd",
+            "industry"
+          ],
+          "subject": "Classic Legacy Partners, LLC",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "Classic Legacy Partners, LLC Chicago Illinois Form D SEC filing total offering amount industry group",
+            "Classic Legacy Partners LLC sec.gov EDGAR Form D notice of exempt offering 2026",
+            "Classic Legacy Partners LLC Chicago private fund investment company business"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2946,
+          "durationMs": 1621,
+          "costDollars": 0.005,
+          "query": "Classic Legacy Partners, LLC Chicago Illinois Form D SEC filing total offering amount industry group",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/0002167008-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2947,
+          "durationMs": 2338,
+          "costDollars": 0.005,
+          "query": "Classic Legacy Partners LLC sec.gov EDGAR Form D notice of exempt offering 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/0002167008-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+            "https://edgarscout.com/",
+            "https://www.sec.gov/search-filings",
+            "https://www.sec.gov/edgar/search/",
+            "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+            "https://www.sec.gov/submit-filings",
+            "https://sec-api.io/datasets",
+            "https://www.sec.gov/Archives/edgar/data/2166732/000216673226000001/0002166732-26-000001-index.htm",
+            "https://www.sec.gov/edgar/browse/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2947,
+          "durationMs": 3048,
+          "costDollars": 0.005,
+          "query": "Classic Legacy Partners LLC Chicago private fund investment company business",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.forbes.com/companies/legacy-partners/",
+            "https://www.zoominfo.com/c/legacy-partners-inc/70174361",
+            "https://www.legacyip.com/",
+            "https://advisors.ubs.com/legacypartners/",
+            "https://hedgefunddb.com/Home/FundDetails/801-72850/LEGACY-PARTNERS--LLC",
+            "https://www.linkedin.com/company/legacy-partners-llp-advisory-firm",
+            "https://legacypartners.com/about/",
+            "https://www.crunchbase.com/organization/legacy-partners-9d7d",
+            "https://legacypartners.com/",
+            "https://www.legacypartners.us/about"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefetch:speculative",
+          "startMs": 5998,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/0002167008-26-000001-index.htm"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 6004,
+          "durationMs": 171,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 9724
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 6175,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+          "usedMode": "standard",
+          "js": false,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 6005,
+          "durationMs": 181,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/0002167008-26-000001-index.htm",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 1566
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 6186,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/0002167008-26-000001-index.htm",
+          "usedMode": "standard",
+          "js": false,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6003,
+          "durationMs": 1489,
+          "costDollars": 0.004166,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2028,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6000,
+          "durationMs": 1769,
+          "costDollars": 0.00841,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3740,
+          "outputTokens": 93,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6002,
+          "durationMs": 3006,
+          "costDollars": 0.005552,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2721,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9008,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "unconfirmed": [
+            "industry"
+          ],
+          "read": 18
+        },
+        {
+          "kind": "decision",
+          "step": "extract:copycat-fallback",
+          "startMs": 9008,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "count": 2
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 9009,
+          "durationMs": 1095,
+          "costDollars": 0.003116,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1503,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10104,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "industry"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10105,
+          "durationMs": 2240,
+          "costDollars": 0.012956,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5638,
+          "outputTokens": 168,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 12348,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "unconfirmed": [],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 12348,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 12349,
+          "durationMs": 3113,
+          "costDollars": 0.010124,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1481,
+          "outputTokens": 210,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "total_offering_usd",
+            "description": "Total offering amount in USD reported on the Form D filed by Classic Legacy Partners, LLC"
+          },
+          {
+            "name": "industry",
+            "description": "Industry group declared in the Form D filing by Classic Legacy Partners, LLC (Chicago, Illinois)"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Classic Legacy Partners, LLC Chicago Illinois Form D SEC filing total offering amount industry group",
+            "depth": "standard"
+          },
+          {
+            "q": "Classic Legacy Partners LLC sec.gov EDGAR Form D notice of exempt offering 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "Classic Legacy Partners LLC Chicago private fund investment company business",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Classic Legacy Partners, LLC",
+        "official_sites": [
+          "sec.gov"
+        ],
+        "date_from": "2026-11-19"
+      },
+      "slots": {
+        "total_offering_usd": "string; total offering usd",
+        "industry": "string; industry"
+      },
+      "queries": [
+        "Classic Legacy Partners, LLC of Chicago, Illinois filed a fundraising notice (Form D) with the SEC within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in that filing?",
+        "Classic Legacy Partners, LLC Chicago Illinois Form D SEC filing total offering amount industry group",
+        "Classic Legacy Partners LLC sec.gov EDGAR Form D notice of exempt offering 2026",
+        "Classic Legacy Partners LLC Chicago private fund investment company business"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "total_offering_usd",
+          "value": "$589,000 USD",
+          "source_id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+          "quote": "Total Offering Amount · $589,000 · USD · or Indefinite",
+          "entity": "Classic Legacy Partners, LLC",
+          "match": "fuzzy"
+        },
+        {
+          "id": "E2",
+          "slot": "industry",
+          "value": "Other (Industry Group)",
+          "source_id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+          "quote": "X\n\nOther\n\n5\\. Issuer Size",
+          "entity": "Classic Legacy Partners, LLC",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/0002167008-26-000001-index.htm",
+          "title": "EDGAR Filing Documents for 0002167008-26-000001",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://edgarscout.com/",
+          "title": "SEC EDGAR Search - Free Company Filings, CIK & SIC Lookup",
+          "kind": "snippet",
+          "published": "2026-05-28"
+        },
+        {
+          "id": "S4",
+          "url": "https://www.sec.gov/search-filings",
+          "title": "SEC.gov | Search Filings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.sec.gov/edgar/search/",
+          "title": "SEC.gov | EDGAR Full Text Search",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+          "title": "SEC.gov | Accessing EDGAR Data",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.sec.gov/submit-filings",
+          "title": "SEC.gov | Submit Filings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://sec-api.io/datasets",
+          "title": "SEC EDGAR Filing Datasets & Structured Data (1993–Present) | Bulk Download",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.sec.gov/Archives/edgar/data/2166732/000216673226000001/0002166732-26-000001-index.htm",
+          "title": "EDGAR Filing Documents for 0002166732-26-000001",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.sec.gov/edgar/browse/",
+          "title": "EDGAR (SEC filings)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.forbes.com/companies/legacy-partners/",
+          "title": "Legacy Partners | Company Overview & News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.zoominfo.com/c/legacy-partners-inc/70174361",
+          "title": "Legacy Partners - Overview, News & Similar companies | ZoomInfo.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.legacyip.com/",
+          "title": "Legacy Investment Partners",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://advisors.ubs.com/legacypartners/",
+          "title": "Legacy Partners - Barrington, IL | Financial Advisors",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://hedgefunddb.com/Home/FundDetails/801-72850/LEGACY-PARTNERS--LLC",
+          "title": "LEGACY PARTNERS, LLC - Hedge Fund Database",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://www.linkedin.com/company/legacy-partners-llp-advisory-firm",
+          "title": "Legacy Partners, LLC | LinkedIn",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://legacypartners.com/about/",
+          "title": "About Us",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.crunchbase.com/organization/legacy-partners-9d7d",
+          "title": "Legacy Partners - Crunchbase Company Profile & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://legacypartners.com/",
+          "title": "Multifamily Real Estate Firm - Legacy Partners",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.legacypartners.us/about",
+          "title": "Legacy Partners | About",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 2,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "sec.gov"
+        ],
+        "listTask": false,
+        "subject": "Classic Legacy Partners, LLC",
+        "confirmed": [
+          "industry",
+          "total_offering_usd"
+        ],
+        "sourceTiers": {
+          "copycat": 2,
+          "unknown": 10,
+          "reputable": 0,
+          "official": 8
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "8",
+  "category": "early_signals_form_d",
+  "task": "Classic Legacy Partners, LLC of Chicago, Illinois filed a fundraising notice (Form D) with the SEC within the last two weeks. What was the total offering amount in USD, and what industry did the company declare in that filing?",
+  "output_fields": "total_offering_usd, industry",
+  "effort": "medium",
+  "combo": "v4a",
+  "persona": "investor / sales early-signal tracking",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"total_offering_usd\": \"$589,000\", \"industry\": \"Other\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2167008/000216700826000001/primary_doc.xml",
+  "why_hard": "Private fundraising disclosed only in a recent SEC Form D (last 30 days); little or no press."
+}

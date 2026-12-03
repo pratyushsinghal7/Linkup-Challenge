@@ -1,0 +1,130 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Dover's latest reported balance-sheet date is September 30, 2026. Deferred revenue was $180.323 million, versus $183.440 million at September 30, 2025, a 1.7% decrease year over year.",
+  "structured": {
+    "yoy_change_pct": "-1.7%",
+    "latest_value_usd": "$180,323,000"
+  },
+  "grounding": [
+    {
+      "field": "structured.latest_value_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+          "title": "Dover Corporation Form 10-Q for the quarter ended September 30, 2026"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.yoy_change_pct",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+          "title": "Dover Corporation Form 10-Q for the quarter ended September 30, 2026"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990525000034/dov-20250930.htm",
+          "title": "Dover Corporation Form 10-Q for the quarter ended September 30, 2025"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 31.57773937517777,
+  "raw": {
+    "id": "agent_run_00e4c71140b341d29fbb66ae165f6c1a",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:22:55.491Z",
+    "completedAt": "2026-12-02T15:23:24.069Z",
+    "request": {
+      "query": "What were Dover Corp (DOV)'s deferred revenue, also reported as contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier? Please give the latest value in US dollars and the year-over-year change as a percentage.",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "yoy_change_pct": {
+            "type": "string",
+            "description": "yoy change pct"
+          },
+          "latest_value_usd": {
+            "type": "string",
+            "description": "latest value usd"
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Dover's latest reported balance-sheet date is September 30, 2026. Deferred revenue was $180.323 million, versus $183.440 million at September 30, 2025, a 1.7% decrease year over year.",
+      "structured": {
+        "yoy_change_pct": "-1.7%",
+        "latest_value_usd": "$180,323,000"
+      },
+      "grounding": [
+        {
+          "field": "structured.latest_value_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+              "title": "Dover Corporation Form 10-Q for the quarter ended September 30, 2026"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.yoy_change_pct",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+              "title": "Dover Corporation Form 10-Q for the quarter ended September 30, 2026"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990525000034/dov-20250930.htm",
+              "title": "Dover Corporation Form 10-Q for the quarter ended September 30, 2025"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "449",
+  "category": "multi_hop_computed",
+  "task": "What were Dover Corp (DOV)'s deferred revenue, also reported as contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier? Please give the latest value in US dollars and the year-over-year change as a percentage.",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$180,323,000\", \"yoy_change_pct\": \"-1.7%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=29905&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

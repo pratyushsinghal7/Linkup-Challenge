@@ -1,0 +1,851 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.128994,
+  "wallSeconds": 21.677024624776095,
+  "raw": {
+    "id": "run_6c0fdf7c053e",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Which new NIH research grants with notice dates between 2026-11-01 and 2026-12-01 were awarded to JAMES J PETERS VA MEDICAL CENTER, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 9,
+      "searches": 7,
+      "fetches": 2,
+      "inputTokens": 42692,
+      "outputTokens": 661
+    },
+    "costDollars": {
+      "llm": 0.091994,
+      "search": 0.035,
+      "fetch": 0.002,
+      "total": 0.128994
+    },
+    "durationMs": 21676,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 0,
+          "durationMs": 2488,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants with notice dates between 2026-11-01 and 2026-12-01 were awarded to JAMES J PETERS VA MEDICAL CENTER, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792456/",
+            "https://www.va.gov/bronx-health-care/news-releases/",
+            "https://report.nih.gov/award/index.cfm",
+            "https://www.va.gov/bronx-health-care/about-us/",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792456/",
+            "https://pubmed.ncbi.nlm.nih.gov/37934193/",
+            "https://pubmed.ncbi.nlm.nih.gov/41381851/",
+            "https://www.va.gov/bronx-health-care/news-releases/james-j-peters-va-medical-center-receives-top-marks-in-2026-cms-report/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3346,
+          "costDollars": 0.004732,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 876,
+          "outputTokens": 298,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3346,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards James J Peters VA Medical Center principal investigator project start November 2026",
+            "James J Peters VA Medical Center NIH grant award notice date November 2026 project title PI",
+            "Icahn School of Medicine Bronx VA James J. Peters NIH R01 R21 award announced November 2026 principal investigator",
+            "JAMES J PETERS VA MEDICAL CENTER NIH funded projects fiscal year 2027 new grants list"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3348,
+          "durationMs": 2711,
+          "costDollars": 0.005,
+          "query": "JAMES J PETERS VA MEDICAL CENTER NIH funded projects fiscal year 2027 new grants list",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.nih.gov/news-events/news-releases/nih-va-collaborate-boost-veterans-access-cancer-clinical-trials",
+            "https://explore.moonbase.biz/awards/NIH_10937999",
+            "https://www.nature.com/nature-index/institution-outputs/united-states-of-america-usa/james-j-peters-va-medical-center/51eded60140ba09327000000",
+            "https://explore.moonbase.biz/awards/NIH_11009519",
+            "https://icahn.mssm.edu/about/affiliates/research-clinical-education",
+            "https://explore.moonbase.biz/awards/NIH_11052103",
+            "https://explore.moonbase.biz/awards/NIH_11053339",
+            "https://www.bvmrf.org/sponsored-projects-overview",
+            "https://myavaa.org/open-externship-opportunities/james-j-peters-va-medical-center/",
+            "https://explore.moonbase.biz/awards/NIH_11060591"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3348,
+          "durationMs": 3124,
+          "costDollars": 0.005,
+          "query": "Icahn School of Medicine Bronx VA James J. Peters NIH R01 R21 award announced November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://icahn.mssm.edu/research/mood-personality/research",
+            "https://icahn.mssm.edu/research/mood-personality/team",
+            "https://labs.icahn.mssm.edu/newcornlab/wp-content/uploads/sites/314/2023/02/Ivanov-CV-3.2.2022.pdf",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC13570961/",
+            "https://alumni.icahn.mssm.edu/graduate-medical-education",
+            "https://icahn.mssm.edu/files/ISMMS/Assets/Departments/Medicine/MSHInternalMedicineResidency.pdf",
+            "https://icahn.mssm.edu/about/affiliates/research-clinical-education",
+            "https://www.edgepedia.org/icahn-school-of-medicine-at-mount-sinai",
+            "https://icahn.mssm.edu/about/departments-offices/geriatrics-palliative/research",
+            "https://www.mountsinai.org/about/newsroom/2014/mount-sinais-bronx-va-scientists-recognized-nationally-for-advancing-spinal-cord-treatment"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3347,
+          "durationMs": 4601,
+          "costDollars": 0.005,
+          "query": "James J Peters VA Medical Center NIH grant award notice date November 2026 project title PI",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/7870543",
+            "https://iadrp.nia.nih.gov/project/markers-transition-alzheimer-disease-veterans-mci-2",
+            "https://reporter.nih.gov/project-details/10701136",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792456/",
+            "https://reporter.nih.gov/project-details/11104425",
+            "https://reporter.nih.gov/project-details/7870543",
+            "https://reporter.nih.gov/search/EcGvAa_xTUaM00m2tcw-cg/projects",
+            "https://agingresearch.news/organisation/james-j-peters-va-medical-center",
+            "https://agingresearch.news/organisation/us-department-of-veterans-affairs",
+            "https://explore.moonbase.biz/awards/NIH_10701143"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3346,
+          "durationMs": 7281,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards James J Peters VA Medical Center principal investigator project start November 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://iadrp.nia.nih.gov/project/markers-transition-alzheimer-disease-veterans-mci-0",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792456/",
+            "https://mirecc.va.gov/MIRECC/visn2/roussos.asp",
+            "https://mirecc.va.gov/MIRECC/visn2/sokol.asp",
+            "https://explore.moonbase.biz/awards/NIH_10948080",
+            "https://explore.moonbase.biz/awards/NIH_11052103",
+            "https://explore.moonbase.biz/awards/NIH_11309546",
+            "https://mirecc.va.gov/MIRECC/visn2/hazlett.asp",
+            "https://explore.moonbase.biz/awards/NIH_11060591",
+            "https://www.research.va.gov/research_in_action/Diabetes-drug-from-Gila-monster-venom.cfm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 10628,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 13
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10630,
+          "durationMs": 1419,
+          "costDollars": 0.00849,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4190,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10628,
+          "durationMs": 1424,
+          "costDollars": 0.011564,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5727,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10631,
+          "durationMs": 1770,
+          "costDollars": 0.007682,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3786,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10631,
+          "durationMs": 1964,
+          "costDollars": 0.007822,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3856,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10630,
+          "durationMs": 3764,
+          "costDollars": 0.005466,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2678,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 14395,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "grants[].pi_name"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 14395,
+          "durationMs": 2847,
+          "costDollars": 0.007166,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2153,
+          "outputTokens": 286,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 17242,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No verified evidence yet. Two Moonbase award pages list James J Peters VA Medical Center projects with PIs (Szeszko, Goldsmith), but notice dates and whether the awards are new are unconfirmed. Fetch them to check dates, and search for other awards.",
+          "queries": [
+            "explore.moonbase.biz NIH awards JAMES J PETERS VA MEDICAL CENTER, NY principal investigator 2026",
+            "\"JAMES J PETERS VA MEDICAL CENTER\" NIH award 2026 Moonbase new award notice date"
+          ],
+          "fetch": [
+            "https://explore.moonbase.biz/awards/NIH_11052103",
+            "https://explore.moonbase.biz/awards/NIH_11060591"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 17242,
+          "durationMs": 737,
+          "costDollars": 0.001,
+          "url": "https://explore.moonbase.biz/awards/NIH_11052103",
+          "renderJs": false,
+          "chars": 9131
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 17243,
+          "durationMs": 800,
+          "costDollars": 0.001,
+          "url": "https://explore.moonbase.biz/awards/NIH_11060591",
+          "renderJs": false,
+          "chars": 8966
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 17242,
+          "durationMs": 1251,
+          "costDollars": 0.005,
+          "query": "explore.moonbase.biz NIH awards JAMES J PETERS VA MEDICAL CENTER, NY principal investigator 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://explore.moonbase.biz/awards/NIH_11132585",
+            "https://explore.moonbase.biz/awards/NIH_11309546",
+            "https://explore.moonbase.biz/awards/NIH_10948080",
+            "https://explore.moonbase.biz/awards/NIH_11060591",
+            "https://explore.moonbase.biz/awards/NIH_11052103",
+            "https://explore.moonbase.biz/awards/NIH_11262178",
+            "https://explore.moonbase.biz/awards/NIH_10701143",
+            "https://explore.moonbase.biz/awards/NIH_11053339",
+            "https://explore.moonbase.biz/awards/NIH_11052023",
+            "https://explore.moonbase.biz/awards/NIH_11009519"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 17242,
+          "durationMs": 2563,
+          "costDollars": 0.005,
+          "query": "\"JAMES J PETERS VA MEDICAL CENTER\" NIH award 2026 Moonbase new award notice date",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://explore.moonbase.biz/awards/NIH_10948080",
+            "https://explore.moonbase.biz/awards/NIH_11309546",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117600/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792456/",
+            "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13496366",
+            "https://explore.moonbase.biz/awards/NIH_11060591",
+            "https://explore.moonbase.biz/awards/NIH_11262178",
+            "https://explore.moonbase.biz/awards/NIH_10701143",
+            "https://explore.moonbase.biz/awards/NIH_11052103",
+            "https://explore.moonbase.biz/awards/NIH_11053339"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 19809,
+          "durationMs": 947,
+          "costDollars": 0.008894,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4392,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 19808,
+          "durationMs": 1868,
+          "costDollars": 0.030178,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 15034,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 21676,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "grants[].pi_name"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 21676,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 21676,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant with notice date 2026-11-01 to 2026-12-01 awarded to James J Peters VA Medical Center"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards James J Peters VA Medical Center principal investigator project start November 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "James J Peters VA Medical Center NIH grant award notice date November 2026 project title PI",
+            "depth": "standard"
+          },
+          {
+            "q": "Icahn School of Medicine Bronx VA James J. Peters NIH R01 R21 award announced November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "JAMES J PETERS VA MEDICAL CENTER NIH funded projects fiscal year 2027 new grants list",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants with notice dates between 2026-11-01 and 2026-12-01 were awarded to JAMES J PETERS VA MEDICAL CENTER, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards James J Peters VA Medical Center principal investigator project start November 2026",
+        "James J Peters VA Medical Center NIH grant award notice date November 2026 project title PI",
+        "Icahn School of Medicine Bronx VA James J. Peters NIH R01 R21 award announced November 2026 principal investigator",
+        "JAMES J PETERS VA MEDICAL CENTER NIH funded projects fiscal year 2027 new grants list",
+        "explore.moonbase.biz NIH awards JAMES J PETERS VA MEDICAL CENTER, NY principal investigator 2026",
+        "\"JAMES J PETERS VA MEDICAL CENTER\" NIH award 2026 Moonbase new award notice date"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792456/",
+          "title": "Pioneer in Advocacy: The Legacy of James J. Peters - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.va.gov/bronx-health-care/news-releases/",
+          "title": "News releases | VA Bronx health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://report.nih.gov/award/index.cfm",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.va.gov/bronx-health-care/about-us/",
+          "title": "About us | VA Bronx health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37934193/",
+          "title": "Outcomes of a 3-Year Quality Improvement Study to Improve Advance Care Planning in Patients With Decompensated Cirrhosis - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41381851/",
+          "title": "Aberrant effective connectivity during working memory performance in schizotypal personality disorder and schizophrenia: A spectrum approach - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.va.gov/bronx-health-care/news-releases/james-j-peters-va-medical-center-receives-top-marks-in-2026-cms-report/",
+          "title": "James J Peters VA Medical Center Receives Top Marks in 2026 CMS Report | VA Bronx health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://iadrp.nia.nih.gov/project/markers-transition-alzheimer-disease-veterans-mci-0",
+          "title": "MARKERS OF TRANSITION TO ALZHEIMER DISEASE IN VETERANS WITH MCI | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://mirecc.va.gov/MIRECC/visn2/roussos.asp",
+          "title": "Panagiotis Roussos, MD, PhD - MIRECC / CoE",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://mirecc.va.gov/MIRECC/visn2/sokol.asp",
+          "title": "Yosef Sokol, Ph.D. - MIRECC / CoE",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://explore.moonbase.biz/awards/NIH_10948080",
+          "title": "Vaccine targeting HIV sites of vulnerability — Hioe, Catarina E, JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://explore.moonbase.biz/awards/NIH_11052103",
+          "title": "Integrating Immune Dysregulation and Reward Circuitry in Veterans with Mood Disorders and Suicide&quot; — Szeszko, Philip R, JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://explore.moonbase.biz/awards/NIH_11309546",
+          "title": "Alexithymia Intervention for Suicide (ALEXIS) — Kimhy, David, JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://mirecc.va.gov/MIRECC/visn2/hazlett.asp",
+          "title": "Erin A. Hazlett, PhD - MIRECC / CoE",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://explore.moonbase.biz/awards/NIH_11060591",
+          "title": "The Role of Androgens in Neurophysiological and Autonomic Function in Male Veterans with Spinal Cord Injury — Goldsmith, Jacob Allen, JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.research.va.gov/research_in_action/Diabetes-drug-from-Gila-monster-venom.cfm",
+          "title": "Diabetes drug from Gila monster venom",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://reporter.nih.gov/project-details/7870543",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://iadrp.nia.nih.gov/project/markers-transition-alzheimer-disease-veterans-mci-2",
+          "title": "MARKERS OF TRANSITION TO ALZHEIMER DISEASE IN VETERANS WITH MCI | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://reporter.nih.gov/project-details/10701136",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://reporter.nih.gov/project-details/11104425",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://reporter.nih.gov/search/EcGvAa_xTUaM00m2tcw-cg/projects",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://agingresearch.news/organisation/james-j-peters-va-medical-center",
+          "title": "James J Peters Va Medical Center: aging research, grants and people",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://agingresearch.news/organisation/us-department-of-veterans-affairs",
+          "title": "US Department of Veterans Affairs: aging research, grants and trials",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://explore.moonbase.biz/awards/NIH_10701143",
+          "title": "Targeting Inflammasome Mediated Neuronal-Microglial Crosstalk as a Therapeutic Substrate in c9orf72 FTD/ALS — Pasinetti, Giulio Maria, JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://icahn.mssm.edu/research/mood-personality/research",
+          "title": "Mood and Personality Disorders Research Program - Research | Icahn School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://icahn.mssm.edu/research/mood-personality/team",
+          "title": "Mood and Personality Disorders Program Team | Icahn School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://labs.icahn.mssm.edu/newcornlab/wp-content/uploads/sites/314/2023/02/Ivanov-CV-3.2.2022.pdf",
+          "title": "Iliyan Ivanov MD 2",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13570961/",
+          "title": "Implementation of a novel strategy to increase participation of Black and Hispanic people in parkinsonism research - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://alumni.icahn.mssm.edu/graduate-medical-education",
+          "title": "Graduate Medical Education | Icahn Alumni",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://icahn.mssm.edu/files/ISMMS/Assets/Departments/Medicine/MSHInternalMedicineResidency.pdf",
+          "title": "Internal Medicine Residency Program at The Mount Sinai Hospital The Samuel",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://icahn.mssm.edu/about/affiliates/research-clinical-education",
+          "title": "Academic Affiliates - Research Clinical Focus | Icahn School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.edgepedia.org/icahn-school-of-medicine-at-mount-sinai",
+          "title": "Icahn School of Medicine at Mount Sinai — Edgepedia",
+          "kind": "snippet",
+          "published": "2026-10-21"
+        },
+        {
+          "id": "S35",
+          "url": "https://icahn.mssm.edu/about/departments-offices/geriatrics-palliative/research",
+          "title": "Geriatrics & Palliative Research | Icahn School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.mountsinai.org/about/newsroom/2014/mount-sinais-bronx-va-scientists-recognized-nationally-for-advancing-spinal-cord-treatment",
+          "title": "Mount Sinai’s Bronx VA Scientists Recognized Nationally for Advancing Spinal Cord Treatment | Mount Sinai - New York",
+          "kind": "snippet",
+          "published": "2014-10-20"
+        },
+        {
+          "id": "S37",
+          "url": "https://www.nih.gov/news-events/news-releases/nih-va-collaborate-boost-veterans-access-cancer-clinical-trials",
+          "title": "NIH and VA collaborate to boost veterans’ access to cancer clinical trials | National Institutes of Health (NIH)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://explore.moonbase.biz/awards/NIH_10937999",
+          "title": "The role of metabotropic mGluR2 receptors in the chronic cognitive and behavioral effects of blast exposure — Elder, Gregory A., JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://www.nature.com/nature-index/institution-outputs/united-states-of-america-usa/james-j-peters-va-medical-center/51eded60140ba09327000000",
+          "title": "James J. Peters VA Medical Center | Research profile | Nature Index",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://explore.moonbase.biz/awards/NIH_11009519",
+          "title": "Dialectical Behavior Therapy for Justice-Involved Veterans: A Randomized Clinical Trial — Edwards, Emily R, JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://explore.moonbase.biz/awards/NIH_11053339",
+          "title": "Spinal Cord Associative Plasticity for Amyotrophic Lateral Sclerosis — Harel, Noam Y., JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://www.bvmrf.org/sponsored-projects-overview",
+          "title": "- Overview — The Bronx Veterans Medical Research Foundation, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://myavaa.org/open-externship-opportunities/james-j-peters-va-medical-center/",
+          "title": "James J. Peters VA Medical Center | My AVAA",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://explore.moonbase.biz/awards/NIH_11132585",
+          "title": "Reducing Suicide-Specific Rumination in Veterans using Real-time Functional Magnetic Resonance Imaging Neurofeedback — Szeszko, Philip R, JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://explore.moonbase.biz/awards/NIH_11262178",
+          "title": "Validation of Immune Dysfunction in Model of Social Stress: Implications for Major Depression Disorder in Veterans — Pasinetti, Giulio Maria, JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://explore.moonbase.biz/awards/NIH_11052023",
+          "title": "Protective role of CH25h/25-HC in diabetic kidney disease. — He, John Cijiang, JAMES J PETERS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117600/",
+          "title": "Poster abstracts - PMC - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S48",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13496366",
+          "title": "Assigning Probable Dementia Status Using Routinely Collected Electronic Health Record Data - PMC",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "grants[].pi_name"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "370",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants with notice dates between 2026-11-01 and 2026-12-01 were awarded to JAMES J PETERS VA MEDICAL CENTER, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "hybrid-indep",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"DRACHEVA, STELLA ; EDWARDS, EMILY R; ELDER, GREGORY A.\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a recent window."
+}

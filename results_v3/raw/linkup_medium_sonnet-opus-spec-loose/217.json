@@ -1,0 +1,739 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.088014,
+  "wallSeconds": 14.262746666092426,
+  "raw": {
+    "id": "run_518eb36e518f",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « ONE MEDTECH PARTNERS », située à Toulouse ? Je fais une vérification de conformité.",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+spec",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 9,
+      "searches": 8,
+      "fetches": 0,
+      "inputTokens": 20427,
+      "outputTokens": 716
+    },
+    "costDollars": {
+      "llm": 0.048014,
+      "search": 0.04,
+      "fetch": 0.0,
+      "total": 0.088014
+    },
+    "durationMs": 14262,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": true
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 777,
+          "costDollars": 0.005,
+          "query": "Pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « ONE MEDTECH PARTNERS », située à Toulouse ? Je fais une vérification de conformité.",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "spec:rejected",
+          "startMs": 779,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "unconfirmed": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "accepted": []
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3195,
+          "costDollars": 0.005518,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 909,
+          "outputTokens": 370,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3195,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "queries": [
+            "ONE MEDTECH PARTNERS Toulouse SIREN SIRET immatriculation RCS",
+            "ONE MEDTECH PARTNERS Toulouse date de création de l'entreprise",
+            "ONE MEDTECH PARTNERS Toulouse dirigeants président gérant mandataires",
+            "ONE MEDTECH PARTNERS société fiche entreprise Pappers Societe.com Infogreffe"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3196,
+          "durationMs": 783,
+          "costDollars": 0.005,
+          "query": "ONE MEDTECH PARTNERS Toulouse date de création de l'entreprise",
+          "depth": "standard",
+          "results": 8,
+          "urls": [
+            "https://www.societe.com/societe/one-493018774.html",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/meditech-428606768",
+            "https://www.pappers.fr/entreprise/meditech-428606768",
+            "https://www.pappers.fr/entreprise/one-group-920382025",
+            "https://www.entreprises-occitanie.com/grand-angles/sante-du-futur-les-entreprises-doccitanie-sont-dans-la-course",
+            "https://fr.linkedin.com/company/medinbox",
+            "https://www.pappers.fr/entreprise/one-493018774",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/one-group-920382025"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3195,
+          "durationMs": 1407,
+          "costDollars": 0.005,
+          "query": "ONE MEDTECH PARTNERS Toulouse SIREN SIRET immatriculation RCS",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3196,
+          "durationMs": 1860,
+          "costDollars": 0.005,
+          "query": "ONE MEDTECH PARTNERS Toulouse dirigeants président gérant mandataires",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://www.linkedin.com/in/lu%C3%ADs-nunes-2172955/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3197,
+          "durationMs": 2041,
+          "costDollars": 0.005,
+          "query": "ONE MEDTECH PARTNERS société fiche entreprise Pappers Societe.com Infogreffe",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.pappers.fr/recherche",
+            "https://www.societe.com/societe/pappers-888207859.html",
+            "https://verisources.fr/guides/bodacc-infogreffe-pappers-verifier-entreprise-gratuitement",
+            "https://b2b-entreprise.fr/pappers-societe/",
+            "https://hayot-expertise.fr/blog/pappers-outil-recherche-entreprise-avis",
+            "https://www.scconseil.fr/pappers-le-concurrent-de-societe-com-et-infogreffe/",
+            "https://www.yoolight.fr/pappers-information-gratuite-sur-les-entreprises-concurrent-de-societe-com-et-infogreffe/",
+            "https://globalinfo.org/pappers/",
+            "https://www.nexco-expertise.com/pappers-fr",
+            "https://fr.wikipedia.org/wiki/Pappers"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5238,
+          "durationMs": 1257,
+          "costDollars": 0.00577,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2830,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5241,
+          "durationMs": 1275,
+          "costDollars": 0.006116,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3003,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5244,
+          "durationMs": 1287,
+          "costDollars": 0.00316,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1525,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5240,
+          "durationMs": 1332,
+          "costDollars": 0.0055,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2695,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6572,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 6572,
+          "durationMs": 4359,
+          "costDollars": 0.007188,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2249,
+          "outputTokens": 269,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 10931,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "Aucune preuve vérifiée pour ONE MEDTECH PARTNERS. Les pages candidates concernent d'autres sociétés (ONE, MEDITECH, ONE GROUP) et ne correspondent pas. Il faut de nouvelles requêtes ciblées sur les registres officiels.",
+          "queries": [
+            "\"ONE MEDTECH PARTNERS\" SAS Toulouse",
+            "annuaire-entreprises.data.gouv.fr \"ONE MEDTECH PARTNERS\"",
+            "\"One Medtech Partners\" holding investissement medtech président fondateur 2025"
+          ],
+          "fetch": []
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10932,
+          "durationMs": 768,
+          "costDollars": 0.005,
+          "query": "annuaire-entreprises.data.gouv.fr \"ONE MEDTECH PARTNERS\"",
+          "depth": "standard",
+          "results": 9,
+          "urls": [
+            "https://oneortho-medical.com/",
+            "https://www.annuaire-startups.pro/start-ups/annuaire-medtech/",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/one-partners-948225990",
+            "https://medtechglobal.com/nz/our-partners/",
+            "https://medtechinnovator.org/partners",
+            "https://www.medintechs.com/e/medintechs-2026/content/partenaires",
+            "https://www.fr.medtech-nb.ca/page-daccueil/annuaire-medtech",
+            "https://www.medintechs.com/e/medintechs-2025/content/partenaires-2025",
+            "https://www.partnerbase.com/one-medical"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10931,
+          "durationMs": 807,
+          "costDollars": 0.005,
+          "query": "\"ONE MEDTECH PARTNERS\" SAS Toulouse",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.pagesjaunes.fr/siret/95078495900013",
+            "https://www.linkedin.com/in/lu%C3%ADs-nunes-2172955/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10933,
+          "durationMs": 1957,
+          "costDollars": 0.005,
+          "query": "\"One Medtech Partners\" holding investissement medtech président fondateur 2025",
+          "depth": "standard",
+          "results": 4,
+          "urls": [
+            "https://www.finnomena.com/planet46/one-medtech-review/",
+            "https://tracxn.com/d/companies/one-medical/__w5gb42wzTaOey_wfI-bqWcSM3rUuBixxJroVKS6aHr8/funding-and-investors",
+            "https://pitchbook.com/profiles/company/459620-20",
+            "https://startupintros.com/orgs/one-medical-group"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 12891,
+          "durationMs": 1139,
+          "costDollars": 0.006494,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3192,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 12893,
+          "durationMs": 1230,
+          "costDollars": 0.004072,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1981,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 12892,
+          "durationMs": 1370,
+          "costDollars": 0.004196,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2043,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 14262,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 14262,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 14262,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "siren",
+            "description": "Numéro SIREN (9 chiffres) de la société ONE MEDTECH PARTNERS basée à Toulouse"
+          },
+          {
+            "name": "date_creation",
+            "description": "Date de création / immatriculation de la société ONE MEDTECH PARTNERS"
+          },
+          {
+            "name": "dirigeants",
+            "description": "Liste des dirigeants (président, gérant, directeur général, etc.) de ONE MEDTECH PARTNERS"
+          }
+        ],
+        "queries": [
+          {
+            "q": "ONE MEDTECH PARTNERS Toulouse SIREN SIRET immatriculation RCS",
+            "depth": "standard"
+          },
+          {
+            "q": "ONE MEDTECH PARTNERS Toulouse date de création de l'entreprise",
+            "depth": "standard"
+          },
+          {
+            "q": "ONE MEDTECH PARTNERS Toulouse dirigeants président gérant mandataires",
+            "depth": "standard"
+          },
+          {
+            "q": "ONE MEDTECH PARTNERS société fiche entreprise Pappers Societe.com Infogreffe",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "siren": "string; siren",
+        "date_creation": "string; date creation",
+        "dirigeants": "string; dirigeants"
+      },
+      "queries": [
+        "Pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « ONE MEDTECH PARTNERS », située à Toulouse ? Je fais une vérification de conformité.",
+        "ONE MEDTECH PARTNERS Toulouse SIREN SIRET immatriculation RCS",
+        "ONE MEDTECH PARTNERS Toulouse date de création de l'entreprise",
+        "ONE MEDTECH PARTNERS Toulouse dirigeants président gérant mandataires",
+        "ONE MEDTECH PARTNERS société fiche entreprise Pappers Societe.com Infogreffe",
+        "\"ONE MEDTECH PARTNERS\" SAS Toulouse",
+        "annuaire-entreprises.data.gouv.fr \"ONE MEDTECH PARTNERS\"",
+        "\"One Medtech Partners\" holding investissement medtech président fondateur 2025"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.societe.com/societe/one-493018774.html",
+          "title": "Société ONE à TOULOUSE (31300). Chiffre d'affaires, bénéfice, statuts, extrait RNE, bilans, actionnaires - 493018774",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/meditech-428606768",
+          "title": "Société MEDITECH à 31200 TOULOUSE - SIREN 428 606 768 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.pappers.fr/entreprise/meditech-428606768",
+          "title": "Société MEDITECH : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.pappers.fr/entreprise/one-group-920382025",
+          "title": "Société ONE GROUP : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.entreprises-occitanie.com/grand-angles/sante-du-futur-les-entreprises-doccitanie-sont-dans-la-course",
+          "title": "Santé du futur : les entreprises d'Occitanie sont dans la course | Entreprises Occitanie",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://fr.linkedin.com/company/medinbox",
+          "title": "Medinbox | LinkedIn",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.pappers.fr/entreprise/one-493018774",
+          "title": "Société ONE (493018774) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/one-group-920382025",
+          "title": "Société ONE GROUP à 31100 TOULOUSE - SIREN 920 382 025 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.linkedin.com/in/lu%C3%ADs-nunes-2172955/",
+          "title": "Luís Nunes - ONE MEDTECH PARTNERS · Self-employed | LinkedIn",
+          "kind": "snippet",
+          "published": "2024-07-04"
+        },
+        {
+          "id": "S10",
+          "url": "https://www.pappers.fr/recherche",
+          "title": "Pappers : Toute l'information gratuite sur les entreprises en France",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.societe.com/societe/pappers-888207859.html",
+          "title": "Société PAPPERS à NEUILLY-SUR-SEINE (92200). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 888207859",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://verisources.fr/guides/bodacc-infogreffe-pappers-verifier-entreprise-gratuitement",
+          "title": "BODACC, Infogreffe, Pappers : le guide complet pour vérifier une entreprise gratuitement | VériSources",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://b2b-entreprise.fr/pappers-societe/",
+          "title": "Pappers société : infos légales gratuites en 1 clic",
+          "kind": "snippet",
+          "published": "2026-06-27"
+        },
+        {
+          "id": "S14",
+          "url": "https://hayot-expertise.fr/blog/pappers-outil-recherche-entreprise-avis",
+          "title": "Pappers : gratuit ou payant, et l'extrait vaut-il un Kbis",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.scconseil.fr/pappers-le-concurrent-de-societe-com-et-infogreffe/",
+          "title": "Pappers : le concurrent de Societe.com et Infogreffe - SC Conseil",
+          "kind": "snippet",
+          "published": "2024-08-25"
+        },
+        {
+          "id": "S16",
+          "url": "https://www.yoolight.fr/pappers-information-gratuite-sur-les-entreprises-concurrent-de-societe-com-et-infogreffe/",
+          "title": "Pappers : information gratuite sur les entreprises (concurrent de Societe.com et Infogreffe) - Yoolight",
+          "kind": "snippet",
+          "published": "2026-07-13"
+        },
+        {
+          "id": "S17",
+          "url": "https://globalinfo.org/pappers/",
+          "title": "Pappers : la plateforme d'information sur les entreprises ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.nexco-expertise.com/pappers-fr",
+          "title": "Pappers.fr : L'Accès Gratuit aux Informations d'Entreprises à Paris",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://fr.wikipedia.org/wiki/Pappers",
+          "title": "Pappers — Wikipédia",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.pagesjaunes.fr/siret/95078495900013",
+          "title": "R Max à Toulouse : SIRET/SIREN, numéro de TVA, info légales - N° 95078495900013",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://oneortho-medical.com/",
+          "title": "Chirurgie personnalisée : partenaire MedTech | OneOrtho Médical",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://www.annuaire-startups.pro/start-ups/annuaire-medtech/",
+          "title": "Annuaire MedTech | Annuaire-Startups.Pro",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/one-partners-948225990",
+          "title": "Société ONE & PARTNERS à 76600 LE HAVRE - SIREN 948 225 990 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://medtechglobal.com/nz/our-partners/",
+          "title": "Our Partners | Medtech Global",
+          "kind": "snippet",
+          "published": "2022-01-27"
+        },
+        {
+          "id": "S25",
+          "url": "https://medtechinnovator.org/partners",
+          "title": "Partners — MedTech Innovator",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://www.medintechs.com/e/medintechs-2026/content/partenaires",
+          "title": "Partenaires MedInTechs 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://www.fr.medtech-nb.ca/page-daccueil/annuaire-medtech",
+          "title": "MedTech-NB Français - Annuaire MedTech",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.medintechs.com/e/medintechs-2025/content/partenaires-2025",
+          "title": "Partenaires MedInTechs 2025",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://www.partnerbase.com/one-medical",
+          "title": "One Medical Partnerships · Partnerbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://www.finnomena.com/planet46/one-medtech-review/",
+          "title": "รีวิวกองทุน ONE-MEDTECH: คว้าโอกาสลงทุนใน MedTech รับกระแส Megatrend ระดับโลก! - Finnomena",
+          "kind": "snippet",
+          "published": "2022-01-21"
+        },
+        {
+          "id": "S31",
+          "url": "https://tracxn.com/d/companies/one-medical/__w5gb42wzTaOey_wfI-bqWcSM3rUuBixxJroVKS6aHr8/funding-and-investors",
+          "title": "One Medical - 2025 Funding Rounds & List of Investors",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://pitchbook.com/profiles/company/459620-20",
+          "title": "One Medical 2026 Company Profile: Valuation, Funding & Investors | PitchBook",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://startupintros.com/orgs/one-medical-group",
+          "title": "One Medical Group: Funding, Team & Investors | Startup Intros",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "siren",
+          "date_creation",
+          "dirigeants"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "speculative": {
+        "accepted": false,
+        "unconfirmed": [
+          "siren",
+          "date_creation",
+          "dirigeants"
+        ],
+        "lenience": "loose"
+      }
+    }
+  },
+  "task_id": "217",
+  "category": "french_registry",
+  "task": "Pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « ONE MEDTECH PARTNERS », située à Toulouse ? Je fais une vérification de conformité.",
+  "output_fields": "siren, date_creation, dirigeants",
+  "effort": "medium",
+  "combo": "sonnet-opus-spec-loose",
+  "persona": "KYC / prospection B2B (France)",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "fr",
+  "gold_json": "{\"siren\": \"130922412\", \"date_creation\": \"2026-09-22\", \"dirigeants\": \"LUIS ALEXANDRE DE SOUSA LOURENCO NUNES\"}",
+  "acceptable_variants": "Directors: at least one correct name with no invented names.",
+  "source_urls": "https://annuaire-entreprises.data.gouv.fr/entreprise/130922412",
+  "why_hard": "Young French company; facts only in the national register."
+}

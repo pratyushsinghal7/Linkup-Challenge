@@ -1,0 +1,493 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "BJA Pecan Ventures, LLC's Form D (signed 2026-12-01) reports a **total offering amount of $35,000,000 USD** [E1], and the company declared its industry group as **Agriculture** [E2][E3].",
+  "structured": {
+    "total_offering_usd": "$35,000,000",
+    "industry": "Agriculture"
+  },
+  "grounding": [
+    {
+      "field": "total_offering_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Total Offering Amount\n\n$35,000,000\n\nUSD",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "industry",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "4\\. Industry Group\n\nX\n\nAgriculture",
+          "evidenceId": "E2"
+        },
+        {
+          "url": "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html",
+          "title": "Form D BJA Pecan Ventures, LLC",
+          "excerpt": "4\\. Industry Group\n\nX\n\nAgriculture",
+          "evidenceId": "E3"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.080558,
+  "wallSeconds": 15.951094875112176,
+  "raw": {
+    "id": "run_8fe7d4e80e54",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "An investor tracking new raises wants to know about the Form D fundraising notice BJA Pecan Ventures, LLC of Dallas, Texas filed with the SEC in the last two weeks. What was the total offering amount in USD, and what industry did the company declare?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+    "output": {
+      "text": "BJA Pecan Ventures, LLC's Form D (signed 2026-12-01) reports a **total offering amount of $35,000,000 USD** [E1], and the company declared its industry group as **Agriculture** [E2][E3].",
+      "structured": {
+        "total_offering_usd": "$35,000,000",
+        "industry": "Agriculture"
+      },
+      "grounding": [
+        {
+          "field": "total_offering_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Total Offering Amount\n\n$35,000,000\n\nUSD",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "industry",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "4\\. Industry Group\n\nX\n\nAgriculture",
+              "evidenceId": "E2"
+            },
+            {
+              "url": "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html",
+              "title": "Form D BJA Pecan Ventures, LLC",
+              "excerpt": "4\\. Industry Group\n\nX\n\nAgriculture",
+              "evidenceId": "E3"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 6,
+      "searches": 4,
+      "fetches": 2,
+      "inputTokens": 22336,
+      "outputTokens": 922
+    },
+    "costDollars": {
+      "llm": 0.058558,
+      "search": 0.02,
+      "fetch": 0.002,
+      "total": 0.080558
+    },
+    "durationMs": 15951,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 1942,
+          "costDollars": 0.005,
+          "query": "An investor tracking new raises wants to know about the Form D fundraising notice BJA Pecan Ventures, LLC of Dallas, Texas filed with the SEC in the last two weeks. What was the total offering amount in USD, and what industry did the company declare?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/0002166878-26-000001-index.htm",
+            "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2544,
+          "costDollars": 0.00454,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 905,
+          "outputTokens": 273,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2544,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "total_offering_usd",
+            "industry"
+          ],
+          "queries": [
+            "BJA Pecan Ventures, LLC Dallas Texas Form D SEC filing total offering amount",
+            "BJA Pecan Ventures LLC Form D industry group issuer details December 2026",
+            "BJA Pecan Ventures LLC SEC EDGAR Form D notice of exempt offering of securities"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2544,
+          "durationMs": 1962,
+          "costDollars": 0.005,
+          "query": "BJA Pecan Ventures, LLC Dallas Texas Form D SEC filing total offering amount",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/0002166878-26-000001-index.htm",
+            "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2544,
+          "durationMs": 2119,
+          "costDollars": 0.005,
+          "query": "BJA Pecan Ventures LLC Form D industry group issuer details December 2026",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/0002166878-26-000001-index.htm",
+            "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2544,
+          "durationMs": 2125,
+          "costDollars": 0.005,
+          "query": "BJA Pecan Ventures LLC SEC EDGAR Form D notice of exempt offering of securities",
+          "depth": "standard",
+          "results": 8,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/0002166878-26-000001-index.htm",
+            "https://www.sec.gov/resources-small-businesses/exempt-offerings",
+            "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html",
+            "https://www.relli.co/learn/how-to-look-up-form-d-filings",
+            "https://sec-api.io/api-reference/form-d",
+            "https://sec-api.io/docs/form-d-xml-json-api",
+            "https://apify.com/veridra/sec-form-d-funding-leads",
+            "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4669,
+          "durationMs": 1405,
+          "costDollars": 0.007044,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3467,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4670,
+          "durationMs": 2873,
+          "costDollars": 0.002862,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1376,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7543,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "total_offering_usd",
+            "industry"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 7543,
+          "durationMs": 2633,
+          "costDollars": 0.005992,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2036,
+          "outputTokens": 192,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 10176,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No verified evidence yet. The SEC primary_doc.xml for the 2026-12-01 Form D and the StreetInsider copy are the likeliest pages to show total offering amount and industry group.",
+          "queries": [],
+          "fetch": [
+            "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml",
+            "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 10176,
+          "durationMs": 241,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml",
+          "renderJs": false,
+          "chars": 11111
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 10176,
+          "durationMs": 456,
+          "costDollars": 0.001,
+          "url": "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html",
+          "renderJs": false,
+          "chars": 22786
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10632,
+          "durationMs": 2466,
+          "costDollars": 0.028788,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 13099,
+          "outputTokens": 259,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 13101,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 3,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 13101,
+          "durationMs": 2849,
+          "costDollars": 0.009332,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1453,
+          "outputTokens": 176,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "total_offering_usd",
+            "description": "Total offering amount in USD reported on the recent Form D filed by BJA Pecan Ventures, LLC (Dallas, Texas)"
+          },
+          {
+            "name": "industry",
+            "description": "Industry group the issuer declared on the Form D filed by BJA Pecan Ventures, LLC"
+          }
+        ],
+        "queries": [
+          {
+            "q": "BJA Pecan Ventures, LLC Dallas Texas Form D SEC filing total offering amount",
+            "depth": "standard"
+          },
+          {
+            "q": "BJA Pecan Ventures LLC Form D industry group issuer details December 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "BJA Pecan Ventures LLC SEC EDGAR Form D notice of exempt offering of securities",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "total_offering_usd": "string; total offering usd",
+        "industry": "string; industry"
+      },
+      "queries": [
+        "An investor tracking new raises wants to know about the Form D fundraising notice BJA Pecan Ventures, LLC of Dallas, Texas filed with the SEC in the last two weeks. What was the total offering amount in USD, and what industry did the company declare?",
+        "BJA Pecan Ventures, LLC Dallas Texas Form D SEC filing total offering amount",
+        "BJA Pecan Ventures LLC Form D industry group issuer details December 2026",
+        "BJA Pecan Ventures LLC SEC EDGAR Form D notice of exempt offering of securities"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "total_offering_usd",
+          "value": "$35,000,000 (Form D signed 2026-12-01)",
+          "source_id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml",
+          "quote": "Total Offering Amount\n\n$35,000,000\n\nUSD",
+          "entity": "BJA Pecan Ventures, LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "industry",
+          "value": "Agriculture",
+          "source_id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml",
+          "quote": "4\\. Industry Group\n\nX\n\nAgriculture",
+          "entity": "BJA Pecan Ventures, LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "industry",
+          "value": "Agriculture",
+          "source_id": "S2",
+          "url": "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html",
+          "quote": "4\\. Industry Group\n\nX\n\nAgriculture",
+          "entity": "BJA Pecan Ventures, LLC",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/0002166878-26-000001-index.htm",
+          "title": "EDGAR Filing Documents for 0002166878-26-000001",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.streetinsider.com/SEC+Filings/Form+D+BJA+Pecan+Ventures,+LLC/27420384.html",
+          "title": "Form D BJA Pecan Ventures, LLC",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings",
+          "title": "SEC.gov | Exempt Offerings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.relli.co/learn/how-to-look-up-form-d-filings",
+          "title": "SEC Form D Lookup: How to Search EDGAR for an Offering",
+          "kind": "snippet",
+          "published": "2026-11-12"
+        },
+        {
+          "id": "S5",
+          "url": "https://sec-api.io/api-reference/form-d",
+          "title": "Exempt Private Offerings - Form D API Reference | SEC API",
+          "kind": "snippet",
+          "published": "2024-09-24"
+        },
+        {
+          "id": "S6",
+          "url": "https://sec-api.io/docs/form-d-xml-json-api",
+          "title": "Private Placements &amp; Exempt Offerings Database - SEC Form D",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://apify.com/veridra/sec-form-d-funding-leads",
+          "title": "SEC Form D API: Startup Funding Leads from EDGAR · Apify",
+          "kind": "snippet",
+          "published": "2026-10-19"
+        },
+        {
+          "id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "kind": "page",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 3,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "15",
+  "category": "early_signals_form_d",
+  "task": "An investor tracking new raises wants to know about the Form D fundraising notice BJA Pecan Ventures, LLC of Dallas, Texas filed with the SEC in the last two weeks. What was the total offering amount in USD, and what industry did the company declare?",
+  "output_fields": "total_offering_usd, industry",
+  "effort": "medium",
+  "combo": "sonnet-opus",
+  "persona": "investor / sales early-signal tracking",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"total_offering_usd\": \"$35,000,000\", \"industry\": \"Agriculture\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2166878/000216687826000001/primary_doc.xml",
+  "why_hard": "Private fundraising disclosed only in a recent SEC Form D (last 30 days); little or no press."
+}

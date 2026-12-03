@@ -1,0 +1,108 @@
+[
+ {
+  "task": "For each warehouse club's most recent full fiscal year ending in 2025 or January 2026, what share of operating income did membership fee income represent: Costco (fiscal year ended Aug 31, 2025) and BJ's Wholesale Club (fiscal year ended Jan 31, 2026)? By how many percentage points is the higher one ahead?",
+  "output_fields": [
+   "costco_membership_fees_pct_of_operating_income",
+   "bjs_membership_fees_pct_of_operating_income",
+   "gap_percentage_points"
+  ],
+  "gold": [
+   {
+    "field": "costco_membership_fees_pct_of_operating_income",
+    "value": "51.3% ($5,323M / $10,383M)"
+   },
+   {
+    "field": "bjs_membership_fees_pct_of_operating_income",
+    "value": "61.2% ($499.8M / $816.6M)"
+   },
+   {
+    "field": "gap_percentage_points",
+    "value": "9.9 pp (BJ's higher)"
+   }
+  ],
+  "acceptable_variants": "Costco 51.2-51.3%; BJ's 61.2%; gap 9.9-10.0 pp. Must use operating income, not net income or revenue.",
+  "source_urls": [
+   "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+   "https://investors.bjs.com/press-releases/press-release-details/2026/BJs-Wholesale-Club-Holdings-Inc--Announces-Fourth-Quarter-and-Full-Fiscal-2025-Results/default.aspx"
+  ],
+  "evidence_quote": "Costco 10-K: \"Membership fee revenue increased 10% to $5,323\"; operating income FY2025 $10,383 million. BJ's: \"Membership fee income increased to $499.8 million in fiscal 2025 compared to $456.5 million in fiscal 2024\"; full-year operating income 816,604 (thousands).",
+  "published_date": "2025-10-07; 2026-03-05",
+  "why_hard": "Requires four numbers from two companies with different fiscal year-ends. Snippets show membership fees but rarely operating income. Agents tend to divide by revenue or net income, or use BJ's quarterly fee figure.",
+  "customer_segment": "investors, analysts, consultants",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "multi_hop",
+  "slice": "computed financial metrics from filings"
+ },
+ {
+  "task": "Dick's Sporting Goods now reports Foot Locker as a separate segment. What were the Foot Locker Business's net sales in Dick's fiscal Q3 2026 (13 weeks ended Oct 31, 2026)? How does that compare with Foot Locker Inc.'s own reported total sales for its last standalone third quarter (Q3 2024)? Give the percent change.",
+  "output_fields": [
+   "foot_locker_business_q3_fy2026_net_sales_usd_m",
+   "foot_locker_standalone_q3_2024_sales_usd_m",
+   "pct_change"
+  ],
+  "gold": [
+   {
+    "field": "foot_locker_business_q3_fy2026_net_sales_usd_m",
+    "value": "1,796.6"
+   },
+   {
+    "field": "foot_locker_standalone_q3_2024_sales_usd_m",
+    "value": "1,958"
+   },
+   {
+    "field": "pct_change",
+    "value": "-8.2%"
+   }
+  ],
+  "acceptable_variants": "$1.80B; $1.96B; -8.2% to -8.3%",
+  "source_urls": [
+   "https://www.sec.gov/Archives/edgar/data/0001089063/000108906326000039/dks-20261031xex991earnings.htm",
+   "https://www.sec.gov/Archives/edgar/data/850209/000143774924036642/ex_725404.htm"
+  ],
+  "evidence_quote": "Dick's: \"Foot Locker | 1,796,628 | 930,913\" (thousands). Foot Locker: \"Total sales were down 1.4%, to $1,958 million, as compared with sales of $1,986 million in the third quarter of 2023.\"",
+  "published_date": "2026-11-24; 2024-12-04",
+  "why_hard": "The Dick's release is very recent. Its prior-year comparison covers only about 8 weeks of Foot Locker sales, so it is misleading. Foot Locker has no standalone Q3 2025 because the deal closed in September 2025, so the agent must go back to the 2024 filing.",
+  "customer_segment": "investors, analysts, consultants",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "multi_hop",
+  "slice": "computed financial metrics from filings"
+ },
+ {
+  "task": "When Synopsys agreed to buy Ansys, what enterprise value did the companies announce? What multiple of Ansys's last full-year revenue reported before the announcement does that represent? And how many calendar days passed between the public announcement and the closing?",
+  "output_fields": [
+   "announced_enterprise_value_usd_b",
+   "ev_to_trailing_fy_revenue_multiple",
+   "days_announcement_to_close"
+  ],
+  "gold": [
+   {
+    "field": "announced_enterprise_value_usd_b",
+    "value": "~35"
+   },
+   {
+    "field": "ev_to_trailing_fy_revenue_multiple",
+    "value": "15.4x ($35B / FY2023 revenue $2,269.9M)"
+   },
+   {
+    "field": "days_announcement_to_close",
+    "value": "548 (Jan 16, 2024 to Jul 17, 2025)"
+   }
+  ],
+  "acceptable_variants": "Multiple 15.4-15.5x. Days 548; accept 549 only if counted from the Jan 15, 2024 signing date.",
+  "source_urls": [
+   "https://www.sec.gov/Archives/edgar/data/1013462/000119312524008115/d706106d425.htm",
+   "https://www.sec.gov/Archives/edgar/data/1013462/000101346224000006/anssex991-pressrelease2023.htm",
+   "https://investors.ansys.com/static-files/cf98bdc1-c68b-45d7-ab03-f5a841852563"
+  ],
+  "evidence_quote": "\"representing an enterprise value of approximately $35 billion based on the closing price of Synopsys common stock on December 21, 2023\"; \"GAAP and non-GAAP revenue of $2,269.9 million\"; \"July 17, 2025 – Synopsys (Nasdaq: SNPS) today announced the completion of its acquisition of Ansys\"",
+  "published_date": "2024-01-16; 2024-02-21; 2025-07-17",
+  "why_hard": "Needs three documents spread over 18 months. The agent must pick FY2023 revenue rather than FY2024 and the announcement date rather than the signing date. Snippets often give per-share terms or equity value instead of enterprise value.",
+  "customer_segment": "investors, analysts, consultants",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "multi_hop",
+  "slice": "computed financial metrics from filings"
+ }
+]

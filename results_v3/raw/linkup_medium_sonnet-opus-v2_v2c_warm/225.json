@@ -1,0 +1,859 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**The goodwill balance in Pluri's most recent filing could not be verified.** The newest filing in the evidence is Pluri's annual report (Form 10-K) for the fiscal year ended **June 30, 2026**, filed September 10, 2026 [E4][E8]. Its goodwill figure is not in the available sources [E8]. A later quarterly report (Form 10-Q for September 30, 2026) may also exist, but none appears in the evidence.\n\nThe latest goodwill figure the evidence does show is older:\n- **$3,136 thousand** as of **September 30, 2025**, from the 10-Q filed November 12, 2025 [E1][E2][E7].\n- The same $3,136 thousand was reported as of June 30, 2025 [E5][E6].\n\nThis older figure may not match the current balance. To avoid presenting outdated data as current, both structured fields are left null.",
+  "structured": {
+    "value_usd": null,
+    "period_end": null
+  },
+  "grounding": [],
+  "costDollars": 0.119106,
+  "wallSeconds": 20.16756691597402,
+  "raw": {
+    "id": "run_1282149caed0",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What is the goodwill balance reported by Pluri Inc. (ticker PLUR) in its most recent quarterly or annual SEC filing as of today, December 1, 2026, and what is the balance-sheet date for that figure?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "**The goodwill balance in Pluri's most recent filing could not be verified.** The newest filing in the evidence is Pluri's annual report (Form 10-K) for the fiscal year ended **June 30, 2026**, filed September 10, 2026 [E4][E8]. Its goodwill figure is not in the available sources [E8]. A later quarterly report (Form 10-Q for September 30, 2026) may also exist, but none appears in the evidence.\n\nThe latest goodwill figure the evidence does show is older:\n- **$3,136 thousand** as of **September 30, 2025**, from the 10-Q filed November 12, 2025 [E1][E2][E7].\n- The same $3,136 thousand was reported as of June 30, 2025 [E5][E6].\n\nThis older figure may not match the current balance. To avoid presenting outdated data as current, both structured fields are left null.",
+      "structured": {
+        "value_usd": null,
+        "period_end": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 7,
+      "searches": 6,
+      "fetches": 2,
+      "inputTokens": 31460,
+      "outputTokens": 2002
+    },
+    "costDollars": {
+      "llm": 0.097106,
+      "search": 0.02,
+      "fetch": 0.002,
+      "total": 0.119106
+    },
+    "durationMs": 20167,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 2,
+          "costDollars": 0.0,
+          "query": "What is the goodwill balance reported by Pluri Inc. (ticker PLUR) in its most recent quarterly or annual SEC filing as of today, December 1, 2026, and what is the balance-sheet date for that figure?",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 4,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "query": "What is the goodwill balance reported by Pluri Inc. (ticker PLUR) in its most recent quarterly or annual SEC filing as of today, December 1, 2026, and what is the balance-sheet date for that figure?",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2537,
+          "costDollars": 0.00553,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1205,
+          "outputTokens": 312,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2537,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "value_usd",
+            "period_end"
+          ],
+          "subject": "Pluri Inc.",
+          "official": [
+            "sec.gov",
+            "pluri-biotech.com"
+          ],
+          "queries": [
+            "Pluri Inc. 10-K fiscal year ended June 30 2026 consolidated balance sheet goodwill",
+            "Pluri Inc. 10-Q quarter ended September 30 2026 balance sheet goodwill",
+            "Pluri Inc. PLUR latest SEC filings quarterly report goodwill total assets"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "cache:used",
+          "startMs": 2538,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "subject": "Pluri Inc.",
+          "facts": [
+            "period_end",
+            "value_usd"
+          ],
+          "routes": []
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2539,
+          "durationMs": 1526,
+          "costDollars": 0.005,
+          "query": "Pluri Inc. 10-K fiscal year ended June 30 2026 consolidated balance sheet goodwill",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.stocktitan.net/sec-filings/PLUR/10-k-pluri-inc-files-annual-report-59b7b0efa3ff.html",
+            "https://www.otcmarkets.com/filing/html?id=19776861&guid=O-XXkFccQ8a43oh",
+            "https://app.edgar.tools/companies/PLUR/disclosures/goodwill-intangibles",
+            "https://www.gngresearch.com/stock/PLUR/financials/",
+            "https://finabase.io/symbol/plur/financials",
+            "https://www.globalbankingandfinance.com/markets/plur/annual-report/",
+            "https://go-intrinsic.com/summaries/PLUR",
+            "https://www.meritvalue.com/t/PLUR",
+            "https://www.sec.gov/Archives/edgar/data/1158780/000121390026098862/R2.htm",
+            "https://insightr.app/stocks/us/PLUR"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2540,
+          "durationMs": 1553,
+          "costDollars": 0.005,
+          "query": "Pluri Inc. 10-Q quarter ended September 30 2026 balance sheet goodwill",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.geminiq.com/stocks/PLUR",
+            "https://www.gngresearch.com/stock/PLUR/financials/",
+            "https://www.tradingkey.com/markets/stocks/plur/balance-sheet",
+            "https://www.gngresearch.com/stock/PLUR/earnings/",
+            "https://longbridge.com/zh-HK/quote/PLUR.US/norm",
+            "https://www.clarifo.com/companies/Pluri%20Inc.",
+            "https://www.sec.gov/Archives/edgar/data/1158780/000121390026118901/ea031085701ex32-2.htm",
+            "https://www.marketshost.com/ai-score/us/plur",
+            "https://www.roic.ai/quote/PLUR/statistics",
+            "https://www.marketbeat.com/earnings/reports/2025-11-12-pluri-inc-stock/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2541,
+          "durationMs": 1698,
+          "costDollars": 0.005,
+          "query": "Pluri Inc. 10-K fiscal year ended June 30 2026 consolidated balance sheet goodwill",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://pluri-biotech.com/releases/pluri-chairman-alejandro-weinsteins-cumulative-investment-exceeds-17-million-ownership-surpasses-30/",
+            "https://pluri-biotech.com/releases/",
+            "https://pluri-biotech.com/releases/pluri-ceo-issues-letter-to-shareholders-announcing-new-tech-collaboration-cost-reduction-in-line-with-new-strategy-and-financial-updates/",
+            "https://pluri-biotech.com/releases/pluri-ceo-letter-turning-our-cell-technology-and-experience-into-commercial-opportunity/",
+            "https://pluri-biotech.com/releases/pluri-chairman-and-active-investor-alejandro-weinstein-to-acquire-eib-loan-in-strong-vote-of-confidence-in-the-company/",
+            "https://pluri-biotech.com/releases/pluri-ceo-issues-shareholder-letter-highlighting-strategic-growth-innovation-and-global-market-expansion/",
+            "https://pluri-biotech.com/releases/pluri-appoints-alejandro-weinstein-as-chairman-of-the-board-to-lead-strategic-shift-and-unlock-value-backed-by-additional-investment/",
+            "https://pluri-biotech.com/releases/pluri-announces-pricing-of-3-3-million-registered-direct-offering-and-concurrent-private-placement-with-a-single-healthcare-focused-institutional-investor/",
+            "https://pluri-biotech.com/releases/pluris-ever-after-foods-expands-cultivated-protein-platform-through-fishway-acquisition-and-strategic-investment/",
+            "https://pluri-biotech.com/releases/pluri-secures-additional-investment-from-chairman-alejandro-weinstein-at-30-premium-to-market-in-a-private-placement/"
+          ],
+          "domains": [
+            "pluri-biotech.com"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2540,
+          "durationMs": 2021,
+          "costDollars": 0.005,
+          "query": "Pluri Inc. PLUR latest SEC filings quarterly report goodwill total assets",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.stocktitan.net/sec-filings/PLUR/10-k-pluri-inc-files-annual-report-59b7b0efa3ff.html",
+            "https://themarketmonitors.com/stocks/NASDAQ/PLUR/sec-filings/",
+            "https://app.edgar.tools/companies/PLUR/disclosures/goodwill-intangibles",
+            "https://seekingalpha.com/symbol/PLUR/balance-sheet",
+            "https://www.stocktitan.net/sec-filings/PLUR/10-q-pluri-inc-quarterly-earnings-report-091cccd29d04.html",
+            "https://www.globalbankingandfinance.com/markets/plur/annual-report/",
+            "https://finabase.io/symbol/plur/financials",
+            "https://stockmarketwatch.com/stock/PLUR/filings",
+            "https://stocksavvy.ai/company/pluri-inc-nasdaq",
+            "https://www.globalbankingandfinance.com/markets/plur/company/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4571,
+          "durationMs": 1040,
+          "costDollars": 0.00955,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4720,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4575,
+          "durationMs": 1340,
+          "costDollars": 0.005016,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2453,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4574,
+          "durationMs": 2262,
+          "costDollars": 0.007208,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3549,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4573,
+          "durationMs": 3042,
+          "costDollars": 0.010518,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3379,
+          "outputTokens": 376,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7615,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 3,
+          "unconfirmed": [],
+          "read": 22
+        },
+        {
+          "kind": "decision",
+          "step": "extract:stopped-early",
+          "startMs": 7616,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "skipped": 23,
+          "reason": "the official record answered every field"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 7617,
+          "durationMs": 234,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026098900/ea0304788-s8_pluriinc.htm",
+          "renderJs": false,
+          "chars": 11438
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 7616,
+          "durationMs": 760,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390025109174/ea0263501-10q_pluri.htm",
+          "renderJs": false,
+          "chars": 95497
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8379,
+          "durationMs": 3435,
+          "costDollars": 0.030952,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 13191,
+          "outputTokens": 457,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 11839,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 3,
+          "unconfirmed": [],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 11839,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 11840,
+          "durationMs": 8324,
+          "costDollars": 0.028332,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 2963,
+          "outputTokens": 824,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "value_usd",
+            "description": "Goodwill balance in USD on Pluri Inc.'s balance sheet in its most recent 10-Q or 10-K"
+          },
+          {
+            "name": "period_end",
+            "description": "Balance sheet date (period end) of the most recent SEC filing reporting the goodwill figure"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Pluri Inc. 10-K fiscal year ended June 30 2026 consolidated balance sheet goodwill",
+            "depth": "standard"
+          },
+          {
+            "q": "Pluri Inc. 10-Q quarter ended September 30 2026 balance sheet goodwill",
+            "depth": "standard"
+          },
+          {
+            "q": "Pluri Inc. PLUR latest SEC filings quarterly report goodwill total assets",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Pluri Inc.",
+        "official_sites": [
+          "sec.gov",
+          "pluri-biotech.com"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "value_usd": "string; value usd",
+        "period_end": "string; period end"
+      },
+      "queries": [
+        "What is the goodwill balance reported by Pluri Inc. (ticker PLUR) in its most recent quarterly or annual SEC filing as of today, December 1, 2026, and what is the balance-sheet date for that figure?",
+        "Pluri Inc. 10-K fiscal year ended June 30 2026 consolidated balance sheet goodwill",
+        "Pluri Inc. 10-Q quarter ended September 30 2026 balance sheet goodwill",
+        "Pluri Inc. PLUR latest SEC filings quarterly report goodwill total assets"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "period_end",
+          "value": "2025-09-30",
+          "source_id": "S7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390025109174/ea0263501-10q_pluri.htm",
+          "quote": "CIK: 0001158780 · Form: 10-Q · Filed: 2025-11-12 · Period: 2025-09-30",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "value_usd",
+          "value": "3,136 (thousands USD)",
+          "source_id": "S7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390025109174/ea0263501-10q_pluri.htm",
+          "quote": "| Goodwill                                  |     |     |      |     |   |         3,136 |     |   |    3,136 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "value_usd",
+          "value": "3,136 (thousands USD) as of Sep. 30, 2025 (10-Q; not the most recent filing, which is the 10-K for FY ended June 30, 2026, whose goodwill figure is not shown)",
+          "source_id": "S7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390025109174/ea0263501-10q_pluri.htm",
+          "quote": "| Goodwill                                  |     |     |      |     |   |         3,136 |     |   |    3,136 |",
+          "entity": "Pluri Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "period_end",
+          "value": "June 30, 2026 (most recent annual report, 10-K filed September 10, 2026)",
+          "source_id": "S13",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026098900/ea0304788-s8_pluriinc.htm",
+          "quote": "(a) the Company’s Annual Report on Form 10-K for the year ended June 30, 2026, as filed with the Commission on September 10, 2026;",
+          "entity": "Pluri Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "value_usd",
+          "value": "3,136 (thousands USD) as of June 30, 2025",
+          "source_id": "S15",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390025088578/ea0256130-10k_pluriinc.htm",
+          "quote": "| Goodwill                                  |     |    6 |     |          |  3,136 |     |      |      - |",
+          "entity": "Pluri Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "value_usd",
+          "value": "3,136 thousand USD (goodwill as of September 30, 2025, per 10-Q for quarter ended Sept 30, 2025; also 3,136 at June 30, 2025)",
+          "source_id": "S7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390025109174/ea0263501-10q_pluri.htm",
+          "quote": "Goodwill\n\n \n\n \n\n \n\n \n\n 3,136\n\n \n\n \n\n 3,136",
+          "entity": "Pluri Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E7",
+          "slot": "period_end",
+          "value": "September 30, 2025 (10-Q quarterly period end, the latest filing in the sources with a balance sheet)",
+          "source_id": "S7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390025109174/ea0263501-10q_pluri.htm",
+          "quote": "For the quarterly period ended **September 30, 2025**",
+          "entity": "Pluri Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E8",
+          "slot": "period_end",
+          "value": "A newer 10-K for year ended June 30, 2026 was filed September 10, 2026 (balance sheet date June 30, 2026); its goodwill figure is not in the sources",
+          "source_id": "S13",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026098900/ea0304788-s8_pluriinc.htm",
+          "quote": "the Company’s Annual Report on [Form 10-K](https://www.sec.gov/ix?doc=/Archives/edgar/data/1158780/000121390026098862/ea0304639-10k_pluri.htm) for the year ended June 30, 2026, as filed with the Commission on September 10, 2026;",
+          "entity": "Pluri Inc.",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.stocktitan.net/sec-filings/PLUR/10-k-pluri-inc-files-annual-report-59b7b0efa3ff.html",
+          "title": "Pluri posts $25M loss, flags going‑concern risk | PLUR Annual Report (10-K)",
+          "kind": "snippet",
+          "published": "2026-09-10"
+        },
+        {
+          "id": "S2",
+          "url": "https://app.edgar.tools/companies/PLUR/disclosures/goodwill-intangibles",
+          "title": "Pluri (PLUR) Goodwill & Intangibles (2026 10-K) | edgar.tools",
+          "kind": "snippet",
+          "published": "2026-09-10"
+        },
+        {
+          "id": "S3",
+          "url": "https://stockmarketwatch.com/stock/PLUR/filings",
+          "title": "Pluri (PLUR) — Filings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://themarketmonitors.com/stocks/NASDAQ/PLUR/sec-filings/",
+          "title": "Pluri Inc. (PLUR) SEC Filings &#8211; We Watch The Market So You Don&#039;t Have To &#8211; Market Monitors",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026107182/ea0307692-s1_pluri.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026118901/ea031085701ex32-1.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390025109174/ea0263501-10q_pluri.htm",
+          "title": "Pluri Inc. - 10-Q - 2025-09-30",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026015550/ea0275848-10q_pluri.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026118935/ea0311168-s3a1_pluri.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026015550/0001213900-26-015550-index.htm",
+          "title": "EDGAR Filing Documents for 0001213900-26-015550",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026118901/ea031085701ex32-2.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026056586/ea0289682-10q_pluri.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026098900/ea0304788-s8_pluriinc.htm",
+          "title": "Sec",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026098899/ea0304786-s8_pluriinc.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390025088578/ea0256130-10k_pluriinc.htm",
+          "title": "Pluri Inc. - 10-K - 2025-06-30",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://pluri-biotech.com/releases/pluri-chairman-alejandro-weinsteins-cumulative-investment-exceeds-17-million-ownership-surpasses-30/",
+          "title": "Pluri Chairman Alejandro Weinstein’s Cumulative Investment Exceeds $17 Million, Ownership Surpasses 30% - pluri-biotech.com",
+          "kind": "snippet",
+          "published": "2026-07-14"
+        },
+        {
+          "id": "S17",
+          "url": "https://pluri-biotech.com/releases/",
+          "title": "IRM Releases Archive - pluri-biotech. ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://pluri-biotech.com/releases/pluri-ceo-issues-letter-to-shareholders-announcing-new-tech-collaboration-cost-reduction-in-line-with-new-strategy-and-financial-updates/",
+          "title": "Pluri CEO Issues Letter to Shareholders Announcing New Tech Collaboration, Cost Reduction in line with New Strategy and Financial Updates - pluri-biotech.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://pluri-biotech.com/releases/pluri-ceo-letter-turning-our-cell-technology-and-experience-into-commercial-opportunity/",
+          "title": "Pluri CEO Letter: Turning Our Cell Technology and Experience into Commercial Opportunity - pluri-biotech.com",
+          "kind": "snippet",
+          "published": "2026-11-16"
+        },
+        {
+          "id": "S20",
+          "url": "https://pluri-biotech.com/releases/pluri-chairman-and-active-investor-alejandro-weinstein-to-acquire-eib-loan-in-strong-vote-of-confidence-in-the-company/",
+          "title": "Pluri Chairman and Active Investor Alejandro Weinstein to Acquire EIB Loan, in Strong Vote of Confidence in the Company - pluri-biotech.com",
+          "kind": "snippet",
+          "published": "2026-10-21"
+        },
+        {
+          "id": "S21",
+          "url": "https://pluri-biotech.com/releases/pluri-ceo-issues-shareholder-letter-highlighting-strategic-growth-innovation-and-global-market-expansion/",
+          "title": "Pluri CEO Issues Shareholder Letter Highlighting Strategic Growth, Innovation, and Global Market Expansion - pluri-biotech.com",
+          "kind": "snippet",
+          "published": "2025-05-15"
+        },
+        {
+          "id": "S22",
+          "url": "https://pluri-biotech.com/releases/pluri-appoints-alejandro-weinstein-as-chairman-of-the-board-to-lead-strategic-shift-and-unlock-value-backed-by-additional-investment/",
+          "title": "Pluri Appoints Alejandro Weinstein as Chairman of the Board to Lead Strategic Shift and Unlock Value, Backed by Additional Investment - pluri-biotech.com",
+          "kind": "snippet",
+          "published": "2025-12-09"
+        },
+        {
+          "id": "S23",
+          "url": "https://pluri-biotech.com/releases/pluri-announces-pricing-of-3-3-million-registered-direct-offering-and-concurrent-private-placement-with-a-single-healthcare-focused-institutional-investor/",
+          "title": "Pluri Announces Pricing of $3.3 Million Registered Direct Offering and Concurrent Private Placement with a Single Healthcare Focused Institutional Investor - pluri-biotech.com",
+          "kind": "snippet",
+          "published": "2026-08-27"
+        },
+        {
+          "id": "S24",
+          "url": "https://pluri-biotech.com/releases/pluris-ever-after-foods-expands-cultivated-protein-platform-through-fishway-acquisition-and-strategic-investment/",
+          "title": "Pluri&#039;s Ever After Foods Expands Cultivated-Protein Platform Through Fishway Acquisition and Strategic Investment - pluri-biotech.com",
+          "kind": "snippet",
+          "published": "2026-08-17"
+        },
+        {
+          "id": "S25",
+          "url": "https://pluri-biotech.com/releases/pluri-secures-additional-investment-from-chairman-alejandro-weinstein-at-30-premium-to-market-in-a-private-placement/",
+          "title": "Pluri Secures Additional Investment from Chairman Alejandro Weinstein at 30% Premium to Market in a Private Placement - pluri-biotech.com",
+          "kind": "snippet",
+          "published": "2026-03-26"
+        },
+        {
+          "id": "S26",
+          "url": "https://www.otcmarkets.com/filing/html?id=19776861&guid=O-XXkFccQ8a43oh",
+          "title": "Pluri Inc. (Form: 10-K, Received: 09/10/2026 17:20:26)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://www.gngresearch.com/stock/PLUR/financials/",
+          "title": "Pluri (PLUR) Revenue, Profit &amp; Financial Statements",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://finabase.io/symbol/plur/financials",
+          "title": "PLUR - Pluri Inc. Financials &amp; Key Statistics | Finabase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://www.globalbankingandfinance.com/markets/plur/annual-report/",
+          "title": "Pluri (PLUR) Annual Report, Segments &amp; Filings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://go-intrinsic.com/summaries/PLUR",
+          "title": "Pluri Inc. (PLUR) — Business Summary | Intrinsic",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.meritvalue.com/t/PLUR",
+          "title": "Pluri Inc. (PLUR) — Intrinsic Value from SEC Filings | MeritValue",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://www.sec.gov/Archives/edgar/data/1158780/000121390026098862/R2.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://insightr.app/stocks/us/PLUR",
+          "title": "Pluri Inc. (PLUR) revenue, net income, and EPS from SEC filings | Insightr",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.geminiq.com/stocks/PLUR",
+          "title": "Pluri Inc. (PLUR) Stock Financials &amp; Metrics | GeminIQ",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://www.tradingkey.com/markets/stocks/plur/balance-sheet",
+          "title": "Pluri Inc (PLUR) Balance Sheet - Tradingkey.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.gngresearch.com/stock/PLUR/earnings/",
+          "title": "Pluri (PLUR) Earnings Date &amp; Results | GNG Research",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://longbridge.com/zh-HK/quote/PLUR.US/norm",
+          "title": "Pluri（PLUR.US）財務報表 - 損益表、資產負債表及現金流量表｜長橋證券",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://www.clarifo.com/companies/Pluri%20Inc.",
+          "title": "Pluri Inc. (PLUR) Revenue, Earnings &amp; Financials 2026 – Clarifo",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://www.marketshost.com/ai-score/us/plur",
+          "title": "PLUR Stock Analysis 2026: D Grade (92%) | Pluri Inc.",
+          "kind": "snippet",
+          "published": "2026-05-15"
+        },
+        {
+          "id": "S40",
+          "url": "https://www.roic.ai/quote/PLUR/statistics",
+          "title": "Pluri Inc. Statistics — PLUR Key Data &amp; Ratios | Roic AI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://www.marketbeat.com/earnings/reports/2025-11-12-pluri-inc-stock/",
+          "title": "Pluri (PLUR) Q1 2026 Earnings Results & Report",
+          "kind": "snippet",
+          "published": "2025-11-12"
+        },
+        {
+          "id": "S42",
+          "url": "https://seekingalpha.com/symbol/PLUR/balance-sheet",
+          "title": "Pluri Inc. (PLUR) Stock Financials: Balance Sheet | Seeking Alpha",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://www.stocktitan.net/sec-filings/PLUR/10-q-pluri-inc-quarterly-earnings-report-091cccd29d04.html",
+          "title": "Pluri posts wider loss and flags going concern risk | PLUR SEC Filing - Form 10-Q",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://stocksavvy.ai/company/pluri-inc-nasdaq",
+          "title": "Pluri INC (NASDAQ: PLUR) SEC Filings &amp; Analysis | StockSavvy.ai",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://www.globalbankingandfinance.com/markets/plur/company/",
+          "title": "Pluri (PLUR) Company Profile &amp; Leadership",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 8,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "sec.gov",
+          "pluri-biotech.com"
+        ],
+        "listTask": false,
+        "subject": "Pluri Inc.",
+        "confirmed": [
+          "period_end",
+          "value_usd"
+        ],
+        "sourceTiers": {
+          "copycat": 2,
+          "unknown": 21,
+          "reputable": 0,
+          "official": 22
+        },
+        "cacheHits": {
+          "search": 106,
+          "page": 47,
+          "fact": 47,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "225",
+  "category": "filing_figures",
+  "task": "What is the goodwill balance reported by Pluri Inc. (ticker PLUR) in its most recent quarterly or annual SEC filing as of today, December 1, 2026, and what is the balance-sheet date for that figure?",
+  "output_fields": "value_usd, period_end",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"value_usd\": \"$3,136,000\", \"period_end\": \"2026-09-30\"}",
+  "acceptable_variants": "Within 0.5% or stated in thousands/millions is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1158780&type=10-Q",
+  "why_hard": "Exact line item buried in a recent 10-Q/10-K balance sheet of a small/mid-cap."
+}

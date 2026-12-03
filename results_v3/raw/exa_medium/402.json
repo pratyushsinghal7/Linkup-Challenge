@@ -1,0 +1,198 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The most recent FDA 510(k) clearance numbers, in the requested order, are K261838, K262328, and K263004.",
+  "structured": {
+    "rows": [
+      {
+        "device": "Legend® Dual Mobility System",
+        "company": "Ortho Development® Corporation",
+        "k_number": "K261838"
+      },
+      {
+        "device": "Monarch Platform, Urology 2.0",
+        "company": "Auris Health, Inc.",
+        "k_number": "K262328"
+      },
+      {
+        "device": "Ezi-Crown",
+        "company": "MEDICLUS",
+        "k_number": "K263004"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K261838",
+          "title": "FDA 510(k) Premarket Notification — Legend Dual Mobility System"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262328",
+          "title": "FDA 510(k) Premarket Notification — Monarch Platform, Urology 2.0"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K263004",
+          "title": "FDA 510(k) Premarket Notification — Ezi-Crown"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 25.44420945784077,
+  "raw": {
+    "id": "agent_run_0036946d848f404d97723e8285e61556",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:17:39.235Z",
+    "completedAt": "2026-12-02T15:18:03.837Z",
+    "request": {
+      "query": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs, using the most recent clearance for each? Please return the k_number for the first, second, and third rows in order.",
+      "input": {
+        "data": [
+          {
+            "device": "Legend® Dual Mobility System",
+            "company": "Ortho Development® Corporation"
+          },
+          {
+            "device": "Monarch Platform, Urology 2.0",
+            "company": "Auris Health, Inc."
+          },
+          {
+            "device": "Ezi-Crown",
+            "company": "MEDICLUS"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "device": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "k_number": {
+                  "type": "string",
+                  "description": "k number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "The most recent FDA 510(k) clearance numbers, in the requested order, are K261838, K262328, and K263004.",
+      "structured": {
+        "rows": [
+          {
+            "device": "Legend® Dual Mobility System",
+            "company": "Ortho Development® Corporation",
+            "k_number": "K261838"
+          },
+          {
+            "device": "Monarch Platform, Urology 2.0",
+            "company": "Auris Health, Inc.",
+            "k_number": "K262328"
+          },
+          {
+            "device": "Ezi-Crown",
+            "company": "MEDICLUS",
+            "k_number": "K263004"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K261838",
+              "title": "FDA 510(k) Premarket Notification — Legend Dual Mobility System"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262328",
+              "title": "FDA 510(k) Premarket Notification — Monarch Platform, Urology 2.0"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K263004",
+              "title": "FDA 510(k) Premarket Notification — Ezi-Crown"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "402",
+  "category": "enrichment_rows",
+  "task": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs, using the most recent clearance for each? Please return the k_number for the first, second, and third rows in order.",
+  "output_fields": "k_number",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "medtech sales enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Ortho Development\\u00ae Corporation\", \"device\": \"Legend\\u00ae Dual Mobility System\"}, {\"company\": \"Auris Health, Inc.\", \"device\": \"Monarch Platform, Urology 2.0\"}, {\"company\": \"MEDICLUS\", \"device\": \"Ezi-Crown\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].k_number\": \"K261838\", \"[1].k_number\": \"K262328\", \"[2].k_number\": \"K263004\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261838 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262328 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K263004",
+  "why_hard": "Three recent clearances at once."
+}

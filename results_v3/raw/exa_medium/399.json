@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Most recent SEC Form D reported amounts sold: Litewave.AI, Inc. $300,000; Great Many, Inc. $7,799,984; Levering Holdings, Inc. $15,641,674.",
+  "structured": {
+    "rows": [
+      {
+        "company": "Litewave.AI, Inc",
+        "amount_raised_usd": "$300,000"
+      },
+      {
+        "company": "Great Many, Inc.",
+        "amount_raised_usd": "$7,799,984"
+      },
+      {
+        "company": "Levering Holdings, Inc.",
+        "amount_raised_usd": "$15,641,674"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2060763/000206076326000007/0002060763-26-000007.txt",
+          "title": "SEC Form D/A filing for Litewave.AI, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/0002161214-26-000001.txt",
+          "title": "SEC Form D filing for Great Many, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/0002164258-26-000002.txt",
+          "title": "SEC Form D filing for Levering Holdings, Inc."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 25.397855875082314,
+  "raw": {
+    "id": "agent_run_4f6e0a53fa2a4309932554726969cb3e",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:17:16.653Z",
+    "completedAt": "2026-12-02T15:17:38.739Z",
+    "request": {
+      "query": "For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+      "input": {
+        "data": [
+          {
+            "company": "Litewave.AI, Inc"
+          },
+          {
+            "company": "Great Many, Inc."
+          },
+          {
+            "company": "Levering Holdings, Inc."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Most recent SEC Form D reported amounts sold: Litewave.AI, Inc. $300,000; Great Many, Inc. $7,799,984; Levering Holdings, Inc. $15,641,674.",
+      "structured": {
+        "rows": [
+          {
+            "company": "Litewave.AI, Inc",
+            "amount_raised_usd": "$300,000"
+          },
+          {
+            "company": "Great Many, Inc.",
+            "amount_raised_usd": "$7,799,984"
+          },
+          {
+            "company": "Levering Holdings, Inc.",
+            "amount_raised_usd": "$15,641,674"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2060763/000206076326000007/0002060763-26-000007.txt",
+              "title": "SEC Form D/A filing for Litewave.AI, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/0002161214-26-000001.txt",
+              "title": "SEC Form D filing for Great Many, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/0002164258-26-000002.txt",
+              "title": "SEC Form D filing for Levering Holdings, Inc."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "399",
+  "category": "enrichment_rows",
+  "task": "For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Litewave.AI, Inc\"}, {\"company\": \"Great Many, Inc.\"}, {\"company\": \"Levering Holdings, Inc.\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$300,000\", \"[1].amount_raised_usd\": \"$7,799,984\", \"[2].amount_raised_usd\": \"$15,641,674\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2060763/000206076326000007/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

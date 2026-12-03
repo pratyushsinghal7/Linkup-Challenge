@@ -1,0 +1,198 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The most recent FDA 510(k) clearances identified for the three specified company-device pairs are K260730, K253508, and K262470, respectively.",
+  "structured": {
+    "rows": [
+      {
+        "device": "Mix2Vial® transfer device",
+        "company": "West Pharma. Services IL, Ltd.",
+        "k_number": "K260730"
+      },
+      {
+        "device": "Powder Free Nitrite Examination Glove, Cobalt Blue. Violet Blue and White. Non-Sterile",
+        "company": "Vietglove Corporation",
+        "k_number": "K253508"
+      },
+      {
+        "device": "Dual-Channel TENS & EMS Muscle Stimulator (Models TS1111, TS4111)",
+        "company": "Changsha Anxiang Medical Technology Co., Ltd.",
+        "k_number": "K262470"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260730",
+          "title": "FDA 510(k) Premarket Notification — Mix2Vial® transfer device"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253508",
+          "title": "FDA 510(k) Premarket Notification — Powder Free Nitrite Examination Glove"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262470",
+          "title": "FDA 510(k) Premarket Notification — Dual-Channel TENS & EMS Muscle Stimulator"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 16.291634832974523,
+  "raw": {
+    "id": "agent_run_9bd4e965b1af440f8c28dac7ff82a612",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:16:41.978Z",
+    "completedAt": "2026-12-02T15:16:55.425Z",
+    "request": {
+      "query": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs from the rows provided, using each company's most recent clearance for that device? Please give me the k_number for the first, second, and third rows, i.e., [0].k_number, [1].k_number, and [2].k_number.",
+      "input": {
+        "data": [
+          {
+            "device": "Mix2Vial® transfer device",
+            "company": "West Pharma. Services IL, Ltd."
+          },
+          {
+            "device": "Powder Free Nitrite Examination Glove, Cobalt Blue. Violet Blue and White. Non-Sterile",
+            "company": "Vietglove Corporation"
+          },
+          {
+            "device": "Dual-Channel TENS & EMS Muscle Stimulator (Models TS1111, TS4111)",
+            "company": "Changsha Anxiang Medical Technology Co., Ltd."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "device": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "k_number": {
+                  "type": "string",
+                  "description": "k number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "The most recent FDA 510(k) clearances identified for the three specified company-device pairs are K260730, K253508, and K262470, respectively.",
+      "structured": {
+        "rows": [
+          {
+            "device": "Mix2Vial® transfer device",
+            "company": "West Pharma. Services IL, Ltd.",
+            "k_number": "K260730"
+          },
+          {
+            "device": "Powder Free Nitrite Examination Glove, Cobalt Blue. Violet Blue and White. Non-Sterile",
+            "company": "Vietglove Corporation",
+            "k_number": "K253508"
+          },
+          {
+            "device": "Dual-Channel TENS & EMS Muscle Stimulator (Models TS1111, TS4111)",
+            "company": "Changsha Anxiang Medical Technology Co., Ltd.",
+            "k_number": "K262470"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260730",
+              "title": "FDA 510(k) Premarket Notification — Mix2Vial® transfer device"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253508",
+              "title": "FDA 510(k) Premarket Notification — Powder Free Nitrite Examination Glove"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262470",
+              "title": "FDA 510(k) Premarket Notification — Dual-Channel TENS & EMS Muscle Stimulator"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "394",
+  "category": "enrichment_rows",
+  "task": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs from the rows provided, using each company's most recent clearance for that device? Please give me the k_number for the first, second, and third rows, i.e., [0].k_number, [1].k_number, and [2].k_number.",
+  "output_fields": "k_number",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "medtech sales enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"West Pharma. Services IL, Ltd.\", \"device\": \"Mix2Vial\\u00ae transfer device\"}, {\"company\": \"Vietglove Corporation\", \"device\": \"Powder Free Nitrite Examination Glove, Cobalt Blue. Violet Blue and White. Non-Sterile\"}, {\"company\": \"Changsha Anxiang Medical Technology Co., Ltd.\", \"device\": \"Dual-Channel TENS & EMS Muscle Stimulator (Models TS1111, TS4111)\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].k_number\": \"K260730\", \"[1].k_number\": \"K253508\", \"[2].k_number\": \"K262470\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260730 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K253508 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262470",
+  "why_hard": "Three recent clearances at once."
+}

@@ -1,0 +1,734 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Only one grant could be verified, and the evidence does not confirm its notice date or that it is a new award. It is an NIH grant to Massachusetts General Hospital for **\"Low-Cost Ultra-Widefield Retinal OCT Technology Based on Photonic-Electronic Integration\"**, and its principal investigator is **Benjamin Vakoc** [E1].\n\nCaveats:\n- The source has no publication date, so I could not confirm that the notice date falls between September 17 and October 31, 2026.\n- I could not confirm whether this is a new award or a continuation.\n- I could not verify whether MGH received any other new NIH grants in that window, so this list may be incomplete.",
+  "structured": {
+    "grants": [
+      {
+        "pi_name": "Benjamin Vakoc"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "grants[0].pi_name",
+      "citations": [
+        {
+          "url": "https://octnews.org/octnews-posts/massachusetts-general-hospital-receives-a-2026-nih-grant-for-393233-for-low-cost-ultra-widefield-retinal-oct-technology-based-on-photonic-electronic-integration/",
+          "title": "Massachusetts General Hospital receives NIH grant for Low-Cost Ultra-Widefield Retinal OCT Technology Based on Photonic-Electronic Integration - OCT News",
+          "excerpt": "The principal investigator is Benjamin Vakoc.",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.108494,
+  "wallSeconds": 17.889848082792014,
+  "raw": {
+    "id": "run_bf6e4ab8534e",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Which new NIH research grants were awarded to Massachusetts General Hospital with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "Only one grant could be verified, and the evidence does not confirm its notice date or that it is a new award. It is an NIH grant to Massachusetts General Hospital for **\"Low-Cost Ultra-Widefield Retinal OCT Technology Based on Photonic-Electronic Integration\"**, and its principal investigator is **Benjamin Vakoc** [E1].\n\nCaveats:\n- The source has no publication date, so I could not confirm that the notice date falls between September 17 and October 31, 2026.\n- I could not confirm whether this is a new award or a continuation.\n- I could not verify whether MGH received any other new NIH grants in that window, so this list may be incomplete.",
+      "structured": {
+        "grants": [
+          {
+            "pi_name": "Benjamin Vakoc"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "grants[0].pi_name",
+          "citations": [
+            {
+              "url": "https://octnews.org/octnews-posts/massachusetts-general-hospital-receives-a-2026-nih-grant-for-393233-for-low-cost-ultra-widefield-retinal-oct-technology-based-on-photonic-electronic-integration/",
+              "title": "Massachusetts General Hospital receives NIH grant for Low-Cost Ultra-Widefield Retinal OCT Technology Based on Photonic-Electronic Integration - OCT News",
+              "excerpt": "The principal investigator is Benjamin Vakoc.",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 8,
+      "searches": 5,
+      "fetches": 2,
+      "inputTokens": 32919,
+      "outputTokens": 898
+    },
+    "costDollars": {
+      "llm": 0.081494,
+      "search": 0.025,
+      "fetch": 0.002,
+      "total": 0.108494
+    },
+    "durationMs": 17889,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3248,
+          "costDollars": 0.00474,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 865,
+          "outputTokens": 301,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3248,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards Massachusetts General Hospital project start notice of award September October 2026 principal investigator",
+            "Massachusetts General Hospital researcher receives new NIH grant announced October 2026 principal investigator",
+            "Mass General Brigham news NIH R01 award fiscal year 2026 new grant MGH principal investigator",
+            "grants.gov NIH award notice MASSACHUSETTS GENERAL HOSPITAL FY2026 new grants list PI"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 4960,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants were awarded to Massachusetts General Hospital with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/search/O0O55ovXS0uE_vdakS53jg/projects",
+            "https://reporter.nih.gov/advanced-search",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+            "https://octnews.org/octnews-posts/massachusetts-general-hospital-receives-nih-grant-for-clinical-translation-of-targeted-intracoronary-imaging-for-inflammatory-activity-2/",
+            "https://reporter.nih.gov/project-details/11621106",
+            "https://reporter.nih.gov/project-details/11112323",
+            "https://reporter.nih.gov/advanced-search",
+            "https://grants.nih.gov/grants-process/award/notice-of-award",
+            "https://grants.nih.gov/grants/policy/nihgps/HTML5/section_5/5.1_notice_of_award_notification.htm",
+            "https://grants.nih.gov/grants/policy/nihgps/HTML5/section_5/5_the_notice_of_award.htm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4962,
+          "durationMs": 1722,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards Massachusetts General Hospital project start notice of award September October 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11111428",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+            "https://reporter.nih.gov/",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=MA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+            "https://giving.massgeneral.org/stories/mgh-new-innovator-awards",
+            "https://welltoldgrants.com/grants/rfa-rm-24-005-nih-directors-early-independence-awards-dp5-clinical-trial/",
+            "https://mgriblog.org/2017/10/12/four-massachusetts-general-hospital-researchers-receive-prestigious-nih-awards/",
+            "https://www.fic.nih.gov/Global/Pages/nih-grantees.aspx",
+            "https://www.nigms.nih.gov/training/Pages/TWD-Dashboard/state/project?state=MA&order=field_organization_name&sort=desc"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4962,
+          "durationMs": 1862,
+          "costDollars": 0.005,
+          "query": "grants.gov NIH award notice MASSACHUSETTS GENERAL HOSPITAL FY2026 new grants list PI",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://files.simpler.grants.gov/opportunities/2f0a47ac-f1f7-4f45-a13b-5c689724e692/attachments/be24df45-c65b-4801-8ee3-f25b0aec37e3/RFA-NS-27-011-Full-Announcement.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4962,
+          "durationMs": 2138,
+          "costDollars": 0.005,
+          "query": "Massachusetts General Hospital researcher receives new NIH grant announced October 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://octnews.org/octnews-posts/massachusetts-general-hospital-receives-nih-grant-for-clinical-translation-of-targeted-intracoronary-imaging-for-inflammatory-activity-2/",
+            "https://octnews.org/octnews-posts/massachusetts-general-hospital-receives-a-2026-nih-grant-for-393233-for-low-cost-ultra-widefield-retinal-oct-technology-based-on-photonic-electronic-integration/",
+            "https://venousnews.com/nih-grant-sets-mercator-research-underway-for-local-anti-inflammatory-dvt-therapy-2/",
+            "https://mgriblog.org/2019/10/24/three-mass-general-investigators-named-nih-new-innovators/",
+            "https://mgriblog.org/2017/10/12/four-massachusetts-general-hospital-researchers-receive-prestigious-nih-awards/",
+            "https://explore.moonbase.biz/awards/NIH_11158613",
+            "https://explore.moonbase.biz/awards/NIH_11376471",
+            "https://explore.moonbase.biz/awards/NIH_10912511",
+            "https://explore.moonbase.biz/awards/NIH_11001179",
+            "https://explore.moonbase.biz/awards/NIH_11083671"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4962,
+          "durationMs": 2660,
+          "costDollars": 0.005,
+          "query": "Mass General Brigham news NIH R01 award fiscal year 2026 new grant MGH principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.mgbu.edu/research/research-opportunities/grants-funding",
+            "https://conductscience.com/sciencedex/institutions/massachusetts-general-hospital/departments/internal-medicine",
+            "https://conductscience.com/sciencedex/institutions/massachusetts-general-hospital/departments/psychiatry",
+            "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/neurology",
+            "https://welltoldgrants.com/grants/par-23-246-innovative-research-in-cancer-nanotechnology-ircn-r01/",
+            "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/internal-medicine",
+            "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/obstetrics-gynecology",
+            "https://www.mghihp.edu/research/research-opportunities/grants-funding",
+            "https://grants.mgb.org/Default.aspx?grantId=48",
+            "https://welltoldgrants.com/grants/par-24-289-ancillary-studies-to-ongoing-clinical-projects-r01-clinical/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 7623,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 7
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7624,
+          "durationMs": 1295,
+          "costDollars": 0.007638,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3764,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7624,
+          "durationMs": 1303,
+          "costDollars": 0.006936,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3413,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7623,
+          "durationMs": 1558,
+          "costDollars": 0.009834,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4862,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7623,
+          "durationMs": 1864,
+          "costDollars": 0.008506,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3673,
+          "outputTokens": 116,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7624,
+          "durationMs": 2117,
+          "costDollars": 0.005436,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2663,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9742,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "open_pages",
+          "startMs": 9746,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://www.nigms.nih.gov/training/Pages/TWD-Dashboard/state/project?state=MA&order=field_organization_name&sort=desc",
+            "https://www.fic.nih.gov/Global/Pages/nih-grantees.aspx"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 9746,
+          "durationMs": 1161,
+          "costDollars": 0.001,
+          "url": "https://www.nigms.nih.gov/training/Pages/TWD-Dashboard/state/project?state=MA&order=field_organization_name&sort=desc",
+          "renderJs": false,
+          "chars": 15117
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 9747,
+          "durationMs": 1375,
+          "costDollars": 0.001,
+          "url": "https://www.fic.nih.gov/Global/Pages/nih-grantees.aspx",
+          "renderJs": false,
+          "chars": 7288
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 11123,
+          "durationMs": 1461,
+          "costDollars": 0.025052,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 12471,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 12584,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 12584,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 12584,
+          "durationMs": 5305,
+          "costDollars": 0.013352,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1208,
+          "outputTokens": 426,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to Massachusetts General Hospital with notice date between 2026-09-17 and 2026-10-31"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards Massachusetts General Hospital project start notice of award September October 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "Massachusetts General Hospital researcher receives new NIH grant announced October 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "Mass General Brigham news NIH R01 award fiscal year 2026 new grant MGH principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "grants.gov NIH award notice MASSACHUSETTS GENERAL HOSPITAL FY2026 new grants list PI",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants were awarded to Massachusetts General Hospital with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards Massachusetts General Hospital project start notice of award September October 2026 principal investigator",
+        "Massachusetts General Hospital researcher receives new NIH grant announced October 2026 principal investigator",
+        "Mass General Brigham news NIH R01 award fiscal year 2026 new grant MGH principal investigator",
+        "grants.gov NIH award notice MASSACHUSETTS GENERAL HOSPITAL FY2026 new grants list PI"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "grants[].pi_name",
+          "value": "Benjamin Vakoc",
+          "source_id": "S19",
+          "url": "https://octnews.org/octnews-posts/massachusetts-general-hospital-receives-a-2026-nih-grant-for-393233-for-low-cost-ultra-widefield-retinal-oct-technology-based-on-photonic-electronic-integration/",
+          "quote": "The principal investigator is Benjamin Vakoc.",
+          "entity": "Low-Cost Ultra-Widefield Retinal OCT Technology Based on Photonic-Electronic Integration",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/search/O0O55ovXS0uE_vdakS53jg/projects",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+          "title": "NIH Extramural Nexus (News) | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://octnews.org/octnews-posts/massachusetts-general-hospital-receives-nih-grant-for-clinical-translation-of-targeted-intracoronary-imaging-for-inflammatory-activity-2/",
+          "title": "Massachusetts General Hospital receives NIH grant for Clinical translation of targeted intracoronary imaging for inflammatory activity - OCT News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/project-details/11621106",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://reporter.nih.gov/project-details/11112323",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://grants.nih.gov/grants-process/award/notice-of-award",
+          "title": "Notice of Award (NoA) | Grants &amp; Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://grants.nih.gov/grants/policy/nihgps/HTML5/section_5/5.1_notice_of_award_notification.htm",
+          "title": "5.1 Notice of Award Notification",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://grants.nih.gov/grants/policy/nihgps/HTML5/section_5/5_the_notice_of_award.htm",
+          "title": "5 Notice of Award",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://reporter.nih.gov/project-details/11111428",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=MA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://giving.massgeneral.org/stories/mgh-new-innovator-awards",
+          "title": "New Innovator Awards Go to Three Investigators - Massachusetts General Hospital Giving",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://welltoldgrants.com/grants/rfa-rm-24-005-nih-directors-early-independence-awards-dp5-clinical-trial/",
+          "title": "RFA-RM-24-005: NIH Directors Early Independence Awards (DP5 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://mgriblog.org/2017/10/12/four-massachusetts-general-hospital-researchers-receive-prestigious-nih-awards/",
+          "title": "Four Massachusetts General Hospital Researchers Receive Prestigious NIH Director&#039;s Awards - Bench Press",
+          "kind": "snippet",
+          "published": "2017-10-12"
+        },
+        {
+          "id": "S17",
+          "url": "https://www.fic.nih.gov/Global/Pages/nih-grantees.aspx",
+          "title": "NIH Grants and Grantees - Fogarty International Center @ NIH",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.nigms.nih.gov/training/Pages/TWD-Dashboard/state/project?state=MA&order=field_organization_name&sort=desc",
+          "title": "TWD Dashboard | National Institute of General Medical Sciences",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://octnews.org/octnews-posts/massachusetts-general-hospital-receives-a-2026-nih-grant-for-393233-for-low-cost-ultra-widefield-retinal-oct-technology-based-on-photonic-electronic-integration/",
+          "title": "Massachusetts General Hospital receives NIH grant for Low-Cost Ultra-Widefield Retinal OCT Technology Based on Photonic-Electronic Integration - OCT News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://venousnews.com/nih-grant-sets-mercator-research-underway-for-local-anti-inflammatory-dvt-therapy-2/",
+          "title": "NIH grant sets Mercator research underway for local anti-inflammatory DVT therapy - Venous News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://mgriblog.org/2019/10/24/three-mass-general-investigators-named-nih-new-innovators/",
+          "title": "Three Mass General Investigators Named NIH New Innovators - Bench Press",
+          "kind": "snippet",
+          "published": "2019-10-24"
+        },
+        {
+          "id": "S22",
+          "url": "https://explore.moonbase.biz/awards/NIH_11158613",
+          "title": "Neuroinflammation, Perineural Nets, and Postoperative Delirium — Shen, Shiqian, Massachusetts General Hospital | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://explore.moonbase.biz/awards/NIH_11376471",
+          "title": "EPPIC-Net Pain Research - Application for Clinical Trial and Related Activities (OT2) — Fava, Maurizio, Massachusetts General Hospital | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://explore.moonbase.biz/awards/NIH_10912511",
+          "title": "Development of the Human Dynamic Neurochemical Connectome Scanner — Catana, Ciprian, Massachusetts General Hospital | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://explore.moonbase.biz/awards/NIH_11001179",
+          "title": "Anesthesia and Consciousness — Solt, Ken, Massachusetts General Hospital | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://explore.moonbase.biz/awards/NIH_11083671",
+          "title": "TRD2: Circular Ranging OCT — Vakoc, Benjamin James, Massachusetts General Hospital | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://www.mgbu.edu/research/research-opportunities/grants-funding",
+          "title": "Grants & Funding | Mass General Brigham University of Health Professions",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://conductscience.com/sciencedex/institutions/massachusetts-general-hospital/departments/internal-medicine",
+          "title": "Internal Medicine at Massachusetts General Hospital: NIH Principal Investigators, FY2026 | ConductScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://conductscience.com/sciencedex/institutions/massachusetts-general-hospital/departments/psychiatry",
+          "title": "Psychiatry at Massachusetts General Hospital: NIH Principal Investigators, FY2026 | ConductScience ScienceDex",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/neurology",
+          "title": "Neurology at Mass General Brigham: NIH Principal Investigators, FY2026 | ConductScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://welltoldgrants.com/grants/par-23-246-innovative-research-in-cancer-nanotechnology-ircn-r01/",
+          "title": "PAR-23-246: Innovative Research in Cancer Nanotechnology (IRCN; R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/internal-medicine",
+          "title": "Internal Medicine at Mass General Brigham: NIH Principal Investigators, FY2026 | ConductScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://conductscience.com/sciencedex/health-systems/mass-general-brigham/departments/obstetrics-gynecology",
+          "title": "Obstetrics & Gynecology at Mass General Brigham: NIH Principal Investigators, FY2026 | ConductScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.mghihp.edu/research/research-opportunities/grants-funding",
+          "title": "Grants & Funding | MGH Institute of Health Professions",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://grants.mgb.org/Default.aspx?grantId=48",
+          "title": "MGB Bridge Funding 26-3 - MGB Research",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://welltoldgrants.com/grants/par-24-289-ancillary-studies-to-ongoing-clinical-projects-r01-clinical/",
+          "title": "PAR-24-289: Ancillary Studies to Ongoing Clinical Projects (R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://files.simpler.grants.gov/opportunities/2f0a47ac-f1f7-4f45-a13b-5c689724e692/attachments/be24df45-c65b-4801-8ee3-f25b0aec37e3/RFA-NS-27-011-Full-Announcement.html",
+          "title": "RFA-NS-27-011: Single Source: Post-Stroke Vascular Contributions to Cognitive Impairment and Dementia (VCID) in the United States (U19 - Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 1,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "389",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants were awarded to Massachusetts General Hospital with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "hybrid-open_pages",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"AHONKHAI, AIMALOHI ; ALLADINA, JEHAN ; BERRY, JAMES DALE\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a past window."
+}

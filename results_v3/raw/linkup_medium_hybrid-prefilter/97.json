@@ -1,0 +1,756 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.07719,
+  "wallSeconds": 15.553466250188649,
+  "raw": {
+    "id": "run_f05ce4d51081",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Our competitor FAIRBANKS MORSE, LLC was awarded a federal contract by the Department of Homeland Security with a period of performance from 2026-12-01 to 2027-02-06 for CGC MORRO BAY UPS FY2027. What is the award ID for this contract and what is its award value in USD?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 8,
+      "searches": 5,
+      "fetches": 2,
+      "inputTokens": 21735,
+      "outputTokens": 672
+    },
+    "costDollars": {
+      "llm": 0.05019,
+      "search": 0.025,
+      "fetch": 0.002,
+      "total": 0.07719
+    },
+    "durationMs": 15553,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 3126,
+          "costDollars": 0.005,
+          "query": "Our competitor FAIRBANKS MORSE, LLC was awarded a federal contract by the Department of Homeland Security with a period of performance from 2026-12-01 to 2027-02-06 for CGC MORRO BAY UPS FY2027. What is the award ID for this contract and what is its award value in USD?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://g2x.com/app/awards/contracts?recipient=TJ2MWNHN22G8",
+            "https://g2x.com/app/awards/contracts?pop_end_date_gte=2026-11-24&pop_end_date_lte=2027-05-24&recipient=TJ2MWNHN22G8",
+            "https://fedspendmap.com/recipient/tj2mwnhn22g8-fairbanks-morse-llc/",
+            "https://www.govintel.ai/companies/wi/fairbanks-morse-llc-2266362",
+            "https://www.goveagle.com/federal-markets/contractors/fairbanks-morse-llc-l2leblg545l7",
+            "https://sam.directory/contractors/fairbanks-morse-llc-tj2mwnhn22g8",
+            "https://www.usaspending.gov/recipient/b9ad177e-503d-0243-8317-fdf50fd5dd81-C",
+            "https://www.govconinabox.com/explore/contractors/profile/fairbanks-morse-llc-yl54ym",
+            "https://opengovus.com/sam-entity/CGVPCRZQ4HQ6",
+            "https://www.govconinabox.com/explore/contractors/profile/fairbanks-morse-llc-eaprnl"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3319,
+          "costDollars": 0.005372,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 926,
+          "outputTokens": 352,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3319,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "award_id",
+            "award_amount_usd"
+          ],
+          "queries": [
+            "Fairbanks Morse LLC CGC MORRO BAY UPS FY2027 Department of Homeland Security contract award",
+            "USAspending Fairbanks Morse LLC Coast Guard award CGC MORRO BAY UPS FY2027 award ID obligated amount",
+            "CGC MORRO BAY UPS FY2027 Coast Guard procurement PIID period of performance 2026-12-01 2027-02-06"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3320,
+          "durationMs": 1971,
+          "costDollars": 0.005,
+          "query": "USAspending Fairbanks Morse LLC Coast Guard award CGC MORRO BAY UPS FY2027 award ID obligated amount",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://g2x.com/app/awards/contracts?recipient=TJ2MWNHN22G8",
+            "https://www.usaspending.gov/recipient/b9ad177e-503d-0243-8317-fdf50fd5dd81-C",
+            "https://procurafederal.com/contractors/fairbanks-morse-llc-l2leblg545l7",
+            "https://procurafederal.com/contractors/fairbanks-morse-llc-ypt7nrd8l3x3",
+            "https://procurafederal.com/contractors/fairbanks-morse-llc-tj2mwnhn22g8",
+            "https://federalbidalerts.com/contractor/fairbanks-morse-llc-tj2mwnhn22g8",
+            "https://www.fairbanksmorsedefense.com/blog/u-s-coast-guard-awards-fairbanks-morse-13-million-sole-source-contract-for-opposed-piston-engine-parts-for-bay-class-icebreaking-tugboats/",
+            "https://fedspendmap.com/recipient/tj2mwnhn22g8-fairbanks-morse-llc/",
+            "https://fed360.agency/contractors/fairbanks-morse-llc-TJ2MWNHN22G8",
+            "https://sam.directory/contractors/fairbanks-morse-llc-tj2mwnhn22g8"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3319,
+          "durationMs": 2305,
+          "costDollars": 0.005,
+          "query": "Fairbanks Morse LLC CGC MORRO BAY UPS FY2027 Department of Homeland Security contract award",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://g2x.com/app/awards/contracts?recipient=TJ2MWNHN22G8",
+            "https://g2x.com/app/awards/contracts?pop_end_date_gte=2026-11-24&pop_end_date_lte=2027-05-24&recipient=TJ2MWNHN22G8",
+            "https://sam.directory/contractors/fairbanks-morse-llc-tj2mwnhn22g8",
+            "https://govdirections.com/contract-awards/naics/332216",
+            "https://govdirections.com/contract-awards/naics/333618",
+            "https://www.usaspending.gov/recipient/b9ad177e-503d-0243-8317-fdf50fd5dd81-C",
+            "https://www.govintel.ai/companies/wi/fairbanks-morse-llc-2266362",
+            "https://procurafederal.com/contractors/fairbanks-morse-llc-l2leblg545l7",
+            "https://sam.directory/agencies/department-of-homeland-security?page=5",
+            "https://www.goveagle.com/federal-markets/contractors/fairbanks-morse-llc-l2leblg545l7"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3320,
+          "durationMs": 3875,
+          "costDollars": 0.005,
+          "query": "CGC MORRO BAY UPS FY2027 Coast Guard procurement PIID period of performance 2026-12-01 2027-02-06",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://sam.directory/agencies/department-of-homeland-security/us-coast-guard/cg-sea-c22",
+            "https://sam.directory/agencies/department-of-homeland-security/us-coast-guard?page=4",
+            "https://thegreatlakesgroup.com/2018/10/03/uscg-cutter-morro-bay-shipyard",
+            "https://drexault.com/contracts/8938881",
+            "https://www.forcecom.uscg.mil/Our-Organization/FORCECOM-UNITS/TraCen-Yorktown/TCY-History/TCY-Cutters/USCGC-Morro-Bay/",
+            "https://sam.directory/agencies/department-of-homeland-security/us-coast-guard/cg-sea-c22",
+            "https://apfs.dhs.gov/forecast/?action=print&apfs_number=&contract_status=&contract_vehicle=&dollar_range=&filter_hidden=no&imcf_form_component=forecast-filter&imcf_form_naicscodes=forecast-filter&imcf_label_component=&imcf_label_naicscodes=&page=1&page_select=-1&small_business_program=&text_search=",
+            "https://drexault.com/contracts/8938881",
+            "https://www.dvidshub.net/image/7568270/ice-operations-great-lakes",
+            "https://sam.gov/opp/c0d721fd57aa4040b11070abef93e0b2/view"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 7227,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 8,
+          "kept": 19,
+          "trimmed": 1,
+          "keys": [
+            "20261201",
+            "20270206",
+            "bay",
+            "cgc",
+            "department",
+            "fairbanks",
+            "fy2027",
+            "homeland",
+            "morro",
+            "morse",
+            "security",
+            "ups"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7228,
+          "durationMs": 1364,
+          "costDollars": 0.00594,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2915,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7229,
+          "durationMs": 1762,
+          "costDollars": 0.005168,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2529,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7227,
+          "durationMs": 1875,
+          "costDollars": 0.011578,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5734,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7229,
+          "durationMs": 2507,
+          "costDollars": 0.0023,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1095,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9736,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "award_id",
+            "award_amount_usd"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 9737,
+          "durationMs": 2902,
+          "costDollars": 0.00759,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2525,
+          "outputTokens": 254,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 12639,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No verified evidence yet. The G2X search pages filtered by recipient UEI and a period-of-performance end date window list award 70ZU0127CPBPL0008 near the top, which may be the Morro Bay UPS award. The full page should confirm the description and value.",
+          "queries": [
+            "70ZU0127CPBPL0008 Fairbanks Morse"
+          ],
+          "fetch": [
+            "https://g2x.com/app/awards/contracts?pop_end_date_gte=2026-11-24&pop_end_date_lte=2027-05-24&recipient=TJ2MWNHN22G8",
+            "https://g2x.com/app/awards/contracts?recipient=TJ2MWNHN22G8"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 12640,
+          "durationMs": 398,
+          "costDollars": 0.001,
+          "url": "https://g2x.com/app/awards/contracts?pop_end_date_gte=2026-11-24&pop_end_date_lte=2027-05-24&recipient=TJ2MWNHN22G8",
+          "renderJs": false,
+          "chars": 3280
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 12641,
+          "durationMs": 595,
+          "costDollars": 0.001,
+          "url": "https://g2x.com/app/awards/contracts?recipient=TJ2MWNHN22G8",
+          "renderJs": false,
+          "chars": 16354
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 12639,
+          "durationMs": 1457,
+          "costDollars": 0.005,
+          "query": "70ZU0127CPBPL0008 Fairbanks Morse",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.bloomberg.com/profile/company/1471168D:US",
+            "https://locomotive.fandom.com/wiki/Fairbanks-Morse",
+            "https://lydiaa.bnb.dweb3.wtf/wiki/Fairbanks-Morse.html",
+            "https://www.mc-mfg.com/fairbanks-morse.html",
+            "https://www.gracesguide.co.uk/Fairbanks,_Morse_and_Co",
+            "https://en.wikipedia.org/wiki/Fairbanks-Morse",
+            "https://defdex.io/organizations/fairbanks-morse",
+            "https://ru.wikipedia.org/wiki/Fairbanks-Morse",
+            "https://grokipedia.com/page/Fairbanks-Morse",
+            "https://handwiki.org/wiki/Company:Fairbanks-Morse"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 14112,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 2,
+          "kept": 10,
+          "trimmed": 0,
+          "keys": [
+            "20261201",
+            "20270206",
+            "bay",
+            "cgc",
+            "department",
+            "fairbanks",
+            "fy2027",
+            "homeland",
+            "morro",
+            "morse",
+            "security",
+            "ups"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14114,
+          "durationMs": 1334,
+          "costDollars": 0.005946,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2918,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14112,
+          "durationMs": 1440,
+          "costDollars": 0.006296,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3093,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 15552,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "award_id",
+            "award_amount_usd"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 15552,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 15552,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "award_id",
+            "description": "Federal award ID (PIID/contract number) for Fairbanks Morse, LLC DHS contract CGC MORRO BAY UPS FY2027, performance 2026-12-01 to 2027-02-06"
+          },
+          {
+            "name": "award_amount_usd",
+            "description": "Award value/obligated amount in USD for the Fairbanks Morse, LLC CGC MORRO BAY UPS FY2027 contract"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Fairbanks Morse LLC CGC MORRO BAY UPS FY2027 Department of Homeland Security contract award",
+            "depth": "standard"
+          },
+          {
+            "q": "USAspending Fairbanks Morse LLC Coast Guard award CGC MORRO BAY UPS FY2027 award ID obligated amount",
+            "depth": "standard"
+          },
+          {
+            "q": "CGC MORRO BAY UPS FY2027 Coast Guard procurement PIID period of performance 2026-12-01 2027-02-06",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "award_id": "string; award id",
+        "award_amount_usd": "string; award amount usd"
+      },
+      "queries": [
+        "Our competitor FAIRBANKS MORSE, LLC was awarded a federal contract by the Department of Homeland Security with a period of performance from 2026-12-01 to 2027-02-06 for CGC MORRO BAY UPS FY2027. What is the award ID for this contract and what is its award value in USD?",
+        "Fairbanks Morse LLC CGC MORRO BAY UPS FY2027 Department of Homeland Security contract award",
+        "USAspending Fairbanks Morse LLC Coast Guard award CGC MORRO BAY UPS FY2027 award ID obligated amount",
+        "CGC MORRO BAY UPS FY2027 Coast Guard procurement PIID period of performance 2026-12-01 2027-02-06",
+        "70ZU0127CPBPL0008 Fairbanks Morse"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://g2x.com/app/awards/contracts?recipient=TJ2MWNHN22G8",
+          "title": "Federal Contract Awards Search | G2X",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://g2x.com/app/awards/contracts?pop_end_date_gte=2026-11-24&pop_end_date_lte=2027-05-24&recipient=TJ2MWNHN22G8",
+          "title": "Federal Contract Awards Search | G2X",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://fedspendmap.com/recipient/tj2mwnhn22g8-fairbanks-morse-llc/",
+          "title": "Fairbanks Morse, LLC federal awards, FY2026: $53M (WI)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.govintel.ai/companies/wi/fairbanks-morse-llc-2266362",
+          "title": "FAIRBANKS MORSE, LLC (WI) — Federal Contracts, Competitors",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.goveagle.com/federal-markets/contractors/fairbanks-morse-llc-l2leblg545l7",
+          "title": "Fairbanks Morse, LLC Federal Contracts (UEI L2LEBLG545L7) | GovEagle",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://sam.directory/contractors/fairbanks-morse-llc-tj2mwnhn22g8",
+          "title": "Fairbanks Morse, LLC - Beloit, WI - UEI TJ2MWNHN22G8 | CAGE 7PZX0",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.usaspending.gov/recipient/b9ad177e-503d-0243-8317-fdf50fd5dd81-C",
+          "title": "FAIRBANKS MORSE, LLC | Federal Award Recipient Profile | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.govconinabox.com/explore/contractors/profile/fairbanks-morse-llc-yl54ym",
+          "title": "FAIRBANKS MORSE, LLC | Federal Contractor Profile | GCB",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://opengovus.com/sam-entity/CGVPCRZQ4HQ6",
+          "title": "Fairbanks Morse, LLC · 414 W Soledad Ave Ste 901, Hagatna, GU 96910-5062",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.govconinabox.com/explore/contractors/profile/fairbanks-morse-llc-eaprnl",
+          "title": "FAIRBANKS MORSE, LLC | Federal Contractor Profile | GCB",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://govdirections.com/contract-awards/naics/332216",
+          "title": "Who Won NAICS 332216 Government Contracts - Awards &amp; Amounts",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://govdirections.com/contract-awards/naics/333618",
+          "title": "Who Won NAICS 333618 Government Contracts - Awards &amp; Amounts",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://procurafederal.com/contractors/fairbanks-morse-llc-l2leblg545l7",
+          "title": "Fairbanks Morse Federal Contracts | CAGE 7Q8V4 | Procura",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://sam.directory/agencies/department-of-homeland-security?page=5",
+          "title": "Department of Homeland Security Contract Opportunities and Awards | SAM Directory",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://procurafederal.com/contractors/fairbanks-morse-llc-ypt7nrd8l3x3",
+          "title": "Fairbanks Morse Federal Contracts | CAGE 9MMV5 | Procura",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://procurafederal.com/contractors/fairbanks-morse-llc-tj2mwnhn22g8",
+          "title": "Fairbanks Morse Federal Contracts | CAGE 7PZX0 | Procura",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://federalbidalerts.com/contractor/fairbanks-morse-llc-tj2mwnhn22g8",
+          "title": "Fairbanks Morse, LLC Government Contracts: $53.2M Won in 12 Months",
+          "kind": "snippet",
+          "published": "2026-11-21"
+        },
+        {
+          "id": "S18",
+          "url": "https://www.fairbanksmorsedefense.com/blog/u-s-coast-guard-awards-fairbanks-morse-13-million-sole-source-contract-for-opposed-piston-engine-parts-for-bay-class-icebreaking-tugboats/",
+          "title": "U.S. Coast Guard Awards Fairbanks Morse $13 Million Sole Source Contract for Opposed-Piston Engine Parts for Bay Class Icebreaking Tugboats - FMD",
+          "kind": "snippet",
+          "published": "2022-01-10"
+        },
+        {
+          "id": "S19",
+          "url": "https://fed360.agency/contractors/fairbanks-morse-llc-TJ2MWNHN22G8",
+          "title": "Fairbanks Morse LLC: $602M in Federal Contracts, Beloit, WI | Fed360",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://sam.directory/agencies/department-of-homeland-security/us-coast-guard/cg-sea-c22",
+          "title": "CG-SEA-C22 — Federal Contracting Office | SAM Directory",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://sam.directory/agencies/department-of-homeland-security/us-coast-guard?page=4",
+          "title": "US COAST GUARD — Federal Contracting Office | SAM Directory",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://thegreatlakesgroup.com/2018/10/03/uscg-cutter-morro-bay-shipyard",
+          "title": "US Coast Guard Cutter MORRO BAY in Shipyard &#187; Great Lakes Shipyard : The Great Lakes Group",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://drexault.com/contracts/8938881",
+          "title": "CGC Morro Bay Overhaul of #2 Main Diesel Engine (Mde)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://www.forcecom.uscg.mil/Our-Organization/FORCECOM-UNITS/TraCen-Yorktown/TCY-History/TCY-Cutters/USCGC-Morro-Bay/",
+          "title": "United States Coast Guard > Our Organization > FORCECOM UNITS > TraCen Yorktown > TCY History > TCY Cutters > USCGC Morro Bay",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://apfs.dhs.gov/forecast/?action=print&apfs_number=&contract_status=&contract_vehicle=&dollar_range=&filter_hidden=no&imcf_form_component=forecast-filter&imcf_form_naicscodes=forecast-filter&imcf_label_component=&imcf_label_naicscodes=&page=1&page_select=-1&small_business_program=&text_search=",
+          "title": "Filter Forecast Print Friendly Results | Acquisition Planning Forecast System",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://www.dvidshub.net/image/7568270/ice-operations-great-lakes",
+          "title": "DVIDS - Images - Ice Operations on the Great Lakes [Image 1 of 2]",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://sam.gov/opp/c0d721fd57aa4040b11070abef93e0b2/view",
+          "title": "SAM.gov",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.bloomberg.com/profile/company/1471168D:US",
+          "title": "Fairbanks Morse LLC - Company Profile and News - Bloomberg Markets",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://locomotive.fandom.com/wiki/Fairbanks-Morse",
+          "title": "Fairbanks-Morse | Locomotive Wiki | Fandom",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://lydiaa.bnb.dweb3.wtf/wiki/Fairbanks-Morse.html",
+          "title": "Fairbanks-Morse",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.mc-mfg.com/fairbanks-morse.html",
+          "title": "Fairbanks Morse - Mid-Continent Mfg.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://www.gracesguide.co.uk/Fairbanks,_Morse_and_Co",
+          "title": "Fairbanks, Morse and Co - Graces Guide",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://en.wikipedia.org/wiki/Fairbanks-Morse",
+          "title": "Fairbanks-Morse",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://defdex.io/organizations/fairbanks-morse",
+          "title": "Fairbanks Morse: Programs | DefDex",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://ru.wikipedia.org/wiki/Fairbanks-Morse",
+          "title": "Fairbanks-Morse",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://grokipedia.com/page/Fairbanks-Morse",
+          "title": "Fairbanks-Morse — Grokipedia",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://handwiki.org/wiki/Company:Fairbanks-Morse",
+          "title": "Company:Fairbanks-Morse - HandWiki",
+          "kind": "snippet",
+          "published": "2024-02-10"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "award_id",
+          "award_amount_usd"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "97",
+  "category": "federal_contracts",
+  "task": "Our competitor FAIRBANKS MORSE, LLC was awarded a federal contract by the Department of Homeland Security with a period of performance from 2026-12-01 to 2027-02-06 for CGC MORRO BAY UPS FY2027. What is the award ID for this contract and what is its award value in USD?",
+  "output_fields": "award_id, award_amount_usd",
+  "effort": "medium",
+  "combo": "hybrid-prefilter",
+  "persona": "gov-tech sales / competitive intelligence",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"award_id\": \"70ZU0127CPBPL0008\", \"award_amount_usd\": \"$4,500,000\"}",
+  "acceptable_variants": "Obligated or current value both fine.",
+  "source_urls": "https://www.usaspending.gov/award/CONT_AWD_70ZU0127CPBPL0008_7008_-NONE-_-NONE-",
+  "why_hard": "New federal award; data only in USAspending/FPDS."
+}

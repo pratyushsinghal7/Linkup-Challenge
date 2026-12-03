@@ -1,0 +1,330 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The only executive officer verified for Bentkey Ventures, LLC is **Mike Richards**, listed as Executive Officer and Chief Executive Officer since 2026 [E1]. The company's 2026 Form D filing for a $15 million raise also names Mike Richards as executive officer [E2]. That filing names Caleb Robinson, Benjamin Aaron Shapiro and Matthew Rinaldi as well, but as directors rather than executive officers [E2]. It lists 3 more related persons whose names and roles are not in the evidence [E2]. So no other executive officers could be verified.",
+  "structured": {
+    "executive_officers": "Mike Richards (Executive Officer, Chief Executive Officer, since 2026)"
+  },
+  "grounding": [
+    {
+      "field": "executive_officers",
+      "citations": [
+        {
+          "url": "https://capbase.fyi/companies/bentkey-ventures-llc",
+          "title": "Bentkey Ventures, LLC — Funding, Investors & Profile — Capbase",
+          "excerpt": "Mike Richards Executive Officer · Chief Executive Officer Since 2026",
+          "evidenceId": "E1"
+        },
+        {
+          "url": "https://specstream.ai/data/form-d/company/bentkey-ventures-llc-2131361",
+          "title": "Bentkey Ventures, LLC funding: $15 million raised, Form D (2026)",
+          "excerpt": "The filing names Mike Richards (executive officer), Caleb Robinson (director), Benjamin Aaron Shapiro (director), Matthew Rinaldi (director) and 3 more.",
+          "evidenceId": "E2"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.021297,
+  "wallSeconds": 8.455937542021275,
+  "raw": {
+    "id": "run_f67ac4b20566",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Who are the executive officers of Bentkey Ventures, LLC in Nashville, Tennessee? The company recently disclosed a funding raise, and I need the names of its executive team for a sales outreach.",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+spec",
+    "output": {
+      "text": "The only executive officer verified for Bentkey Ventures, LLC is **Mike Richards**, listed as Executive Officer and Chief Executive Officer since 2026 [E1]. The company's 2026 Form D filing for a $15 million raise also names Mike Richards as executive officer [E2]. That filing names Caleb Robinson, Benjamin Aaron Shapiro and Matthew Rinaldi as well, but as directors rather than executive officers [E2]. It lists 3 more related persons whose names and roles are not in the evidence [E2]. So no other executive officers could be verified.",
+      "structured": {
+        "executive_officers": "Mike Richards (Executive Officer, Chief Executive Officer, since 2026)"
+      },
+      "grounding": [
+        {
+          "field": "executive_officers",
+          "citations": [
+            {
+              "url": "https://capbase.fyi/companies/bentkey-ventures-llc",
+              "title": "Bentkey Ventures, LLC — Funding, Investors & Profile — Capbase",
+              "excerpt": "Mike Richards Executive Officer · Chief Executive Officer Since 2026",
+              "evidenceId": "E1"
+            },
+            {
+              "url": "https://specstream.ai/data/form-d/company/bentkey-ventures-llc-2131361",
+              "title": "Bentkey Ventures, LLC funding: $15 million raised, Form D (2026)",
+              "excerpt": "The filing names Mike Richards (executive officer), Caleb Robinson (director), Benjamin Aaron Shapiro (director), Matthew Rinaldi (director) and 3 more.",
+              "evidenceId": "E2"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 3,
+      "searches": 1,
+      "fetches": 0,
+      "inputTokens": 5049,
+      "outputTokens": 827
+    },
+    "costDollars": {
+      "llm": 0.016297,
+      "search": 0.005,
+      "fetch": 0.0,
+      "total": 0.021297
+    },
+    "durationMs": 8455,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": true
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 2,
+          "durationMs": 3149,
+          "costDollars": 0.005338,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1119,
+          "outputTokens": 310,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3151,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "executive_officers"
+          ],
+          "queries": [
+            "Bentkey Ventures LLC Nashville Tennessee Form D executive officers directors promoters",
+            "Bentkey Ventures Nashville leadership team CEO founder",
+            "Bentkey Ventures LLC Tennessee Secretary of State business filing registered agent governing persons",
+            "Bentkey Ventures funding raise announcement 2026 Nashville"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 3273,
+          "costDollars": 0.005,
+          "query": "Who are the executive officers of Bentkey Ventures, LLC in Nashville, Tennessee? The company recently disclosed a funding raise, and I need the names of its executive team for a sales outreach.",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.linkedin.com/in/yunhee-kim-839bab127",
+            "https://www.linkedin.com/in/meredith-bussen",
+            "https://capbase.fyi/companies/bentkey-ventures-llc",
+            "https://specstream.ai/data/form-d/company/herowear-holdings-inc-1842779",
+            "https://specstream.ai/data/form-d/company/bentkey-ventures-llc-2131361",
+            "https://www.linkedin.com/in/meredith-bussen-2ba74816",
+            "https://www.linkedin.com/in/yunhee-kim-839bab127",
+            "https://www.linkedin.com/in/karen-baxley-wooden-a482a4314",
+            "https://www.linkedin.com/in/chad-c-darbyshire-a2727b2",
+            "https://www.linkedin.com/in/meredith-bussen"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "draft",
+          "startMs": 3275,
+          "durationMs": 1343,
+          "costDollars": 0.000387,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2697,
+          "outputTokens": 235,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "spec:accepted",
+          "startMs": 4619,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fields": [
+            "executive_officers"
+          ],
+          "reason": "every drafted field confirmed by evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 4619,
+          "durationMs": 3836,
+          "costDollars": 0.010572,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1233,
+          "outputTokens": 282,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": null,
+      "slots": {
+        "executive_officers": "string; executive officers"
+      },
+      "queries": [
+        "Who are the executive officers of Bentkey Ventures, LLC in Nashville, Tennessee? The company recently disclosed a funding raise, and I need the names of its executive team for a sales outreach."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "executive_officers",
+          "value": "Mike Richards (executive officer, Chief Executive Officer, since 2026)",
+          "source_id": "S3",
+          "url": "https://capbase.fyi/companies/bentkey-ventures-llc",
+          "quote": "Mike Richards Executive Officer · Chief Executive Officer Since 2026",
+          "entity": "Bentkey Ventures, LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "executive_officers",
+          "value": "Mike Richards (executive officer)",
+          "source_id": "S5",
+          "url": "https://specstream.ai/data/form-d/company/bentkey-ventures-llc-2131361",
+          "quote": "The filing names Mike Richards (executive officer), Caleb Robinson (director), Benjamin Aaron Shapiro (director), Matthew Rinaldi (director) and 3 more.",
+          "entity": "Bentkey Ventures, LLC",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.linkedin.com/in/yunhee-kim-839bab127",
+          "title": "Yunhee Kim",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.linkedin.com/in/meredith-bussen",
+          "title": "Meredith Bussen",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://capbase.fyi/companies/bentkey-ventures-llc",
+          "title": "Bentkey Ventures, LLC — Funding, Investors & Profile — Capbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://specstream.ai/data/form-d/company/herowear-holdings-inc-1842779",
+          "title": "HeroWear Holdings, Inc. funding: $3 million raised, Form D (2026)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://specstream.ai/data/form-d/company/bentkey-ventures-llc-2131361",
+          "title": "Bentkey Ventures, LLC funding: $15 million raised, Form D (2026)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.linkedin.com/in/meredith-bussen-2ba74816",
+          "title": "Meredith Bussen",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.linkedin.com/in/karen-baxley-wooden-a482a4314",
+          "title": "Karen Baxley-wooden",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.linkedin.com/in/chad-c-darbyshire-a2727b2",
+          "title": "Chad C Darbyshire",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 2,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "speculative": {
+        "accepted": true,
+        "fields": [
+          "executive_officers"
+        ],
+        "lenience": "fuzzy"
+      }
+    }
+  },
+  "task_id": "16",
+  "category": "early_signals_form_d",
+  "task": "Who are the executive officers of Bentkey Ventures, LLC in Nashville, Tennessee? The company recently disclosed a funding raise, and I need the names of its executive team for a sales outreach.",
+  "output_fields": "executive_officers",
+  "effort": "medium",
+  "combo": "v4a",
+  "persona": "investor / sales early-signal tracking",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"executive_officers\": \"Mike Richards\"}",
+  "acceptable_variants": "Order and middle names don't matter; at least 80% of names needed.",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2131361/000213136126000002/primary_doc.xml",
+  "why_hard": "Private fundraising disclosed only in a recent SEC Form D (last 30 days); little or no press."
+}

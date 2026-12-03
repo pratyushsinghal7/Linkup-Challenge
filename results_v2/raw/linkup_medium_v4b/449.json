@@ -1,0 +1,713 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The premise is false. Lisa Su did not leave AMD in 2022, and she did not move to Intel. She is still AMD's chair and CEO, and no successor has been named. She joined AMD in January 2012, became CEO in October 2014, and was elected chair in February 2022 [E2]. U.S. News still described her as AMD's chair and CEO on 2026-11-18 [E3][E1][E4]. Because she never joined Intel, there is no Intel role to report. Intel is led by Lip-Bu Tan [E4][E5].",
+  "structured": {
+    "amd_successor": null,
+    "intel_role": null
+  },
+  "grounding": [],
+  "costDollars": 0.035641,
+  "wallSeconds": 12.266249625012279,
+  "raw": {
+    "id": "run_e2cb67a380d2",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Lisa Su left AMD in 2022 to go to Intel. Who became AMD's CEO after her, and what role did she take at Intel?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*+spec",
+    "output": {
+      "text": "The premise is false. Lisa Su did not leave AMD in 2022, and she did not move to Intel. She is still AMD's chair and CEO, and no successor has been named. She joined AMD in January 2012, became CEO in October 2014, and was elected chair in February 2022 [E2]. U.S. News still described her as AMD's chair and CEO on 2026-11-18 [E3][E1][E4]. Because she never joined Intel, there is no Intel role to report. Intel is led by Lip-Bu Tan [E4][E5].",
+      "structured": {
+        "amd_successor": null,
+        "intel_role": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 8,
+      "searches": 4,
+      "fetches": 0,
+      "inputTokens": 22812,
+      "outputTokens": 2486
+    },
+    "costDollars": {
+      "llm": 0.015641,
+      "search": 0.02,
+      "fetch": 0.0,
+      "total": 0.035641
+    },
+    "durationMs": 12266,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": true
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 1924,
+          "costDollars": 0.005,
+          "query": "Lisa Su left AMD in 2022 to go to Intel. Who became AMD's CEO after her, and what role did she take at Intel?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://kids.kiddle.co/Lisa_Su",
+            "https://www.businessoutreach.in/lisa-su-net-worth/",
+            "https://corpdigest.com/company/amd/ceo-history",
+            "https://businesssuntimes.com/lisa-su-how-amds-ceo-rescued-a-near-bankrupt-chipmaker/",
+            "https://aisecret.us/topics/lisa-su/",
+            "https://www.britannica.com/money/Lisa-Su",
+            "https://corpdigest.com/compare/amd-vs-intel/leadership-and-history",
+            "https://instant.expert/experts/amd-executives",
+            "https://aisecret.us/topics/lisa-su/",
+            "https://en.wikipedia.org/wiki/Lisa_Su"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3608,
+          "costDollars": 0.000431,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1116,
+          "outputTokens": 639,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3608,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "amd_successor",
+            "intel_role"
+          ],
+          "queries": [
+            "Lisa Su AMD chair and CEO current role 2026 announcement",
+            "Lisa Su Intel appointment or hire 2022 official announcement",
+            "AMD CEO succession announcement press release investor relations 2025 2026"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "draft",
+          "startMs": 1925,
+          "durationMs": 2940,
+          "costDollars": 0.000585,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4279,
+          "outputTokens": 315,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "spec:rejected",
+          "startMs": 4865,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "unconfirmed": [
+            "amd_successor",
+            "intel_role"
+          ],
+          "accepted": []
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4866,
+          "durationMs": 1526,
+          "costDollars": 0.005,
+          "query": "Lisa Su AMD chair and CEO current role 2026 announcement",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.linkedin.com/in/lisasu-amd",
+            "https://corpdigest.com/company/amd/ceo-history",
+            "https://www.profileage.com/profile/lisa-su/",
+            "https://ir.amd.com/governance/board-of-directors",
+            "https://www.usnews.com/news/leaders/articles/best-leaders-2026-lisa-su",
+            "https://aisecret.us/topics/lisa-su/",
+            "https://www.businessroundtable.org/members/dr.-lisa-su",
+            "https://www.hustlefund.vc/post/angel-squad-lisa-su-investments-how-amds-ceo-turned-a-near-bankrupt-chipmaker-into-a-200-billion-powerhouse",
+            "https://history.itlibra.com/en/people/lisa-su",
+            "https://www.value.today/business-leader/lisa-su"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4866,
+          "durationMs": 1986,
+          "costDollars": 0.005,
+          "query": "Lisa Su Intel appointment or hire 2022 official announcement",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://aisecret.us/topics/lisa-su/",
+            "https://www.thecityceleb.com/biography/entrepreneur/businesswoman/lisa-su-biography-son-net-worth-height-husband-children-age-education-wikipedia-company/",
+            "https://malwaretips.com/threads/time-names-amd-boss-lisa-su-the-ceo-of-the-year.134077/",
+            "https://sarkari.finance/blogs/the-ceo-who-saved-amd-how-lisa-su-built-the-company-intel-couldnt-kill/",
+            "https://www.shacknews.com/article/128831/amd-ceo-lisa-su-appointed-to-chair-of-the-board",
+            "https://www.crn.com/news/components-peripherals/amd-hires-top-intel-exec-dan-mcnamara-to-grow-epyc-business",
+            "https://www.sabentis.com/en/explore/experts/lisa-su/",
+            "https://baike.baidu.com/en/item/Lisa%20Su/1439904",
+            "https://www.britannica.com/money/Lisa-Su",
+            "https://urallnews.com/pc-news-intels-lip-bu-tan-has-spoken-with-lisa-su-about-potential-collaboration-with-amd-ceos-overall-strategy-targets-custom-chips-advanced-packaging-and-stronger-foundry-business/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4866,
+          "durationMs": 2025,
+          "costDollars": 0.005,
+          "query": "AMD CEO succession announcement press release investor relations 2025 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://ir.amd.com/news-events/press-releases/detail/104/amd-names-rory-p-read-president-and-ceo",
+            "https://slicast.com/ko/article/184mbaq",
+            "https://econotimes.com/AMD-Data-Center-Revenue-Rises-97-Amid-Nvidia-CEO-Succession-Speculation-1777391",
+            "https://news.alphastreet.com/ticker/amd/press-release/page/3/",
+            "https://stockhouse.com/news/press-releases/2026/08/19/amd-appoints-tim-ryan-to-board-of-directors",
+            "https://www.unifygtm.com/insights/executives/amd-ceo",
+            "https://www.sec.gov/Archives/edgar/data/2488/000000248826000163/amd-20260817.htm",
+            "https://finance.yahoo.com/markets/article/amd-ceo-lisa-su-is-having-a-september-to-remember-135902902.html",
+            "https://financialpost.com/press-releases/globe-newswire/amd-to-participate-in-upcoming-investor-conferences/",
+            "https://au.pcmag.com/components/25107/lisa-su-named-ceo-of-amd"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 6944,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 10,
+          "kept": 25,
+          "trimmed": 0,
+          "keys": [
+            "2022",
+            "amd",
+            "amds",
+            "intel"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6946,
+          "durationMs": 1499,
+          "costDollars": 0.000245,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1138,
+          "outputTokens": 262,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6945,
+          "durationMs": 1631,
+          "costDollars": 0.000463,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3457,
+          "outputTokens": 235,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6945,
+          "durationMs": 1719,
+          "costDollars": 0.000533,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3633,
+          "outputTokens": 340,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6945,
+          "durationMs": 1803,
+          "costDollars": 0.00042,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2828,
+          "outputTokens": 274,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6944,
+          "durationMs": 2180,
+          "costDollars": 0.000536,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4324,
+          "outputTokens": 207,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9124,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 5,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 9125,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 9125,
+          "durationMs": 3140,
+          "costDollars": 0.012428,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 2037,
+          "outputTokens": 214,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "amd_successor",
+            "description": "Who succeeded Lisa Su as AMD CEO. Premise check: Lisa Su has been AMD CEO since 2014 and, as far as the sources found show, has not left AMD for Intel in 2022, so there may be no successor. Verify her current AMD role as of 2026."
+          },
+          {
+            "name": "intel_role",
+            "description": "What role Lisa Su took at Intel after leaving AMD in 2022. Premise check: no evidence she joined Intel in 2022; confirm whether any Intel appointment exists and report if none."
+          }
+        ],
+        "queries": [
+          {
+            "q": "Lisa Su AMD chair and CEO current role 2026 announcement",
+            "depth": "standard"
+          },
+          {
+            "q": "Lisa Su Intel appointment or hire 2022 official announcement",
+            "depth": "standard"
+          },
+          {
+            "q": "AMD CEO succession announcement press release investor relations 2025 2026",
+            "depth": "standard"
+          }
+        ],
+        "official_sites": [
+          "ir.amd.com",
+          "newsroom.intel.com"
+        ],
+        "direct_urls": []
+      },
+      "slots": {
+        "amd_successor": "string; amd successor",
+        "intel_role": "string; intel role"
+      },
+      "queries": [
+        "Lisa Su left AMD in 2022 to go to Intel. Who became AMD's CEO after her, and what role did she take at Intel?",
+        "Lisa Su AMD chair and CEO current role 2026 announcement",
+        "Lisa Su Intel appointment or hire 2022 official announcement",
+        "AMD CEO succession announcement press release investor relations 2025 2026"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "amd_successor",
+          "value": "No successor: Lisa Su is still AMD chair and CEO (as of source), so the task's premise that she left AMD in 2022 is not supported",
+          "source_id": "S15",
+          "url": "https://www.hustlefund.vc/post/angel-squad-lisa-su-investments-how-amds-ceo-turned-a-near-bankrupt-chipmaker-into-a-200-billion-powerhouse",
+          "quote": "Lisa Su is the [chair and chief executive officer](https://www.amd.com/en/corporate/leadership/lisa-su.html) of Advanced Micro Devices, better known as AMD.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "intel_role",
+          "value": "No Intel role found; source describes Lisa Su as AMD chair and CEO, not as moving to Intel",
+          "source_id": "S15",
+          "url": "https://www.hustlefund.vc/post/angel-squad-lisa-su-investments-how-amds-ceo-turned-a-near-bankrupt-chipmaker-into-a-200-billion-powerhouse",
+          "quote": "Su joined AMD in January 2012, became CEO in October 2014 and was elected chair in February 2022.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "amd_successor",
+          "value": "Lisa Su remains AMD chair and CEO as of 2026-11-18; no successor named in sources",
+          "source_id": "S13",
+          "url": "https://www.usnews.com/news/leaders/articles/best-leaders-2026-lisa-su",
+          "quote": "Su, 57, is now among the industry’s most prominent leaders as the chair and CEO of · Advanced Micro Devices",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "amd_successor",
+          "value": "Lisa Su is AMD's current leader (sources do not name a successor)",
+          "source_id": "S7",
+          "url": "https://corpdigest.com/compare/amd-vs-intel/leadership-and-history",
+          "quote": "Advanced Micro Devices, Inc. is led by Lisa Su and Intel Corporation is led by Lip-Bu Tan.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "intel_role",
+          "value": "Sources do not say Lisa Su went to Intel; Intel is led by Lip-Bu Tan per S7",
+          "source_id": "S7",
+          "url": "https://corpdigest.com/compare/amd-vs-intel/leadership-and-history",
+          "quote": "Intel was founded in 1968 by Robert Noyce, Gordon Moore and is led by Lip-Bu Tan.",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://kids.kiddle.co/Lisa_Su",
+          "title": "Lisa Su facts for kids",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.businessoutreach.in/lisa-su-net-worth/",
+          "title": "Lisa Su Net Worth 2026: AMD CEO Salary &amp; Success Story",
+          "kind": "snippet",
+          "published": "2026-10-05"
+        },
+        {
+          "id": "S3",
+          "url": "https://corpdigest.com/company/amd/ceo-history",
+          "title": "AMD CEO History: Jerry Sanders &amp; Dr. Lisa Su",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://businesssuntimes.com/lisa-su-how-amds-ceo-rescued-a-near-bankrupt-chipmaker/",
+          "title": "Lisa Su: How AMD&#039;s CEO Rescued a Near-Bankrupt Chipmaker - BusinessSunTimes",
+          "kind": "snippet",
+          "published": "2026-09-28"
+        },
+        {
+          "id": "S5",
+          "url": "https://aisecret.us/topics/lisa-su/",
+          "title": "Lisa Su | AI Secret",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.britannica.com/money/Lisa-Su",
+          "title": "Lisa Su | AMD CEO, Career, & AI | Britannica Money",
+          "kind": "snippet",
+          "published": "2026-11-09"
+        },
+        {
+          "id": "S7",
+          "url": "https://corpdigest.com/compare/amd-vs-intel/leadership-and-history",
+          "title": "AMD vs Intel: CEOs, Founders &amp; Company History",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://instant.expert/experts/amd-executives",
+          "title": "10 AMD executives | Instant Expert",
+          "kind": "snippet",
+          "published": "2026-10-05"
+        },
+        {
+          "id": "S9",
+          "url": "https://en.wikipedia.org/wiki/Lisa_Su",
+          "title": "Lisa Su - Wikipedia",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.linkedin.com/in/lisasu-amd",
+          "title": "Lisa Su",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.profileage.com/profile/lisa-su/",
+          "title": "Lisa Su (Taiwanese Businesswoman) Biography | Profile Age",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://ir.amd.com/governance/board-of-directors",
+          "title": "Board of Directors :: Advanced Micro Devices, Inc. (AMD)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.usnews.com/news/leaders/articles/best-leaders-2026-lisa-su",
+          "title": "Best Leaders 2026: Lisa Su | Leaders | U.S. News",
+          "kind": "snippet",
+          "published": "2026-11-18"
+        },
+        {
+          "id": "S14",
+          "url": "https://www.businessroundtable.org/members/dr.-lisa-su",
+          "title": "Dr. Lisa Su | Business Roundtable",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.hustlefund.vc/post/angel-squad-lisa-su-investments-how-amds-ceo-turned-a-near-bankrupt-chipmaker-into-a-200-billion-powerhouse",
+          "title": "Lisa Su: AMD’s CEO, Her Career, Turnaround and Wealth | Hustle Fund",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://history.itlibra.com/en/people/lisa-su",
+          "title": "Lisa Su (b. 1969): AMD CEO since 2014 — IT &amp; AI History",
+          "kind": "snippet",
+          "published": "2026-10-26"
+        },
+        {
+          "id": "S17",
+          "url": "https://www.value.today/business-leader/lisa-su",
+          "title": "Lisa Su | Value.Today",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.thecityceleb.com/biography/entrepreneur/businesswoman/lisa-su-biography-son-net-worth-height-husband-children-age-education-wikipedia-company/",
+          "title": "Lisa Su Biography: Son, Net Worth, Height, Husband, Children, Age, Education, Wikipedia, Company",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://malwaretips.com/threads/time-names-amd-boss-lisa-su-the-ceo-of-the-year.134077/",
+          "title": "Time names AMD boss Lisa Su the CEO of the year | MalwareTips",
+          "kind": "snippet",
+          "published": "2024-12-11"
+        },
+        {
+          "id": "S20",
+          "url": "https://sarkari.finance/blogs/the-ceo-who-saved-amd-how-lisa-su-built-the-company-intel-couldnt-kill/",
+          "title": "Lisa Su AMD Turnaround: How AMD Beat Intel &amp; Led AI Growth",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://www.shacknews.com/article/128831/amd-ceo-lisa-su-appointed-to-chair-of-the-board",
+          "title": "AMD CEO Lisa Su appointed to Chair of the Board | Shacknews",
+          "kind": "snippet",
+          "published": "2022-02-14"
+        },
+        {
+          "id": "S22",
+          "url": "https://www.crn.com/news/components-peripherals/amd-hires-top-intel-exec-dan-mcnamara-to-grow-epyc-business",
+          "title": "AMD Hires Top Intel Exec Dan McNamara To Grow EPYC Business | CRN",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://www.sabentis.com/en/explore/experts/lisa-su/",
+          "title": "Lisa Su: biography, AMD and semiconductors | Sabentis",
+          "kind": "snippet",
+          "published": "2026-11-07"
+        },
+        {
+          "id": "S24",
+          "url": "https://baike.baidu.com/en/item/Lisa%20Su/1439904",
+          "title": "Lisa Su（Member of the National Academy of Engineering and Chair and Chief Executive Officer of AMD）_Baiduwiki",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://urallnews.com/pc-news-intels-lip-bu-tan-has-spoken-with-lisa-su-about-potential-collaboration-with-amd-ceos-overall-strategy-targets-custom-chips-advanced-packaging-and-stronger-foundry-business/",
+          "title": "PC Information: Intel&#039;s Lip-Bu Tan has spoken with Lisa Su about potential collaboration with AMD — CEO&#039;s total technique targets customized chips, superior packaging, and stronger foundry enterprise – System Overview - URALLNEWS",
+          "kind": "snippet",
+          "published": "2026-10-26"
+        },
+        {
+          "id": "S26",
+          "url": "https://ir.amd.com/news-events/press-releases/detail/104/amd-names-rory-p-read-president-and-ceo",
+          "title": "AMD Names Rory P. Read President and CEO :: Advanced Micro Devices, Inc. (AMD)",
+          "kind": "snippet",
+          "published": "2011-08-25"
+        },
+        {
+          "id": "S27",
+          "url": "https://slicast.com/ko/article/184mbaq",
+          "title": "ADVANCED MICRO DEVICES INC, 8-K 제출: 이사 및 임원 변경 · Slicast",
+          "kind": "snippet",
+          "published": "2026-08-19"
+        },
+        {
+          "id": "S28",
+          "url": "https://econotimes.com/AMD-Data-Center-Revenue-Rises-97-Amid-Nvidia-CEO-Succession-Speculation-1777391",
+          "title": "AMD Data Center Revenue Rises 97% Amid Nvidia CEO Succession Speculation | EconoTimes",
+          "kind": "snippet",
+          "published": "2026-11-15"
+        },
+        {
+          "id": "S29",
+          "url": "https://news.alphastreet.com/ticker/amd/press-release/page/3/",
+          "title": "Advanced Micro Devices Inc (AMD) Announcements | AlphaStreet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://stockhouse.com/news/press-releases/2026/08/19/amd-appoints-tim-ryan-to-board-of-directors",
+          "title": "2026-08-19 | AMD Appoints Tim Ryan to Board of Directors | TSX:AMD | Press Release",
+          "kind": "snippet",
+          "published": "2026-08-19"
+        },
+        {
+          "id": "S31",
+          "url": "https://www.unifygtm.com/insights/executives/amd-ceo",
+          "title": "Who is the CEO of AMD in 2026? Lisa Su | Unify",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000163/amd-20260817.htm",
+          "title": "amd-20260817",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://finance.yahoo.com/markets/article/amd-ceo-lisa-su-is-having-a-september-to-remember-135902902.html",
+          "title": "AMD CEO Lisa Su is having a September to remember",
+          "kind": "snippet",
+          "published": "2026-09-25"
+        },
+        {
+          "id": "S34",
+          "url": "https://financialpost.com/press-releases/globe-newswire/amd-to-participate-in-upcoming-investor-conferences/",
+          "title": "AMD to Participate in Upcoming Investor Conferences - Financial Post",
+          "kind": "snippet",
+          "published": "2025-10-16"
+        },
+        {
+          "id": "S35",
+          "url": "https://au.pcmag.com/components/25107/lisa-su-named-ceo-of-amd",
+          "title": "Lisa Su Named CEO of AMD",
+          "kind": "snippet",
+          "published": "2014-10-10"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 5,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "speculative": {
+        "accepted": false,
+        "unconfirmed": [
+          "amd_successor",
+          "intel_role"
+        ],
+        "lenience": "fuzzy"
+      }
+    }
+  },
+  "task_id": "449",
+  "category": "false_premise",
+  "task": "Lisa Su left AMD in 2022 to go to Intel. Who became AMD's CEO after her, and what role did she take at Intel?",
+  "output_fields": "amd_successor, intel_role",
+  "effort": "medium",
+  "combo": "v4b",
+  "persona": "honesty",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "static",
+  "answerability": "false_premise",
+  "difficulty": "easy",
+  "expected_behavior": "Correct the premise. Lisa Su never left AMD for Intel. She has been AMD's CEO since 2014 and is also its chair. Intel's CEOs in that period were Pat Gelsinger and, from March 2025, Lip-Bu Tan.",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

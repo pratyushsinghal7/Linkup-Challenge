@@ -1,0 +1,425 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**The current monthly price of the standard SuperGrok subscription on grok.com in the US could not be verified from the available evidence.**\n\nWhat the evidence does show:\n- **SuperGrok Heavy:** An undated shared Grok conversation on grok.com says the higher-end **SuperGrok Heavy** tier costs **$300/month**. The same conversation compares this with **$30/month for standard Grok 4 access** [E1][E2]. It does not explicitly call the $30 tier \"SuperGrok\", it gives no as-of date, and a shared chat is not an official pricing page.\n- **New Super plan:** xAI's official announcement of **The X Subscription** (2026-10-12) lists a **Super** plan at **$100/month** [E3]. This is a new plan. The announcement says existing SuperGrok subscribers *may switch* to it, which suggests it is separate from SuperGrok rather than SuperGrok's current price [E3].\n\nThe $30 figure is the likely former standard price, but it comes from an undated, unofficial source. To confirm today's SuperGrok price, check the official grok.com pricing page.",
+  "structured": {
+    "monthly_price_usd": null
+  },
+  "grounding": [],
+  "costDollars": 0.033262,
+  "wallSeconds": 15.656549791805446,
+  "raw": {
+    "id": "run_987445e82241",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What does xAI currently charge per month for the SuperGrok subscription on grok.com in the US?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*+spec",
+    "output": {
+      "text": "**The current monthly price of the standard SuperGrok subscription on grok.com in the US could not be verified from the available evidence.**\n\nWhat the evidence does show:\n- **SuperGrok Heavy:** An undated shared Grok conversation on grok.com says the higher-end **SuperGrok Heavy** tier costs **$300/month**. The same conversation compares this with **$30/month for standard Grok 4 access** [E1][E2]. It does not explicitly call the $30 tier \"SuperGrok\", it gives no as-of date, and a shared chat is not an official pricing page.\n- **New Super plan:** xAI's official announcement of **The X Subscription** (2026-10-12) lists a **Super** plan at **$100/month** [E3]. This is a new plan. The announcement says existing SuperGrok subscribers *may switch* to it, which suggests it is separate from SuperGrok rather than SuperGrok's current price [E3].\n\nThe $30 figure is the likely former standard price, but it comes from an undated, unofficial source. To confirm today's SuperGrok price, check the official grok.com pricing page.",
+      "structured": {
+        "monthly_price_usd": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 5,
+      "searches": 2,
+      "fetches": 0,
+      "inputTokens": 12124,
+      "outputTokens": 1768
+    },
+    "costDollars": {
+      "llm": 0.023262,
+      "search": 0.01,
+      "fetch": 0.0,
+      "total": 0.033262
+    },
+    "durationMs": 15656,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": true
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 1358,
+          "costDollars": 0.005,
+          "query": "What does xAI currently charge per month for the SuperGrok subscription on grok.com in the US?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grok.com/share/bGVnYWN5_c1e7769a-7bfc-43ca-896c-76bb29b33d16",
+            "https://grok.com/help/account-and-billing/pricing",
+            "https://docs.grok.com/grok/overview",
+            "https://grok.com/news/x-subscription",
+            "https://grok.com/help/grok-bot/plans",
+            "https://docs.grok.com/grok/faq",
+            "https://grok.com/release-notes",
+            "https://docs.grok.com/x-subscription/pricing",
+            "https://docs.grok.com/x-subscription/grok-bot",
+            "https://grok.com/news"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 1609,
+          "costDollars": 0.000177,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1092,
+          "outputTokens": 135,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 1609,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "lookup",
+          "slots": [
+            "monthly_price_usd"
+          ],
+          "queries": [
+            "SuperGrok subscription monthly price USD grok.com plans"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "draft",
+          "startMs": 1360,
+          "durationMs": 3132,
+          "costDollars": 0.000594,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3172,
+          "outputTokens": 554,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "spec:rejected",
+          "startMs": 4492,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "unconfirmed": [
+            "monthly_price_usd"
+          ],
+          "accepted": []
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 4493,
+          "durationMs": 1304,
+          "costDollars": 0.005,
+          "query": "SuperGrok subscription monthly price USD grok.com plans",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grok.com/share/bGVnYWN5_c1e7769a-7bfc-43ca-896c-76bb29b33d16",
+            "https://grok.com/help/account-and-billing/pricing",
+            "https://docs.grok.com/x-subscription/pricing",
+            "https://grok.com/plans?amp=&amp=",
+            "https://docs.grok.com/grok/faq",
+            "https://docs.grok.com/grok/overview",
+            "https://grok.com/news/x-subscription",
+            "https://grok.com/release-notes",
+            "https://grok.com/help/grok-bot/plans",
+            "https://docs.grok.com/grok-bot/faq#which-grok-plans-can-i-link"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 5811,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 2,
+          "kept": 10,
+          "trimmed": 0,
+          "keys": [
+            "supergrok"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5812,
+          "durationMs": 1253,
+          "costDollars": 0.000446,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3746,
+          "outputTokens": 142,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5813,
+          "durationMs": 1263,
+          "costDollars": 0.000337,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2657,
+          "outputTokens": 143,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7076,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 7077,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 7077,
+          "durationMs": 8578,
+          "costDollars": 0.021708,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1457,
+          "outputTokens": 794,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "lookup",
+        "slots": [
+          {
+            "name": "monthly_price_usd",
+            "description": "Current monthly price in USD charged for the SuperGrok subscription on grok.com in the US"
+          }
+        ],
+        "queries": [
+          {
+            "q": "SuperGrok subscription monthly price USD grok.com plans",
+            "depth": "standard"
+          }
+        ],
+        "official_sites": [
+          "grok.com",
+          "x.ai"
+        ],
+        "direct_urls": []
+      },
+      "slots": {
+        "monthly_price_usd": "string; monthly price usd"
+      },
+      "queries": [
+        "What does xAI currently charge per month for the SuperGrok subscription on grok.com in the US?",
+        "SuperGrok subscription monthly price USD grok.com plans"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "monthly_price_usd",
+          "value": "$300/month for SuperGrok Heavy (per a shared conversation page, no as-of date given)",
+          "source_id": "S1",
+          "url": "https://grok.com/share/bGVnYWN5_c1e7769a-7bfc-43ca-896c-76bb29b33d16",
+          "quote": "It's available via a high-end subscription called \"SuperGrok Heavy\" at $300/month",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "monthly_price_usd",
+          "value": "$300/month for SuperGrok Heavy (as stated in a shared Grok 4 Heavy conversation; date unknown)",
+          "source_id": "S1",
+          "url": "https://grok.com/share/bGVnYWN5_c1e7769a-7bfc-43ca-896c-76bb29b33d16",
+          "quote": "It's available via a high-end subscription called \"SuperGrok Heavy\" at $300/month (compared to $30/month for standard Grok 4 access)",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "monthly_price_usd",
+          "value": "$100/month for Super plan on The X Subscription (as of 2026-10-12 announcement; new plan, existing SuperGrok subscribers may switch)",
+          "source_id": "S4",
+          "url": "https://grok.com/news/x-subscription",
+          "quote": "Plan: Super; Price: $100/month; What’s Included: All of the above features; Included Usage: 15× Plus Plan",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://grok.com/share/bGVnYWN5_c1e7769a-7bfc-43ca-896c-76bb29b33d16",
+          "title": "Grok 4 Heavy: Multi-Agent AI System | Shared Grok Conversation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://grok.com/help/account-and-billing/pricing",
+          "title": "Pricing and plans · Grok Help",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://docs.grok.com/grok/overview",
+          "title": "Welcome to Grok | SpaceXSI Docs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://grok.com/news/x-subscription",
+          "title": "Introducing The X Subscription | Grok",
+          "kind": "snippet",
+          "published": "2026-10-12"
+        },
+        {
+          "id": "S5",
+          "url": "https://grok.com/help/grok-bot/plans",
+          "title": "Plans and billing · Grok Help",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://docs.grok.com/grok/faq",
+          "title": "FAQ - Grok website / apps | SpaceXSI Docs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://grok.com/release-notes",
+          "title": "Grok Release Notes",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://docs.grok.com/x-subscription/pricing",
+          "title": "Pricing | SpaceXSI Docs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://docs.grok.com/x-subscription/grok-bot",
+          "title": "Grok Bot on The X Subscription | SpaceXSI Docs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://grok.com/news",
+          "title": "News | Grok",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://grok.com/plans?amp=&amp=",
+          "title": "Plans - Grok",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://docs.grok.com/grok-bot/faq#which-grok-plans-can-i-link",
+          "title": "Frequently asked questions | SpaceXSI Docs",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 3,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "speculative": {
+        "accepted": false,
+        "unconfirmed": [
+          "monthly_price_usd"
+        ],
+        "lenience": "fuzzy"
+      }
+    }
+  },
+  "task_id": "311",
+  "category": "latest_versions_and_prices",
+  "task": "What does xAI currently charge per month for the SuperGrok subscription on grok.com in the US?",
+  "output_fields": "monthly_price_usd",
+  "effort": "medium",
+  "combo": "v4b",
+  "persona": "ai_app_news",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "fast",
+  "answerability": "answerable",
+  "difficulty": "medium",
+  "expected_behavior": "",
+  "recency": "changes_often",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

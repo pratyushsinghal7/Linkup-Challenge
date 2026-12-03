@@ -1,0 +1,1163 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "iteration_limit_reached",
+  "text": "**Latest accounts payable: 480,572 as of Sep. 30, 2026** (USD; the SEC filing's balance sheet does not state the unit scale, likely thousands) [E3]. **The year-over-year change could not be verified**: none of the evidence gives an accounts payable figure for Sep. 30, 2025, so it is left blank.\n\nSources do not fully agree:\n- The same SEC balance sheet shows 824,522 at Dec. 31, 2025 [E3].\n- The company's Form 10-Q filed 08/05/2026 shows accounts payable of 198,930 thousand USD at June 30, 2026 and 276,080 thousand USD at the prior year-end [E4].\n- Those figures suggest the SEC line item [E3] may be defined differently. I used the SEC figure because it is official and the most recent.\n- Third-party aggregators show $276.08M for FY2025 [E1] and $301.57M at Dec 31, 2025 [E2]. These are lower-trust sources and were not used.",
+  "structured": {
+    "latest_value_usd": "480,572",
+    "yoy_change_pct": null
+  },
+  "grounding": [
+    {
+      "field": "latest_value_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774926035925/R2.htm",
+          "title": "Sec",
+          "excerpt": "Accounts payable; Sep. 30, 2026: 480,572; Dec. 31, 2025: 824,522",
+          "evidenceId": "E3"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.200002,
+  "wallSeconds": 26.520470291841775,
+  "raw": {
+    "id": "run_0afab3048408",
+    "status": "completed",
+    "stopReason": "iteration_limit_reached",
+    "query": "What was Essential Utilities, Inc. (ticker WTRG) accounts payable (current) in USD at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "**Latest accounts payable: 480,572 as of Sep. 30, 2026** (USD; the SEC filing's balance sheet does not state the unit scale, likely thousands) [E3]. **The year-over-year change could not be verified**: none of the evidence gives an accounts payable figure for Sep. 30, 2025, so it is left blank.\n\nSources do not fully agree:\n- The same SEC balance sheet shows 824,522 at Dec. 31, 2025 [E3].\n- The company's Form 10-Q filed 08/05/2026 shows accounts payable of 198,930 thousand USD at June 30, 2026 and 276,080 thousand USD at the prior year-end [E4].\n- Those figures suggest the SEC line item [E3] may be defined differently. I used the SEC figure because it is official and the most recent.\n- Third-party aggregators show $276.08M for FY2025 [E1] and $301.57M at Dec 31, 2025 [E2]. These are lower-trust sources and were not used.",
+      "structured": {
+        "latest_value_usd": "480,572",
+        "yoy_change_pct": null
+      },
+      "grounding": [
+        {
+          "field": "latest_value_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774926035925/R2.htm",
+              "title": "Sec",
+              "excerpt": "Accounts payable; Sep. 30, 2026: 480,572; Dec. 31, 2025: 824,522",
+              "evidenceId": "E3"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 15,
+      "searches": 8,
+      "fetches": 2,
+      "inputTokens": 66117,
+      "outputTokens": 2027
+    },
+    "costDollars": {
+      "llm": 0.163002,
+      "search": 0.035,
+      "fetch": 0.002,
+      "total": 0.200002
+    },
+    "durationMs": 26520,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 3,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "query": "What was Essential Utilities, Inc. (ticker WTRG) accounts payable (current) in USD at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3003,
+          "costDollars": 0.005662,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1226,
+          "outputTokens": 321,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3003,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "latest_value_usd",
+            "yoy_change_pct"
+          ],
+          "subject": "Essential Utilities, Inc. (WTRG)",
+          "official": [
+            "sec.gov",
+            "essential.co"
+          ],
+          "queries": [
+            "Essential Utilities WTRG 10-Q consolidated balance sheet accounts payable September 30 2026 and December 31 2025",
+            "Essential Utilities WTRG balance sheet accounts payable September 30 2025 comparison",
+            "Essential Utilities WTRG quarterly balance sheet accounts payable year over year"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3004,
+          "durationMs": 1637,
+          "costDollars": 0.005,
+          "query": "Essential Utilities WTRG 10-Q consolidated balance sheet accounts payable September 30 2026 and December 31 2025",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-solid-q3-2026-results",
+            "https://www.essential.co/node/29911/html",
+            "https://www.essential.co/node/29926/html",
+            "https://www.essential.co/node/28831/html",
+            "https://www.essential.co/node/29456/html",
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-financial-results-full-year-2025",
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-third-quarter-2025-results",
+            "https://www.essential.co/node/29466/html",
+            "https://www.essential.co/node/28916/html",
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-q2-2026-results"
+          ],
+          "domains": [
+            "sec.gov",
+            "essential.co"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3004,
+          "durationMs": 1805,
+          "costDollars": 0.005,
+          "query": "Essential Utilities WTRG quarterly balance sheet accounts payable year over year",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.essential.co/static-files/c7c599a3-9907-4acd-81f4-f27062b8ec80",
+            "https://stockanalysis.com/stocks/wtrg/financials/balance-sheet/",
+            "https://www.marketbeat.com/stocks/NYSE/WTRG/financials/",
+            "https://www.investing.com/equities/aqua-america-inc.-balance-sheet",
+            "https://businessquant.com/stocks/wtrg/balance-sheet/",
+            "https://www.tradingview.com/symbols/NYSE-WTRG/financials-balance-sheet/",
+            "https://www.tradingkey.com/markets/stocks/wtrg/balance-sheet",
+            "https://www.stockopedia.com/share-prices/essential-utilities-NYQ:WTRG/balance-sheet/",
+            "https://equibles.com/stocks/wtrg/financials",
+            "https://www.valueresearchonline.com/stocks/290790/essential-utilities-inc-wtrg/company-financial/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3003,
+          "durationMs": 1818,
+          "costDollars": 0.005,
+          "query": "Essential Utilities WTRG balance sheet accounts payable September 30 2025 comparison",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://portfolioslab.com/symbol/WTRG/financials",
+            "https://www.marketbeat.com/stocks/NYSE/WTRG/financials/",
+            "https://www.tradingkey.com/markets/stocks/wtrg/balance-sheet",
+            "https://stockanalysis.com/stocks/wtrg/statistics/",
+            "https://markets.ft.markitdigital.com/data/equities/tearsheet/financials?s=WTRG%3ANYQ&subview=Overview",
+            "https://markets.ft.markitdigital.com/data/equities/tearsheet/financials?s=WTRG%3ANYQ",
+            "https://simplywall.st/stocks/us/utilities/nyse-wtrg/essential-utilities/health",
+            "https://www.investing.com/equities/aqua-america-inc.-balance-sheet",
+            "https://stockanalysis.com/stocks/wtrg/financials/balance-sheet/",
+            "https://www.businesswire.com/news/home/20251104118283/en/Essential-Utilities-Reports-Third-Quarter-2025-Results"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3003,
+          "durationMs": 1860,
+          "costDollars": 0.005,
+          "query": "Essential Utilities WTRG 10-Q consolidated balance sheet accounts payable September 30 2026 and December 31 2025",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.financialcontent.com/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+            "https://www.essential.co/static-files/c7c599a3-9907-4acd-81f4-f27062b8ec80",
+            "https://stockanalysis.com/stocks/wtrg/financials/balance-sheet/",
+            "https://equireason.com/company/WTRG/financials/balance-sheet",
+            "https://equireason.com/company/WTRG/financials",
+            "https://www.quantisnow.com/company/WTRG",
+            "https://wallstreetnumbers.com/stocks/wtrg",
+            "https://signal-x.app/stock/essential-utilities-inc",
+            "https://www.geminiq.com/stocks/WTRG",
+            "https://companiesmarketcap.com/essential-utilities/sec-reports-10q/0000078128-26-000077/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 4865,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 6
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4866,
+          "durationMs": 612,
+          "costDollars": 0.009702,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4796,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4867,
+          "durationMs": 1366,
+          "costDollars": 0.007234,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3562,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4866,
+          "durationMs": 1517,
+          "costDollars": 0.010854,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5372,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4867,
+          "durationMs": 1617,
+          "costDollars": 0.008036,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3963,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4866,
+          "durationMs": 3598,
+          "costDollars": 0.014316,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5308,
+          "outputTokens": 370,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8464,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [
+            "latest_value_usd",
+            "yoy_change_pct"
+          ],
+          "read": 30
+        },
+        {
+          "kind": "decision",
+          "step": "extract:copycat-fallback",
+          "startMs": 8464,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "count": 1
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8464,
+          "durationMs": 1830,
+          "costDollars": 0.002708,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1299,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10294,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "latest_value_usd",
+            "yoy_change_pct"
+          ],
+          "read": 1
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 10294,
+          "durationMs": 3011,
+          "costDollars": 0.008112,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2536,
+          "outputTokens": 304,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 13305,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "Latest balance sheet date is likely Sep 30, 2026 (Q3 10-Q filed ~Nov 2026) or Jun 30, 2026; evidence conflicts and no official source is confirmed. The Q2 10-Q from the official site is a candidate, and the Q3 10-Q should be searched for. Fetching the official 10-Q for accounts payable figures.",
+          "listMode": false,
+          "queries": [
+            "Essential Utilities 10-Q September 30, 2026 condensed consolidated balance sheets accounts payable",
+            "Essential Utilities third quarter 2026 results 10-Q filed November 2026 sec.gov wtrg-20260930x10q"
+          ],
+          "fetch": [
+            "https://www.essential.co/static-files/c7c599a3-9907-4acd-81f4-f27062b8ec80"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13305,
+          "durationMs": 1530,
+          "costDollars": 0.005,
+          "query": "Essential Utilities 10-Q September 30, 2026 condensed consolidated balance sheets accounts payable",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.essential.co/node/29911/html",
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-solid-q3-2026-results",
+            "https://www.sec.gov/Archives/edgar/data/78128/000007812826000080/wtrg-20260930x10q.htm",
+            "https://www.essential.co/sec-filings/sec-filing/10-q/0000078128-26-000080",
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-financial-results-2020",
+            "https://www.sec.gov/Archives/edgar/data/1157408/000110465926117480/R9.htm",
+            "https://www.sec.gov/Archives/edgar/data/1010086/000143774926035925/R2.htm",
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-q2-2026-results",
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-third-quarter-2025-results",
+            "https://www.essential.co/node/27971/html"
+          ],
+          "domains": [
+            "sec.gov",
+            "essential.co"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13306,
+          "durationMs": 1643,
+          "costDollars": 0.005,
+          "query": "Essential Utilities third quarter 2026 results 10-Q filed November 2026 sec.gov wtrg-20260930x10q",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-solid-q3-2026-results",
+            "https://walnutinvest.com/stocks/wtrg/earnings",
+            "https://greeksoup.ai/stocks/us/wtrg/results/fy2026-q3/",
+            "https://trendandticker.com/quote/wtrg",
+            "https://chartrow.com/quote/wtrg/filings",
+            "https://www.sec.gov/Archives/edgar/data/78128/000155278126000537/e26437_ex99-1.htm",
+            "https://walnutinvest.com/stocks/wtrg",
+            "https://www.globalbankingandfinance.com/markets/wtrg/annual-report/",
+            "https://www.marketbeat.com/earnings/reports/2026-11-3-essential-utilities-inc-stock/",
+            "https://finance.yahoo.com/energy/articles/essential-utilities-reports-solid-q3-220400061.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 13306,
+          "durationMs": 1828,
+          "costDollars": 0.005,
+          "query": "Essential Utilities 10-Q September 30, 2026 condensed consolidated balance sheets accounts payable",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-solid-q3-2026-results",
+            "http://finance.minyanville.com/minyanville/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+            "http://business.am-news.com/am-news/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+            "https://markets.ft.com/data/announce/detail?dockey=600-202611031704BIZWIRE_USPRX____20261103_BW465895-1",
+            "https://www.wallstreet-online.de/nachricht/21632715-essential-utilities-reports-solid-q3-2026-results",
+            "https://wxow.marketminute.com/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+            "https://tampa.newsnetmedia.com/story/553270/essential-utilities-reports-solid-q3-2026-results/",
+            "https://norfolk.newsnetmedia.com/story/554298/essential-utilities-reports-solid-q3-2026-results/",
+            "https://markets.financialcontent.com/stocks/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+            "https://lifestyle.streetregister.com/story/974730/essential-utilities-reports-solid-q3-2026-results/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 13307,
+          "durationMs": 2101,
+          "costDollars": 0.001,
+          "url": "https://www.essential.co/static-files/c7c599a3-9907-4acd-81f4-f27062b8ec80",
+          "renderJs": false,
+          "chars": 184284
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 15415,
+          "durationMs": 1122,
+          "costDollars": 0.008262,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4076,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 15416,
+          "durationMs": 1337,
+          "costDollars": 0.0101,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4995,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 15417,
+          "durationMs": 1449,
+          "costDollars": 0.00513,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2510,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 15415,
+          "durationMs": 2232,
+          "costDollars": 0.008896,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3758,
+          "outputTokens": 138,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 15413,
+          "durationMs": 2247,
+          "costDollars": 0.026044,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 12317,
+          "outputTokens": 141,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 17683,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [
+            "yoy_change_pct"
+          ],
+          "read": 28
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 17683,
+          "durationMs": 465,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774926035925/R2.htm",
+          "renderJs": false,
+          "chars": 76451
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18149,
+          "durationMs": 1532,
+          "costDollars": 0.01695,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 8420,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 19681,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "yoy_change_pct"
+          ],
+          "read": 1
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 19682,
+          "durationMs": 6835,
+          "costDollars": 0.020996,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1979,
+          "outputTokens": 654,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "latest_value_usd",
+            "description": "Essential Utilities (WTRG) accounts payable (current liabilities) in USD at the most recent balance sheet date"
+          },
+          {
+            "name": "yoy_change_pct",
+            "description": "Percentage change in accounts payable versus the same balance sheet date one year earlier, with both values"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Essential Utilities WTRG 10-Q consolidated balance sheet accounts payable September 30 2026 and December 31 2025",
+            "depth": "standard"
+          },
+          {
+            "q": "Essential Utilities WTRG balance sheet accounts payable September 30 2025 comparison",
+            "depth": "standard"
+          },
+          {
+            "q": "Essential Utilities WTRG quarterly balance sheet accounts payable year over year",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Essential Utilities, Inc. (WTRG)",
+        "official_sites": [
+          "sec.gov",
+          "essential.co"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "latest_value_usd": "string; latest value usd",
+        "yoy_change_pct": "string; yoy change pct"
+      },
+      "queries": [
+        "What was Essential Utilities, Inc. (ticker WTRG) accounts payable (current) in USD at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+        "Essential Utilities WTRG 10-Q consolidated balance sheet accounts payable September 30 2026 and December 31 2025",
+        "Essential Utilities WTRG balance sheet accounts payable September 30 2025 comparison",
+        "Essential Utilities WTRG quarterly balance sheet accounts payable year over year",
+        "Essential Utilities 10-Q September 30, 2026 condensed consolidated balance sheets accounts payable",
+        "Essential Utilities third quarter 2026 results 10-Q filed November 2026 sec.gov wtrg-20260930x10q"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "latest_value_usd",
+          "value": "$276.08M at FY2025",
+          "source_id": "S3",
+          "url": "https://portfolioslab.com/symbol/WTRG/financials",
+          "quote": "| Accounts Payable | 0.00 | 276.08M | 258.62M | 221.19M | 238.84M | 192.93M |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "latest_value_usd",
+          "value": "$301.57M at Dec 31, 25",
+          "source_id": "S6",
+          "url": "https://wallstreetnumbers.com/stocks/wtrg",
+          "quote": "| Accounts Payable | $301.57M | Dec 31, 25 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "latest_value_usd",
+          "value": "480,572 USD as of Sep. 30, 2026 (balance sheet in USD; the source does not state the unit scale)",
+          "source_id": "S42",
+          "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774926035925/R2.htm",
+          "quote": "Accounts payable; Sep. 30, 2026: 480,572; Dec. 31, 2025: 824,522",
+          "entity": "Essential Utilities, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "latest_value_usd",
+          "value": "198,930 thousand USD (accounts payable as of June 30, 2026, latest balance sheet with a line-item breakdown in the sources; the Sept 30, 2026 10-Q text has no figures)",
+          "source_id": "S1",
+          "url": "https://www.essential.co/static-files/c7c599a3-9907-4acd-81f4-f27062b8ec80",
+          "quote": "Accounts payable 198,930 276,080",
+          "entity": "Essential Utilities, Inc.",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [
+        {
+          "slot": "latest_value_usd",
+          "value": "198.93 (USD millions, TTM / Jun 30, 2026, per stockanalysis.com)",
+          "source_id": "S2",
+          "quote": "TTM / Jun '26 Jun 30, 2026: 198.93",
+          "reason": "quote not found in source"
+        },
+        {
+          "slot": "latest_value_usd",
+          "value": "276.08 (USD millions) at Dec 31, 2025 (FY 2025)",
+          "source_id": "S2",
+          "quote": "FY 2025 / Dec '25 Dec 31, 2025: 276.08",
+          "reason": "quote not found in source"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.essential.co/static-files/c7c599a3-9907-4acd-81f4-f27062b8ec80",
+          "title": "Form 10-Q for Essential Utilities INC filed 08/05/2026",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://stockanalysis.com/stocks/wtrg/financials/balance-sheet/",
+          "title": "Essential Utilities (WTRG) Balance Sheet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://portfolioslab.com/symbol/WTRG/financials",
+          "title": "Essential Utilities, Inc. (WTRG) Revenue: $2.6B TTM | PortfoliosLab",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://app.edgar.tools/companies/WTRG",
+          "title": "Essential Utilities, Inc. (WTRG) SEC EDGAR Filings, CIK 0000078128 — 10-K, 8-K | edgar.tools",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.stockopedia.com/share-prices/essential-utilities-NYQ:WTRG/balance-sheet/",
+          "title": "Essential Utilities (NYQ:WTRG) Balance Sheet (Nov 2026) | Stockopedia",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://wallstreetnumbers.com/stocks/wtrg",
+          "title": "WTRG Stock Financials, Chart, Sentiment &amp; Profile",
+          "kind": "snippet",
+          "published": "2022-08-01"
+        },
+        {
+          "id": "S7",
+          "url": "https://www.marketbeat.com/stocks/NYSE/WTRG/financials/",
+          "title": "Essential Utilities (WTRG) Financials 2026 - Income Statement and Balance Sheet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/78128/000156276226000060/wtrg-20260331x10q.htm",
+          "title": "wtrg-20260331x10q",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.gngresearch.com/stock/WTRG/financials/",
+          "title": "Essential Utilities (WTRG) Revenue, Profit &amp; Financials",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.quantisnow.com/company/WTRG",
+          "title": "Essential Utilities (WTRG) stock price, news and earnings | Quantisnow",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-solid-q3-2026-results",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S12",
+          "url": "https://www.essential.co/node/29911/html",
+          "title": "SEC Filing | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.essential.co/node/29926/html",
+          "title": "SEC Filing | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://www.essential.co/node/28831/html",
+          "title": "SEC Filing | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.essential.co/node/29456/html",
+          "title": "SEC Filing | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-financial-results-full-year-2025",
+          "title": "Essential Utilities Reports Financial Results for Full Year 2025 | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": "2026-02-25"
+        },
+        {
+          "id": "S17",
+          "url": "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-third-quarter-2025-results",
+          "title": "Essential Utilities Reports Third Quarter 2025 Results | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": "2025-11-04"
+        },
+        {
+          "id": "S18",
+          "url": "https://www.essential.co/node/29466/html",
+          "title": "SEC Filing | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://www.essential.co/node/28916/html",
+          "title": "SEC Filing | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-q2-2026-results",
+          "title": "Essential Utilities Reports Q2 2026 Results | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": "2026-08-04"
+        },
+        {
+          "id": "S21",
+          "url": "https://www.financialcontent.com/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results | FinancialContent",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S22",
+          "url": "https://equireason.com/company/WTRG/financials/balance-sheet",
+          "title": "Essential Utilities (WTRG) Balance sheet | EquiReason",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://equireason.com/company/WTRG/financials",
+          "title": "Essential Utilities (WTRG) Financial statements | EquiReason",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://signal-x.app/stock/essential-utilities-inc",
+          "title": "Essential Utilities Inc (WTRG) SEC Filings 2026: 10-K, 10-Q, 8-K, Insider Trading | SignalX",
+          "kind": "snippet",
+          "published": "2026-11-04"
+        },
+        {
+          "id": "S25",
+          "url": "https://www.geminiq.com/stocks/WTRG",
+          "title": "Essential Utilities, Inc. (WTRG) Stock Financials | GeminIQ",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://companiesmarketcap.com/essential-utilities/sec-reports-10q/0000078128-26-000077/",
+          "title": "Essential Utilities - 10-Q quarterly report FY2026 Q2",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://www.tradingkey.com/markets/stocks/wtrg/balance-sheet",
+          "title": "Essential Utilities Inc (WTRG) Balance Sheet - Tradingkey.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://stockanalysis.com/stocks/wtrg/statistics/",
+          "title": "Essential Utilities (WTRG) Statistics &amp; Valuation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://markets.ft.markitdigital.com/data/equities/tearsheet/financials?s=WTRG%3ANYQ&subview=Overview",
+          "title": "Essential Utilities Inc, WTRG:NYQ financials - FT.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://markets.ft.markitdigital.com/data/equities/tearsheet/financials?s=WTRG%3ANYQ",
+          "title": "Essential Utilities Inc, WTRG:NYQ financials - FT.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://simplywall.st/stocks/us/utilities/nyse-wtrg/essential-utilities/health",
+          "title": "Essential Utilities (WTRG) Balance Sheet & Financial Health Metrics - Simply Wall St",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://www.investing.com/equities/aqua-america-inc.-balance-sheet",
+          "title": "Essential Utilities (WTRG) Balance Sheet - Investing.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.businesswire.com/news/home/20251104118283/en/Essential-Utilities-Reports-Third-Quarter-2025-Results",
+          "title": "Essential Utilities Reports Third Quarter 2025 Results",
+          "kind": "snippet",
+          "published": "2025-11-04"
+        },
+        {
+          "id": "S34",
+          "url": "https://businessquant.com/stocks/wtrg/balance-sheet/",
+          "title": "Essential Utilities Balance Sheet (2009-2026) | WTRG",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://www.tradingview.com/symbols/NYSE-WTRG/financials-balance-sheet/",
+          "title": "Essential Utilities, Inc. Balance Sheet – NYSE:WTRG – TradingView",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://equibles.com/stocks/wtrg/financials",
+          "title": "WTRG Stock — Essential Utilities, Inc.: Financials - Equibles",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://www.valueresearchonline.com/stocks/290790/essential-utilities-inc-wtrg/company-financial/",
+          "title": "Essential Utilities Inc. (WTRG) Financials – Balance Sheet, Profit & Loss, Cash Flow",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://www.sec.gov/Archives/edgar/data/78128/000007812826000080/wtrg-20260930x10q.htm",
+          "title": "wtrg-20260930x10q",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://www.essential.co/sec-filings/sec-filing/10-q/0000078128-26-000080",
+          "title": "0000078128-26-000080 | 10-Q | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://www.essential.co/news-releases/news-release-details/essential-utilities-reports-financial-results-2020",
+          "title": "Essential Utilities Reports Financial Results For 2020 | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": "2021-02-24"
+        },
+        {
+          "id": "S41",
+          "url": "https://www.sec.gov/Archives/edgar/data/1157408/000110465926117480/R9.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://www.sec.gov/Archives/edgar/data/1010086/000143774926035925/R2.htm",
+          "title": "Sec",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://www.essential.co/node/27971/html",
+          "title": "SEC Filing | Essential Utilities, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "http://finance.minyanville.com/minyanville/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+          "title": "Daily Penny Alerts - Essential Utilities Reports Solid Q3 2026 Results",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S45",
+          "url": "http://business.am-news.com/am-news/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S46",
+          "url": "https://markets.ft.com/data/announce/detail?dockey=600-202611031704BIZWIRE_USPRX____20261103_BW465895-1",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results – Company Announcement - FT.com",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S47",
+          "url": "https://www.wallstreet-online.de/nachricht/21632715-essential-utilities-reports-solid-q3-2026-results",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results | wallstreetONLINE - 03.11.2026",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S48",
+          "url": "https://wxow.marketminute.com/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results | WXOW",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S49",
+          "url": "https://tampa.newsnetmedia.com/story/553270/essential-utilities-reports-solid-q3-2026-results/",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results &#8211; NEWSnet Tampa",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S50",
+          "url": "https://norfolk.newsnetmedia.com/story/554298/essential-utilities-reports-solid-q3-2026-results/",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results &#8211; NEWSnet Norfolk",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S51",
+          "url": "https://markets.financialcontent.com/stocks/article/bizwire-2026-11-3-essential-utilities-reports-solid-q3-2026-results",
+          "title": "FinancialContent - Essential Utilities Reports Solid Q3 2026 Results",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S52",
+          "url": "https://lifestyle.streetregister.com/story/974730/essential-utilities-reports-solid-q3-2026-results/",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results | lifestyle.streetregister.com",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S53",
+          "url": "https://walnutinvest.com/stocks/wtrg/earnings",
+          "title": "Essential Utilities (WTRG) Earnings: Q3 2026 Results - Walnut AI Investing App",
+          "kind": "snippet",
+          "published": "2026-11-08"
+        },
+        {
+          "id": "S54",
+          "url": "https://greeksoup.ai/stocks/us/wtrg/results/fy2026-q3/",
+          "title": "Essential Utilities (WTRG) Q3 FY2026 earnings: revenue $508 million, up 6.6% on the year · GreekSoup",
+          "kind": "snippet",
+          "published": "2026-11-04"
+        },
+        {
+          "id": "S55",
+          "url": "https://trendandticker.com/quote/wtrg",
+          "title": "Essential Utilities Stock Price Today (WTRG), News",
+          "kind": "snippet",
+          "published": "2026-11-24"
+        },
+        {
+          "id": "S56",
+          "url": "https://chartrow.com/quote/wtrg/filings",
+          "title": "Essential Utilities (WTRG) SEC Filings and Insider Trades (2026): 10-K, 10-Q, 8-K, Form 4 | ChartRow",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S57",
+          "url": "https://www.sec.gov/Archives/edgar/data/78128/000155278126000537/e26437_ex99-1.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S58",
+          "url": "https://walnutinvest.com/stocks/wtrg",
+          "title": "Essential Utilities (WTRG) Stock Price &amp; How to Invest - Walnut AI Investing App",
+          "kind": "snippet",
+          "published": "2026-06-14"
+        },
+        {
+          "id": "S59",
+          "url": "https://www.globalbankingandfinance.com/markets/wtrg/annual-report/",
+          "title": "Essential Utilities (WTRG) Annual Report, Segments &amp; Filings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S60",
+          "url": "https://www.marketbeat.com/earnings/reports/2026-11-3-essential-utilities-inc-stock/",
+          "title": "Essential Utilities (WTRG) Q3 2026 Earnings Results & Call Transcript",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        },
+        {
+          "id": "S61",
+          "url": "https://finance.yahoo.com/energy/articles/essential-utilities-reports-solid-q3-220400061.html",
+          "title": "Essential Utilities Reports Solid Q3 2026 Results",
+          "kind": "snippet",
+          "published": "2026-11-03"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 4,
+        "rejectedEvidence": 2,
+        "missingSlots": [
+          "yoy_change_pct"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "authority": [
+          "sec.gov",
+          "essential.co"
+        ],
+        "listTask": false,
+        "subject": "Essential Utilities, Inc. (WTRG)",
+        "confirmed": [
+          "latest_value_usd"
+        ],
+        "sourceTiers": {
+          "copycat": 1,
+          "unknown": 39,
+          "reputable": 2,
+          "official": 19
+        },
+        "cacheHits": {
+          "search": 244,
+          "page": 112,
+          "fact": 123,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "439",
+  "category": "multi_hop_computed",
+  "task": "What was Essential Utilities, Inc. (ticker WTRG) accounts payable (current) in USD at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$225,835,000\", \"yoy_change_pct\": \"+14.5%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=78128&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

@@ -1,0 +1,692 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "iteration_limit_reached",
+  "text": "**The award ID and value could not be verified.** The evidence does not tie any award to G & M AUTOMOTIVE TRANSPORT, INC, to a 2027-02-01 start date, or to EO 14398, and no source gives a dollar amount.\n\nTwo Department of Veterans Affairs records titled \"Wheelchair Transportation for Chillicothe\" were found:\n- **36C25026N0205** [E1]\n- **36C25024D5382, Mod P00003** [E2]\n\nNeither record names the awardee or its period of performance, so I can't say which one, if either, is the contract you asked about. 36C25026N0205 [E1] may be the more likely match because it carries a newer number, but that is unconfirmed. Both fields are left empty.",
+  "structured": {
+    "award_id": null,
+    "award_amount_usd": null
+  },
+  "grounding": [],
+  "costDollars": 0.14898,
+  "wallSeconds": 29.441011333838105,
+  "raw": {
+    "id": "run_d95774eb5ba6",
+    "status": "completed",
+    "stopReason": "iteration_limit_reached",
+    "query": "Could you look up the federal contract that G & M AUTOMOTIVE TRANSPORT, INC won from the Department of Veterans Affairs starting 2027-02-01 for wheelchair transportation for Chillicothe (EO 14398), and tell me its award ID and award value in USD?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+    "output": {
+      "text": "**The award ID and value could not be verified.** The evidence does not tie any award to G & M AUTOMOTIVE TRANSPORT, INC, to a 2027-02-01 start date, or to EO 14398, and no source gives a dollar amount.\n\nTwo Department of Veterans Affairs records titled \"Wheelchair Transportation for Chillicothe\" were found:\n- **36C25026N0205** [E1]\n- **36C25024D5382, Mod P00003** [E2]\n\nNeither record names the awardee or its period of performance, so I can't say which one, if either, is the contract you asked about. 36C25026N0205 [E1] may be the more likely match because it carries a newer number, but that is unconfirmed. Both fields are left empty.",
+      "structured": {
+        "award_id": null,
+        "award_amount_usd": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 10,
+      "searches": 5,
+      "fetches": 2,
+      "inputTokens": 47034,
+      "outputTokens": 1931
+    },
+    "costDollars": {
+      "llm": 0.12198,
+      "search": 0.025,
+      "fetch": 0.002,
+      "total": 0.14898
+    },
+    "durationMs": 29440,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 3032,
+          "costDollars": 0.005,
+          "query": "Could you look up the federal contract that G & M AUTOMOTIVE TRANSPORT, INC won from the Department of Veterans Affairs starting 2027-02-01 for wheelchair transportation for Chillicothe (EO 14398), and tell me its award ID and award value in USD?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.goveagle.com/federal-markets/contractors/g-m-automotive-transport-inc-g2rlhay7gyc3",
+            "https://www.supplierdiversity.com/contracts/expiring/agency/department-of-veterans-affairs/naics/485991/",
+            "https://www.govconinabox.com/explore/contractors/profile/G2RLHAY7GYC3",
+            "https://fedspendmap.com/recipient/g2rlhay7gyc3-g-m-automotive-transport-inc/",
+            "https://fedops.com/companies/BRADSHER-JAMES-E",
+            "https://fedspendmap.com/industry/485991/",
+            "https://g2x.com/app/awards/contracts?pop_end_date_gte=2026-11-24&pop_end_date_lte=2027-05-24&recipient=EX9MLJ3UZQN1",
+            "https://fedops.com/solicitations/naics-485991",
+            "https://fedspendmap.com/state/michigan/2026-10/",
+            "https://g2x.com/app/awards/contracts?recipient=EX9MLJ3UZQN1"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3155,
+          "costDollars": 0.004836,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 918,
+          "outputTokens": 300,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3155,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "award_id",
+            "award_amount_usd"
+          ],
+          "queries": [
+            "G & M Automotive Transport, Inc. Department of Veterans Affairs wheelchair transportation Chillicothe contract award ID",
+            "G & M AUTOMOTIVE TRANSPORT INC federal contract award USAspending PIID amount Chillicothe VA Medical Center",
+            "Chillicothe VA wheelchair transportation services contract 2027 EO 14398 award value"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3155,
+          "durationMs": 2082,
+          "costDollars": 0.005,
+          "query": "G & M Automotive Transport, Inc. Department of Veterans Affairs wheelchair transportation Chillicothe contract award ID",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.goveagle.com/federal-markets/contractors/g-m-automotive-transport-inc-g2rlhay7gyc3",
+            "https://www.supplierdiversity.com/contracts/expiring/agency/department-of-veterans-affairs/naics/485991/",
+            "https://www.govconinabox.com/explore/contractors/profile/G2RLHAY7GYC3",
+            "https://www.goveagle.com/federal-markets/naics/485991",
+            "https://fedspendmap.com/recipient/g2rlhay7gyc3-g-m-automotive-transport-inc/",
+            "https://fedspendmap.com/industry/485991/",
+            "https://procurafederal.com/contractors/g-m-automotive-transport-inc-g2rlhay7gyc3",
+            "https://foxapis.com/contracts/ohio/",
+            "https://fedops.com/solicitations/naics-485991",
+            "https://fed360.agency/contractors/g-m-automotive-transport-inc-G2RLHAY7GYC3"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3156,
+          "durationMs": 2838,
+          "costDollars": 0.005,
+          "query": "G & M AUTOMOTIVE TRANSPORT INC federal contract award USAspending PIID amount Chillicothe VA Medical Center",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.goveagle.com/federal-markets/contractors/g-m-automotive-transport-inc-g2rlhay7gyc3",
+            "https://www.govconinabox.com/explore/contractors/profile/G2RLHAY7GYC3",
+            "https://foxapis.com/contracts/ohio/",
+            "https://fedspendmap.com/recipient/g2rlhay7gyc3-g-m-automotive-transport-inc/",
+            "https://fed360.agency/contractors/g-m-automotive-transport-inc-G2RLHAY7GYC3",
+            "https://mcp.so/servers/usaspending-gov-mcp",
+            "https://rottenwifi.com/how-to-find-and-verify-government-contract-awards-and-spending-data/",
+            "https://glama.ai/mcp/servers/UHQ-Actual/DOL_MCP/tools/usaspending_award_search",
+            "https://apify.com/talcoe/usaspending-awards",
+            "https://apify.com/foo121/usaspending-scraper"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3156,
+          "durationMs": 2852,
+          "costDollars": 0.005,
+          "query": "Chillicothe VA wheelchair transportation services contract 2027 EO 14398 award value",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.goveagle.com/federal-markets/contractors/g-m-automotive-transport-inc-g2rlhay7gyc3",
+            "https://g2x.com/app/awards/contracts?psc=V225",
+            "https://g2x.com/app/awards/contracts?naics=621910",
+            "https://www.goveagle.com/federal-markets/contractors/journey-via-gurney-llc-vke4ycl2lyf3",
+            "https://sam.gov/workspace/contract/opp/838303fdf0964e1fa16b73400e0cc8cb/view",
+            "https://sam.gov/workspace/contract/opp/3d96192696b2480a9b11953fe7163075/view",
+            "https://sam.gov/workspace/contract/opp/f1e5d39b5ebd4b26ad5534008dd32833/view",
+            "https://www.usaspending.gov/award/CONT_AWD_36C24626P0023_3600_-NONE-_-NONE-",
+            "https://www.usaspending.gov/award/CONT_AWD_36C24819N0380_3600_VA24816D0045_3600",
+            "https://www.usaspending.gov/award/CONT_AWD_36C24625N0032_3600_36C24623D0007_3600"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6012,
+          "durationMs": 1438,
+          "costDollars": 0.007204,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3547,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6012,
+          "durationMs": 1482,
+          "costDollars": 0.006908,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3399,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6013,
+          "durationMs": 1622,
+          "costDollars": 0.006782,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3336,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6011,
+          "durationMs": 3302,
+          "costDollars": 0.019332,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 8376,
+          "outputTokens": 258,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6013,
+          "durationMs": 4917,
+          "costDollars": 0.006228,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3059,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10930,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "award_id",
+            "award_amount_usd"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 10930,
+          "durationMs": 6180,
+          "costDollars": 0.007618,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2459,
+          "outputTokens": 270,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 17110,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No verified evidence yet. A candidate snippet shows award 36C25026N0695 from Network Contract Office 10 (OH) for wheelchair transport, which may be the Chillicothe award, but the amount and start date need confirmation. The supplierdiversity page and the fedspendmap recipient page are likely to list the details.",
+          "queries": [
+            "36C25026N0695 G & M Automotive Transport wheelchair transport Chillicothe award amount"
+          ],
+          "fetch": [
+            "https://www.supplierdiversity.com/contracts/expiring/agency/department-of-veterans-affairs/naics/485991/",
+            "https://fedspendmap.com/recipient/g2rlhay7gyc3-g-m-automotive-transport-inc/"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 17111,
+          "durationMs": 406,
+          "costDollars": 0.001,
+          "url": "https://fedspendmap.com/recipient/g2rlhay7gyc3-g-m-automotive-transport-inc/",
+          "renderJs": false,
+          "chars": 13449
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 17110,
+          "durationMs": 866,
+          "costDollars": 0.001,
+          "url": "https://www.supplierdiversity.com/contracts/expiring/agency/department-of-veterans-affairs/naics/485991/",
+          "renderJs": false,
+          "chars": 34838
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 17110,
+          "durationMs": 1841,
+          "costDollars": 0.005,
+          "query": "36C25026N0695 G & M Automotive Transport wheelchair transport Chillicothe award amount",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.goveagle.com/federal-markets/contractors/g-m-automotive-transport-inc-g2rlhay7gyc3",
+            "https://www.supplierdiversity.com/contracts/expiring/agency/department-of-veterans-affairs/naics/485991/",
+            "https://fedspendmap.com/recipient/g2rlhay7gyc3-g-m-automotive-transport-inc/",
+            "https://procurafederal.com/contractors/g-m-automotive-transport-inc-g2rlhay7gyc3",
+            "https://www.govconinabox.com/explore/contractors/profile/G2RLHAY7GYC3",
+            "https://procurafederal.com/naics/485991-special-needs-transportation/contractors",
+            "https://www.goveagle.com/federal-markets/naics/485991",
+            "https://www.govconinabox.com/explore/contract-awards?naics=485991",
+            "https://fedspendmap.com/recipient/s8caneu4s567-govtranz-national-llc/",
+            "https://www.sweetspot.so/markets/federal/naics/special-needs-transportation-485991/"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18956,
+          "durationMs": 2710,
+          "costDollars": 0.005184,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1462,
+          "outputTokens": 226,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18955,
+          "durationMs": 3272,
+          "costDollars": 0.040684,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 19167,
+          "outputTokens": 235,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 22227,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "rejected": 0,
+          "missingSlots": [
+            "award_amount_usd"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 22227,
+          "durationMs": 7213,
+          "costDollars": 0.017204,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1311,
+          "outputTokens": 598,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "award_id",
+            "description": "Award ID / PIID of the VA contract awarded to G & M Automotive Transport, Inc. for wheelchair transportation at Chillicothe, starting 2027-02-01"
+          },
+          {
+            "name": "award_amount_usd",
+            "description": "Award value (obligated or total potential value) in USD of that contract"
+          }
+        ],
+        "queries": [
+          {
+            "q": "G & M Automotive Transport, Inc. Department of Veterans Affairs wheelchair transportation Chillicothe contract award ID",
+            "depth": "standard"
+          },
+          {
+            "q": "G & M AUTOMOTIVE TRANSPORT INC federal contract award USAspending PIID amount Chillicothe VA Medical Center",
+            "depth": "standard"
+          },
+          {
+            "q": "Chillicothe VA wheelchair transportation services contract 2027 EO 14398 award value",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "award_id": "string; award id",
+        "award_amount_usd": "string; award amount usd"
+      },
+      "queries": [
+        "Could you look up the federal contract that G & M AUTOMOTIVE TRANSPORT, INC won from the Department of Veterans Affairs starting 2027-02-01 for wheelchair transportation for Chillicothe (EO 14398), and tell me its award ID and award value in USD?",
+        "G & M Automotive Transport, Inc. Department of Veterans Affairs wheelchair transportation Chillicothe contract award ID",
+        "G & M AUTOMOTIVE TRANSPORT INC federal contract award USAspending PIID amount Chillicothe VA Medical Center",
+        "Chillicothe VA wheelchair transportation services contract 2027 EO 14398 award value",
+        "36C25026N0695 G & M Automotive Transport wheelchair transport Chillicothe award amount"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "award_id",
+          "value": "36C25026N0205",
+          "source_id": "S30",
+          "url": "https://www.govconinabox.com/explore/contract-awards?naics=485991",
+          "quote": "## 36C25026N0205  \nDepartment of Veterans Affairs  \nWHEELCHAIR TRANSPORTATION FOR CHILLICOTHE",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "award_id",
+          "value": "36C25024D5382 (Mod P00003)",
+          "source_id": "S30",
+          "url": "https://www.govconinabox.com/explore/contract-awards?naics=485991",
+          "quote": "## 36C25024D5382  \nMod P00003  \nDepartment of Veterans Affairs  \nWHEELCHAIR TRANSPORTATION FOR CHILLICOTHE",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.goveagle.com/federal-markets/contractors/g-m-automotive-transport-inc-g2rlhay7gyc3",
+          "title": "G &amp; M Automotive Transport, Inc Federal Contracts (UEI G2RLHAY7GYC3) | GovEagle",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.supplierdiversity.com/contracts/expiring/agency/department-of-veterans-affairs/naics/485991/",
+          "title": "Expiring Special Needs Transportation Contracts at the Department of Veterans Affairs | SupplierDiversity.com",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.govconinabox.com/explore/contractors/profile/G2RLHAY7GYC3",
+          "title": "G &amp; M AUTOMOTIVE TRANSPORT, INC<!-- --> | Federal Contractor Profile | GCB",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://fedspendmap.com/recipient/g2rlhay7gyc3-g-m-automotive-transport-inc/",
+          "title": "G &amp; M Automotive Transport, Inc awards, FY2026: $4.3M",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://fedops.com/companies/BRADSHER-JAMES-E",
+          "title": "BRADSHER, JAMES E — Federal Contracts, Awards &amp; Agencies | FedOps",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://fedspendmap.com/industry/485991/",
+          "title": "NAICS 485991 Special Needs Transportation: federal contracts",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://g2x.com/app/awards/contracts?pop_end_date_gte=2026-11-24&pop_end_date_lte=2027-05-24&recipient=EX9MLJ3UZQN1",
+          "title": "Federal Contract Awards Search | G2X",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://fedops.com/solicitations/naics-485991",
+          "title": "2 Open Special Needs Transportation Government Contracts | FedOps",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://fedspendmap.com/state/michigan/2026-10/",
+          "title": "New federal awards in Michigan, October 2026 · Fed Spend Map",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://g2x.com/app/awards/contracts?recipient=EX9MLJ3UZQN1",
+          "title": "Federal Contract Awards Search | G2X",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.goveagle.com/federal-markets/naics/485991",
+          "title": "NAICS 485991: Special Needs Transportation Federal Contracts | GovEagle",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://procurafederal.com/contractors/g-m-automotive-transport-inc-g2rlhay7gyc3",
+          "title": "G &amp; M Automotive Transport Federal Contracts | CAGE 44J84 | Procura",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://foxapis.com/contracts/ohio/",
+          "title": "Federal contract awards in Ohio | FoxAPIs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://fed360.agency/contractors/g-m-automotive-transport-inc-G2RLHAY7GYC3",
+          "title": "G &amp; M Automotive Transport INC: $25M in Federal Contracts, Desoto, TX | Fed360",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://mcp.so/servers/usaspending-gov-mcp",
+          "title": "USAspending MCP Server: Tools, Setup &amp; Config",
+          "kind": "snippet",
+          "published": "2026-04-25"
+        },
+        {
+          "id": "S16",
+          "url": "https://rottenwifi.com/how-to-find-and-verify-government-contract-awards-and-spending-data/",
+          "title": "Find and Verify Federal Contract Awards: SAM.gov and USAspending.gov",
+          "kind": "snippet",
+          "published": "2026-10-04"
+        },
+        {
+          "id": "S17",
+          "url": "https://glama.ai/mcp/servers/UHQ-Actual/DOL_MCP/tools/usaspending_award_search",
+          "title": "usaspending_award_search - DOL WHD MCP | Glama",
+          "kind": "snippet",
+          "published": "2026-07-12"
+        },
+        {
+          "id": "S18",
+          "url": "https://apify.com/talcoe/usaspending-awards",
+          "title": "USAspending Federal Contract Awards Scraper · Apify",
+          "kind": "snippet",
+          "published": "2026-10-16"
+        },
+        {
+          "id": "S19",
+          "url": "https://apify.com/foo121/usaspending-scraper",
+          "title": "Federal Contracts Scraper — USAspending awards &amp; grants · Apify",
+          "kind": "snippet",
+          "published": "2026-06-20"
+        },
+        {
+          "id": "S20",
+          "url": "https://g2x.com/app/awards/contracts?psc=V225",
+          "title": "Federal Contract Awards Search | G2X",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://g2x.com/app/awards/contracts?naics=621910",
+          "title": "Federal Contract Awards Search | G2X",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://www.goveagle.com/federal-markets/contractors/journey-via-gurney-llc-vke4ycl2lyf3",
+          "title": "Journey VIA Gurney, LLC Federal Contracts (UEI VKE4YCL2LYF3) | GovEagle",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://sam.gov/workspace/contract/opp/838303fdf0964e1fa16b73400e0cc8cb/view",
+          "title": "Sam Acquisition 360",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://sam.gov/workspace/contract/opp/3d96192696b2480a9b11953fe7163075/view",
+          "title": "SAM.gov",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://sam.gov/workspace/contract/opp/f1e5d39b5ebd4b26ad5534008dd32833/view",
+          "title": "SAM.gov",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_36C24626P0023_3600_-NONE-_-NONE-",
+          "title": "CONTRACT to INTEGRATED MAINTENANCE AND BUS SERVICES LLC | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_36C24819N0380_3600_VA24816D0045_3600",
+          "title": "CONTRACT to WHEELCHAIR TRANSPORT SERVICE, INC. | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_36C24625N0032_3600_36C24623D0007_3600",
+          "title": "CONTRACT to CHARIS SERVICES LLC | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://procurafederal.com/naics/485991-special-needs-transportation/contractors",
+          "title": "All NAICS 485991 Contractors (83) | Procura",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://www.govconinabox.com/explore/contract-awards?naics=485991",
+          "title": "Federal Contract Awards<!-- --> | GCB",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://fedspendmap.com/recipient/s8caneu4s567-govtranz-national-llc/",
+          "title": "Govtranz National LLC federal awards, FY2026: $12M",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://www.sweetspot.so/markets/federal/naics/special-needs-transportation-485991/",
+          "title": "NAICS 485991: Special Needs Transportation | Sweetspot",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 2,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "award_amount_usd"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "121",
+  "category": "federal_contracts",
+  "task": "Could you look up the federal contract that G & M AUTOMOTIVE TRANSPORT, INC won from the Department of Veterans Affairs starting 2027-02-01 for wheelchair transportation for Chillicothe (EO 14398), and tell me its award ID and award value in USD?",
+  "output_fields": "award_id, award_amount_usd",
+  "effort": "medium",
+  "combo": "sonnet-opus",
+  "persona": "gov-tech sales / competitive intelligence",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"award_id\": \"36C25027N0143\", \"award_amount_usd\": \"$651,554\"}",
+  "acceptable_variants": "Obligated or current value both fine.",
+  "source_urls": "https://www.usaspending.gov/award/CONT_AWD_36C25027N0143_3600_36C25024D5382_3600",
+  "why_hard": "New federal award; data only in USAspending/FPDS."
+}

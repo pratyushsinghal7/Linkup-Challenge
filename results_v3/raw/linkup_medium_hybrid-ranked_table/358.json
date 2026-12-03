@@ -1,0 +1,763 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**One grant could be verified in the window. This is likely not a complete list.**\n\n| PI | Grant | Notice date | Status |\n|---|---|---|---|\n| **André Sousa, PhD** (Waisman Center) | New NIH grant | November 3, 2026 | Fits the window [E2] |\n| Audrey Gasch | 1R21AG104493-01, \"Investigating Ribosome Quality Control defects in Trisomy 21 aging\" (Genetics) | Not given | Excluded [E1] |\n\n- **Sousa:** The UW–Madison Waisman Center reported this new NIH grant to him with a notice date of November 3, 2026 [E2]. The source does not give the grant number.\n- **Gasch:** Her grant is a new award (\"-01\") listed under FY2026 [E1]. The source gives no notice date. FY2026 awards would usually be issued before October 2026, so I could not confirm it falls between November 1 and December 1, 2026, and left it out.\n\nThe evidence does not show any other new NIH awards to UW–Madison in this period. Checking NIH RePORTER directly would be needed to confirm a complete list.",
+  "structured": {
+    "grants": [
+      {
+        "pi_name": "André Sousa"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "grants[0].pi_name",
+      "citations": [
+        {
+          "url": "https://www.waisman.wisc.edu/news/",
+          "title": "News - Waisman Center - University of Wisconsin–Madison",
+          "excerpt": "A new National Institutes of Health (NIH) grant awarded to Waisman investigator André Sousa, PhD, associate professor of… November 3, 2026",
+          "evidenceId": "E2"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.088226,
+  "wallSeconds": 17.1139046670869,
+  "raw": {
+    "id": "run_47fc1e7bb057",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Can you list every new NIH research grant awarded to the University of Wisconsin-Madison with a notice date between November 1, 2026 and December 1, 2026, and give the principal investigator name for each one?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "**One grant could be verified in the window. This is likely not a complete list.**\n\n| PI | Grant | Notice date | Status |\n|---|---|---|---|\n| **André Sousa, PhD** (Waisman Center) | New NIH grant | November 3, 2026 | Fits the window [E2] |\n| Audrey Gasch | 1R21AG104493-01, \"Investigating Ribosome Quality Control defects in Trisomy 21 aging\" (Genetics) | Not given | Excluded [E1] |\n\n- **Sousa:** The UW–Madison Waisman Center reported this new NIH grant to him with a notice date of November 3, 2026 [E2]. The source does not give the grant number.\n- **Gasch:** Her grant is a new award (\"-01\") listed under FY2026 [E1]. The source gives no notice date. FY2026 awards would usually be issued before October 2026, so I could not confirm it falls between November 1 and December 1, 2026, and left it out.\n\nThe evidence does not show any other new NIH awards to UW–Madison in this period. Checking NIH RePORTER directly would be needed to confirm a complete list.",
+      "structured": {
+        "grants": [
+          {
+            "pi_name": "André Sousa"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "grants[0].pi_name",
+          "citations": [
+            {
+              "url": "https://www.waisman.wisc.edu/news/",
+              "title": "News - Waisman Center - University of Wisconsin–Madison",
+              "excerpt": "A new National Institutes of Health (NIH) grant awarded to Waisman investigator André Sousa, PhD, associate professor of… November 3, 2026",
+              "evidenceId": "E2"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 7,
+      "searches": 5,
+      "fetches": 0,
+      "inputTokens": 20341,
+      "outputTokens": 1244
+    },
+    "costDollars": {
+      "llm": 0.063226,
+      "search": 0.025,
+      "fetch": 0.0,
+      "total": 0.088226
+    },
+    "durationMs": 17113,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2990,
+          "costDollars": 0.004578,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 869,
+          "outputTokens": 284,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2990,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards University of Wisconsin-Madison notice of award date November 2026 principal investigator",
+            "University of Wisconsin-Madison researcher receives new NIH grant announced November 2026",
+            "UW-Madison NIH R01 R21 award funded November 2026 project title principal investigator",
+            "USAspending or NIH award notices recipient University of Wisconsin System Madison action date November 2026 NIH grant"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 3989,
+          "costDollars": 0.005,
+          "query": "Can you list every new NIH research grant awarded to the University of Wisconsin-Madison with a notice date between November 1, 2026 and December 1, 2026, and give the principal investigator name for each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.wisconsin.edu/regents/meetings/meeting-notices/",
+            "https://rsp.wisc.edu/fednih.cfm",
+            "https://www.wisconsin.edu/shared-services/wp-content/uploads/sites/346/2025/06/pay-bw-calendar-2026.pdf",
+            "https://uwm.edu/governmentrelations/uws-working-group-update-nov-20/",
+            "https://reporter.nih.gov/project-details/11448928",
+            "https://reporter.nih.gov/",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2006&ic=&orgid=578503&ot=&rfa=&state=&view=stateNIH",
+            "https://reporter.nih.gov/search/6cX7XxLR7k-82nFfE5XCxg/project-details/10897266",
+            "https://reporter.nih.gov/search/78xxFVaP9UWtf7DUh1rWNw/project-details/10626518",
+            "https://reporter.nih.gov/search/14E8CA0B498DC1D47598B8961CAA4A01A2FFCEB861BF/project-details/10679093"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3991,
+          "durationMs": 1559,
+          "costDollars": 0.005,
+          "query": "University of Wisconsin-Madison researcher receives new NIH grant announced November 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://news.wisc.edu/thomson-lab-lands-2-2-million-nih-grant/",
+            "https://news.wisc.edu/study-of-inflammations-link-to-diseases-wins-nih-grant/",
+            "https://uwmadscience.news.wisc.edu/biology/how-to-make-an-open-source-computerized-map-of-the-brain/",
+            "https://research.wisc.edu/katie-hustad/",
+            "https://research.wisc.edu/uncategorized/2026/03/02/excellence-in-outreach-recognized-with-2026-bassam-z-shakhashiri-public-science-engagement-award/",
+            "https://news.wisc.edu/new-uw-madison-center-offers-ultra-speed-protein-analysis/",
+            "https://news.wisc.edu/category/science-technology/page/167/",
+            "https://news.wisc.edu/bacteriologist-tabbed-for-prestigious-nih-research-award/",
+            "https://news.wisc.edu/moving-beyond-hype-could-one-two-treatment-restore-damaged-heart-muscle/",
+            "https://news.wisc.edu/nih-merit-award-advances-fetal-alcohol-research/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3990,
+          "durationMs": 1696,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards University of Wisconsin-Madison notice of award date November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.waisman.wisc.edu/news/",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2014&state=&ic=&fm=&orgid=578503&distr=&rfa=&om=n&pid=&view=state",
+            "https://reporter.nih.gov/project-details/11448928",
+            "https://reporter.nih.gov/advanced-search",
+            "https://report.nih.gov/award/index.cfm?amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=USS%2CAL%2CAK%2CAZ%2CAR%2CCA%2CCO%2CCT%2CDE%2CDC%2CFL%2CGA%2CHI%2CID%2CIL%2CIN%2CIA%2CKS%2CKY%2CLA%2CME%2CMD%2CMA%2CMI%2CMN%2CMS%2CMO%2CMT%2CNE%2CNV%2CNH%2CNJ%2CNM%2CNY%2CNC%2CND%2COH%2COK%2COR%2CPA%2CRI%2CSC%2CSD%2CTN%2CTX%2CUT%2CVT%2CVA%2CWA%2CWV%2CWI%2CWY&view=statedetail",
+            "https://administrativeservices.education.wisc.edu/2026/02/16/ors-news-2-13-2026/",
+            "https://welltoldgrants.com/research/institutions/wisconsin/university-of-wisconsin-madison/",
+            "https://specstream.ai/data/research-funding/organization/university-of-wisconsin-madison-lclsjagtnzq7",
+            "https://welltoldgrants.com/grants/par-25-120-nidcd-early-career-research-ecr-award-r21-clinical/",
+            "https://research.wisc.edu/press-releases/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3991,
+          "durationMs": 2257,
+          "costDollars": 0.005,
+          "query": "UW-Madison NIH R01 R21 award funded November 2026 project title principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://research.wisc.edu/uncategorized/2026/08/05/faculty-receive-2026-27-warf-named-professorships-kellett-fellowships-and-romnes-awards/",
+            "https://research.wisc.edu/uncategorized/2026/08/07/uw-distinguished-research-fellows-program-is-in-full-swing/",
+            "https://research.wisc.edu/funding/microbiome-initiative/a-germ-free-mouse-facility-for-the-uw-madison-community/",
+            "https://research.wisc.edu/centers/2021/09/17/uw-madison-receives-nih-grant-to-study-how-genetic-variation-alters-human-genome-function/",
+            "https://reporter.nih.gov/project-details/10643876",
+            "https://reporter.nih.gov/project-details/7490166",
+            "https://reporter.nih.gov/search/HHTwHelBEUSWcke8_YJD7w/project-details/10631573",
+            "https://www.niaid.nih.gov/grants-contracts/sample-applications",
+            "https://conductscience.com/sciencedex/institutions/university-of-wisconsin-madison/departments/genetics",
+            "https://conductscience.com/sciencedex/institutions/university-of-wisconsin-madison/departments/internal-medicine"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3991,
+          "durationMs": 3417,
+          "costDollars": 0.005,
+          "query": "USAspending or NIH award notices recipient University of Wisconsin System Madison action date November 2026 NIH grant",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://report.nih.gov/award/index.cfm?ot=DH,MS&fy=2011&state=WI&view=statedetail",
+            "https://rsp.wisc.edu/awardmgt/outgoing_subs/",
+            "https://welltoldgrants.com/recipients/wisconsin/university-of-wisconsin-system-lclsjagtnzq7/",
+            "https://rsp.wisc.edu/fednih.cfm",
+            "https://reporter.nih.gov/project-details/11448928",
+            "https://news.wisc.edu/tag/awards/",
+            "https://news.wisc.edu/meet-uw-madisons-nobel-prize-winners/",
+            "https://rsp.wisc.edu/fednih.cfm",
+            "https://rsp.wisc.edu/preaward/nihmodappproc.cfm",
+            "https://news.wisc.edu/uw-madison-ranked-7th-among-all-american-research-universities/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 7410,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 16
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7410,
+          "durationMs": 542,
+          "costDollars": 0.0091,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4495,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7414,
+          "durationMs": 1155,
+          "costDollars": 0.005996,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2943,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7412,
+          "durationMs": 1495,
+          "costDollars": 0.007132,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3511,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7413,
+          "durationMs": 1683,
+          "costDollars": 0.007294,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3012,
+          "outputTokens": 127,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7415,
+          "durationMs": 1987,
+          "costDollars": 0.008918,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3804,
+          "outputTokens": 131,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9403,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 9403,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 9403,
+          "durationMs": 7710,
+          "costDollars": 0.020208,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1707,
+          "outputTokens": 669,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to University of Wisconsin-Madison with notice date between 2026-11-01 and 2026-12-01"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards University of Wisconsin-Madison notice of award date November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "University of Wisconsin-Madison researcher receives new NIH grant announced November 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "UW-Madison NIH R01 R21 award funded November 2026 project title principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "USAspending or NIH award notices recipient University of Wisconsin System Madison action date November 2026 NIH grant",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Can you list every new NIH research grant awarded to the University of Wisconsin-Madison with a notice date between November 1, 2026 and December 1, 2026, and give the principal investigator name for each one?",
+        "NIH RePORTER new awards University of Wisconsin-Madison notice of award date November 2026 principal investigator",
+        "University of Wisconsin-Madison researcher receives new NIH grant announced November 2026",
+        "UW-Madison NIH R01 R21 award funded November 2026 project title principal investigator",
+        "USAspending or NIH award notices recipient University of Wisconsin System Madison action date November 2026 NIH grant"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "grants[].pi_name",
+          "value": "Audrey Gasch",
+          "source_id": "S38",
+          "url": "https://conductscience.com/sciencedex/institutions/university-of-wisconsin-madison/departments/genetics",
+          "quote": "1R21AG104493-01 Department: NIH department code Investigating Ribosome Quality Control defects in Trisomy 21 aging Principal investigators: Audrey Gasch…",
+          "entity": "1R21AG104493-01",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "grants[].pi_name",
+          "value": "André Sousa",
+          "source_id": "S11",
+          "url": "https://www.waisman.wisc.edu/news/",
+          "quote": "A new National Institutes of Health (NIH) grant awarded to Waisman investigator André Sousa, PhD, associate professor of… November 3, 2026",
+          "entity": "NIH grant awarded to Waisman investigator, notice November 3, 2026",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.wisconsin.edu/regents/meetings/meeting-notices/",
+          "title": "Meeting Notices | Board of Regents",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://rsp.wisc.edu/fednih.cfm",
+          "title": "National Institutes of Health - PreAward | Research and Sponsored Programs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.wisconsin.edu/shared-services/wp-content/uploads/sites/346/2025/06/pay-bw-calendar-2026.pdf",
+          "title": "2026 Pay Schedules for UW Employees",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://uwm.edu/governmentrelations/uws-working-group-update-nov-20/",
+          "title": "UWs Working Group Update (Nov. 20) - Government Relations",
+          "kind": "snippet",
+          "published": "2026-11-20"
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/project-details/11448928",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2006&ic=&orgid=578503&ot=&rfa=&state=&view=stateNIH",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://reporter.nih.gov/search/6cX7XxLR7k-82nFfE5XCxg/project-details/10897266",
+          "title": "Brain Imaging Core - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://reporter.nih.gov/search/78xxFVaP9UWtf7DUh1rWNw/project-details/10626518",
+          "title": "Flow Cytometry Laboratory - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://reporter.nih.gov/search/14E8CA0B498DC1D47598B8961CAA4A01A2FFCEB861BF/project-details/10679093",
+          "title": "Identification of Risk Factors for predicting ... - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.waisman.wisc.edu/news/",
+          "title": "News - Waisman Center - University of Wisconsin–Madison",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2014&state=&ic=&fm=&orgid=578503&distr=&rfa=&om=n&pid=&view=state",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://report.nih.gov/award/index.cfm?amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=USS%2CAL%2CAK%2CAZ%2CAR%2CCA%2CCO%2CCT%2CDE%2CDC%2CFL%2CGA%2CHI%2CID%2CIL%2CIN%2CIA%2CKS%2CKY%2CLA%2CME%2CMD%2CMA%2CMI%2CMN%2CMS%2CMO%2CMT%2CNE%2CNV%2CNH%2CNJ%2CNM%2CNY%2CNC%2CND%2COH%2COK%2COR%2CPA%2CRI%2CSC%2CSD%2CTN%2CTX%2CUT%2CVT%2CVA%2CWA%2CWV%2CWI%2CWY&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://administrativeservices.education.wisc.edu/2026/02/16/ors-news-2-13-2026/",
+          "title": "Things You Need to Know From the Office of Research &amp; Scholarship — Feb. 13, 2026 &#8211; Administrative Services &#8211; UW–Madison",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://welltoldgrants.com/research/institutions/wisconsin/university-of-wisconsin-madison/",
+          "title": "NIH and NSF funding at University of Wisconsin-Madison",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://specstream.ai/data/research-funding/organization/university-of-wisconsin-madison-lclsjagtnzq7",
+          "title": "University of Wisconsin-Madison: 1,889 NIH and NSF awards",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://welltoldgrants.com/grants/par-25-120-nidcd-early-career-research-ecr-award-r21-clinical/",
+          "title": "PAR-25-120: NIDCD Early Career Research(ECR) Award (R21 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://research.wisc.edu/press-releases/",
+          "title": "Press Releases | Research | UW–Madison",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://news.wisc.edu/thomson-lab-lands-2-2-million-nih-grant/",
+          "title": "Thomson lab lands $2.2 million NIH grant &#8211; UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://news.wisc.edu/study-of-inflammations-link-to-diseases-wins-nih-grant/",
+          "title": "Study of inflammation’s link to diseases wins NIH grant &#8211; UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://uwmadscience.news.wisc.edu/biology/how-to-make-an-open-source-computerized-map-of-the-brain/",
+          "title": "How to make an open-source, computerized map of the brain – UWMadScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://research.wisc.edu/katie-hustad/",
+          "title": "Katie Hustad | Research | UW–Madison",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://research.wisc.edu/uncategorized/2026/03/02/excellence-in-outreach-recognized-with-2026-bassam-z-shakhashiri-public-science-engagement-award/",
+          "title": "Excellence in outreach recognized with 2026 Bassam Z. Shakhashiri Public Science Engagement Award | Research | UW–Madison",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://news.wisc.edu/new-uw-madison-center-offers-ultra-speed-protein-analysis/",
+          "title": "New UW-Madison center offers ultra-speed protein analysis – UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://news.wisc.edu/category/science-technology/page/167/",
+          "title": "Science &amp; Technology &#8211; Page 167 &#8211; UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://news.wisc.edu/bacteriologist-tabbed-for-prestigious-nih-research-award/",
+          "title": "Bacteriologist tabbed for prestigious NIH research award &#8211; UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://news.wisc.edu/moving-beyond-hype-could-one-two-treatment-restore-damaged-heart-muscle/",
+          "title": "Moving beyond hype: Could one-two treatment restore damaged heart muscle? – UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://news.wisc.edu/nih-merit-award-advances-fetal-alcohol-research/",
+          "title": "NIH MERIT award advances fetal alcohol research &#8211; UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://research.wisc.edu/uncategorized/2026/08/05/faculty-receive-2026-27-warf-named-professorships-kellett-fellowships-and-romnes-awards/",
+          "title": "Faculty receive 2026-27 WARF Named Professorships, Kellett Fellowships, and Romnes Awards | Research | UW–Madison",
+          "kind": "snippet",
+          "published": "2026-08-05"
+        },
+        {
+          "id": "S31",
+          "url": "https://research.wisc.edu/uncategorized/2026/08/07/uw-distinguished-research-fellows-program-is-in-full-swing/",
+          "title": "UW Distinguished Research Fellows Program is in full swing | Research | UW–Madison",
+          "kind": "snippet",
+          "published": "2026-08-07"
+        },
+        {
+          "id": "S32",
+          "url": "https://research.wisc.edu/funding/microbiome-initiative/a-germ-free-mouse-facility-for-the-uw-madison-community/",
+          "title": "A Germ-free Mouse Facility for the UW–Madison Community | Research | UW–Madison",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://research.wisc.edu/centers/2021/09/17/uw-madison-receives-nih-grant-to-study-how-genetic-variation-alters-human-genome-function/",
+          "title": "UW–Madison receives NIH grant to study how genetic variation alters human genome function | Research | UW–Madison",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://reporter.nih.gov/project-details/10643876",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://reporter.nih.gov/project-details/7490166",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://reporter.nih.gov/search/HHTwHelBEUSWcke8_YJD7w/project-details/10631573",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://www.niaid.nih.gov/grants-contracts/sample-applications",
+          "title": "Sample Applications & More | NIAID: National Institute of Allergy and Infectious Diseases",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://conductscience.com/sciencedex/institutions/university-of-wisconsin-madison/departments/genetics",
+          "title": "Genetics at University of Wisconsin-Madison: NIH Principal Investigators, FY2026 | ConductScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://conductscience.com/sciencedex/institutions/university-of-wisconsin-madison/departments/internal-medicine",
+          "title": "Internal Medicine at University of Wisconsin-Madison: NIH Principal Investigators, FY2026 | ConductScience ScienceDex",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://report.nih.gov/award/index.cfm?ot=DH,MS&fy=2011&state=WI&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://rsp.wisc.edu/awardmgt/outgoing_subs/",
+          "title": "Outgoing Subawards | Research & Sponsored Programs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://welltoldgrants.com/recipients/wisconsin/university-of-wisconsin-system-lclsjagtnzq7/",
+          "title": "University of Wisconsin System (Madison, WI, UEI LCLSJAGTNZQ7): federal grants",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://news.wisc.edu/tag/awards/",
+          "title": "awards – UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://news.wisc.edu/meet-uw-madisons-nobel-prize-winners/",
+          "title": "Meet UW–Madison’s Nobel Prize winners – UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://rsp.wisc.edu/preaward/nihmodappproc.cfm",
+          "title": "Procedures for NIH Modular Grant Applications | Research and Sponsored Programs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://news.wisc.edu/uw-madison-ranked-7th-among-all-american-research-universities/",
+          "title": "UW–Madison ranked 7th among all American research universities – UW–Madison News",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 2,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "358",
+  "category": "exhaustive_lists",
+  "task": "Can you list every new NIH research grant awarded to the University of Wisconsin-Madison with a notice date between November 1, 2026 and December 1, 2026, and give the principal investigator name for each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "hybrid-ranked_table",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"CIRELLI, CHIARA ; EVANS, DAVID T; KALEJTA, ROBERT F\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a recent window."
+}

@@ -1,0 +1,683 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Church Street Solar LLC's Form D (filed 2026-12-01) reports the **total offering amount as \"Indefinite\"**; no dollar figure is stated for the offering size [E3]. The declared **industry is Energy – Other Energy** [E5].\n\nNote: the filing reports **$250,000 USD as the total amount sold** so far [E4]. That is a different figure from the total offering amount. An aggregator (StreetZero) lists the raise as \"$250K\" under \"Energy\" [E1][E2]. That listing appears to reflect the amount sold, not the offering size, so the official SEC filing is used here.",
+  "structured": {
+    "total_offering_usd": "Indefinite",
+    "industry": "Energy - Other Energy"
+  },
+  "grounding": [
+    {
+      "field": "total_offering_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Total Offering Amount",
+          "evidenceId": "E3"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "industry",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Other Energy",
+          "evidenceId": "E5"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.048956,
+  "wallSeconds": 15.340894000139087,
+  "raw": {
+    "id": "run_5a1bfe318361",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "An investor tracking new capital raises wants to know about a Form D filing made with the SEC in the last two weeks by Church Street Solar LLC of Chicago, Illinois. What total offering amount in USD did it report, and what industry did it declare?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*+spec",
+    "output": {
+      "text": "Church Street Solar LLC's Form D (filed 2026-12-01) reports the **total offering amount as \"Indefinite\"**; no dollar figure is stated for the offering size [E3]. The declared **industry is Energy – Other Energy** [E5].\n\nNote: the filing reports **$250,000 USD as the total amount sold** so far [E4]. That is a different figure from the total offering amount. An aggregator (StreetZero) lists the raise as \"$250K\" under \"Energy\" [E1][E2]. That listing appears to reflect the amount sold, not the offering size, so the official SEC filing is used here.",
+      "structured": {
+        "total_offering_usd": "Indefinite",
+        "industry": "Energy - Other Energy"
+      },
+      "grounding": [
+        {
+          "field": "total_offering_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Total Offering Amount",
+              "evidenceId": "E3"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "industry",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Other Energy",
+              "evidenceId": "E5"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 6,
+      "searches": 6,
+      "fetches": 2,
+      "inputTokens": 18433,
+      "outputTokens": 2130
+    },
+    "costDollars": {
+      "llm": 0.016956,
+      "search": 0.03,
+      "fetch": 0.002,
+      "total": 0.048956
+    },
+    "durationMs": 15340,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "fundraising_filing",
+          "agent": "v2b"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 1,
+          "durationMs": 2987,
+          "costDollars": 0.000422,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1216,
+          "outputTokens": 600,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2988,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "total_offering_usd",
+            "industry"
+          ],
+          "subject": "Church Street Solar LLC",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "Church Street Solar LLC Form D filing SEC EDGAR Chicago Illinois",
+            "Church Street Solar LLC Form D total offering amount USD",
+            "Church Street Solar LLC Form D industry group declared issuer",
+            "Church Street Solar LLC notice of exempt offering of securities filed November 2026"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 10,
+          "durationMs": 3298,
+          "costDollars": 0.005,
+          "query": "An investor tracking new capital raises wants to know about a Form D filing made with the SEC in the last two weeks by Church Street Solar LLC of Chicago, Illinois. What total offering amount in USD did it report, and what industry did it declare?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 9,
+          "durationMs": 3483,
+          "costDollars": 0.005,
+          "query": "An investor tracking new capital raises wants to know about a Form D filing made with the SEC in the last two weeks by Church Street Solar LLC of Chicago, Illinois. What total offering amount in USD did it report, and what industry did it declare?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://streetzero.com/deals/archive/2026-12",
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+            "https://edgarscout.com/",
+            "https://www.sec.gov/files/Form_D.pdf",
+            "https://www.sec.gov/search-filings",
+            "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+            "https://github.com/datasets/edgar",
+            "https://www.sec.gov/edgar/search/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3494,
+          "durationMs": 1538,
+          "costDollars": 0.005,
+          "query": "Church Street Solar LLC Form D total offering amount USD",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3493,
+          "durationMs": 2096,
+          "costDollars": 0.005,
+          "query": "Church Street Solar LLC Form D filing SEC EDGAR Chicago Illinois",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+            "https://secretaryofstate.com/illinois",
+            "https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/filing-amending-form-d-notice",
+            "https://www.sec.gov/search-filings",
+            "https://www.sec.gov/edgar/search/",
+            "https://www.sec.gov/about/divisions-offices/division-corporation-finance/frequently-asked-questions-answers-form-d",
+            "https://sec.gov/corpfin/form-d-filing",
+            "https://spvflow.com/blog/how-to-file-form-d",
+            "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3497,
+          "durationMs": 2439,
+          "costDollars": 0.005,
+          "query": "Church Street Solar LLC notice of exempt offering of securities filed November 2026",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3496,
+          "durationMs": 2441,
+          "costDollars": 0.005,
+          "query": "Church Street Solar LLC Form D industry group declared issuer",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm",
+            "https://www.moschettilaw.com/podcast/episode-18-demystifying-form-d-filings-with-the-sec-in-depth-walkthrough-and-tips/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefetch:speculative",
+          "startMs": 5941,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 5946,
+          "durationMs": 196,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 1555
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 6142,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm",
+          "usedMode": "standard",
+          "js": false,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 5947,
+          "durationMs": 199,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 11026
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 6146,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+          "usedMode": "standard",
+          "js": false,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5945,
+          "durationMs": 444,
+          "costDollars": 0.000225,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2191,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5944,
+          "durationMs": 682,
+          "costDollars": 0.000345,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3391,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5943,
+          "durationMs": 2049,
+          "costDollars": 0.000552,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3442,
+          "outputTokens": 415,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7993,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [
+            "total_offering_usd",
+            "industry"
+          ],
+          "read": 16
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7994,
+          "durationMs": 3673,
+          "costDollars": 0.001006,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 6126,
+          "outputTokens": 786,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 11671,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 3,
+          "unconfirmed": [],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 11672,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 11672,
+          "durationMs": 3668,
+          "costDollars": 0.014408,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 2067,
+          "outputTokens": 307,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "total_offering_usd",
+            "description": "Total offering amount in USD reported on the Church Street Solar LLC Form D filing"
+          },
+          {
+            "name": "industry",
+            "description": "Industry group declared by Church Street Solar LLC on its Form D filing"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Church Street Solar LLC Form D filing SEC EDGAR Chicago Illinois",
+            "depth": "standard"
+          },
+          {
+            "q": "Church Street Solar LLC Form D total offering amount USD",
+            "depth": "standard"
+          },
+          {
+            "q": "Church Street Solar LLC Form D industry group declared issuer",
+            "depth": "standard"
+          },
+          {
+            "q": "Church Street Solar LLC notice of exempt offering of securities filed November 2026",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Church Street Solar LLC",
+        "official_sites": [
+          "sec.gov"
+        ],
+        "date_from": "2026-11-19"
+      },
+      "slots": {
+        "total_offering_usd": "string; total offering usd",
+        "industry": "string; industry"
+      },
+      "queries": [
+        "An investor tracking new capital raises wants to know about a Form D filing made with the SEC in the last two weeks by Church Street Solar LLC of Chicago, Illinois. What total offering amount in USD did it report, and what industry did it declare?",
+        "Church Street Solar LLC Form D filing SEC EDGAR Chicago Illinois",
+        "Church Street Solar LLC Form D total offering amount USD",
+        "Church Street Solar LLC Form D industry group declared issuer",
+        "Church Street Solar LLC notice of exempt offering of securities filed November 2026"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "total_offering_usd",
+          "value": "$250K (per StreetZero aggregator listing, December 2026; not confirmed in the SEC filing text)",
+          "source_id": "S3",
+          "url": "https://streetzero.com/deals/archive/2026-12",
+          "quote": "Church Street Solar LLC · $250K · Energy · Form D",
+          "entity": "Church Street Solar LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "industry",
+          "value": "Energy (per StreetZero aggregator listing, December 2026; not confirmed in the SEC filing text)",
+          "source_id": "S3",
+          "url": "https://streetzero.com/deals/archive/2026-12",
+          "quote": "Church Street Solar LLC · $250K · Energy · Form D",
+          "entity": "Church Street Solar LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "total_offering_usd",
+          "value": "Indefinite (total offering amount not stated as a dollar figure; Form D item 13 checks 'Indefinite')",
+          "source_id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+          "quote": "Total Offering Amount",
+          "entity": "Church Street Solar LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "total_offering_usd",
+          "value": "$250,000 USD total amount sold (as of filing 2026-12-01)",
+          "source_id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+          "quote": "Total Amount Sold\n\n$250,000\n\nUSD",
+          "entity": "Church Street Solar LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "industry",
+          "value": "Energy - Other Energy",
+          "source_id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+          "quote": "Other Energy",
+          "entity": "Church Street Solar LLC",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/0002165734-26-000001-index.htm",
+          "title": "EDGAR Filing Documents for 0002165734-26-000001",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://streetzero.com/deals/archive/2026-12",
+          "title": "101 Startup & Private Fund Raises Filed in December 2026 | StreetZero",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://edgarscout.com/",
+          "title": "SEC EDGAR Search - Free Company Filings, CIK & SIC Lookup",
+          "kind": "snippet",
+          "published": "2026-05-28"
+        },
+        {
+          "id": "S5",
+          "url": "https://www.sec.gov/files/Form_D.pdf",
+          "title": "Form D Data Contents 1 Overview 2 Scope 3 Organization",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.sec.gov/search-filings",
+          "title": "SEC.gov | Search Filings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+          "title": "SEC.gov | Accessing EDGAR Data",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://github.com/datasets/edgar",
+          "title": "GitHub - datasets/edgar: Securities and Exchange Commission (SEC) EDGAR database which contains regulatory filings from publicly-traded US corporations. · GitHub",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.sec.gov/edgar/search/",
+          "title": "SEC.gov | EDGAR Full Text Search",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://secretaryofstate.com/illinois",
+          "title": "Illinois Secretary of State | Business Entity Search",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/filing-amending-form-d-notice",
+          "title": "SEC.gov | Filing and Amending a Form D Notice",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.sec.gov/about/divisions-offices/division-corporation-finance/frequently-asked-questions-answers-form-d",
+          "title": "SEC.gov | Frequently Asked Questions and Answers on Form D",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://sec.gov/corpfin/form-d-filing",
+          "title": "SEC.gov | Filing a Form D Notice",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://spvflow.com/blog/how-to-file-form-d",
+          "title": "How to File a Form D with the SEC: Step-by-Step | SPV Flow",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d",
+          "title": "SEC.gov | What is Form D?",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://www.moschettilaw.com/podcast/episode-18-demystifying-form-d-filings-with-the-sec-in-depth-walkthrough-and-tips/",
+          "title": "Ep. 18 – Demystifying Form D Filings With The SEC: In-Depth Walkthrough And Tips",
+          "kind": "snippet",
+          "published": "2023-05-29"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 5,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "sec.gov"
+        ],
+        "listTask": false,
+        "subject": "Church Street Solar LLC",
+        "confirmed": [
+          "industry",
+          "total_offering_usd"
+        ],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 5,
+          "reputable": 0,
+          "official": 11
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "7",
+  "category": "early_signals_form_d",
+  "task": "An investor tracking new capital raises wants to know about a Form D filing made with the SEC in the last two weeks by Church Street Solar LLC of Chicago, Illinois. What total offering amount in USD did it report, and what industry did it declare?",
+  "output_fields": "total_offering_usd, industry",
+  "effort": "medium",
+  "combo": "v4b",
+  "persona": "investor / sales early-signal tracking",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"total_offering_usd\": \"Indefinite\", \"industry\": \"Other Energy\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2165734/000216573426000001/primary_doc.xml",
+  "why_hard": "Private fundraising disclosed only in a recent SEC Form D (last 30 days); little or no press."
+}

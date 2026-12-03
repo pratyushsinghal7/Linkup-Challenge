@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Amounts sold reported in each company’s most recent SEC Form D filing or amendment.",
+  "structured": {
+    "rows": [
+      {
+        "company": "reFrontier USA, LLC",
+        "amount_raised_usd": "$873,000"
+      },
+      {
+        "company": "Yaven, Inc.",
+        "amount_raised_usd": "$250,000"
+      },
+      {
+        "company": "Sustainable Composites LLC",
+        "amount_raised_usd": "$300,000"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2095586/000199937126025651/0001999371-26-025651.txt",
+          "title": "reFrontier USA, LLC Form D/A filing"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2146457/000214645726000002/0002146457-26-000002.txt",
+          "title": "Yaven, Inc. Form D filing"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1716601/0001716601-26-000003.txt",
+          "title": "Sustainable Composites LLC Form D filing"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 44.062662416137755,
+  "raw": {
+    "id": "agent_run_bbf84ee0b523403987ac3b5bd76cd4e6",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:18:07.404Z",
+    "completedAt": "2026-12-02T15:18:48.646Z",
+    "request": {
+      "query": "For each of the three companies listed in the rows (indexed 0, 1, and 2), what amount did each report raising in its most recent private fundraise, as disclosed in its SEC filings? Please give the amount in USD for each company's amount_raised_usd field.",
+      "input": {
+        "data": [
+          {
+            "company": "reFrontier USA, LLC"
+          },
+          {
+            "company": "Yaven, Inc."
+          },
+          {
+            "company": "Sustainable Composites LLC"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Amounts sold reported in each company’s most recent SEC Form D filing or amendment.",
+      "structured": {
+        "rows": [
+          {
+            "company": "reFrontier USA, LLC",
+            "amount_raised_usd": "$873,000"
+          },
+          {
+            "company": "Yaven, Inc.",
+            "amount_raised_usd": "$250,000"
+          },
+          {
+            "company": "Sustainable Composites LLC",
+            "amount_raised_usd": "$300,000"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2095586/000199937126025651/0001999371-26-025651.txt",
+              "title": "reFrontier USA, LLC Form D/A filing"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2146457/000214645726000002/0002146457-26-000002.txt",
+              "title": "Yaven, Inc. Form D filing"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1716601/0001716601-26-000003.txt",
+              "title": "Sustainable Composites LLC Form D filing"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "407",
+  "category": "enrichment_rows",
+  "task": "For each of the three companies listed in the rows (indexed 0, 1, and 2), what amount did each report raising in its most recent private fundraise, as disclosed in its SEC filings? Please give the amount in USD for each company's amount_raised_usd field.",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"reFrontier USA, LLC\"}, {\"company\": \"Yaven, Inc.\"}, {\"company\": \"Sustainable Composites LLC\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$873,000\", \"[1].amount_raised_usd\": \"$250,000\", \"[2].amount_raised_usd\": \"$300,000\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2095586/000199937126025651/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2146457/000214645726000002/primary_doc.xml https://www.sec.gov/Archives/edgar/data/1716601/000171660126000003/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

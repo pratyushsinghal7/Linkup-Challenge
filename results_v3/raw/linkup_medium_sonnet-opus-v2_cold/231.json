@@ -1,0 +1,729 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.14511,
+  "wallSeconds": 29.140927041880786,
+  "raw": {
+    "id": "run_9c9c23aebf5e",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "What was Bionano Genomics, Inc. (BNGO)'s net inventory in US dollars as of December 31, 2024 according to its balance sheet?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 7,
+      "searches": 4,
+      "fetches": 6,
+      "inputTokens": 57425,
+      "outputTokens": 426
+    },
+    "costDollars": {
+      "llm": 0.11911,
+      "search": 0.02,
+      "fetch": 0.006,
+      "total": 0.14511
+    },
+    "durationMs": 29140,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 4,
+          "durationMs": 1871,
+          "costDollars": 0.005,
+          "query": "What was Bionano Genomics, Inc. (BNGO)'s net inventory in US dollars as of December 31, 2024 according to its balance sheet?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000037/bngo-20241231.htm",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000114036125016025/ny20044950x2_def14a.htm",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000093/bngo-20250930.htm",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000046/bngo-20250331.htm",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000083/bngo-20250630.htm",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000119312526434439/bngo-20261027.htm",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000040/bngo-20241231x2025x03x31fi.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000003/bionano-q42024earningsprer.htm",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000114036125000132/ny20038822x2_ex99-1.htm",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000036/bngopressrelease-20241231.htm"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 1875,
+          "costDollars": 0.005,
+          "query": "What was Bionano Genomics, Inc. (BNGO)'s net inventory in US dollars as of December 31, 2024 according to its balance sheet?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://ir.bionanogenomics.com/news-releases/news-release-details/bionano-reports-fourth-quarter-and-full-year-2025-results-and",
+            "https://ir.bionanogenomics.com/node/11381/html",
+            "https://bionanogenomics.gcs-web.com/financial-information/annual-reports/",
+            "https://uk.investing.com/equities/bionano-genomics-financial-summary",
+            "https://ph.investing.com/equities/bionano-genomics-financial-summary",
+            "https://ca.investing.com/equities/bionano-genomics-financial-summary",
+            "https://www.biopharmawatch.com/news/BNGO/bionano-reports-fourth-quarter-full-year-2025-results",
+            "https://www.advfn.com/stock-market/NASDAQ/BNGO/financials",
+            "https://stocksavvy.ai/filings/bionano-genomics-inc-nasdaq/bionano-genomics-narrows-losses-faces-ongoing-going-concern-doubt",
+            "https://drupal-prod.genomeweb.com/business-news/bionano-genomics-posts-24-percent-drop-q4-revenues"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2310,
+          "costDollars": 0.004076,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1168,
+          "outputTokens": 174,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2310,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "lookup",
+          "slots": [
+            "value_usd"
+          ],
+          "subject": "Bionano Genomics",
+          "official": [
+            "sec.gov",
+            "bionano.com"
+          ],
+          "queries": [
+            "Bionano Genomics 10-K fiscal year 2024 consolidated balance sheet inventory, net December 31, 2024"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2312,
+          "durationMs": 1789,
+          "costDollars": 0.005,
+          "query": "Bionano Genomics 10-K fiscal year 2024 consolidated balance sheet inventory, net December 31, 2024",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://ir.bionano.com/static-files/c93fce8e-8d81-4c22-9192-4218fc80f84f",
+            "https://ir.bionano.com/news-releases/news-release-details/bionano-reports-preliminary-fourth-quarter-and-full-year-2024",
+            "https://ir.bionano.com/static-files/40acb6c7-c4c7-4bfe-9ab3-c8e479792c1e",
+            "https://ir.bionano.com/node/11291/pdf",
+            "https://bionano.com/blogs/lineagen-joins-bionano/",
+            "https://ir.bionano.com/news-releases/news-release-details/bionano-reports-third-quarter-2025-results-and-highlights-recent",
+            "https://ir.bionano.com/news-releases/news-release-details/bionano-reports-fourth-quarter-and-full-year-2024-results-and/",
+            "https://ir.bionano.com/static-files/c0e41440-ea30-40c4-80c9-686143689def",
+            "https://ir.bionano.com/news-releases/news-release-details/bionano-reports-first-quarter-2025-results-and-highlights-recent",
+            "https://bionano.com/blogs/abrf-post-event-blog-post/"
+          ],
+          "domains": [
+            "bionano.com"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2311,
+          "durationMs": 1817,
+          "costDollars": 0.005,
+          "query": "Bionano Genomics 10-K fiscal year 2024 consolidated balance sheet inventory, net December 31, 2024",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://ir.bionanogenomics.com/news-releases/news-release-details/bionano-reports-fourth-quarter-and-full-year-2025-results-and",
+            "https://ir.bionanogenomics.com/node/11381/html",
+            "https://www.stocktitan.net/news/BNGO/bionano-reports-fourth-quarter-and-full-year-2025-results-and-p50i33nmghcr.html",
+            "https://ph.investing.com/equities/bionano-genomics-balance-sheet",
+            "https://uk.investing.com/equities/bionano-genomics-balance-sheet",
+            "https://uk.investing.com/equities/bionano-genomics-financial-summary",
+            "https://www.biopharmawatch.com/news/BNGO/bionano-reports-fourth-quarter-full-year-2025-results",
+            "https://ph.investing.com/equities/bionano-genomics-financial-summary",
+            "https://ca.investing.com/equities/bionano-genomics-financial-summary",
+            "https://ir.bionanogenomics.com/node/11036/html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 4131,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 12,
+          "skipped": 22
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4131,
+          "durationMs": 1309,
+          "costDollars": 0.007622,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3756,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4133,
+          "durationMs": 1412,
+          "costDollars": 0.008212,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4051,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 5545,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "value_usd"
+          ],
+          "read": 12
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 5546,
+          "durationMs": 1028,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000114036125016025/ny20044950x2_def14a.htm",
+          "renderJs": false,
+          "chars": 211223
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 5545,
+          "durationMs": 1796,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000037/bngo-20241231.htm",
+          "renderJs": false,
+          "chars": 709893
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7347,
+          "durationMs": 1667,
+          "costDollars": 0.0317,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 15795,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9014,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "value_usd"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 9015,
+          "durationMs": 1982,
+          "costDollars": 0.006462,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2246,
+          "outputTokens": 197,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 10997,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No evidence yet for the inventory figure. The FY2024 10-K (PDF) and the Q1 2025 10-Q, which shows the Dec 31, 2024 balance sheet comparative, are likely to contain it.",
+          "listMode": false,
+          "queries": [],
+          "fetch": [
+            "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000040/bngo-20241231x2025x03x31fi.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000046/bngo-20250331.htm"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 10998,
+          "durationMs": 1548,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000046/bngo-20250331.htm",
+          "renderJs": false,
+          "chars": 436439
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 10997,
+          "durationMs": 13608,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000040/bngo-20241231x2025x03x31fi.pdf",
+          "renderJs": false,
+          "chars": 653478
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 24644,
+          "durationMs": 1465,
+          "costDollars": 0.0279,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 13895,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 26110,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "value_usd"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 26111,
+          "durationMs": 1201,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000083/bngo-20250630.htm",
+          "renderJs": false,
+          "chars": 456695
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 26110,
+          "durationMs": 1667,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000093/bngo-20250930.htm",
+          "renderJs": false,
+          "chars": 477282
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 27781,
+          "durationMs": 1359,
+          "costDollars": 0.033138,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 16514,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 29140,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "value_usd"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 29140,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 29140,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "lookup",
+        "slots": [
+          {
+            "name": "value_usd",
+            "description": "Bionano Genomics net inventory (inventory, net) in US dollars on the balance sheet as of December 31, 2024"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Bionano Genomics 10-K fiscal year 2024 consolidated balance sheet inventory, net December 31, 2024",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Bionano Genomics",
+        "official_sites": [
+          "sec.gov",
+          "bionano.com"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "value_usd": "string; value usd"
+      },
+      "queries": [
+        "What was Bionano Genomics, Inc. (BNGO)'s net inventory in US dollars as of December 31, 2024 according to its balance sheet?",
+        "Bionano Genomics 10-K fiscal year 2024 consolidated balance sheet inventory, net December 31, 2024"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000037/bngo-20241231.htm",
+          "title": "Bionano Genomics, Inc. - 10-K - 2024-12-31",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000114036125016025/ny20044950x2_def14a.htm",
+          "title": "Sec",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000093/bngo-20250930.htm",
+          "title": "Bionano Genomics, Inc. - 10-Q - 2025-09-30",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000046/bngo-20250331.htm",
+          "title": "Bionano Genomics, Inc. - 10-Q - 2025-03-31",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000083/bngo-20250630.htm",
+          "title": "Bionano Genomics, Inc. - 10-Q - 2025-06-30",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000119312526434439/bngo-20261027.htm",
+          "title": "S-1",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000040/bngo-20241231x2025x03x31fi.pdf",
+          "title": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000003/bionano-q42024earningsprer.htm",
+          "title": "Document",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000114036125000132/ny20038822x2_ex99-1.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1411690/000141169025000036/bngopressrelease-20241231.htm",
+          "title": "Document",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://ir.bionanogenomics.com/news-releases/news-release-details/bionano-reports-fourth-quarter-and-full-year-2025-results-and",
+          "title": "Bionano Reports Fourth Quarter and Full-Year 2025 Results and Provides Revenue Outlook for 2026 | Bionano Genomics, Inc.",
+          "kind": "snippet",
+          "published": "2026-03-23"
+        },
+        {
+          "id": "S12",
+          "url": "https://ir.bionanogenomics.com/node/11381/html",
+          "title": "SEC Filing | Bionano Genomics, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://bionanogenomics.gcs-web.com/financial-information/annual-reports/",
+          "title": "Annual Reports - Investor Relations | Bionano Genomics, Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://uk.investing.com/equities/bionano-genomics-financial-summary",
+          "title": "Bionano Genomics Annual Report | NASDAQ:BNGO Financials - Investing.com UK",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://ph.investing.com/equities/bionano-genomics-financial-summary",
+          "title": "Bionano Genomics Inc (BNGO) Financial Summary - Investing.com PH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://ca.investing.com/equities/bionano-genomics-financial-summary",
+          "title": "Bionano Genomics Inc (BNGO) Financial Summary - Investing.com Canada",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.biopharmawatch.com/news/BNGO/bionano-reports-fourth-quarter-full-year-2025-results",
+          "title": "Bionano Reports 2025 Financial Results - BNGO | BioPharmaWatch",
+          "kind": "snippet",
+          "published": "2026-03-24"
+        },
+        {
+          "id": "S18",
+          "url": "https://www.advfn.com/stock-market/NASDAQ/BNGO/financials",
+          "title": "Bionano Genomics Inc Financials and Fundamentals Overview - BNGO | ADVFN",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://stocksavvy.ai/filings/bionano-genomics-inc-nasdaq/bionano-genomics-narrows-losses-faces-ongoing-going-concern-doubt",
+          "title": "Bionano Genomics Narrows Losses, Faces Ongoing Going Concern Doubt",
+          "kind": "snippet",
+          "published": "2026-03-23"
+        },
+        {
+          "id": "S20",
+          "url": "https://drupal-prod.genomeweb.com/business-news/bionano-genomics-posts-24-percent-drop-q4-revenues",
+          "title": "Bionano Genomics Posts 24 Percent Drop in Q4 Revenues | GenomeWeb",
+          "kind": "snippet",
+          "published": "2025-03-31"
+        },
+        {
+          "id": "S21",
+          "url": "https://ir.bionano.com/static-files/c93fce8e-8d81-4c22-9192-4218fc80f84f",
+          "title": "Form S-3 for Bionano Genomics INC filed 05/08/2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://ir.bionano.com/news-releases/news-release-details/bionano-reports-preliminary-fourth-quarter-and-full-year-2024",
+          "title": "Bionano Reports Preliminary Fourth Quarter and Full-Year 2024 Results | Bionano Genomics, Inc.",
+          "kind": "snippet",
+          "published": "2025-01-13"
+        },
+        {
+          "id": "S23",
+          "url": "https://ir.bionano.com/static-files/40acb6c7-c4c7-4bfe-9ab3-c8e479792c1e",
+          "title": "U.S. SECURITIES AND EXCHANGE COMMISSION PDF Copy of Submission on SEC EDGAR",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://ir.bionano.com/node/11291/pdf",
+          "title": "Bionano Reports Fourth Quarter and Full-Year 2024 Results and ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://bionano.com/blogs/lineagen-joins-bionano/",
+          "title": "Diagnostics Services Provider Lineagen Joins Bionano - bionanogenomics",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://ir.bionano.com/news-releases/news-release-details/bionano-reports-third-quarter-2025-results-and-highlights-recent",
+          "title": "Bionano Reports Third Quarter 2025 Results and Highlights Recent Business Progress | Bionano Genomics, Inc.",
+          "kind": "snippet",
+          "published": "2025-11-13"
+        },
+        {
+          "id": "S27",
+          "url": "https://ir.bionano.com/news-releases/news-release-details/bionano-reports-fourth-quarter-and-full-year-2024-results-and/",
+          "title": "Bionano Reports Fourth Quarter and Full-Year 2024 Results and Provides Revenue Outlook for 2025 | Bionano Genomics, Inc.",
+          "kind": "snippet",
+          "published": "2025-03-31"
+        },
+        {
+          "id": "S28",
+          "url": "https://ir.bionano.com/static-files/c0e41440-ea30-40c4-80c9-686143689def",
+          "title": "Form 424B5 for Bionano Genomics INC filed 10/31/2024",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://ir.bionano.com/news-releases/news-release-details/bionano-reports-first-quarter-2025-results-and-highlights-recent",
+          "title": "Bionano Reports First Quarter 2025 Results and Highlights Recent Business Progress | Bionano Genomics, Inc.",
+          "kind": "snippet",
+          "published": "2025-05-14"
+        },
+        {
+          "id": "S30",
+          "url": "https://bionano.com/blogs/abrf-post-event-blog-post/",
+          "title": "ABRF Post Event Highlights",
+          "kind": "snippet",
+          "published": "2019-05-10"
+        },
+        {
+          "id": "S31",
+          "url": "https://www.stocktitan.net/news/BNGO/bionano-reports-fourth-quarter-and-full-year-2025-results-and-p50i33nmghcr.html",
+          "title": "Bionano guides 2026 revenue to $30M-$33M after $28.5M 2025 | BNGO Stock News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://ph.investing.com/equities/bionano-genomics-balance-sheet",
+          "title": "Bionano Genomics Inc (BNGO) Balance Sheet - Investing.com PH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://uk.investing.com/equities/bionano-genomics-balance-sheet",
+          "title": "Bionano Genomics (BNGO) Balance Sheet - Investing.com UK",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://ir.bionanogenomics.com/node/11036/html",
+          "title": "SEC Filing | Bionano Genomics, Inc.",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "value_usd"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "authority": [
+          "sec.gov",
+          "bionano.com"
+        ],
+        "listTask": false,
+        "subject": "Bionano Genomics",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 14,
+          "reputable": 0,
+          "official": 20
+        },
+        "cacheHits": {
+          "search": 0,
+          "page": 5,
+          "fact": 0,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "231",
+  "category": "point_in_time_filings",
+  "task": "What was Bionano Genomics, Inc. (BNGO)'s net inventory in US dollars as of December 31, 2024 according to its balance sheet?",
+  "output_fields": "value_usd",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "investor / analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"value_usd\": \"$13,276,000\"}",
+  "acceptable_variants": "Within 0.5% or in thousands/millions is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1411690&type=10-Q",
+  "why_hard": "Asks for a past period's value; search surfaces the latest figures instead."
+}

@@ -1,0 +1,163 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The FDA 510(k) records for product code NPL with decision dates from October 22, 2026 through December 1, 2026 identify three companies.",
+  "structured": {
+    "companies": [
+      {
+        "name": "Datum Dental, Ltd."
+      },
+      {
+        "name": "Maxigen Biotech, Inc."
+      },
+      {
+        "name": "Botiss Biomaterials GmbH"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.companies[0].name",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262415",
+          "title": "FDA 510(k) Premarket Notification K262415"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.companies[1].name",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260483",
+          "title": "FDA 510(k) Premarket Notification K260483"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.companies[2].name",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260132",
+          "title": "FDA 510(k) Premarket Notification K260132"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 30.162862583994865,
+  "raw": {
+    "id": "agent_run_716a3ea0060a492f8dec0c2cbba30f10",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T14:16:42.132Z",
+    "completedAt": "2026-12-02T14:17:11.768Z",
+    "request": {
+      "query": "Can you list every company that received FDA 510(k) clearance for product code NPL ('Barrier, Animal Source, Intraoral') with a decision date between October 22, 2026 and December 1, 2026? I need all of the company names.",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "companies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "The FDA 510(k) records for product code NPL with decision dates from October 22, 2026 through December 1, 2026 identify three companies.",
+      "structured": {
+        "companies": [
+          {
+            "name": "Datum Dental, Ltd."
+          },
+          {
+            "name": "Maxigen Biotech, Inc."
+          },
+          {
+            "name": "Botiss Biomaterials GmbH"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.companies[0].name",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262415",
+              "title": "FDA 510(k) Premarket Notification K262415"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.companies[1].name",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260483",
+              "title": "FDA 510(k) Premarket Notification K260483"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.companies[2].name",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260132",
+              "title": "FDA 510(k) Premarket Notification K260132"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "351",
+  "category": "exhaustive_lists",
+  "task": "Can you list every company that received FDA 510(k) clearance for product code NPL ('Barrier, Animal Source, Intraoral') with a decision date between October 22, 2026 and December 1, 2026? I need all of the company names.",
+  "output_fields": "companies[].name",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "medtech market research",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"companies\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"companies[].name\": \"Botiss Biomaterials GmbH; Datum Dental, Ltd.; Maxigen Biotech, Inc.\"}",
+  "acceptable_variants": "All names needed; 80% counts as correct.",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm (product code NPL)",
+  "why_hard": "Complete list from a regulatory database; search returns only a few."
+}

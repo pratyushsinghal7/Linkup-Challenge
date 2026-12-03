@@ -1,0 +1,1216 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**No grants could be verified.** None of the available evidence shows a new NIH grant to UCLA with a notice date between November 1 and December 1, 2026.\n\nThe UCLA-linked NIH awards that turned up all fall outside that window or have no notice date:\n- **R01CA314354 (SEN-ENERGY), PI Mina Sedrak:** its grant period starts Jul 22, 2026, and no notice date is given [E1].\n- **$17.3 million HIV study grant, led by Matthew Mimiaga:** reported by UCLA on Oct 30, 2026 [E2].\n- **$7.8 million NIDDK grant to Tamer Sallam:** reported Oct 30, 2026 [E3].\n- **NIA K23 Career Development Award to Tue Te:** reported Oct 30, 2026 [E4].\n\nBecause the October grants were reported before November 1, their notice dates are very likely before the window, though none of these sources states a notice date. Confirming the actual list would require checking NIH RePORTER for UCLA awards with notice dates in this range.",
+  "structured": {
+    "grants": null
+  },
+  "grounding": [],
+  "costDollars": 0.28174,
+  "wallSeconds": 31.835374916903675,
+  "raw": {
+    "id": "run_3f70775e8cc9",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Which new NIH research grants were awarded to the University of California, Los Angeles with notice dates between November 1, 2026 and December 1, 2026, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "**No grants could be verified.** None of the available evidence shows a new NIH grant to UCLA with a notice date between November 1 and December 1, 2026.\n\nThe UCLA-linked NIH awards that turned up all fall outside that window or have no notice date:\n- **R01CA314354 (SEN-ENERGY), PI Mina Sedrak:** its grant period starts Jul 22, 2026, and no notice date is given [E1].\n- **$17.3 million HIV study grant, led by Matthew Mimiaga:** reported by UCLA on Oct 30, 2026 [E2].\n- **$7.8 million NIDDK grant to Tamer Sallam:** reported Oct 30, 2026 [E3].\n- **NIA K23 Career Development Award to Tue Te:** reported Oct 30, 2026 [E4].\n\nBecause the October grants were reported before November 1, their notice dates are very likely before the window, though none of these sources states a notice date. Confirming the actual list would require checking NIH RePORTER for UCLA awards with notice dates in this range.",
+      "structured": {
+        "grants": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 15,
+      "searches": 14,
+      "fetches": 6,
+      "inputTokens": 98775,
+      "outputTokens": 2489
+    },
+    "costDollars": {
+      "llm": 0.23174,
+      "search": 0.05,
+      "fetch": 0.0,
+      "total": 0.28174
+    },
+    "durationMs": 31834,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "query": "Which new NIH research grants were awarded to the University of California, Los Angeles with notice dates between November 1, 2026 and December 1, 2026, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "query": "Which new NIH research grants were awarded to the University of California, Los Angeles with notice dates between November 1, 2026 and December 1, 2026, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 0,
+          "cached": true,
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2916,
+          "costDollars": 0.005244,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1182,
+          "outputTokens": 288,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2916,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "subject": "University of California, Los Angeles NIH grants",
+          "official": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ],
+          "queries": [
+            "NIH RePORTER new awards University of California Los Angeles notice date November 2026 principal investigator",
+            "UCLA new NIH grant awarded November 2026 principal investigator",
+            "NIH awards University of California Los Angeles fiscal year 2027 new project number 1R01 principal investigator"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2917,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "query": "NIH RePORTER new awards University of California Los Angeles notice date November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2918,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "query": "NIH RePORTER new awards University of California Los Angeles notice date November 2026 principal investigator",
+          "depth": "standard",
+          "results": 0,
+          "cached": true,
+          "domains": [
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2917,
+          "durationMs": 1578,
+          "costDollars": 0.005,
+          "query": "UCLA new NIH grant awarded November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://newsroom.ucla.edu/releases/nih-20.6-million-grant-human-virome-characterization-center",
+            "https://www.uclahealth.org/news/article/ucla-led-team-receives-35-million-nih-grant-develop",
+            "https://ph.ucla.edu/news-events/news/ucla-led-team-secures-173-million-grant-expand-research-within-landmark-hiv-study",
+            "https://www.uclahealth.org/news/release/ucla-researchers-awarded-24-million-nih-grant-develop",
+            "https://stemcell.ucla.edu/news/ucla-researchers-awarded-32-million-nih-grant-develop-ai-tool-more-personalized-liver-cancer",
+            "https://newsroom.ucla.edu/stories/have-you-heard-ucla-faculty-staff-news-october-2026",
+            "https://profiles.ucla.edu/mina.sedrak",
+            "https://www.uclahealth.org/news/release/ucla-lead-206m-nih-funded-center-unlock-role-viruses-human",
+            "https://profiles.ucla.edu/alison.hamilton",
+            "https://profiles.ucla.edu/benjamin.ellingson"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2918,
+          "durationMs": 2549,
+          "costDollars": 0.005,
+          "query": "NIH awards University of California Los Angeles fiscal year 2027 new project number 1R01 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://braininitiative.nih.gov/funding/funded-awards?field_fiscal_year_value=&field_priority_area_target_id%5B206%5D=206&page=12&title=",
+            "https://braininitiative.nih.gov/funding/funded-awards?page=15",
+            "https://report.nih.gov/",
+            "https://commonfund.nih.gov/TRA/fundedresearch",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://factanker.com/us-nih-funding/organization/rn64epnh8jc6",
+            "https://www.universityofcalifornia.edu/about-uc/information-center/awards-and-proposals",
+            "https://factanker.com/us-nih-funding/ca",
+            "https://factanker.com/us-nih-funding"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5473,
+          "durationMs": 1380,
+          "costDollars": 0.005196,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2543,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5470,
+          "durationMs": 1962,
+          "costDollars": 0.007564,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3727,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5472,
+          "durationMs": 3124,
+          "costDollars": 0.011462,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4691,
+          "outputTokens": 208,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5471,
+          "durationMs": 4807,
+          "costDollars": 0.007816,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3853,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5471,
+          "durationMs": 4872,
+          "costDollars": 0.014976,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4128,
+          "outputTokens": 672,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10344,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 4,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 30
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 10345,
+          "durationMs": 3782,
+          "costDollars": 0.008562,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2376,
+          "outputTokens": 381,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 14127,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No evidence yet from official sources (RePORTER/USAspending) with notice dates in Nov 1 - Dec 1, 2026. Existing evidence is from UCLA news/profiles and lacks notice dates. Need to find RePORTER project pages and USAspending awards for UCLA in that window, and check the one candidate with a 2026 notice date.",
+          "listMode": true,
+          "queries": [
+            "reporter.nih.gov project-details UNIVERSITY OF CALIFORNIOA LOS ANGELES Fiscal Year 2027 Award Notice Date November 2026",
+            "usaspending.gov NIH grant recipient Regents of the University of California Los Angeles action date November 2026 new award",
+            "\"Award Notice Date\" \"November-2026\" \"UNIVERSITY OF CALIFORNIA LOS ANGELES\" Project Leader"
+          ],
+          "fetch": [
+            "https://reporter.nih.gov/project-details/11295161",
+            "https://reporter.nih.gov/project-details/11081014"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:list",
+          "startMs": 14128,
+          "durationMs": 433,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/project-details/11081014",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:list:renderJs",
+          "startMs": 14561,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/project-details/11081014",
+          "renderJs": true,
+          "chars": 14841,
+          "cached": true
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:list",
+          "startMs": 14127,
+          "durationMs": 532,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/project-details/11295161",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:list:renderJs",
+          "startMs": 14659,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/project-details/11295161",
+          "renderJs": true,
+          "chars": 14841,
+          "cached": true
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 14127,
+          "durationMs": 1487,
+          "costDollars": 0.005,
+          "query": "\"Award Notice Date\" \"November-2026\" \"UNIVERSITY OF CALIFORNIA LOS ANGELES\" Project Leader",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 14127,
+          "durationMs": 1764,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project-details UNIVERSITY OF CALIFORNIOA LOS ANGELES Fiscal Year 2027 Award Notice Date November 2026",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 14127,
+          "durationMs": 2021,
+          "costDollars": 0.005,
+          "query": "usaspending.gov NIH grant recipient Regents of the University of California Los Angeles action date November 2026 new award",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:list1",
+          "startMs": 14127,
+          "durationMs": 2643,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project-details UNIVERSITY OF CALIFORNIOA LOS ANGELES Fiscal Year 2027 Award Notice Date November 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2014&state=&ic=&fm=&orgid=577505&distr=&rfa=&om=n&pid=&view=state",
+            "https://reporter.nih.gov/matchmaker",
+            "https://reporter.nih.gov/advanced-search",
+            "https://report.nih.gov/",
+            "https://www.universityofcalifornia.edu/about-uc/information-center/awards-and-proposals",
+            "https://reporter.nih.gov/",
+            "https://casrai.org/guides/nih-award-search-nih-reporter",
+            "https://lao.ca.gov/Publications/Report/5143",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://grantsights.com/blog/nih-k99-r00-winners-award-history"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 16772,
+          "durationMs": 1442,
+          "costDollars": 0.006692,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3291,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 16772,
+          "durationMs": 1723,
+          "costDollars": 0.05737,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 28630,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 18495,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 11
+        },
+        {
+          "kind": "decision",
+          "step": "list:round",
+          "startMs": 18495,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "round": 1,
+          "newItems": 0,
+          "total": 4
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 18496,
+          "durationMs": 3390,
+          "costDollars": 0.008688,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2554,
+          "outputTokens": 358,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 21886,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No evidence yet confirms any UCLA grant with a notice date between Nov 1 and Dec 1, 2026 from an official source. Existing evidence is from news and profile pages with no notice dates. Searches should target RePORTER project-detail pages and USAspending award pages, using different wording.",
+          "listMode": false,
+          "queries": [
+            "reporter.nih.gov project-details \"Award Notice Date\" \"November-2026\" UNIVERSITY OF CALIFORNIOA LOS ANGELES",
+            "UCLA R01 awarded \"2026\" NIH reporter \"Project Start Date\" December 2026 Los Angeles principal investigator new grant",
+            "usaspending.gov assistance award \"REGENTS OF THE UNIVERSITY OF CALIFORNIA\" National Institutes of Health 2026-11 new award Los Angeles"
+          ],
+          "fetch": [
+            "https://reporter.nih.gov/advanced-search"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 21887,
+          "durationMs": 661,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/advanced-search",
+          "renderJs": false,
+          "error": "/fetch -> HTTP 400: {\"error\":{\"code\":\"FETCH_ERROR\",\"details\":[],\"message\":\"An error occurred while fetching the URL\"},\"statusCode\":400}"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:renderJs",
+          "startMs": 22548,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://reporter.nih.gov/advanced-search",
+          "renderJs": true,
+          "chars": 34502,
+          "cached": true
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 21887,
+          "durationMs": 1757,
+          "costDollars": 0.005,
+          "query": "UCLA R01 awarded \"2026\" NIH reporter \"Project Start Date\" December 2026 Los Angeles principal investigator new grant",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/advanced-search",
+            "https://welltoldgrants.com/grants/pa-23-317-competing-revisions-to-existing-nih-single-project-research/",
+            "https://welltoldgrants.com/grants/par-24-289-ancillary-studies-to-ongoing-clinical-projects-r01-clinical/",
+            "https://welltoldgrants.com/grants/par-22-243-bioengineering-research-grants-brg-r01-clinical-trial/",
+            "https://welltoldgrants.com/grants/rfa-mh-25-205-bidirectional-influences-between-adolescent-social-media/",
+            "https://welltoldgrants.com/grants/rfa-mh-22-185-nimh-biobehavioral-research-awards-for-innovative-new/",
+            "https://reporter.nih.gov/project-details/10172550",
+            "https://connect.uclahealth.org/dom/2025/02/14/supporting-our-research-mission/",
+            "https://welltoldgrants.com/research/institutions/california/university-of-california-los-angeles/",
+            "https://profiles.ucla.edu/christopher.cooper"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 21886,
+          "durationMs": 1852,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project-details \"Award Notice Date\" \"November-2026\" UNIVERSITY OF CALIFORNIOA LOS ANGELES",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "reporter.nih.gov",
+            "usaspending.gov",
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 21887,
+          "durationMs": 2079,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project-details \"Award Notice Date\" \"November-2026\" UNIVERSITY OF CALIFORNIOA LOS ANGELES",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11295161",
+            "https://api.reporter.nih.gov/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2014&state=&ic=&fm=&orgid=577505&distr=&rfa=&om=n&pid=&view=state",
+            "https://reporter.nih.gov/",
+            "https://www.universityofcalifornia.edu/about-uc/information-center/awards-and-proposals",
+            "https://report.nih.gov/",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+            "https://casrai.org/guides/nih-award-search-nih-reporter",
+            "https://reporter.nih.gov/project-details/10620747"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 21887,
+          "durationMs": 2348,
+          "costDollars": 0.005,
+          "query": "usaspending.gov assistance award \"REGENTS OF THE UNIVERSITY OF CALIFORNIA\" National Institutes of Health 2026-11 new award Los Angeles",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://regents.universityofcalifornia.edu/minutes/2026/board3.17.pdf",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://report.nih.gov/award/index.cfm",
+            "https://www.usaspending.gov/award/CONT_AWD_75N91021F00001_7529_75N91021D00003_7529",
+            "https://www.usaspending.gov/recipient/9df6f273-648d-cf72-c4ef-346f414c585c-C/latest&gsessionid=nmyG9w_RWGgDFI1xB4i-2hBFXkzi77MVS6x8Kdvoga0SOKLyv80Szw",
+            "https://taggs.hhs.gov/Detail/RecipDetail?arg_EntityId=UpcLiVhOEG5yZv2X4vEdyw%3D%3D",
+            "https://taggs.hhs.gov/Detail/RecipDetail?arg_EntityId=yqKa8utvXu4ih%2F8igRxOqA%3D%3D",
+            "https://govtribe.com/award/federal-grant-award/cooperative-agreement-ay1ax000035",
+            "https://federalgranttracker.com/state/california",
+            "https://taggs.hhs.gov/Detail/RecipDetail?arg_EntityId=ab2aya2UGiTUB3PlYUnMjw%3D%3D"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:skipped-irrelevant",
+          "startMs": 24245,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "count": 1
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 24247,
+          "durationMs": 1083,
+          "costDollars": 0.009234,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4562,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 24247,
+          "durationMs": 1418,
+          "costDollars": 0.004078,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1984,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 24245,
+          "durationMs": 1591,
+          "costDollars": 0.057514,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 28702,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 24246,
+          "durationMs": 1629,
+          "costDollars": 0.008744,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4317,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 25875,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "grants[].pi_name"
+          ],
+          "read": 23
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 25875,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 25875,
+          "durationMs": 5959,
+          "costDollars": 0.0186,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 2235,
+          "outputTokens": 483,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to UCLA with a notice date between 2026-11-01 and 2026-12-01"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards University of California Los Angeles notice date November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "UCLA new NIH grant awarded November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH awards University of California Los Angeles fiscal year 2027 new project number 1R01 principal investigator",
+            "depth": "standard"
+          }
+        ],
+        "subject": "University of California, Los Angeles NIH grants",
+        "official_sites": [
+          "reporter.nih.gov",
+          "usaspending.gov",
+          "grants.nih.gov"
+        ],
+        "date_from": "2026-11-01"
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants were awarded to the University of California, Los Angeles with notice dates between November 1, 2026 and December 1, 2026, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards University of California Los Angeles notice date November 2026 principal investigator",
+        "UCLA new NIH grant awarded November 2026 principal investigator",
+        "NIH awards University of California Los Angeles fiscal year 2027 new project number 1R01 principal investigator",
+        "reporter.nih.gov project-details UNIVERSITY OF CALIFORNIOA LOS ANGELES Fiscal Year 2027 Award Notice Date November 2026",
+        "usaspending.gov NIH grant recipient Regents of the University of California Los Angeles action date November 2026 new award",
+        "\"Award Notice Date\" \"November-2026\" \"UNIVERSITY OF CALIFORNIA LOS ANGELES\" Project Leader",
+        "reporter.nih.gov project-details \"Award Notice Date\" \"November-2026\" UNIVERSITY OF CALIFORNIOA LOS ANGELES",
+        "UCLA R01 awarded \"2026\" NIH reporter \"Project Start Date\" December 2026 Los Angeles principal investigator new grant",
+        "usaspending.gov assistance award \"REGENTS OF THE UNIVERSITY OF CALIFORNIA\" National Institutes of Health 2026-11 new award Los Angeles"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "grants[].pi_name",
+          "value": "Mina Sedrak (grant period starts Jul 22, 2026; notice date not stated)",
+          "source_id": "S23",
+          "url": "https://profiles.ucla.edu/mina.sedrak",
+          "quote": "SEN-ENERGY: A Multisite Randomized Controlled Trial to Improve Functional Recovery and Mitigate Frailty after Hematopoietic Cell Transplantation in Older Adults  <br />NIH [R01CA314354](http://grantome.com/search?q=R01CA314354)Jul 22, 2026-Jun 30, 2031  <br />Role: Principal Investigator",
+          "entity": "SEN-ENERGY R01CA314354 (UCLA)",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "grants[].pi_name",
+          "value": "Matthew Mimiaga (led the team; reported Oct 2026)",
+          "source_id": "S22",
+          "url": "https://newsroom.ucla.edu/stories/have-you-heard-ucla-faculty-staff-news-october-2026",
+          "quote": "A team of researchers at the UCLA Fielding School of Public Health, led by epidemiologist Matthew Mimiaga, has secured a $17.3 million grant from the NIH",
+          "entity": "UCLA Fielding School of Public Health HIV study grant ($17.3 million)",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "grants[].pi_name",
+          "value": "Tamer Sallam (reported Oct 2026)",
+          "source_id": "S22",
+          "url": "https://newsroom.ucla.edu/stories/have-you-heard-ucla-faculty-staff-news-october-2026",
+          "quote": "Tamer Sallam, professor of medicine in the UCLA Division of Cardiology and director of the UCLA Center for Preventive Cardiology & Cardiometabolic Health, has received a grant of $7.8 million",
+          "entity": "NIDDK $7.8 million grant (UCLA)",
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "grants[].pi_name",
+          "value": "Tue Te (reported Oct 2026)",
+          "source_id": "S22",
+          "url": "https://newsroom.ucla.edu/stories/have-you-heard-ucla-faculty-staff-news-october-2026",
+          "quote": "Dr. Tue Te, assistant professor of medicine at UCLA Health, has been awarded a five-year K23 Career Development Award from the NIH’s National Institute on Aging.",
+          "entity": "K23 Career Development Award, National Institute on Aging (UCLA)",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+          "title": "NIH Extramural Nexus (News) | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://report.nih.gov/award/index.cfm",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/project-details/11295161",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://reporter.nih.gov/project-details/11081014",
+          "title": "Project STRIVE (STudents RIsing above)",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://reporter.nih.gov/project-details/11192354",
+          "title": "Multicolor mouse models to resolve hematopoietic stem ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+          "title": "Year: 2026 | Grants &amp; Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-24-020.html",
+          "title": "NOT-OD-24-020: Adjustments to NIH Grant Application Due Dates on or Between October 28, 2023 and October 31, 2023",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.aau.edu/newsroom/leading-research-universities-report/data-show-dramatic-slowdown-nih-grantmaking",
+          "title": "Data Show Dramatic Slowdown in NIH Grantmaking | Association of American Universities (AAU)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://welltoldgrants.com/grants/pa-23-317-competing-revisions-to-existing-nih-single-project-research/",
+          "title": "PA-23-317: Competing Revisions to Existing NIH Single Project Research Grants and Cooperative Agreements (Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://report.nih.gov/",
+          "title": "Home | RePORT - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2014&state=&ic=&fm=&orgid=577505&distr=&rfa=&om=n&pid=&view=state",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://specstream.ai/data/research-funding/state/california",
+          "title": "California: 17,111 NIH awards and 5,645 NSF awards",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://specstream.ai/data/research-funding/organization/university-of-california-los-angeles-rn64epnh8jc6",
+          "title": "University of California Los Angeles: 2,103 NIH · SpecStream",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://specstream.ai/data/research-funding/topic/rett-syndrome",
+          "title": "Rett Syndrome: 70 NIH awards ($64.3M) to 40 organizations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://newsroom.ucla.edu/releases/nih-20.6-million-grant-human-virome-characterization-center",
+          "title": "NIH awards $20 million grant to establish Human Virome Characterization Center at UCLA | UCLA",
+          "kind": "snippet",
+          "published": "2025-02-05"
+        },
+        {
+          "id": "S18",
+          "url": "https://www.uclahealth.org/news/article/ucla-led-team-receives-35-million-nih-grant-develop",
+          "title": "UCLA-led team receives $3.5 million NIH grant to develop treatment for mpox: What to know about the viral illness | UCLA Health",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://ph.ucla.edu/news-events/news/ucla-led-team-secures-173-million-grant-expand-research-within-landmark-hiv-study",
+          "title": "UCLA-led team secures $17.3 million g... | UCLA Fielding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.uclahealth.org/news/release/ucla-researchers-awarded-24-million-nih-grant-develop",
+          "title": "UCLA researchers awarded $2.4 million NIH grant to develop digital biomarkers for neurogenic thoracic outlet syndrome | UCLA Health",
+          "kind": "snippet",
+          "published": "2026-07-24"
+        },
+        {
+          "id": "S21",
+          "url": "https://stemcell.ucla.edu/news/ucla-researchers-awarded-32-million-nih-grant-develop-ai-tool-more-personalized-liver-cancer",
+          "title": "UCLA researchers awarded $3.2 million NIH grant to develop AI tool for more personalized liver cancer treatment",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://newsroom.ucla.edu/stories/have-you-heard-ucla-faculty-staff-news-october-2026",
+          "title": "Have you heard? UCLA’s latest faculty and staff news | UCLA",
+          "kind": "snippet",
+          "published": "2026-10-30"
+        },
+        {
+          "id": "S23",
+          "url": "https://profiles.ucla.edu/mina.sedrak",
+          "title": "Mina Sedrak | UCLA Profiles",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://www.uclahealth.org/news/release/ucla-lead-206m-nih-funded-center-unlock-role-viruses-human",
+          "title": "UCLA to Lead $20.6M NIH-Funded Center to Unlock the Role of Viruses in Human Health | UCLA Health",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://profiles.ucla.edu/alison.hamilton",
+          "title": "Alison Hamilton | UCLA Profiles",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://profiles.ucla.edu/benjamin.ellingson",
+          "title": "Benjamin Ellingson | UCLA Profiles",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://braininitiative.nih.gov/funding/funded-awards?field_fiscal_year_value=&field_priority_area_target_id%5B206%5D=206&page=12&title=",
+          "title": "Funded Awards | BRAIN Initiative",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://braininitiative.nih.gov/funding/funded-awards?page=15",
+          "title": "Funded Awards | BRAIN Initiative",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://commonfund.nih.gov/TRA/fundedresearch",
+          "title": "NIH Director's Transformative Research Award",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://factanker.com/us-nih-funding/organization/rn64epnh8jc6",
+          "title": "How much NIH funding does UNIVERSITY OF CALIFORNIA LOS ANGELES receive?",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.universityofcalifornia.edu/about-uc/information-center/awards-and-proposals",
+          "title": "Awards and proposals | University of California",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://factanker.com/us-nih-funding/ca",
+          "title": "How much NIH funding did organizations in California receive from fiscal year 2015 to 2027?",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://factanker.com/us-nih-funding",
+          "title": "How much NIH funding did U.S. organizations receive from fiscal year 2015 to 2027?",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://reporter.nih.gov/matchmaker",
+          "title": "NIH RePORTER Matchmaker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://casrai.org/guides/nih-award-search-nih-reporter",
+          "title": "NIH RePORTER: How to Search Awards by PI & Project — CASRAI",
+          "kind": "snippet",
+          "published": "2026-07-18"
+        },
+        {
+          "id": "S36",
+          "url": "https://lao.ca.gov/Publications/Report/5143",
+          "title": "The 2026-27 Budget: University of California",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://grantsights.com/blog/nih-k99-r00-winners-award-history",
+          "title": "NIH K99/R00 Winners and Award History 2026 | Grantsights",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://api.reporter.nih.gov/",
+          "title": "NIH RePORTER API",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://reporter.nih.gov/project-details/10620747",
+          "title": "MARC U*STAR Program at the University of California ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://welltoldgrants.com/grants/par-24-289-ancillary-studies-to-ongoing-clinical-projects-r01-clinical/",
+          "title": "PAR-24-289: Ancillary Studies to Ongoing Clinical Projects (R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://welltoldgrants.com/grants/par-22-243-bioengineering-research-grants-brg-r01-clinical-trial/",
+          "title": "PAR-22-243: Bioengineering Research Grants (BRG) (R01 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://welltoldgrants.com/grants/rfa-mh-25-205-bidirectional-influences-between-adolescent-social-media/",
+          "title": "RFA-MH-25-205: Bidirectional Influences Between Adolescent Social Media Use and Mental Health (R01 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://welltoldgrants.com/grants/rfa-mh-22-185-nimh-biobehavioral-research-awards-for-innovative-new/",
+          "title": "RFA-MH-22-185: NIMH Biobehavioral Research Awards for Innovative New Scientists (NIMH BRAINS) (R01 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://reporter.nih.gov/project-details/10172550",
+          "title": "Gastroenterology - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://connect.uclahealth.org/dom/2025/02/14/supporting-our-research-mission/",
+          "title": "Supporting Our Research Mission » Department of Medicine Blog",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://welltoldgrants.com/research/institutions/california/university-of-california-los-angeles/",
+          "title": "NIH and NSF funding at University of California-Los Angeles",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S48",
+          "url": "https://profiles.ucla.edu/christopher.cooper",
+          "title": "Christopher Cooper | UCLA Profiles",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S49",
+          "url": "https://regents.universityofcalifornia.edu/minutes/2026/board3.17.pdf",
+          "title": "THE REGENTS OF THE UNIVERSITY OF CALIFORNIA March 17, 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S50",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75N91021F00001_7529_75N91021D00003_7529",
+          "title": "USAspending.gov",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S51",
+          "url": "https://www.usaspending.gov/recipient/9df6f273-648d-cf72-c4ef-346f414c585c-C/latest&gsessionid=nmyG9w_RWGgDFI1xB4i-2hBFXkzi77MVS6x8Kdvoga0SOKLyv80Szw",
+          "title": "THE REGENTS OF THE UNIVERSITY OF CALIFORNIA | Federal Award Recipient Profile | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S52",
+          "url": "https://taggs.hhs.gov/Detail/RecipDetail?arg_EntityId=UpcLiVhOEG5yZv2X4vEdyw%3D%3D",
+          "title": "Regents of the University of California, The",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S53",
+          "url": "https://taggs.hhs.gov/Detail/RecipDetail?arg_EntityId=yqKa8utvXu4ih%2F8igRxOqA%3D%3D",
+          "title": "the regents of the university of california",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S54",
+          "url": "https://govtribe.com/award/federal-grant-award/cooperative-agreement-ay1ax000035",
+          "title": "Structurally enabling the… (AY1AX000035) – Cooperative Agreement to The Regents Of The University Of… | GovTribe",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S55",
+          "url": "https://federalgranttracker.com/state/california",
+          "title": "California — Federal Grant Tracker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S56",
+          "url": "https://taggs.hhs.gov/Detail/RecipDetail?arg_EntityId=ab2aya2UGiTUB3PlYUnMjw%3D%3D",
+          "title": "regents of the university of california at riverside",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 4,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "authority": [
+          "reporter.nih.gov",
+          "usaspending.gov",
+          "grants.nih.gov"
+        ],
+        "listTask": true,
+        "subject": "University of California, Los Angeles NIH grants",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 4,
+          "unknown": 27,
+          "reputable": 3,
+          "official": 22
+        },
+        "cacheHits": {
+          "search": 114,
+          "page": 69,
+          "fact": 88,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "369",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants were awarded to the University of California, Los Angeles with notice dates between November 1, 2026 and December 1, 2026, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"ALLARD, PATRICK ; CORLIER, JULIANA ; HALLEM, ELISSA ANYON; KIM, JOCELYN T\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a recent window."
+}

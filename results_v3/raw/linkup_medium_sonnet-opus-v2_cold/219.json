@@ -1,0 +1,1054 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.17906,
+  "wallSeconds": 19.328708874993026,
+  "raw": {
+    "id": "run_6b67c8c370b9",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « AXIS MOBILITE » située à Paris ?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 8,
+      "searches": 10,
+      "fetches": 4,
+      "inputTokens": 59200,
+      "outputTokens": 666
+    },
+    "costDollars": {
+      "llm": 0.12506,
+      "search": 0.05,
+      "fetch": 0.004,
+      "total": 0.17906
+    },
+    "durationMs": 19328,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3,
+          "durationMs": 1710,
+          "costDollars": 0.005,
+          "query": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « AXIS MOBILITE » située à Paris ?",
+          "depth": "standard",
+          "results": 4,
+          "urls": [
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/331214718",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-388498750",
+            "https://annuaire-entreprises.data.gouv.fr/etablissement/48797247300010",
+            "https://annuaire-entreprises.data.gouv.fr/etablissement/37890089800065"
+          ],
+          "domains": [
+            "annuaire-entreprises.data.gouv.fr",
+            "infogreffe.fr",
+            "pappers.fr"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2550,
+          "costDollars": 0.005984,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1217,
+          "outputTokens": 355,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2550,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "subject": "AXIS MOBILITE",
+          "official": [
+            "annuaire-entreprises.data.gouv.fr",
+            "pappers.fr",
+            "societe.com"
+          ],
+          "queries": [
+            "AXIS MOBILITE Paris SIREN numéro société fiche entreprise",
+            "AXIS MOBILITE Paris date de création immatriculation RCS",
+            "AXIS MOBILITE Paris dirigeants président gérant mandataires sociaux"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 3791,
+          "costDollars": 0.005,
+          "query": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « AXIS MOBILITE » située à Paris ?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://rubypayeur.com/societe/axis-mobility-993344209",
+            "https://www.societe.com/societe/axis-france-331214718.html",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/331214718",
+            "https://www.pappers.fr/entreprise/axis-821541299",
+            "https://contactorixiom-ai.github.io/am/",
+            "https://www.societe.com/societe/axis-493395578.html",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-388498750",
+            "https://www.pappers.fr/entreprise/axis-group-corporate-828716134",
+            "https://www.pappers.fr/entreprise/axis-493395578",
+            "https://www.pappers.fr/entreprise/axis-378900898/documents/AXIS%20-%20Statuts%20mis%20%C3%A0%20jour%2030-03-2023.pdf"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3799,
+          "durationMs": 1728,
+          "costDollars": 0.005,
+          "query": "AXIS MOBILITE Paris SIREN numéro société fiche entreprise",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.societe.com/societe/axis-493395578.html",
+            "https://www.societe.com/societe/axis-821475464.html",
+            "https://www.societe.com/societe/axis-388498750.html",
+            "https://www.societe.com/societe/axis-309481851.html",
+            "https://www.societe.com/societe/axis-334238664.html",
+            "https://www.societe.com/societe/axis-france-331214718.html",
+            "https://www.societe.com/societe/axis-821541299.html#__establishments",
+            "https://www.societe.com/societe/axis-co-487972473.html#__establishments",
+            "https://www.societe.com/societe/axis-group-corporate-828716134.html",
+            "https://www.societe.com/societe/axis-378900898.html"
+          ],
+          "domains": [
+            "societe.com"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3797,
+          "durationMs": 1894,
+          "costDollars": 0.005,
+          "query": "AXIS MOBILITE Paris SIREN numéro société fiche entreprise",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://rubypayeur.com/societe/axis-mobility-993344209",
+            "https://www.societe.com/societe/axis-493395578.html",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-france-331214718",
+            "https://www.pagesjaunes.fr/siret/33423866400018",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-388498750",
+            "https://rubypayeur.com/societe/axis-mobility-france-103666772",
+            "https://www.societe.com/societe/axis-france-331214718.html",
+            "https://entreprises.lefigaro.fr/axis-group-corporate-75/entreprise-828716134",
+            "https://www.societe.com/societe/axis-co-487972473.html",
+            "https://entreprises.lefigaro.fr/axis-93/entreprise-799725312"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3798,
+          "durationMs": 2038,
+          "costDollars": 0.005,
+          "query": "AXIS MOBILITE Paris date de création immatriculation RCS",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://rubypayeur.com/societe/axis-mobility-993344209",
+            "https://www.pappers.fr/entreprise/axis-group-corporate-828716134",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/331214718",
+            "https://entreprises.lefigaro.fr/axis-group-corporate-75/entreprise-828716134",
+            "https://www.pappers.fr/entreprise/axis-821475464",
+            "https://www.societe.com/societe/axis-france-331214718.html",
+            "https://entreprises.lefigaro.fr/axis-auto-91/entreprise-999278427",
+            "https://www.pappers.fr/entreprise/axis-821541299",
+            "https://www.pappers.fr/entreprise/axis-france-331214718",
+            "https://www.societe.com/societe/axis-et-associes-393338702.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3799,
+          "durationMs": 2652,
+          "costDollars": 0.005,
+          "query": "AXIS MOBILITE Paris dirigeants président gérant mandataires sociaux",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.societe.com/societe/axis-493395578.html",
+            "https://www.societe.com/societe/axis-821541299.html#__establishments",
+            "https://www.pappers.fr/entreprise/axis-821475464",
+            "https://www.pappers.fr/entreprise/axis-group-corporate-828716134",
+            "https://www.societe.com/societe/axis-411646664.html",
+            "https://www.societe.com/societe/axis-co-487972473.html",
+            "https://www.pappers.fr/entreprise/axis-383640018",
+            "https://www.societe.com/societe/axis-423826726.html",
+            "https://www.pappers.fr/entreprise/axis-and-co-487972473",
+            "https://www.societe.com/societe/axis-383640018.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 6454,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 12,
+          "skipped": 23
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6454,
+          "durationMs": 1037,
+          "costDollars": 0.006992,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3441,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6454,
+          "durationMs": 1113,
+          "costDollars": 0.011732,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5811,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7567,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "read": 12
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 7567,
+          "durationMs": 212,
+          "costDollars": 0.001,
+          "url": "https://www.societe.com/societe/axis-france-331214718.html",
+          "renderJs": false,
+          "chars": 10381
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 7568,
+          "durationMs": 249,
+          "costDollars": 0.001,
+          "url": "https://www.societe.com/societe/axis-493395578.html",
+          "renderJs": false,
+          "chars": 21243
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7817,
+          "durationMs": 1285,
+          "costDollars": 0.026692,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 13291,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9102,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 9102,
+          "durationMs": 2476,
+          "costDollars": 0.007568,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2559,
+          "outputTokens": 245,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 11578,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "Aucune des pages candidates ne correspond à « AXIS MOBILITE » ; il n'y a donc encore aucune preuve pour le SIREN, la date de création ni les dirigeants. Il faut cibler le nom exact sur les sources officielles.",
+          "listMode": false,
+          "queries": [
+            "\"AXIS MOBILITE\" annuaire-entreprises.data.gouv.fr",
+            "\"AXIS MOBILITE\" pappers.fr société 75",
+            "\"AXIS MOBILITE\" societe.com SAS Paris siren dirigeants"
+          ],
+          "fetch": []
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11578,
+          "durationMs": 1674,
+          "costDollars": 0.005,
+          "query": "\"AXIS MOBILITE\" annuaire-entreprises.data.gouv.fr",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.pappers.fr/entreprise/axis-immobilier-477491237",
+            "https://www.pappers.fr/entreprise/axis-891263642",
+            "https://www.pappers.fr/entreprise/axis-378900898",
+            "https://www.pappers.fr/entreprise/axis-immobilier-904673118",
+            "https://www.pappers.fr/entreprise/axis-752879635",
+            "https://www.pappers.fr/entreprise/axis-988045407",
+            "https://www.pappers.fr/entreprise/axis-immobilier-487896201",
+            "https://www.pappers.fr/entreprise/axis-group-corporate-828716134",
+            "https://www.pappers.fr/entreprise/axis-411646664",
+            "https://www.pappers.fr/entreprise/limmobiliere-axis-350024147"
+          ],
+          "domains": [
+            "annuaire-entreprises.data.gouv.fr",
+            "infogreffe.fr",
+            "pappers.fr",
+            "societe.com"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11580,
+          "durationMs": 2214,
+          "costDollars": 0.005,
+          "query": "\"AXIS MOBILITE\" pappers.fr société 75",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.pappers.fr/entreprise/axis-801149352",
+            "https://www.pappers.fr/entreprise/axis-821475464",
+            "https://www.pappers.fr/entreprise/axis-891263642",
+            "https://www.pappers.fr/entreprise/axis-104400122",
+            "https://www.pappers.fr/entreprise/axis-493395578",
+            "https://www.pappers.fr/entreprise/axis-423826726",
+            "https://www.pappers.fr/entreprise/axis-428801575",
+            "https://www.pappers.fr/entreprise/axis-422043695",
+            "https://www.pappers.fr/entreprise/axis-france-331214718",
+            "https://www.pappers.fr/entreprise/axis-group-corporate-828716134"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11580,
+          "durationMs": 2382,
+          "costDollars": 0.005,
+          "query": "\"AXIS MOBILITE\" societe.com SAS Paris siren dirigeants",
+          "depth": "standard",
+          "results": 9,
+          "urls": [
+            "https://rubypayeur.com/societe/axis-mobility-993344209",
+            "https://www.societe.com/societe/axis-334238664.html",
+            "https://www.societe.com/societe/axis-493395578.html",
+            "https://www.pappers.fr/entreprise/axis-821541299",
+            "https://www.pappers.fr/entreprise/axis-group-corporate-828716134",
+            "https://www.pappers.fr/entreprise/axis-821475464",
+            "https://www.pappers.fr/entreprise/axis-411646664",
+            "https://www.societe.com/societe/axis-co-487972473.html",
+            "https://www.societe.com/manager/Jean-Paul.DAHAN.smTypQ9k-Mu.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 11579,
+          "durationMs": 2415,
+          "costDollars": 0.005,
+          "query": "\"AXIS MOBILITE\" annuaire-entreprises.data.gouv.fr",
+          "depth": "standard",
+          "results": 7,
+          "urls": [
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-382659357",
+            "https://www.axis.com/fr-fr/solutions/cities/urban-mobility",
+            "https://www.pappers.fr/entreprise/axis-group-corporate-828716134",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-388498750",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-752879635",
+            "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-411646664",
+            "https://annuaire-entreprises.data.gouv.fr/etablissement/92966803600015"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 14004,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 12,
+          "skipped": 17
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14007,
+          "durationMs": 1400,
+          "costDollars": 0.008168,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4029,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14005,
+          "durationMs": 2962,
+          "costDollars": 0.0265,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 13195,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 16967,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "read": 12
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 16969,
+          "durationMs": 507,
+          "costDollars": 0.001,
+          "url": "https://www.pappers.fr/entreprise/axis-821475464",
+          "renderJs": false,
+          "chars": 17814
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 16968,
+          "durationMs": 575,
+          "costDollars": 0.001,
+          "url": "https://www.pappers.fr/entreprise/axis-group-corporate-828716134",
+          "renderJs": false,
+          "chars": 15813
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 17545,
+          "durationMs": 1783,
+          "costDollars": 0.031424,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 15657,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 19328,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "siren",
+            "date_creation",
+            "dirigeants"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 19328,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 19328,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "siren",
+            "description": "Numéro SIREN à 9 chiffres de la société AXIS MOBILITE basée à Paris"
+          },
+          {
+            "name": "date_creation",
+            "description": "Date de création (immatriculation) de la société AXIS MOBILITE à Paris"
+          },
+          {
+            "name": "dirigeants",
+            "description": "Liste des dirigeants (président, gérant, directeur général, etc.) de la société AXIS MOBILITE à Paris"
+          }
+        ],
+        "queries": [
+          {
+            "q": "AXIS MOBILITE Paris SIREN numéro société fiche entreprise",
+            "depth": "standard"
+          },
+          {
+            "q": "AXIS MOBILITE Paris date de création immatriculation RCS",
+            "depth": "standard"
+          },
+          {
+            "q": "AXIS MOBILITE Paris dirigeants président gérant mandataires sociaux",
+            "depth": "standard"
+          }
+        ],
+        "subject": "AXIS MOBILITE",
+        "official_sites": [
+          "annuaire-entreprises.data.gouv.fr",
+          "pappers.fr",
+          "societe.com"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "siren": "string; siren",
+        "date_creation": "string; date creation",
+        "dirigeants": "string; dirigeants"
+      },
+      "queries": [
+        "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « AXIS MOBILITE » située à Paris ?",
+        "AXIS MOBILITE Paris SIREN numéro société fiche entreprise",
+        "AXIS MOBILITE Paris date de création immatriculation RCS",
+        "AXIS MOBILITE Paris dirigeants président gérant mandataires sociaux",
+        "\"AXIS MOBILITE\" annuaire-entreprises.data.gouv.fr",
+        "\"AXIS MOBILITE\" pappers.fr société 75",
+        "\"AXIS MOBILITE\" societe.com SAS Paris siren dirigeants"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/331214718",
+          "title": "Société AXIS FRANCE à 75008 PARIS - SIREN 331 214 718 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-388498750",
+          "title": "Société AXIS à 75016 PARIS - SIREN 388 498 750 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/48797247300010",
+          "title": "Etablissement secondaire - AXIS & CO (AXIS) à 75015 PARIS - SIRET 487 972 473 00010 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/37890089800065",
+          "title": "Siège social - AXIS à 69320 FEYZIN - SIRET 378 900 898 00065 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://rubypayeur.com/societe/axis-mobility-993344209",
+          "title": "Société AXIS MOBILITY à PARIS - SIREN : 993344209",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.societe.com/societe/axis-france-331214718.html",
+          "title": "Société AXIS FRANCE à PARIS (75008). Chiffre d'affaires, bénéfice, statuts, extrait RNE, bilans, actionnaires - 331214718",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.pappers.fr/entreprise/axis-821541299",
+          "title": "Société AXIS (821541299) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://contactorixiom-ai.github.io/am/",
+          "title": "Axis — application mobile",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.societe.com/societe/axis-493395578.html",
+          "title": "Société AXIS à PARIS (75005). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 493395578",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.pappers.fr/entreprise/axis-group-corporate-828716134",
+          "title": "Société AXIS GROUP CORPORATE : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.pappers.fr/entreprise/axis-493395578",
+          "title": "Société AXIS (493395578) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.pappers.fr/entreprise/axis-378900898/documents/AXIS%20-%20Statuts%20mis%20%C3%A0%20jour%2030-03-2023.pdf",
+          "title": "Pappers",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.societe.com/societe/axis-821475464.html",
+          "title": "Société AXIS à PARIS (75008). Chiffre d'affaires, bénéfice, statuts, extrait RNE, bilans, actionnaires - 821475464",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://www.societe.com/societe/axis-388498750.html",
+          "title": "Société AXIS à PARIS (75016). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires - 388498750",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.societe.com/societe/axis-309481851.html",
+          "title": "Société AXIS à PARIS (75006). Chiffre d'affaires, bénéfice, statuts, extrait RNE, bilans, actionnaires - 309481851",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://www.societe.com/societe/axis-334238664.html",
+          "title": "Société AXIS à PARIS (75008). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 334238664",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.societe.com/societe/axis-821541299.html#__establishments",
+          "title": "Société AXIS à LE TOUQUET-PARIS-PLAGE (62520). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires - 821541299",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.societe.com/societe/axis-co-487972473.html#__establishments",
+          "title": "Société AXIS & CO &#224; PARIS (75015). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 487972473",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://www.societe.com/societe/axis-group-corporate-828716134.html",
+          "title": "Société AXIS GROUP CORPORATE à PARIS (75011). Chiffre d'affaires, bénéfice, statuts, extrait RNE, bilans, actionnaires - 828716134",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.societe.com/societe/axis-378900898.html",
+          "title": "Société AXIS à FEYZIN (69320). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 378900898",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-france-331214718",
+          "title": "Société AXIS FRANCE à 75008 PARIS - SIREN 331 214 718 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://www.pagesjaunes.fr/siret/33423866400018",
+          "title": "Axis à Paris : SIRET/SIREN, numéro de TVA, info légales - N° 33423866400018",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://rubypayeur.com/societe/axis-mobility-france-103666772",
+          "title": "Société AXIS MOBILITY FRANCE à LILLE - SIREN : 103666772",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://entreprises.lefigaro.fr/axis-group-corporate-75/entreprise-828716134",
+          "title": "Axis Group Corporate (75011) : siret, siren, TVA, adresse...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://www.societe.com/societe/axis-co-487972473.html",
+          "title": "Société AXIS & CO &#224; PARIS (75015). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 487972473",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://entreprises.lefigaro.fr/axis-93/entreprise-799725312",
+          "title": "AXIS (93000) : siret, siren, TVA, adresse...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://www.pappers.fr/entreprise/axis-821475464",
+          "title": "Société AXIS (821475464) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://entreprises.lefigaro.fr/axis-auto-91/entreprise-999278427",
+          "title": "Axis Auto (91080) : siret, siren, TVA, adresse...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://www.pappers.fr/entreprise/axis-france-331214718",
+          "title": "Société AXIS FRANCE : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://www.societe.com/societe/axis-et-associes-393338702.html",
+          "title": "Société AXIS ET ASSOCIES à PARIS (75015). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires - 393338702",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.societe.com/societe/axis-411646664.html",
+          "title": "Société AXIS à FEYTIAT (87220). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 411646664",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://www.pappers.fr/entreprise/axis-383640018",
+          "title": "Société AXIS (383640018) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.societe.com/societe/axis-423826726.html",
+          "title": "Société AXIS à RANDAN (63310). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 423826726",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.pappers.fr/entreprise/axis-and-co-487972473",
+          "title": "Société AXIS & CO : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://www.societe.com/societe/axis-383640018.html",
+          "title": "Société AXIS à NICE (06000). Chiffre d'affaires, extrait Kbis, bénéfice, statuts, extrait RNE, bilans, actionnaires, valeur, valorisation - 383640018",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.pappers.fr/entreprise/axis-immobilier-477491237",
+          "title": "Société AXIS IMMOBILIER : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://www.pappers.fr/entreprise/axis-891263642",
+          "title": "Société AXIS (891263642) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://www.pappers.fr/entreprise/axis-378900898",
+          "title": "Société AXIS (378900898) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://www.pappers.fr/entreprise/axis-immobilier-904673118",
+          "title": "Société AXIS IMMOBILIER : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://www.pappers.fr/entreprise/axis-752879635",
+          "title": "Société AXIS (752879635) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://www.pappers.fr/entreprise/axis-988045407",
+          "title": "Société AXIS (988045407) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://www.pappers.fr/entreprise/axis-immobilier-487896201",
+          "title": "Société AXIS IMMOBILIER : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://www.pappers.fr/entreprise/axis-411646664",
+          "title": "Société AXIS (411646664) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://www.pappers.fr/entreprise/limmobiliere-axis-350024147",
+          "title": "Société L'IMMOBILIERE AXIS : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-382659357",
+          "title": "L’Annuaire des Entreprises françaises : les informations légales ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://www.axis.com/fr-fr/solutions/cities/urban-mobility",
+          "title": "Mobilité urbaine | Axis Communications",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-752879635",
+          "title": "Société AXIS à 13002 MARSEILLE - SIREN 752 879 635 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S48",
+          "url": "https://annuaire-entreprises.data.gouv.fr/entreprise/axis-411646664",
+          "title": "Société AXIS à 87220 FEYTIAT - SIREN 411 646 664 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S49",
+          "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/92966803600015",
+          "title": "Siège social - AXIS GLOBAL à 30900 NIMES - SIRET 929 668 036 00015 | L’Annuaire des Entreprises",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S50",
+          "url": "https://www.pappers.fr/entreprise/axis-801149352",
+          "title": "Société AXIS (801149352) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S51",
+          "url": "https://www.pappers.fr/entreprise/axis-104400122",
+          "title": "Société AXIS (104400122) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S52",
+          "url": "https://www.pappers.fr/entreprise/axis-423826726",
+          "title": "Société AXIS (423826726) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S53",
+          "url": "https://www.pappers.fr/entreprise/axis-428801575",
+          "title": "Société AXIS (428801575) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S54",
+          "url": "https://www.pappers.fr/entreprise/axis-422043695",
+          "title": "Société AXIS (422043695) : Chiffre d'affaires, statuts, extrait d'immatriculation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S55",
+          "url": "https://www.societe.com/manager/Jean-Paul.DAHAN.smTypQ9k-Mu.html",
+          "title": "Monsieur Jean-Paul DAHAN 03/1962 - CYBERDEFENS",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "siren",
+          "date_creation",
+          "dirigeants"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "authority": [
+          "annuaire-entreprises.data.gouv.fr",
+          "infogreffe.fr",
+          "pappers.fr",
+          "societe.com"
+        ],
+        "listTask": false,
+        "subject": "AXIS MOBILITE",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 8,
+          "reputable": 0,
+          "official": 47
+        },
+        "cacheHits": {
+          "search": 0,
+          "page": 5,
+          "fact": 0,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "219",
+  "category": "french_registry",
+  "task": "Pour une vérification de conformité, pouvez-vous me donner le numéro SIREN, la date de création et la liste des dirigeants de la société « AXIS MOBILITE » située à Paris ?",
+  "output_fields": "siren, date_creation, dirigeants",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "KYC / prospection B2B (France)",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "fr",
+  "gold_json": "{\"siren\": \"130678782\", \"date_creation\": \"2026-10-01\", \"dirigeants\": \"BI DJE JEAN LAROCHE ZAH\"}",
+  "acceptable_variants": "Directors: at least one correct name with no invented names.",
+  "source_urls": "https://annuaire-entreprises.data.gouv.fr/entreprise/130678782",
+  "why_hard": "Young French company; facts only in the national register."
+}

@@ -1,0 +1,418 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Firefly Neuroscience (AIFF) reported **about $1.6 million** in accounts receivable as of December 31, 2022. This is a rounded figure from a third-party financial data site [E1]. That source's numbers are internally consistent: it shows FY2023 receivables of $84K, a 94.8% drop from FY2022, which implies roughly $1.6M for FY2022 [E1].\n\nAnother aggregator lists a much lower figure, about $19,000, which it attributes to the same date [E2]. That table's column dates are unclear, so the conflict could not be fully resolved. I went with the $1.6M figure because it is better supported.\n\nNeither source is the company's own SEC filing, and the exact unrounded balance-sheet amount could not be verified.",
+  "structured": {
+    "value_usd": "$1.6M (approx., rounded)"
+  },
+  "grounding": [
+    {
+      "field": "value_usd",
+      "citations": [
+        {
+          "url": "https://www.stocktitan.net/financials/AIFF/",
+          "title": "AIFF Financials: Income Statement, Balance Sheet & Cash Flow | Firefly Neuroscience Inc.",
+          "excerpt": "Metric: Accounts Receivable; FY24: $121K+44.0%; FY23: $84K-94.8%; FY22: $1.6M-2.1%;",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.049406,
+  "wallSeconds": 12.333230291027576,
+  "raw": {
+    "id": "run_643ff6ffefc8",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What was Firefly Neuroscience, Inc. (AIFF)'s net accounts receivable (current) as of December 31, 2022, as reported on its balance sheet? Please give the value in USD.",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "Firefly Neuroscience (AIFF) reported **about $1.6 million** in accounts receivable as of December 31, 2022. This is a rounded figure from a third-party financial data site [E1]. That source's numbers are internally consistent: it shows FY2023 receivables of $84K, a 94.8% drop from FY2022, which implies roughly $1.6M for FY2022 [E1].\n\nAnother aggregator lists a much lower figure, about $19,000, which it attributes to the same date [E2]. That table's column dates are unclear, so the conflict could not be fully resolved. I went with the $1.6M figure because it is better supported.\n\nNeither source is the company's own SEC filing, and the exact unrounded balance-sheet amount could not be verified.",
+      "structured": {
+        "value_usd": "$1.6M (approx., rounded)"
+      },
+      "grounding": [
+        {
+          "field": "value_usd",
+          "citations": [
+            {
+              "url": "https://www.stocktitan.net/financials/AIFF/",
+              "title": "AIFF Financials: Income Statement, Balance Sheet & Cash Flow | Firefly Neuroscience Inc.",
+              "excerpt": "Metric: Accounts Receivable; FY24: $121K+44.0%; FY23: $84K-94.8%; FY22: $1.6M-2.1%;",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 5,
+      "searches": 2,
+      "fetches": 0,
+      "inputTokens": 10880,
+      "outputTokens": 934
+    },
+    "costDollars": {
+      "llm": 0.039406,
+      "search": 0.01,
+      "fetch": 0.0,
+      "total": 0.049406
+    },
+    "durationMs": 12333,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 1079,
+          "costDollars": 0.005,
+          "query": "What was Firefly Neuroscience, Inc. (AIFF)'s net accounts receivable (current) as of December 31, 2022, as reported on its balance sheet? Please give the value in USD.",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://portfolioslab.com/symbol/AIFF/financials",
+            "https://finabase.io/symbol/aiff/financials",
+            "https://www.stocktitan.net/financials/AIFF/",
+            "https://firefly-neuroscience-inc.ir.rdgfilings.com/financial-statements/",
+            "https://www.sec.gov/Archives/edgar/data/803578/000143774924029212/ex_724149.htm",
+            "https://investorshub.advfn.com/stock-market/NASDAQ/firefly-neuroscience-AIFF/financials",
+            "https://tools.theinvestlog.com/financials/AIFF/",
+            "https://nz.finance.yahoo.com/quote/AIFF/balance-sheet/",
+            "https://www.marketshost.com/ai-score/us/aiff",
+            "https://www.tradingkey.com/markets/stocks/aiff/balance-sheet"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2607,
+          "costDollars": 0.00308,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 865,
+          "outputTokens": 135,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2607,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "lookup",
+          "slots": [
+            "value_usd"
+          ],
+          "queries": [
+            "Firefly Neuroscience balance sheet December 31, 2022 accounts receivable, net"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2607,
+          "durationMs": 1546,
+          "costDollars": 0.005,
+          "query": "Firefly Neuroscience balance sheet December 31, 2022 accounts receivable, net",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://portfolioslab.com/symbol/AIFF/financials",
+            "https://investors.fireflyneuro.com/annual-results",
+            "https://www.sec.gov/Archives/edgar/data/803578/000143774924036873/wavearsrev.pdf",
+            "https://finabase.io/symbol/aiff/financials",
+            "https://www.morningstar.com.au/investments/security/nasdaq/AIFF/key-metrics",
+            "https://www.sec.gov/Archives/edgar/data/803578/000143774924029212/ex_724149.htm",
+            "https://www.globalbankingandfinance.com/markets/aiff/financials/",
+            "https://www.tradingkey.com/markets/stocks/aiff/balance-sheet",
+            "https://firefly-neuroscience-inc.ir.rdgfilings.com/financial-statements/",
+            "https://www.sec.gov/Archives/edgar/data/803578/000143774924001875/ex_617107.htm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4158,
+          "durationMs": 1315,
+          "costDollars": 0.003758,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1824,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4157,
+          "durationMs": 2024,
+          "costDollars": 0.007296,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2878,
+          "outputTokens": 154,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4155,
+          "durationMs": 2480,
+          "costDollars": 0.00866,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3600,
+          "outputTokens": 146,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6635,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 6635,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 6635,
+          "durationMs": 5697,
+          "costDollars": 0.016612,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1713,
+          "outputTokens": 488,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "lookup",
+        "slots": [
+          {
+            "name": "value_usd",
+            "description": "Firefly Neuroscience, Inc. (AIFF) net accounts receivable (current) as of December 31, 2022 per balance sheet, in USD"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Firefly Neuroscience balance sheet December 31, 2022 accounts receivable, net",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "value_usd": "string; value usd"
+      },
+      "queries": [
+        "What was Firefly Neuroscience, Inc. (AIFF)'s net accounts receivable (current) as of December 31, 2022, as reported on its balance sheet? Please give the value in USD.",
+        "Firefly Neuroscience balance sheet December 31, 2022 accounts receivable, net"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "value_usd",
+          "value": "$1.6M (accounts receivable, FY2022, as of Dec 31, 2022; rounded)",
+          "source_id": "S3",
+          "url": "https://www.stocktitan.net/financials/AIFF/",
+          "quote": "Metric: Accounts Receivable; FY24: $121K+44.0%; FY23: $84K-94.8%; FY22: $1.6M-2.1%;",
+          "entity": "Firefly Neuroscience, Inc. (AIFF)",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "value_usd",
+          "value": "19,000 USD (accounts receivable as of Dec 31, 2022; table lists 19.00K)",
+          "source_id": "S1",
+          "url": "https://portfolioslab.com/symbol/AIFF/financials",
+          "quote": "| Accounts Receivable | 188.00K | 194.00K | 121.00K | 84.00K | 19.00K | 41.00K |",
+          "entity": "Firefly Neuroscience, Inc. (AIFF)",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://portfolioslab.com/symbol/AIFF/financials",
+          "title": "Firefly Neuroscience, Inc. (AIFF) Revenue: $1.8M TTM | PortfoliosLab",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://finabase.io/symbol/aiff/financials",
+          "title": "AIFF - Firefly Neuroscience, Inc. Financials &amp; Key Statistics | Finabase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.stocktitan.net/financials/AIFF/",
+          "title": "AIFF Financials: Income Statement, Balance Sheet & Cash Flow | Firefly Neuroscience Inc.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://firefly-neuroscience-inc.ir.rdgfilings.com/financial-statements/",
+          "title": "Financial Statements – Firefly Neuroscience Inc",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.sec.gov/Archives/edgar/data/803578/000143774924029212/ex_724149.htm",
+          "title": "ex_711580.htm",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://investorshub.advfn.com/stock-market/NASDAQ/firefly-neuroscience-AIFF/financials",
+          "title": "Firefly Neuroscience Inc AIFF Financials and Fundamentals Overview",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://tools.theinvestlog.com/financials/AIFF/",
+          "title": "FIREFLY NEUROSCIENCE, INC. (AIFF) financials, annual and quarterly XBRL facts: InvestLog Tools",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://nz.finance.yahoo.com/quote/AIFF/balance-sheet/",
+          "title": "Firefly Neuroscience, Inc. (AIFF) balance sheet – Yahoo Finance",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.marketshost.com/ai-score/us/aiff",
+          "title": "AIFF Stock Analysis 2026: D Grade (92%) | Firefly Neuroscience, Inc..",
+          "kind": "snippet",
+          "published": "2026-05-15"
+        },
+        {
+          "id": "S10",
+          "url": "https://www.tradingkey.com/markets/stocks/aiff/balance-sheet",
+          "title": "Firefly Neuroscience Inc (AIFF) Balance Sheet - Tradingkey.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://investors.fireflyneuro.com/annual-results",
+          "title": "Annual Results | Firefly Neuroscience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.sec.gov/Archives/edgar/data/803578/000143774924036873/wavearsrev.pdf",
+          "title": "FIREFLY NEUROSCIENCE, INC. 2023 Annual Report to ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.morningstar.com.au/investments/security/nasdaq/AIFF/key-metrics",
+          "title": "Firefly Neuroscience Inc (nasdaq:AIFF) Key Metrics | Morningstar",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://www.globalbankingandfinance.com/markets/aiff/financials/",
+          "title": "Firefly Neuroscience (AIFF) Financial Statements &amp; Ratios",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.sec.gov/Archives/edgar/data/803578/000143774924001875/ex_617107.htm",
+          "title": "ex_617107.htm",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 2,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "235",
+  "category": "point_in_time_filings",
+  "task": "What was Firefly Neuroscience, Inc. (AIFF)'s net accounts receivable (current) as of December 31, 2022, as reported on its balance sheet? Please give the value in USD.",
+  "output_fields": "value_usd",
+  "effort": "medium",
+  "combo": "hybrid-ranked_table",
+  "persona": "investor / analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"value_usd\": \"$1,629,559\"}",
+  "acceptable_variants": "Within 0.5% or in thousands/millions is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=803578&type=10-Q",
+  "why_hard": "Asks for a past period's value; search surfaces the latest figures instead."
+}

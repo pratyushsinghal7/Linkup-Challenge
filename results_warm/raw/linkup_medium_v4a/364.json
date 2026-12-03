@@ -1,0 +1,899 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.116378,
+  "wallSeconds": 13.515480917412788,
+  "raw": {
+    "id": "run_445712f21fbc",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Which new NIH research grants were awarded to the VA Greater Los Angeles Healthcare System with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+spec",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 10,
+      "searches": 7,
+      "fetches": 1,
+      "inputTokens": 36654,
+      "outputTokens": 707
+    },
+    "costDollars": {
+      "llm": 0.080378,
+      "search": 0.035,
+      "fetch": 0.001,
+      "total": 0.116378
+    },
+    "durationMs": 13515,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2605,
+          "costDollars": 0.005172,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1121,
+          "outputTokens": 293,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2605,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards organization VA Greater Los Angeles Healthcare System project start 2026 principal investigator",
+            "VA Greater Los Angeles Healthcare System NIH grant award notice November 2026 principal investigator",
+            "NIH awarded grant VA Greater Los Angeles Healthcare System PI announced November 2026"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 2671,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants were awarded to the VA Greater Los Angeles Healthcare System with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/matchmaker",
+            "https://www.va.gov/greater-los-angeles-health-care/research/",
+            "https://www.va.gov/greater-los-angeles-health-care/research/our-research/",
+            "https://edrn.cancer.gov/about-edrn/sites/976-va-greater-los-angeles-healthcare-system/",
+            "https://www.losangeles.va.gov/pressreleases/summary.asp",
+            "https://edrn.nci.nih.gov/about-edrn/sites/976-va-greater-los-angeles-healthcare-system/",
+            "https://ops.opengrants.io/grants/bccma-va-imitigate-project-3-integrating-metabolic-and-vascular-sensors-to-monitor-cardiometabolic-disorders-after-nutrition-interventions",
+            "https://www.nhlbi.nih.gov/science/preclude",
+            "https://www.losangeles.va.gov/pressreleases/summary.asp",
+            "https://chipts.ucla.edu/2023/11/07/nih-grants-support-ucla-and-charles-drew-university-researchers-efforts-to-end-hiv-epidemic/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2675,
+          "durationMs": 1581,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards organization VA Greater Los Angeles Healthcare System project start 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/search/UpXTKx39C0O8BvyG-DhWqw/projects",
+            "https://www.va.gov/greater-los-angeles-health-care/research/",
+            "https://www.va.gov/greater-los-angeles-health-care/research/our-research/",
+            "https://reporter.nih.gov/project-details/10579603",
+            "https://explore.moonbase.biz/awards/NIH_10898669",
+            "https://connect.uclahealth.org/dom/2023/09/05/year-2-september-5-more-rain/",
+            "https://explore.moonbase.biz/awards/NIH_10913407",
+            "https://www.va.gov/greater-los-angeles-health-care/research/research-awards-and-impacts/",
+            "https://explore.moonbase.biz/institutions/va-greater-los-angeles-healthcare-system",
+            "https://www.linkedin.com/company/va-greater-los-angeles-healthcare-system-west-los-angeles126"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2676,
+          "durationMs": 1683,
+          "costDollars": 0.005,
+          "query": "NIH awarded grant VA Greater Los Angeles Healthcare System PI announced November 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/7870250",
+            "https://news.asu.edu/20221214-nih-award-addresses-common-hospital-infection",
+            "https://www.losangeles.va.gov/pressreleases/summary.asp",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12649997/",
+            "https://pancreatic.org/dr-anna-gukovskaya-from-seed-grant-to-global-recognition-in-pancreatic-research/",
+            "https://ph.ucla.edu/news-events/news/ucla-fielding-school-public-health-led-team-awarded-21-million-nih-grant-diabetes",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC8635081/",
+            "https://explore.moonbase.biz/awards/NIH_11019747",
+            "https://explore.moonbase.biz/awards/NIH_11229006",
+            "https://explore.moonbase.biz/awards/NIH_10695528"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2676,
+          "durationMs": 1949,
+          "costDollars": 0.005,
+          "query": "VA Greater Los Angeles Healthcare System NIH grant award notice November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://news.asu.edu/20221214-nih-award-addresses-common-hospital-infection",
+            "https://edrn.nci.nih.gov/about-edrn/sites/976-va-greater-los-angeles-healthcare-system/",
+            "https://newsroom.ucla.edu/dept/faculty/ucla-fielding-school-awarded-nih-grant-diabetes-research",
+            "https://explore.moonbase.biz/awards/NIH_11019747",
+            "https://explore.moonbase.biz/awards/NIH_10907436",
+            "https://explore.moonbase.biz/awards/NIH_11158826",
+            "https://explore.moonbase.biz/awards/NIH_10948914",
+            "https://explore.moonbase.biz/awards/NIH_10695528",
+            "https://explore.moonbase.biz/awards/NIH_11061868",
+            "https://explore.moonbase.biz/awards/NIH_11166301"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 4684,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 3,
+          "kept": 29,
+          "trimmed": 2,
+          "keys": [
+            "20261101",
+            "20261201",
+            "angeles",
+            "greater",
+            "healthcare",
+            "los",
+            "system"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4686,
+          "durationMs": 1360,
+          "costDollars": 0.007482,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3686,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4685,
+          "durationMs": 1441,
+          "costDollars": 0.005888,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2889,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4686,
+          "durationMs": 1444,
+          "costDollars": 0.007168,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3529,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4685,
+          "durationMs": 1586,
+          "costDollars": 0.008546,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4218,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4684,
+          "durationMs": 1768,
+          "costDollars": 0.009288,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4589,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6452,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "grants[].pi_name"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 6452,
+          "durationMs": 3243,
+          "costDollars": 0.00765,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2195,
+          "outputTokens": 326,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 9695,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No verified evidence yet. Prior queries were generic. Moonbase pages mirror NIH award data and may list award notice dates; try searching them and RePORTER-style listings for 2026 awards, and fetch a Moonbase page to see its format.",
+          "queries": [
+            "moonbase NIH awards VA GREATER LOS ANGELES HEALTHCARE SYSTEM 2026 award notice date",
+            "reporter.nih.gov project VA GREATER LOS ANGELES HEALTHCARE SYSTEM fiscal year 2027 new award principal investigator",
+            "\"VA GREATER LOS ANGELES HEALTHCARE SYSTEM\" NIH award 2026 R01 notice date 2026-11"
+          ],
+          "fetch": [
+            "https://explore.moonbase.biz/awards/NIH_11019747"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:standard",
+          "startMs": 9698,
+          "durationMs": 661,
+          "costDollars": 0.001,
+          "url": "https://explore.moonbase.biz/awards/NIH_11019747",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 9499
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 9697,
+          "durationMs": 1578,
+          "costDollars": 0.005,
+          "query": "\"VA GREATER LOS ANGELES HEALTHCARE SYSTEM\" NIH award 2026 R01 notice date 2026-11",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/10585591",
+            "https://explore.moonbase.biz/awards/NIH_10948914",
+            "https://explore.moonbase.biz/awards/NIH_10907436",
+            "https://explore.moonbase.biz/awards/NIH_10913407",
+            "https://grantsights.com/blog/nih-r01-research-project-grant",
+            "https://mynewsla.com/tag/va-greater-los-angeles-healthcare-system/",
+            "https://explore.moonbase.biz/awards/NIH_10898669",
+            "https://reporter.nih.gov/project-details/9782672",
+            "https://mentalhealthrehabs.com/treatment-center/va-greater-la-healthcare-system-west-los-angeles-healthcare-center-los-angeles/",
+            "https://grantsights.com/blog/nih-grant-deadlines"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 9696,
+          "durationMs": 1942,
+          "costDollars": 0.005,
+          "query": "moonbase NIH awards VA GREATER LOS ANGELES HEALTHCARE SYSTEM 2026 award notice date",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://explore.moonbase.biz/awards/NIH_11019747",
+            "https://explore.moonbase.biz/awards/NIH_10948914",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026/04/nih-awards-by-month",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=",
+            "https://grants.nih.gov/",
+            "https://explore.moonbase.biz/awards/NIH_10907436",
+            "https://explore.moonbase.biz/awards/NIH_11111899",
+            "https://explore.moonbase.biz/awards/NIH_10913407",
+            "https://explore.moonbase.biz/institutions/va-greater-los-angeles-healthcare-system"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 9697,
+          "durationMs": 2251,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project VA GREATER LOS ANGELES HEALTHCARE SYSTEM fiscal year 2027 new award principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://edrn.nci.nih.gov/about-edrn/sites/976-va-greater-los-angeles-healthcare-system/",
+            "https://reporter.nih.gov/project-details/10874086&gsessionid=nU2rEODY9BMA3Akd_tnm5uUyXzijW_ByYEsRL4kfHDd72gzJHFz1rg",
+            "https://www.va.gov/greater-los-angeles-health-care/research/research-awards-and-impacts/",
+            "https://www.va.gov/greater-los-angeles-health-care/research/",
+            "https://reporter.nih.gov/",
+            "https://www.va.gov/greater-los-angeles-health-care/news-releases/",
+            "https://www.va.gov/greater-los-angeles-health-care/research/our-research/",
+            "https://federalreporter.nih.gov/",
+            "https://report.nih.gov/",
+            "https://www.va.gov/greater-los-angeles-health-care/stories/va-greater-los-angeles-healthcare-system-celebrates-national-va-research-week-2026/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 11975,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 8,
+          "kept": 15,
+          "trimmed": 0,
+          "keys": [
+            "20261101",
+            "20261201",
+            "angeles",
+            "greater",
+            "healthcare",
+            "los",
+            "system"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 11975,
+          "durationMs": 1290,
+          "costDollars": 0.018692,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 9291,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 11976,
+          "durationMs": 1421,
+          "costDollars": 0.007404,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3647,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 11976,
+          "durationMs": 1538,
+          "costDollars": 0.003088,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1489,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 13514,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "grants[].pi_name"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 13514,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 13514,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to VA Greater Los Angeles Healthcare System with notice date between 2026-11-01 and 2026-12-01"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards organization VA Greater Los Angeles Healthcare System project start 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "VA Greater Los Angeles Healthcare System NIH grant award notice November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH awarded grant VA Greater Los Angeles Healthcare System PI announced November 2026",
+            "depth": "standard"
+          }
+        ],
+        "official_sites": [
+          "reporter.nih.gov",
+          "report.nih.gov",
+          "grants.nih.gov"
+        ],
+        "direct_urls": []
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants were awarded to the VA Greater Los Angeles Healthcare System with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each?",
+        "NIH RePORTER new awards organization VA Greater Los Angeles Healthcare System project start 2026 principal investigator",
+        "VA Greater Los Angeles Healthcare System NIH grant award notice November 2026 principal investigator",
+        "NIH awarded grant VA Greater Los Angeles Healthcare System PI announced November 2026",
+        "moonbase NIH awards VA GREATER LOS ANGELES HEALTHCARE SYSTEM 2026 award notice date",
+        "reporter.nih.gov project VA GREATER LOS ANGELES HEALTHCARE SYSTEM fiscal year 2027 new award principal investigator",
+        "\"VA GREATER LOS ANGELES HEALTHCARE SYSTEM\" NIH award 2026 R01 notice date 2026-11"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/matchmaker",
+          "title": "NIH RePORTER Matchmaker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.va.gov/greater-los-angeles-health-care/research/",
+          "title": "Research | VA Greater Los Angeles health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.va.gov/greater-los-angeles-health-care/research/our-research/",
+          "title": "Our Research | VA Greater Los Angeles health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://edrn.cancer.gov/about-edrn/sites/976-va-greater-los-angeles-healthcare-system/",
+          "title": "VA Greater Los Angeles Healthcare System — Early Detection Research Network",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.losangeles.va.gov/pressreleases/summary.asp",
+          "title": "Press Releases - VA Greater Los Angeles Healthcare System",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://edrn.nci.nih.gov/about-edrn/sites/976-va-greater-los-angeles-healthcare-system/",
+          "title": "VA Greater Los Angeles Healthcare System — Early Detection Research Network",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://ops.opengrants.io/grants/bccma-va-imitigate-project-3-integrating-metabolic-and-vascular-sensors-to-monitor-cardiometabolic-disorders-after-nutrition-interventions",
+          "title": "BCCMA: VA-iMITIGATE Project 3: Integrating Metabolic and Vascular Sensors to Monitor Cardiometabolic Disorders after Nutrition Interventions - OpenGrants",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.nhlbi.nih.gov/science/preclude",
+          "title": "ImPlementation REsearCh to DEvelop interventions for People Living with HIV (PRECluDE) | NHLBI, NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://chipts.ucla.edu/2023/11/07/nih-grants-support-ucla-and-charles-drew-university-researchers-efforts-to-end-hiv-epidemic/",
+          "title": "NIH grants support UCLA and Charles Drew University researchers’ efforts to end HIV epidemic - CHIPTS - Center for HIV Identification, Prevention and Treatment Services",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://reporter.nih.gov/search/UpXTKx39C0O8BvyG-DhWqw/projects",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://reporter.nih.gov/project-details/10579603",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://explore.moonbase.biz/awards/NIH_10898669",
+          "title": "HSR&amp;D Research Career Scientist Award — Taylor, Stephanie L, VA GREATER LOS ANGELES HEALTHCARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://connect.uclahealth.org/dom/2023/09/05/year-2-september-5-more-rain/",
+          "title": "Year 2. September 5. More Rain! » Department of Medicine Blog",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://explore.moonbase.biz/awards/NIH_10913407",
+          "title": "HSR&amp;D Research Career Scientist Award — Martin, Jennifer L, VA GREATER LOS ANGELES HEALTHCARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.va.gov/greater-los-angeles-health-care/research/research-awards-and-impacts/",
+          "title": "Research Awards and Impacts | VA Greater Los Angeles health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://explore.moonbase.biz/institutions/va-greater-los-angeles-healthcare-system",
+          "title": "VA GREATER LOS ANGELES HEALTHCARE SYSTEM — Tech Transfer Dashboard | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.linkedin.com/company/va-greater-los-angeles-healthcare-system-west-los-angeles126",
+          "title": "VA GREATER LOS ANGELES HEALTHCARE SYSTEM, WEST LOS ANGELES126",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://news.asu.edu/20221214-nih-award-addresses-common-hospital-infection",
+          "title": "NIH award addresses common hospital infection | ASU News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://newsroom.ucla.edu/dept/faculty/ucla-fielding-school-awarded-nih-grant-diabetes-research",
+          "title": "UCLA Fielding School of Public Health-led team awarded $2.1 million NIH grant for diabetes research | UCLA",
+          "kind": "snippet",
+          "published": "2025-04-18"
+        },
+        {
+          "id": "S20",
+          "url": "https://explore.moonbase.biz/awards/NIH_11019747",
+          "title": "A Novel Acceptance-based Treatment for Insomnia in Veterans with Post-Traumatic Stress Disorder — Martin, Jennifer L, VA GREATER LOS ANGELES HEALTHCARE SYSTEM | Moonbase",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://explore.moonbase.biz/awards/NIH_10907436",
+          "title": "Evaluating Group-Based Psychological Treatments over Home Video Teleconference for Older Veterans with Chronic Pain — Yarns, Brandon C, VA GREATER LOS ANGELES HEALTHCARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://explore.moonbase.biz/awards/NIH_11158826",
+          "title": "Sleep health in special populations — Martin, Jennifer L, UNIVERSITY OF CALIFORNIA LOS ANGELES | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://explore.moonbase.biz/awards/NIH_10948914",
+          "title": "BLRD Research Career Scientist Award Application — Gukovskaya, Anna S., VA GREATER LOS ANGELES HEALTHCARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://explore.moonbase.biz/awards/NIH_10695528",
+          "title": "Evaluation of PARP7 dependency as a novel therapeutic target for non-small cell lung cancer — Dubinett, Steven M., VA GREATER LOS ANGELES HEALTHCARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://explore.moonbase.biz/awards/NIH_11061868",
+          "title": "Suppression of elevated intracellular Ca2+ as an early intervention to prevent vision loss — Brecha, Nicholas C., VA GREATER LOS ANGELES HEALTHCARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://explore.moonbase.biz/awards/NIH_11166301",
+          "title": "Sleep and Brain Thermoregulation — Siegel, Jerome M, VA GREATER LOS ANGELES HEALTHCARE SYSTEM | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://reporter.nih.gov/project-details/7870250",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12649997/",
+          "title": "Multiscale Coronary Arterial Network Generation and Hemodynamics Using Patient-Specific Fractional Myocardial Blood Volume - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://pancreatic.org/dr-anna-gukovskaya-from-seed-grant-to-global-recognition-in-pancreatic-research/",
+          "title": "Dr. Anna Gukovskaya: From Seed Grant to Global Recognition in Pancreatic Research - Hirshberg Foundation for Pancreatic Cancer Research",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://ph.ucla.edu/news-events/news/ucla-fielding-school-public-health-led-team-awarded-21-million-nih-grant-diabetes",
+          "title": "UCLA Fielding School of Public Health... | UCLA Fielding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8635081/",
+          "title": "Perioperative Pain Management Issues Unique to Older Adults Undergoing Surgery: A Narrative Review - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://explore.moonbase.biz/awards/NIH_11229006",
+          "title": "A Pragmatic Trial of Emotional Awareness and Expression Therapy for Veterans with Chronic Pain — Yarns, Brandon C, UNIVERSITY OF CALIFORNIA LOS ANGELES | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026/04/nih-awards-by-month",
+          "title": "NIH Awards by Month | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://grants.nih.gov/",
+          "title": "Home Page | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://explore.moonbase.biz/awards/NIH_11111899",
+          "title": "Creating precision in metastatic hormone sensitive prostate cancer: Using tumor genetics and patient characteristics to predict outcomes and improve treatment selection — Schoen, Martin, ST. LOUIS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://reporter.nih.gov/project-details/10874086&gsessionid=nU2rEODY9BMA3Akd_tnm5uUyXzijW_ByYEsRL4kfHDd72gzJHFz1rg",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://www.va.gov/greater-los-angeles-health-care/news-releases/",
+          "title": "News releases | VA Greater Los Angeles health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://federalreporter.nih.gov/",
+          "title": "Federal RePORTER - Smart Search: Find federal agencies scientific awards data from this easy to use seamless search interface.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://report.nih.gov/",
+          "title": "NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://www.va.gov/greater-los-angeles-health-care/stories/va-greater-los-angeles-healthcare-system-celebrates-national-va-research-week-2026/",
+          "title": "VA Greater Los Angeles Healthcare System Celebrates National VA Research Week 2026 | VA Greater Los Angeles health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://reporter.nih.gov/project-details/10585591",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://grantsights.com/blog/nih-r01-research-project-grant",
+          "title": "NIH R01 Grant 2026: Deadlines, Fit, Success Rates",
+          "kind": "snippet",
+          "published": "2026-06-02"
+        },
+        {
+          "id": "S46",
+          "url": "https://mynewsla.com/tag/va-greater-los-angeles-healthcare-system/",
+          "title": "VA Greater Los Angeles Healthcare System Archives - MyNewsLA.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://reporter.nih.gov/project-details/9782672",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S48",
+          "url": "https://mentalhealthrehabs.com/treatment-center/va-greater-la-healthcare-system-west-los-angeles-healthcare-center-los-angeles/",
+          "title": "VA Greater LA Healthcare System West Los Angeles Healthcare Center - Los Angeles - Mental Health Rehabs",
+          "kind": "snippet",
+          "published": "2021-09-13"
+        },
+        {
+          "id": "S49",
+          "url": "https://grantsights.com/blog/nih-grant-deadlines",
+          "title": "NIH Deadlines 2026-2027: Standard Due Dates for R01, R21",
+          "kind": "snippet",
+          "published": "2026-11-02"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "grants[].pi_name"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "364",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants were awarded to the VA Greater Los Angeles Healthcare System with notice dates between 2026-11-01 and 2026-12-01, and who is the principal investigator on each?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "v4a",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"HAMILTON, ALISON B.; JACOBS, JONATHAN PATRICK; JIMENEZ, AMY M\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a recent window."
+}

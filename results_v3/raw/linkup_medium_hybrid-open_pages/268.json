@@ -1,0 +1,912 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The newest version seen on PyPI is **code-coordinator 0.5.896** [E2]. An older version, 0.5.891, is also listed [E3].\n\nThe release date of 0.5.896 **could not be verified**. The only date in the evidence, **Dec 1, 2026**, comes from the page for version 0.5.892 [E1], not 0.5.896. Because 0.5.896 is the higher version, it was presumably released on or after that date, but this is not confirmed.",
+  "structured": {
+    "latest_version": "0.5.896",
+    "release_date": null
+  },
+  "grounding": [
+    {
+      "field": "latest_version",
+      "citations": [
+        {
+          "url": "https://pypi.org/project/code-coordinator/0.5.896/",
+          "title": "code-coordinator · PyPI",
+          "excerpt": "pip install code-coordinator==0.5.896 Copy PIP instructions",
+          "evidenceId": "E2"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.123762,
+  "wallSeconds": 25.928234917111695,
+  "raw": {
+    "id": "run_20d08e7906f5",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What is the newest released version of the Python package 'code-coordinator' on PyPI, and what is its release date?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "The newest version seen on PyPI is **code-coordinator 0.5.896** [E2]. An older version, 0.5.891, is also listed [E3].\n\nThe release date of 0.5.896 **could not be verified**. The only date in the evidence, **Dec 1, 2026**, comes from the page for version 0.5.892 [E1], not 0.5.896. Because 0.5.896 is the higher version, it was presumably released on or after that date, but this is not confirmed.",
+      "structured": {
+        "latest_version": "0.5.896",
+        "release_date": null
+      },
+      "grounding": [
+        {
+          "field": "latest_version",
+          "citations": [
+            {
+              "url": "https://pypi.org/project/code-coordinator/0.5.896/",
+              "title": "code-coordinator · PyPI",
+              "excerpt": "pip install code-coordinator==0.5.896 Copy PIP instructions",
+              "evidenceId": "E2"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 12,
+      "searches": 5,
+      "fetches": 14,
+      "inputTokens": 19519,
+      "outputTokens": 1162
+    },
+    "costDollars": {
+      "llm": 0.056762,
+      "search": 0.025,
+      "fetch": 0.042,
+      "total": 0.123762
+    },
+    "durationMs": 25928,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "software_version",
+          "agent": "v2b"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:record",
+          "startMs": 1,
+          "durationMs": 227,
+          "costDollars": 0.001,
+          "url": "https://pypi.org/project/code-coordinator/",
+          "renderJs": false,
+          "chars": 209
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:record:renderJs",
+          "startMs": 228,
+          "durationMs": 275,
+          "costDollars": 0.005,
+          "url": "https://pypi.org/project/code-coordinator/",
+          "renderJs": true,
+          "chars": 209
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 1,
+          "durationMs": 1947,
+          "costDollars": 0.005,
+          "query": "What is the newest released version of the Python package 'code-coordinator' on PyPI, and what is its release date?",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://pypi.org/project/code-coordinator/0.5.898/"
+          ],
+          "domains": [
+            "pypi.org"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2044,
+          "costDollars": 0.00388,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1165,
+          "outputTokens": 155,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2044,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "lookup",
+          "slots": [
+            "latest_version",
+            "release_date"
+          ],
+          "subject": "code-coordinator",
+          "official": [
+            "pypi.org"
+          ],
+          "queries": [
+            "code-coordinator PyPI release history latest version and upload date"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 2477,
+          "costDollars": 0.005,
+          "query": "What is the newest released version of the Python package 'code-coordinator' on PyPI, and what is its release date?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://pypi.org/project/code-coordinator/0.5.886/",
+            "https://pypi.org/project/code-coordinator/0.5.706",
+            "https://spiral.ai/integrations/zapier/pypi-release-details",
+            "https://apify.com/automly/pypi-package-metadata-api",
+            "https://apify.com/transparent_meteorite/pypi-package-stats-releases",
+            "https://spiral.ai/integrations/antigravity/pypi-release-details",
+            "https://spiral.ai/integrations/manus/pypi-release-details",
+            "https://en.wikipedia.org/wiki/Python_Package_Index",
+            "https://pypi.org/project/coordinator/",
+            "https://www.articsledge.com/post/python-package-index-pypi"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2478,
+          "durationMs": 2424,
+          "costDollars": 0.005,
+          "query": "code-coordinator PyPI release history latest version and upload date",
+          "depth": "standard",
+          "results": 6,
+          "urls": [
+            "https://pypi.org/project/code-coordinator/0.5.892/",
+            "https://pypi.org/project/coordinator/",
+            "https://apify.com/automly/pypi-release-monitor-api",
+            "https://github.com/pypi",
+            "https://pypi.org/project/code-coordinator/0.5.431",
+            "https://pypi.org/project/releases/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefetch:speculative",
+          "startMs": 4903,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://pypi.org/project/code-coordinator/0.5.898/",
+            "https://pypi.org/project/code-coordinator/0.5.886/"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative",
+          "startMs": 4909,
+          "durationMs": 233,
+          "costDollars": 0.001,
+          "url": "https://pypi.org/project/code-coordinator/0.5.886/",
+          "renderJs": false,
+          "chars": 209
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative",
+          "startMs": 4908,
+          "durationMs": 236,
+          "costDollars": 0.001,
+          "url": "https://pypi.org/project/code-coordinator/0.5.898/",
+          "renderJs": false,
+          "chars": 209
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:renderJs",
+          "startMs": 5142,
+          "durationMs": 263,
+          "costDollars": 0.005,
+          "url": "https://pypi.org/project/code-coordinator/0.5.886/",
+          "renderJs": true,
+          "chars": 209
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:renderJs",
+          "startMs": 5144,
+          "durationMs": 268,
+          "costDollars": 0.005,
+          "url": "https://pypi.org/project/code-coordinator/0.5.898/",
+          "renderJs": true,
+          "chars": 209
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4907,
+          "durationMs": 1656,
+          "costDollars": 0.002264,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1077,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4904,
+          "durationMs": 2017,
+          "costDollars": 0.005904,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2167,
+          "outputTokens": 157,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4906,
+          "durationMs": 2189,
+          "costDollars": 0.00552,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2145,
+          "outputTokens": 123,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7096,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "unconfirmed": [
+            "latest_version"
+          ],
+          "read": 14
+        },
+        {
+          "kind": "decision",
+          "step": "extract:copycat-fallback",
+          "startMs": 7096,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "count": 3
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7096,
+          "durationMs": 1315,
+          "costDollars": 0.00287,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1380,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8411,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "latest_version"
+          ],
+          "read": 3
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 8411,
+          "durationMs": 1670,
+          "costDollars": 0.002272,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1081,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10082,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "latest_version"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 10082,
+          "durationMs": 241,
+          "costDollars": 0.001,
+          "url": "https://pypi.org/project/code-coordinator/0.5.892/",
+          "renderJs": false,
+          "chars": 209
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 10323,
+          "durationMs": 273,
+          "costDollars": 0.005,
+          "url": "https://pypi.org/project/code-coordinator/0.5.892/",
+          "renderJs": true,
+          "chars": 209
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10597,
+          "durationMs": 1647,
+          "costDollars": 0.002028,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 959,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 12244,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "latest_version"
+          ],
+          "read": 1
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 12244,
+          "durationMs": 2595,
+          "costDollars": 0.004952,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 1636,
+          "outputTokens": 168,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 14840,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "Release date found (Dec 1, 2026) but latest version not confirmed. Candidate version pages exist (0.5.706, 0.5.431) but it is unclear which is newest; the project main page should show the latest version.",
+          "listMode": false,
+          "queries": [
+            "code-coordinator pypi.org project page"
+          ],
+          "fetch": [
+            "https://pypi.org/project/code-coordinator/0.5.706"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 14841,
+          "durationMs": 574,
+          "costDollars": 0.001,
+          "url": "https://pypi.org/project/code-coordinator/0.5.706",
+          "renderJs": false,
+          "chars": 209
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:renderJs",
+          "startMs": 15415,
+          "durationMs": 293,
+          "costDollars": 0.005,
+          "url": "https://pypi.org/project/code-coordinator/0.5.706",
+          "renderJs": true,
+          "chars": 209
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 14840,
+          "durationMs": 1361,
+          "costDollars": 0.005,
+          "query": "code-coordinator pypi.org project page",
+          "depth": "standard",
+          "results": 3,
+          "urls": [
+            "https://pypi.org/project/code-coordinator/0.5.896/",
+            "https://pypi.org/project/coordinator/",
+            "https://pypi.org/project/claude-coordinator/0.4.71/"
+          ],
+          "domains": [
+            "pypi.org"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 14840,
+          "durationMs": 2321,
+          "costDollars": 0.005,
+          "query": "code-coordinator pypi.org project page",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://pypi.org/project/code-coordinator/0.5.891/",
+            "https://pypi.org/project/coordinator/",
+            "https://docs.pypi.org/project_metadata/",
+            "https://www.articsledge.com/post/python-package-index-pypi",
+            "https://pypi.org/project/code-coordinator/0.5.811",
+            "https://pypi.org/help/",
+            "https://github.com/pypi",
+            "https://pydevtools.com/handbook/explanation/what-is-pypi/",
+            "https://en.wikipedia.org/wiki/Python_Package_Index",
+            "https://pypi.org/project/claude-coordinator/0.4.71/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 17162,
+          "durationMs": 1350,
+          "costDollars": 0.005286,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2588,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 17162,
+          "durationMs": 2486,
+          "costDollars": 0.007306,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2688,
+          "outputTokens": 193,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 19648,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [],
+          "read": 11
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 19649,
+          "durationMs": 237,
+          "costDollars": 0.001,
+          "url": "https://pypi.org/project/code-coordinator/0.5.891/",
+          "renderJs": false,
+          "chars": 209
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 19649,
+          "durationMs": 239,
+          "costDollars": 0.001,
+          "url": "https://pypi.org/project/code-coordinator/0.5.896/",
+          "renderJs": false,
+          "chars": 209
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 19888,
+          "durationMs": 300,
+          "costDollars": 0.005,
+          "url": "https://pypi.org/project/code-coordinator/0.5.896/",
+          "renderJs": true,
+          "chars": 209
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:renderJs",
+          "startMs": 19886,
+          "durationMs": 506,
+          "costDollars": 0.005,
+          "url": "https://pypi.org/project/code-coordinator/0.5.891/",
+          "renderJs": true,
+          "chars": 209
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 20392,
+          "durationMs": 1533,
+          "costDollars": 0.002272,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1081,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 21925,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [],
+          "read": 2
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 21925,
+          "durationMs": 4002,
+          "costDollars": 0.012208,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1552,
+          "outputTokens": 300,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "lookup",
+        "slots": [
+          {
+            "name": "latest_version",
+            "description": "Newest released version number of the Python package code-coordinator on PyPI"
+          },
+          {
+            "name": "release_date",
+            "description": "Upload/release date of that latest version on PyPI"
+          }
+        ],
+        "queries": [
+          {
+            "q": "code-coordinator PyPI release history latest version and upload date",
+            "depth": "standard"
+          }
+        ],
+        "subject": "code-coordinator",
+        "official_sites": [
+          "pypi.org"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "latest_version": "string; latest version",
+        "release_date": "string; release date"
+      },
+      "queries": [
+        "What is the newest released version of the Python package 'code-coordinator' on PyPI, and what is its release date?",
+        "code-coordinator PyPI release history latest version and upload date",
+        "code-coordinator pypi.org project page"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "release_date",
+          "value": "Dec 1, 2026",
+          "source_id": "S13",
+          "url": "https://pypi.org/project/code-coordinator/0.5.892/",
+          "quote": "Dec 1, 2026 2 release files No provenance",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "latest_version",
+          "value": "0.5.896 (newest version seen among sources; 0.5.891 also listed, older)",
+          "source_id": "S18",
+          "url": "https://pypi.org/project/code-coordinator/0.5.896/",
+          "quote": "pip install code-coordinator==0.5.896 Copy PIP instructions",
+          "entity": "code-coordinator",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "latest_version",
+          "value": "0.5.891 (version shown on this page; older than 0.5.896)",
+          "source_id": "S20",
+          "url": "https://pypi.org/project/code-coordinator/0.5.891/",
+          "quote": "pip install code-coordinator==0.5.891 Copy PIP instructions",
+          "entity": "code-coordinator",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [
+        {
+          "slot": "latest_version",
+          "value": "0.5.898 (newest version seen among the sources)",
+          "source_id": "S2",
+          "quote": "https://pypi.org/project/code-coordinator/0.5.898/",
+          "reason": "quote not found in source"
+        },
+        {
+          "slot": "release_date",
+          "value": "Dec 3, 2026 (for version 0.5.898)",
+          "source_id": "S2",
+          "quote": "Key dates: Released: Dec 3, 2026",
+          "reason": "quote not found in source"
+        },
+        {
+          "slot": "latest_version",
+          "value": "0.5.892",
+          "source_id": "S13",
+          "quote": "code-coordinator · PyPI",
+          "reason": "quote not found in source"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://pypi.org/project/code-coordinator/",
+          "title": "https://pypi.org/project/code-coordinator/",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://pypi.org/project/code-coordinator/0.5.898/",
+          "title": "code-coordinator · PyPI",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://pypi.org/project/code-coordinator/0.5.886/",
+          "title": "code-coordinator · PyPI",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://pypi.org/project/code-coordinator/0.5.706",
+          "title": "PyPI · The Python Package Index",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://spiral.ai/integrations/zapier/pypi-release-details",
+          "title": "How to Look Up PyPI Release Details in Zapier",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://apify.com/automly/pypi-package-metadata-api",
+          "title": "PyPI Scraper: Python Package Versions, Downloads &amp; Licenses · Apify",
+          "kind": "snippet",
+          "published": "2026-05-25"
+        },
+        {
+          "id": "S7",
+          "url": "https://apify.com/transparent_meteorite/pypi-package-stats-releases",
+          "title": "PyPI Package Stats and New Releases Tracker · Apify",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S8",
+          "url": "https://spiral.ai/integrations/antigravity/pypi-release-details",
+          "title": "How to Look Up PyPI Release Details in Google Antigravity",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://spiral.ai/integrations/manus/pypi-release-details",
+          "title": "How to Look Up PyPI Release Details in Manus",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://en.wikipedia.org/wiki/Python_Package_Index",
+          "title": "Python Package Index - Wikipedia",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://pypi.org/project/coordinator/",
+          "title": "coordinator · PyPI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.articsledge.com/post/python-package-index-pypi",
+          "title": "What is PyPI? Complete Python Package Index Guide 2026",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://pypi.org/project/code-coordinator/0.5.892/",
+          "title": "code-coordinator · PyPI",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://apify.com/automly/pypi-release-monitor-api",
+          "title": "PyPI Release Monitor: Track New Python Package Versions · Apify",
+          "kind": "snippet",
+          "published": "2026-05-26"
+        },
+        {
+          "id": "S15",
+          "url": "https://github.com/pypi",
+          "title": "PyPI - The Python Package Index",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://pypi.org/project/code-coordinator/0.5.431",
+          "title": "PyPI · The Python Package Index",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://pypi.org/project/releases/",
+          "title": "releases · PyPI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://pypi.org/project/code-coordinator/0.5.896/",
+          "title": "code-coordinator · PyPI",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://pypi.org/project/claude-coordinator/0.4.71/",
+          "title": "claude-coordinator · PyPI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://pypi.org/project/code-coordinator/0.5.891/",
+          "title": "code-coordinator · PyPI",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://docs.pypi.org/project_metadata/",
+          "title": "Project Metadata - PyPI User Documentation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://pypi.org/project/code-coordinator/0.5.811",
+          "title": "PyPI · The Python Package Index",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://pypi.org/help/",
+          "title": "Home - PyPI User Documentation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://pydevtools.com/handbook/explanation/what-is-pypi/",
+          "title": "What is PyPI (Python Package Index)? | pydevtools",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 3,
+        "rejectedEvidence": 3,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "pypi.org"
+        ],
+        "listTask": false,
+        "subject": "code-coordinator",
+        "confirmed": [
+          "latest_version",
+          "release_date"
+        ],
+        "sourceTiers": {
+          "copycat": 3,
+          "unknown": 5,
+          "reputable": 1,
+          "official": 15
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "268",
+  "category": "niche_software_releases",
+  "task": "What is the newest released version of the Python package 'code-coordinator' on PyPI, and what is its release date?",
+  "output_fields": "latest_version, release_date",
+  "effort": "medium",
+  "combo": "hybrid-open_pages",
+  "persona": "developer tools / AI coding agents",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_version\": \"0.5.886\", \"release_date\": \"2026-12-01\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://pypi.org/project/code-coordinator/",
+  "why_hard": "Released hours or days ago; niche package."
+}

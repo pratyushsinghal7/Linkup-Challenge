@@ -1,0 +1,397 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The newest released version of **plainshark** on PyPI is **0.1.2** [E1]. It was released on **Dec 1, 2026**, and PyPI marks it as the latest release [E2].",
+  "structured": {
+    "latest_version": "0.1.2",
+    "release_date": "Dec 1, 2026"
+  },
+  "grounding": [
+    {
+      "field": "latest_version",
+      "citations": [
+        {
+          "url": "https://pypi.org/project/plainshark/",
+          "title": "https://pypi.org/project/plainshark/",
+          "excerpt": "# plainshark 0.1.2",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "release_date",
+      "citations": [
+        {
+          "url": "https://pypi.org/project/plainshark/",
+          "title": "https://pypi.org/project/plainshark/",
+          "excerpt": "-   **Released:** Dec 1, 2026\n\nLatest release",
+          "evidenceId": "E2"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.05055,
+  "wallSeconds": 6.467358165886253,
+  "raw": {
+    "id": "run_ae9f09210488",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What is the newest released version of the Python package 'plainshark' (the tool that turns plain English into Wireshark/tshark display filters offline), and what is its release date?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "The newest released version of **plainshark** on PyPI is **0.1.2** [E1]. It was released on **Dec 1, 2026**, and PyPI marks it as the latest release [E2].",
+      "structured": {
+        "latest_version": "0.1.2",
+        "release_date": "Dec 1, 2026"
+      },
+      "grounding": [
+        {
+          "field": "latest_version",
+          "citations": [
+            {
+              "url": "https://pypi.org/project/plainshark/",
+              "title": "https://pypi.org/project/plainshark/",
+              "excerpt": "# plainshark 0.1.2",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "release_date",
+          "citations": [
+            {
+              "url": "https://pypi.org/project/plainshark/",
+              "title": "https://pypi.org/project/plainshark/",
+              "excerpt": "-   **Released:** Dec 1, 2026\n\nLatest release",
+              "evidenceId": "E2"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 3,
+      "searches": 4,
+      "fetches": 1,
+      "inputTokens": 10420,
+      "outputTokens": 440
+    },
+    "costDollars": {
+      "llm": 0.02955,
+      "search": 0.02,
+      "fetch": 0.001,
+      "total": 0.05055
+    },
+    "durationMs": 6467,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "software_version",
+          "agent": "v2b"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:record",
+          "startMs": 3,
+          "durationMs": 153,
+          "costDollars": 0.001,
+          "url": "https://pypi.org/project/plainshark/",
+          "renderJs": false,
+          "chars": 21737
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 1203,
+          "costDollars": 0.003766,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1183,
+          "outputTokens": 140,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 1203,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "lookup",
+          "slots": [
+            "latest_version",
+            "release_date"
+          ],
+          "subject": "plainshark",
+          "official": [
+            "pypi.org",
+            "github.com"
+          ],
+          "queries": [
+            "plainshark PyPI release history latest version"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3,
+          "durationMs": 1321,
+          "costDollars": 0.005,
+          "query": "What is the newest released version of the Python package 'plainshark' (the tool that turns plain English into Wireshark/tshark display filters offline), and what is its release date?",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://pypi.org/project/plainshark/"
+          ],
+          "domains": [
+            "pypi.org"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 1419,
+          "costDollars": 0.005,
+          "query": "What is the newest released version of the Python package 'plainshark' (the tool that turns plain English into Wireshark/tshark display filters offline), and what is its release date?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://pypi.org/project/plainshark/",
+            "https://github.com/CharlesKnell/get-pypi-project-release-dates"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 1426,
+          "durationMs": 1386,
+          "costDollars": 0.005,
+          "query": "plainshark PyPI release history latest version",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://pypi.org/project/plainshark/",
+            "https://pipeworx.io/docs/reference/pypi/pypi_list_releases/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 1427,
+          "durationMs": 1418,
+          "costDollars": 0.005,
+          "query": "plainshark PyPI release history latest version",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "github.com"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2846,
+          "durationMs": 1260,
+          "costDollars": 0.017164,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 7867,
+          "outputTokens": 143,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 4114,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [],
+          "read": 3
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 4114,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 4114,
+          "durationMs": 2352,
+          "costDollars": 0.00862,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1370,
+          "outputTokens": 157,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "lookup",
+        "slots": [
+          {
+            "name": "latest_version",
+            "description": "Newest released version number of the plainshark Python package"
+          },
+          {
+            "name": "release_date",
+            "description": "Release date of that latest plainshark version"
+          }
+        ],
+        "queries": [
+          {
+            "q": "plainshark PyPI release history latest version",
+            "depth": "standard"
+          }
+        ],
+        "subject": "plainshark",
+        "official_sites": [
+          "pypi.org",
+          "github.com"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "latest_version": "string; latest version",
+        "release_date": "string; release date"
+      },
+      "queries": [
+        "What is the newest released version of the Python package 'plainshark' (the tool that turns plain English into Wireshark/tshark display filters offline), and what is its release date?",
+        "plainshark PyPI release history latest version"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "latest_version",
+          "value": "0.1.2",
+          "source_id": "S1",
+          "url": "https://pypi.org/project/plainshark/",
+          "quote": "# plainshark 0.1.2",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "release_date",
+          "value": "Dec 1, 2026 (version 0.1.2, latest release)",
+          "source_id": "S1",
+          "url": "https://pypi.org/project/plainshark/",
+          "quote": "-   **Released:** Dec 1, 2026\n\nLatest release",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://pypi.org/project/plainshark/",
+          "title": "https://pypi.org/project/plainshark/",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://github.com/CharlesKnell/get-pypi-project-release-dates",
+          "title": "GitHub - CharlesKnell/get-pypi-project-release-dates: get pypi release dates for projects/packages · GitHub",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://pipeworx.io/docs/reference/pypi/pypi_list_releases/",
+          "title": "pypi_list_releases — Pipeworx Docs",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 2,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "pypi.org",
+          "github.com"
+        ],
+        "listTask": false,
+        "subject": "plainshark",
+        "confirmed": [
+          "latest_version",
+          "release_date"
+        ],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 1,
+          "reputable": 0,
+          "official": 2
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "259",
+  "category": "niche_software_releases",
+  "task": "What is the newest released version of the Python package 'plainshark' (the tool that turns plain English into Wireshark/tshark display filters offline), and what is its release date?",
+  "output_fields": "latest_version, release_date",
+  "effort": "medium",
+  "combo": "sonnet-opus-hybrid",
+  "persona": "developer tools / AI coding agents",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_version\": \"0.1.2\", \"release_date\": \"2026-12-01\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://pypi.org/project/plainshark/",
+  "why_hard": "Released hours or days ago; niche package."
+}

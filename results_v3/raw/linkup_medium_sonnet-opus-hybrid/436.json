@@ -1,0 +1,799 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**WW International's deferred revenue was $21,943 thousand at September 30, 2026**, per its Q3 2026 Form 10-Q, its most recent balance sheet in the sources [E1].\n\n**The year-over-year percentage change could not be verified.** The 10-Q lists a comparison figure of $28,565 thousand next to the current value, but the source does not say which period that figure belongs to [E2]. In a 10-Q, the comparison column on the balance sheet is usually the prior fiscal year-end (likely December 31, 2025), not September 30, 2025. Calculating a year-over-year change from it would therefore be unreliable, and no percentage is given in the evidence [E2].",
+  "structured": {
+    "latest_value_usd": "21,943 thousand USD",
+    "yoy_change_pct": null
+  },
+  "grounding": [
+    {
+      "field": "latest_value_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+          "title": "10-Q",
+          "excerpt": "Deferred revenue · 21,943 · 28,565",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.103068,
+  "wallSeconds": 12.811972666997463,
+  "raw": {
+    "id": "run_5bdaa4b50f4c",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What were WW International, Inc.'s (ticker WW) deferred revenue, also called contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "**WW International's deferred revenue was $21,943 thousand at September 30, 2026**, per its Q3 2026 Form 10-Q, its most recent balance sheet in the sources [E1].\n\n**The year-over-year percentage change could not be verified.** The 10-Q lists a comparison figure of $28,565 thousand next to the current value, but the source does not say which period that figure belongs to [E2]. In a 10-Q, the comparison column on the balance sheet is usually the prior fiscal year-end (likely December 31, 2025), not September 30, 2025. Calculating a year-over-year change from it would therefore be unreliable, and no percentage is given in the evidence [E2].",
+      "structured": {
+        "latest_value_usd": "21,943 thousand USD",
+        "yoy_change_pct": null
+      },
+      "grounding": [
+        {
+          "field": "latest_value_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+              "title": "10-Q",
+              "excerpt": "Deferred revenue · 21,943 · 28,565",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 8,
+      "searches": 5,
+      "fetches": 1,
+      "inputTokens": 30002,
+      "outputTokens": 995
+    },
+    "costDollars": {
+      "llm": 0.077068,
+      "search": 0.025,
+      "fetch": 0.001,
+      "total": 0.103068
+    },
+    "durationMs": 12811,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "computed_from_filings",
+          "agent": "v2b"
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2460,
+          "costDollars": 0.005474,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1227,
+          "outputTokens": 302,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2460,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "latest_value_usd",
+            "yoy_change_pct"
+          ],
+          "subject": "WW International, Inc.",
+          "official": [
+            "sec.gov",
+            "ir.weightwatchers.com",
+            "weightwatchers.com"
+          ],
+          "queries": [
+            "WW International 10-Q 2026 condensed consolidated balance sheet deferred revenue September 2026",
+            "WW International deferred revenue contract liabilities balance sheet comparison prior year December 2025",
+            "WW International third quarter 2026 results balance sheet deferred revenue"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 2769,
+          "costDollars": 0.005,
+          "query": "What were WW International, Inc.'s (ticker WW) deferred revenue, also called contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://seekingalpha.com/symbol/WW/balance-sheet",
+            "https://weissratings.com/en/stock/ww-nasdaq/balance-sheet",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312526210307/ww-20260331.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312526197180/d195539dars.pdf",
+            "https://www.stocktitan.net/sec-filings/WW/8-k-ww-international-inc-reports-material-event-3989e3116235.html",
+            "https://annualreport.stocklight.com/nasdaq/ww/26754443.pdf",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000095017025064482/ww-20250329.htm",
+            "https://app.edgar.tools/companies/WW/disclosures/revenue"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2773,
+          "durationMs": 776,
+          "costDollars": 0.005,
+          "query": "WW International 10-Q 2026 condensed consolidated balance sheet deferred revenue September 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://greeksoup.ai/stocks/us/ww/documents/",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+            "https://www.stocktitan.net/sec-filings/WW/10-q-ww-international-inc-quarterly-earnings-report-72b4013b8cc1.html",
+            "https://www.zonebourse.com/actualite-bourse/ww-international-inc-reaffirme-ses-previsions-de-resultats-pour-l-exercice-2026-ce7f5dd2db8ff721",
+            "https://econotimes.com/WW-International-Reports-152-901-Million-in-Fiscal-Q3-Revenue-1772814",
+            "https://www.zonebourse.com/actualite-bourse/ww-international-inc-publie-ses-resultats-pour-le-troisieme-trimestre-et-les-neuf-mois-clos-le-30-ce785fdddd8df526",
+            "https://www.stocktitan.net/sec-filings/WW/",
+            "https://stocksavvy.ai/company/ww-international-inc-nasdaq/10-q",
+            "https://goldesel.de/aktien/news/ww-international-aktie-konzern-bestatigt-2026-ausblick-und-plant-kreditruckzahlung",
+            "https://www.tokenpost.com/news/business/50699"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2774,
+          "durationMs": 787,
+          "costDollars": 0.005,
+          "query": "WW International third quarter 2026 results balance sheet deferred revenue",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.minichart.com.sg/2026/11/05/ww-international-q3-2026-revenue-falls-to-152-9m-as-cash-drops-33-8m/",
+            "https://www.benzinga.com/news/26/11/62919688/ww-international-q3-2026-earnings-call-transcript",
+            "https://www.debelegger.nl/cijfertegel/WW.US/2026-Q3",
+            "https://econotimes.com/WW-International-Reports-152-901-Million-in-Fiscal-Q3-Revenue-1772814",
+            "https://www.tokenpost.com/news/business/50699",
+            "https://finance.yahoo.com/healthcare/articles/ww-international-inc-ww-q3-231806479.html",
+            "https://www.earningswhispers.com/epsdetails/WW",
+            "https://ca.investing.com/news/company-news/ww-international-inc-ww-q3-2026-earnings-call-highlights-clinical-revenue-surges-48-as--4936815",
+            "https://news.apps.myallies.com/article/578451/ww-international-reports-q3-2026-results-driven-by-clinical-subscription-growth",
+            "https://www.gurufocus.com/news/9174570/ww-international-inc-reports-q3-revenue-of-1529-million-exceeding-estimates-and-net-income-of-151-million"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 2774,
+          "durationMs": 1418,
+          "costDollars": 0.005,
+          "query": "WW International 10-Q 2026 condensed consolidated balance sheet deferred revenue September 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312526107148/d122531d8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312525142383/d943798d8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312525132797/d11056d8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312525113809/d895450d8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312525019282/d894990d8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312525177438/d71795d8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312523202878/d472785d8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312523135903/d356776d8k.htm",
+            "https://www.sec.gov/Archives/edgar/data/105319/000119312524251689/d812623d8k.htm"
+          ],
+          "domains": [
+            "sec.gov",
+            "ir.weightwatchers.com",
+            "weightwatchers.com"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2774,
+          "durationMs": 1588,
+          "costDollars": 0.005,
+          "query": "WW International deferred revenue contract liabilities balance sheet comparison prior year December 2025",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://stockanalysis.com/stocks/ww/financials/balance-sheet/",
+            "https://www.macroaxis.com/financials/WW/WW-International-Common",
+            "https://www.stocktitan.net/sec-filings/WW/10-k-ww-international-inc-files-annual-report-d08346bdc16d.html",
+            "https://www.stocktitan.net/sec-filings/WW/10-q-ww-international-inc-quarterly-earnings-report-72b4013b8cc1.html",
+            "https://www.gngresearch.com/stock/WW/financials/",
+            "https://markets.ft.markitdigital.com/data/equities/tearsheet/financials?s=WW%3ABRN&subView=BalanceSheet",
+            "https://www.angelone.in/us-stocks/ww-international-inc-common-stock",
+            "https://app.edgar.tools/companies/WW/disclosures/revenue",
+            "https://www.geminiq.com/stocks/WW",
+            "https://greeksoup.ai/stocks/us/ww/documents/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 4370,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 12
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4374,
+          "durationMs": 1248,
+          "costDollars": 0.008276,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4083,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4375,
+          "durationMs": 1324,
+          "costDollars": 0.006924,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3407,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4373,
+          "durationMs": 1358,
+          "costDollars": 0.00649,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3190,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4378,
+          "durationMs": 1365,
+          "costDollars": 0.005034,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2462,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4371,
+          "durationMs": 2046,
+          "costDollars": 0.01382,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5730,
+          "outputTokens": 236,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6419,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [],
+          "read": 30
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 6419,
+          "durationMs": 1026,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+          "renderJs": false,
+          "chars": 158023
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 7445,
+          "durationMs": 690,
+          "costDollars": 0.016822,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 8356,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8135,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [],
+          "read": 1
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 8135,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 8136,
+          "durationMs": 4675,
+          "costDollars": 0.014228,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1547,
+          "outputTokens": 402,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "latest_value_usd",
+            "description": "WW International deferred revenue (contract liabilities) in USD at the most recent balance-sheet date"
+          },
+          {
+            "name": "yoy_change_pct",
+            "description": "Percentage change in deferred revenue versus the same balance-sheet date one year earlier"
+          }
+        ],
+        "queries": [
+          {
+            "q": "WW International 10-Q 2026 condensed consolidated balance sheet deferred revenue September 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "WW International deferred revenue contract liabilities balance sheet comparison prior year December 2025",
+            "depth": "standard"
+          },
+          {
+            "q": "WW International third quarter 2026 results balance sheet deferred revenue",
+            "depth": "standard"
+          }
+        ],
+        "subject": "WW International, Inc.",
+        "official_sites": [
+          "sec.gov",
+          "ir.weightwatchers.com",
+          "weightwatchers.com"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "latest_value_usd": "string; latest value usd",
+        "yoy_change_pct": "string; yoy change pct"
+      },
+      "queries": [
+        "What were WW International, Inc.'s (ticker WW) deferred revenue, also called contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+        "WW International 10-Q 2026 condensed consolidated balance sheet deferred revenue September 2026",
+        "WW International deferred revenue contract liabilities balance sheet comparison prior year December 2025",
+        "WW International third quarter 2026 results balance sheet deferred revenue"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "latest_value_usd",
+          "value": "21,943 (thousand USD) deferred revenue at September 30, 2026 (most recent balance sheet in sources; also shown as $21.9 million)",
+          "source_id": "S3",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+          "quote": "Deferred revenue · 21,943 · 28,565",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "yoy_change_pct",
+          "value": "Comparison figure 28,565 (thousand USD) listed alongside 21,943 in the Q3 2026 10-Q; the source does not state which period it belongs to, and no percentage is given",
+          "source_id": "S3",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+          "quote": "Deferred revenue · 21,943 · 28,565",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://seekingalpha.com/symbol/WW/balance-sheet",
+          "title": "WW International, Inc. (WW) Stock Financials: Balance Sheet | Seeking Alpha",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://weissratings.com/en/stock/ww-nasdaq/balance-sheet",
+          "title": "WW International, Inc. (WW) Balance Sheet - Weiss Ratings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526448563/ww-20260930.htm",
+          "title": "10-Q",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526210307/ww-20260331.htm",
+          "title": "10-Q",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526197180/d195539dars.pdf",
+          "title": "2025 ANNUAL REPORT",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.stocktitan.net/sec-filings/WW/8-k-ww-international-inc-reports-material-event-3989e3116235.html",
+          "title": "Weight Watchers (WW) pivots to GLP-1 clinical model with 2026 revenue and EBITDA guidance",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://annualreport.stocklight.com/nasdaq/ww/26754443.pdf",
+          "title": "stocklight.com > Stocks > United States WW International, Inc. Common Stock >",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000095017025064482/ww-20250329.htm",
+          "title": "WW INTERNATIONAL, INC. - 10-Q - 2025-03-29",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://app.edgar.tools/companies/WW/disclosures/revenue",
+          "title": "Ww International (WW) Revenue Recognition (2018-2025 10-K) | edgar.tools",
+          "kind": "snippet",
+          "published": "2026-03-16"
+        },
+        {
+          "id": "S10",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312526107148/d122531d8k.htm",
+          "title": "WW INTERNATIONAL, INC. - 8-K - 2026-03-16",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312525142383/d943798d8k.htm",
+          "title": "WW INTERNATIONAL, INC. - 8-K - 2025-06-17",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312525132797/d11056d8k.htm",
+          "title": "WW INTERNATIONAL, INC. - 8-K - 2025-05-30",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312525113809/d895450d8k.htm",
+          "title": "WW INTERNATIONAL, INC. - 8-K - 2025-05-06",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312525019282/d894990d8k.htm",
+          "title": "WW INTERNATIONAL, INC. - 8-K - 2025-01-31",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312525177438/d71795d8k.htm",
+          "title": "WW INTERNATIONAL, INC. - 8-K - 2025-08-11",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312523202878/d472785d8k.htm",
+          "title": "WW INTERNATIONAL, INC. - 8-K - 2023-08-03",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312523135903/d356776d8k.htm",
+          "title": "WW INTERNATIONAL, INC. - 8-K - 2023-05-04",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.sec.gov/Archives/edgar/data/105319/000119312524251689/d812623d8k.htm",
+          "title": "WW INTERNATIONAL, INC. - 8-K - 2024-11-06",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://greeksoup.ai/stocks/us/ww/documents/",
+          "title": "WW International (WW) annual report (10-K), proxy statement and 10-Q filings · GreekSoup",
+          "kind": "snippet",
+          "published": "2026-11-05"
+        },
+        {
+          "id": "S20",
+          "url": "https://www.stocktitan.net/sec-filings/WW/10-q-ww-international-inc-quarterly-earnings-report-72b4013b8cc1.html",
+          "title": "WW International posts Q1 2026 loss, cash burn | WW Quarterly Report (10-Q)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://www.zonebourse.com/actualite-bourse/ww-international-inc-reaffirme-ses-previsions-de-resultats-pour-l-exercice-2026-ce7f5dd2db8ff721",
+          "title": "Ww International, Inc. réaffirme ses prévisions de résultats pour l&#039;exercice 2026 | Zonebourse",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://econotimes.com/WW-International-Reports-152-901-Million-in-Fiscal-Q3-Revenue-1772814",
+          "title": "WW International Reports $152.901 Million in Fiscal Q3 Revenue | EconoTimes",
+          "kind": "snippet",
+          "published": "2026-11-07"
+        },
+        {
+          "id": "S23",
+          "url": "https://www.zonebourse.com/actualite-bourse/ww-international-inc-publie-ses-resultats-pour-le-troisieme-trimestre-et-les-neuf-mois-clos-le-30-ce785fdddd8df526",
+          "title": "WW International, Inc. publie ses résultats pour le troisième trimestre et les neuf mois clos le 30 septembre 2026 | Zonebourse",
+          "kind": "snippet",
+          "published": "2026-11-05"
+        },
+        {
+          "id": "S24",
+          "url": "https://www.stocktitan.net/sec-filings/WW/",
+          "title": "WW SEC Filings - WW INTERNATIONAL, INC. 10-K, 10-Q, 8-K Forms",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://stocksavvy.ai/company/ww-international-inc-nasdaq/10-q",
+          "title": "Ww International, INC (NASDAQ: WW) 10-Q quarterly reports | StockSavvy.ai",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://goldesel.de/aktien/news/ww-international-aktie-konzern-bestatigt-2026-ausblick-und-plant-kreditruckzahlung",
+          "title": "WW International Aktie: Konzern best&#xE4;tigt 2026-Ausblick und plant Kreditr&#xFC;ckzahlung",
+          "kind": "snippet",
+          "published": "2026-11-17"
+        },
+        {
+          "id": "S27",
+          "url": "https://www.tokenpost.com/news/business/50699",
+          "title": "WW International Reports $1.51 EPS and $152.901 Million in Q3 Revenue | TokenPost",
+          "kind": "snippet",
+          "published": "2026-11-07"
+        },
+        {
+          "id": "S28",
+          "url": "https://stockanalysis.com/stocks/ww/financials/balance-sheet/",
+          "title": "WW International (WW) Balance Sheet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://www.macroaxis.com/financials/WW/WW-International-Common",
+          "title": "WW International (WW) Financials: Revenue & Cash Flow | Macroaxis",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://www.stocktitan.net/sec-filings/WW/10-k-ww-international-inc-files-annual-report-d08346bdc16d.html",
+          "title": "WW International outlines post-bankruptcy reset | WW Annual Report (10-K)",
+          "kind": "snippet",
+          "published": "2026-03-16"
+        },
+        {
+          "id": "S31",
+          "url": "https://www.gngresearch.com/stock/WW/financials/",
+          "title": "WW International (WW) Revenue, Profit &amp; Financial Statements",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://markets.ft.markitdigital.com/data/equities/tearsheet/financials?s=WW%3ABRN&subView=BalanceSheet",
+          "title": "WW International Inc, WW60:MUN financials - FT.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.angelone.in/us-stocks/ww-international-inc-common-stock",
+          "title": "WW International, Inc. Common Stock Share Price Today | WW - Stock Price Quote | Angel One",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.geminiq.com/stocks/WW",
+          "title": "WW INTERNATIONAL, INC. (WW) Stock Financials | GeminIQ",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://www.minichart.com.sg/2026/11/05/ww-international-q3-2026-revenue-falls-to-152-9m-as-cash-drops-33-8m/",
+          "title": "WW International Q3 2026 Revenue Falls to $152.9M as Cash Drops $33.8M – Minichart",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://www.benzinga.com/news/26/11/62919688/ww-international-q3-2026-earnings-call-transcript",
+          "title": "WW International Q3 2026 Earnings Call Transcript - WW International (NASDAQ:WW) - Benzinga",
+          "kind": "snippet",
+          "published": "2026-11-05"
+        },
+        {
+          "id": "S37",
+          "url": "https://www.debelegger.nl/cijfertegel/WW.US/2026-Q3",
+          "title": "WW International: cijfers over Q3 2026 | De Belegger",
+          "kind": "snippet",
+          "published": "2026-11-16"
+        },
+        {
+          "id": "S38",
+          "url": "https://finance.yahoo.com/healthcare/articles/ww-international-inc-ww-q3-231806479.html",
+          "title": "WW International Inc (WW) (Q3 2026) Earnings Call Highlights: Clinical Revenue Surges 48% as ...",
+          "kind": "snippet",
+          "published": "2026-11-05"
+        },
+        {
+          "id": "S39",
+          "url": "https://www.earningswhispers.com/epsdetails/WW",
+          "title": "Earnings Whispers | WW International Beat Consensus Estimates, Narrows Guidance - Earnings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://ca.investing.com/news/company-news/ww-international-inc-ww-q3-2026-earnings-call-highlights-clinical-revenue-surges-48-as--4936815",
+          "title": "WW International Inc (WW) (Q3 2026) Earnings Call Highlights: Clinical Revenue Surges 48% as ... By GuruFocus",
+          "kind": "snippet",
+          "published": "2026-11-05"
+        },
+        {
+          "id": "S41",
+          "url": "https://news.apps.myallies.com/article/578451/ww-international-reports-q3-2026-results-driven-by-clinical-subscription-growth",
+          "title": "WW International Reports Q3 2026 Results Driven by Clinical Subscription Growth - MyAllies News",
+          "kind": "snippet",
+          "published": "2026-11-05"
+        },
+        {
+          "id": "S42",
+          "url": "https://www.gurufocus.com/news/9174570/ww-international-inc-reports-q3-revenue-of-1529-million-exceeding-estimates-and-net-income-of-151-million",
+          "title": "WW International Inc Reports Q3 Revenue of $152.9 Million, Exceeding Estimates and Net Income of $15.1 Million",
+          "kind": "snippet",
+          "published": "2026-11-05"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 2,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "sec.gov",
+          "ir.weightwatchers.com",
+          "weightwatchers.com"
+        ],
+        "listTask": false,
+        "subject": "WW International, Inc.",
+        "confirmed": [
+          "latest_value_usd",
+          "yoy_change_pct"
+        ],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 29,
+          "reputable": 0,
+          "official": 13
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "436",
+  "category": "multi_hop_computed",
+  "task": "What were WW International, Inc.'s (ticker WW) deferred revenue, also called contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "medium",
+  "combo": "sonnet-opus-hybrid",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$21,943,000\", \"yoy_change_pct\": \"-20.6%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=105319&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

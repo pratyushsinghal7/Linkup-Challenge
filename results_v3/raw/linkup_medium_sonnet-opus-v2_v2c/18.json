@@ -1,0 +1,424 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Preferred Capital Partners Fund LLC's Form D (filed/signed 2026-12-01) reports a **total offering amount of $2,000,000 USD** [E1][E2]. For industry, the filer checked **\"Other\"** [E3].",
+  "structured": {
+    "total_offering_usd": "$2,000,000",
+    "industry": "Other"
+  },
+  "grounding": [
+    {
+      "field": "total_offering_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Total Offering Amount · $2,000,000 · USD · or Indefinite",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "industry",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "X\n\nOther\n\n5\\. Issuer Size",
+          "evidenceId": "E3"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.052696,
+  "wallSeconds": 13.731447209138423,
+  "raw": {
+    "id": "run_7a92f91f50c4",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "An investor tracking new capital raises wants to know about the Form D fundraising notice filed with the SEC in the last two weeks by Preferred Capital Partners Fund LLC of Sheridan, Wyoming. What was the total offering amount in USD, and what industry did the filer declare?",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "Preferred Capital Partners Fund LLC's Form D (filed/signed 2026-12-01) reports a **total offering amount of $2,000,000 USD** [E1][E2]. For industry, the filer checked **\"Other\"** [E3].",
+      "structured": {
+        "total_offering_usd": "$2,000,000",
+        "industry": "Other"
+      },
+      "grounding": [
+        {
+          "field": "total_offering_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Total Offering Amount · $2,000,000 · USD · or Indefinite",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "industry",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "X\n\nOther\n\n5\\. Issuer Size",
+              "evidenceId": "E3"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 4,
+      "searches": 4,
+      "fetches": 1,
+      "inputTokens": 9567,
+      "outputTokens": 736
+    },
+    "costDollars": {
+      "llm": 0.031696,
+      "search": 0.02,
+      "fetch": 0.001,
+      "total": 0.052696
+    },
+    "durationMs": 13731,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3,
+          "durationMs": 1430,
+          "costDollars": 0.005,
+          "query": "An investor tracking new capital raises wants to know about the Form D fundraising notice filed with the SEC in the last two weeks by Preferred Capital Partners Fund LLC of Sheridan, Wyoming. What was the total offering amount in USD, and what industry did the filer declare?",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 1434,
+          "costDollars": 0.005,
+          "query": "An investor tracking new capital raises wants to know about the Form D fundraising notice filed with the SEC in the last two weeks by Preferred Capital Partners Fund LLC of Sheridan, Wyoming. What was the total offering amount in USD, and what industry did the filer declare?",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/0002167917-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2733,
+          "costDollars": 0.0051,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1230,
+          "outputTokens": 264,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2733,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "total_offering_usd",
+            "industry"
+          ],
+          "subject": "Preferred Capital Partners Fund LLC",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "Preferred Capital Partners Fund LLC Sheridan Wyoming Form D total offering amount",
+            "Preferred Capital Partners Fund LLC SEC EDGAR Form D industry group filing 2026"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2735,
+          "durationMs": 1611,
+          "costDollars": 0.005,
+          "query": "Preferred Capital Partners Fund LLC SEC EDGAR Form D industry group filing 2026",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/0002167917-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2734,
+          "durationMs": 1831,
+          "costDollars": 0.005,
+          "query": "Preferred Capital Partners Fund LLC Sheridan Wyoming Form D total offering amount",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/0002167917-26-000001-index.htm",
+            "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4567,
+          "durationMs": 1776,
+          "costDollars": 0.004772,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1831,
+          "outputTokens": 111,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6344,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "unconfirmed": [
+            "industry"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 6344,
+          "durationMs": 440,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml",
+          "renderJs": false,
+          "chars": 9798
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6786,
+          "durationMs": 3883,
+          "costDollars": 0.01142,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4795,
+          "outputTokens": 183,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10673,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [],
+          "read": 1
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 10674,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 10675,
+          "durationMs": 3052,
+          "costDollars": 0.010404,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1711,
+          "outputTokens": 178,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "total_offering_usd",
+            "description": "Total offering amount in USD stated on the Form D filed by Preferred Capital Partners Fund LLC"
+          },
+          {
+            "name": "industry",
+            "description": "Industry group declared by the filer on the Form D (e.g., Pooled Investment Fund)"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Preferred Capital Partners Fund LLC Sheridan Wyoming Form D total offering amount",
+            "depth": "standard"
+          },
+          {
+            "q": "Preferred Capital Partners Fund LLC SEC EDGAR Form D industry group filing 2026",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Preferred Capital Partners Fund LLC",
+        "official_sites": [
+          "sec.gov"
+        ],
+        "date_from": "2026-11-18"
+      },
+      "slots": {
+        "total_offering_usd": "string; total offering usd",
+        "industry": "string; industry"
+      },
+      "queries": [
+        "An investor tracking new capital raises wants to know about the Form D fundraising notice filed with the SEC in the last two weeks by Preferred Capital Partners Fund LLC of Sheridan, Wyoming. What was the total offering amount in USD, and what industry did the filer declare?",
+        "Preferred Capital Partners Fund LLC Sheridan Wyoming Form D total offering amount",
+        "Preferred Capital Partners Fund LLC SEC EDGAR Form D industry group filing 2026"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "total_offering_usd",
+          "value": "$2,000,000 (Form D filed 2026-12-01)",
+          "source_id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml",
+          "quote": "Total Offering Amount · $2,000,000 · USD · or Indefinite",
+          "entity": "Preferred Capital Partners Fund LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "total_offering_usd",
+          "value": "$2,000,000 USD (Form D signed 2026-12-01)",
+          "source_id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml",
+          "quote": "Total Offering Amount\n\n$2,000,000\n\nUSD",
+          "entity": "Preferred Capital Partners Fund LLC",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "industry",
+          "value": "Other",
+          "source_id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml",
+          "quote": "X\n\nOther\n\n5\\. Issuer Size",
+          "entity": "Preferred Capital Partners Fund LLC",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/0002167917-26-000001-index.htm",
+          "title": "EDGAR Filing Documents for 0002167917-26-000001",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 3,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "sec.gov"
+        ],
+        "listTask": false,
+        "subject": "Preferred Capital Partners Fund LLC",
+        "confirmed": [
+          "industry",
+          "total_offering_usd"
+        ],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 0,
+          "reputable": 0,
+          "official": 2
+        },
+        "cacheHits": {
+          "search": 0,
+          "page": 0,
+          "fact": 0,
+          "route": 0
+        }
+      }
+    }
+  },
+  "task_id": "18",
+  "category": "early_signals_form_d",
+  "task": "An investor tracking new capital raises wants to know about the Form D fundraising notice filed with the SEC in the last two weeks by Preferred Capital Partners Fund LLC of Sheridan, Wyoming. What was the total offering amount in USD, and what industry did the filer declare?",
+  "output_fields": "total_offering_usd, industry",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "investor / sales early-signal tracking",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"total_offering_usd\": \"$2,000,000\", \"industry\": \"Other\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2167917/000216791726000001/primary_doc.xml",
+  "why_hard": "Private fundraising disclosed only in a recent SEC Form D (last 30 days); little or no press."
+}

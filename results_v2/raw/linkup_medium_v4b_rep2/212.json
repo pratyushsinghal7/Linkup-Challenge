@@ -1,0 +1,951 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**Could not be verified: none of the evidence shows Five Below declaring a quarterly dividend.**\n\n- An SEC exhibit describes a $0.59-per-share quarterly cash dividend declared December 2, 2026, payable on or before January 19, 2027 [E1][E2]. However, the exhibit does not name the company. It sits under EDGAR CIK 29534, which I believe belongs to a different retailer (Dollar General), not Five Below. That CIK-to-company match comes from my own knowledge, not from the evidence, but it is enough doubt that I have not attributed this dividend to Five Below.\n- Five Below's third-quarter fiscal 2026 earnings release was scheduled for after market close on December 2, 2026 [E3]. None of the sources reflects its contents.\n- Several lower-trust sources say Five Below pays no dividend and has not paid one historically [E5][E6][E7]. Public.com lists no dividend payable date [E4].\n\nBoth the dividend amount and the payment date are therefore left blank. Five Below's own Q3 FY2026 release or 8-K would confirm whether any dividend was declared.",
+  "structured": {
+    "dividend_per_share": null,
+    "payment_date": null
+  },
+  "grounding": [],
+  "costDollars": 0.079254,
+  "wallSeconds": 27.362950791139156,
+  "raw": {
+    "id": "run_c91e2e098974",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What was the per-share amount of the quarterly dividend Five Below (NASDAQ: FIVE) declared with its most recent earnings release, and when is it payable?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*+spec",
+    "output": {
+      "text": "**Could not be verified: none of the evidence shows Five Below declaring a quarterly dividend.**\n\n- An SEC exhibit describes a $0.59-per-share quarterly cash dividend declared December 2, 2026, payable on or before January 19, 2027 [E1][E2]. However, the exhibit does not name the company. It sits under EDGAR CIK 29534, which I believe belongs to a different retailer (Dollar General), not Five Below. That CIK-to-company match comes from my own knowledge, not from the evidence, but it is enough doubt that I have not attributed this dividend to Five Below.\n- Five Below's third-quarter fiscal 2026 earnings release was scheduled for after market close on December 2, 2026 [E3]. None of the sources reflects its contents.\n- Several lower-trust sources say Five Below pays no dividend and has not paid one historically [E5][E6][E7]. Public.com lists no dividend payable date [E4].\n\nBoth the dividend amount and the payment date are therefore left blank. Five Below's own Q3 FY2026 release or 8-K would confirm whether any dividend was declared.",
+      "structured": {
+        "dividend_per_share": null,
+        "payment_date": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 8,
+      "searches": 6,
+      "fetches": 5,
+      "inputTokens": 34481,
+      "outputTokens": 1942
+    },
+    "costDollars": {
+      "llm": 0.027254,
+      "search": 0.03,
+      "fetch": 0.022,
+      "total": 0.079254
+    },
+    "durationMs": 27362,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "software_version",
+          "agent": "v2b"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 928,
+          "costDollars": 0.005,
+          "query": "What was the per-share amount of the quarterly dividend Five Below (NASDAQ: FIVE) declared with its most recent earnings release, and when is it payable?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://public.com/stocks/five",
+            "https://www.investing.com/equities/five-below-inc-earnings",
+            "https://drillr.ai/stocks/five/news",
+            "https://finzer.io/en/stocks/xnas.five",
+            "https://beta.earningswhispers.com/stocks/FIVE",
+            "https://trade2spike.com/earnings/five-below",
+            "https://public.com/stocks/five/earnings",
+            "https://stockstofind.com/companies/FIVE/earnings",
+            "https://www.watchlistnews.com/five-below-nasdaqfive-releases-q4-2026-earnings-guidance/11331790.html",
+            "https://www.tipranks.com/stocks/five/earnings"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3150,
+          "costDollars": 0.000391,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1195,
+          "outputTokens": 544,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3150,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "dividend_per_share",
+            "payment_date"
+          ],
+          "subject": "Five Below",
+          "official": [
+            "fivebelow.com",
+            "sec.gov"
+          ],
+          "queries": [
+            "Five Below most recent earnings press release quarterly dividend declared per share 2026",
+            "Five Below board declares quarterly cash dividend per share payable date record date 2026",
+            "Five Below investor relations dividend policy announcement payable on record as of",
+            "Five Below 8-K earnings release exhibit 99.1 dividend declaration 2026"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3151,
+          "durationMs": 1509,
+          "costDollars": 0.005,
+          "query": "Five Below board declares quarterly cash dividend per share payable date record date 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://finrange.com/en/company/NASDAQ/FIVE/dividends",
+            "https://www.finanzen.at/aktien/five_below-aktie/bae",
+            "https://www.sonicwallet.com/companies/five-below",
+            "https://trendandticker.com/quote/five/dividends",
+            "https://news.alphastreet.com/ticker/five/press-release/",
+            "https://news.alphastreet.com/ticker/FIVE/",
+            "https://marketcapof.com/stocks/five.us/dividend-yield/",
+            "https://news.alphastreet.com/ticker/five/sec-filings/",
+            "https://news.alphastreet.com/ticker/five/press-release/page/2/",
+            "https://drillr.ai/stocks/five/news"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3151,
+          "durationMs": 1560,
+          "costDollars": 0.005,
+          "query": "Five Below most recent earnings press release quarterly dividend declared per share 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://beta.earningswhispers.com/stocks/FIVE",
+            "https://www.earningswhispers.com/stocks/FIVE",
+            "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-First-Quarter-Fiscal-2026-Financial-Results/default.aspx",
+            "https://www.finanzen.at/termine/five_below",
+            "https://www.gurufocus.com/news/9235933/five-below-five-q3-2026-eps-of-155-beats-108-estimate-revenue-of-130b-tops-forecast",
+            "https://markets.businessinsider.com/news/stocks/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date-1036780740",
+            "https://drillr.ai/stocks/five/news",
+            "https://www.globenewswire.com/news-release/2026/11/18/3406150/0/en/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date.html",
+            "https://beta.manilatimes.net/2026/11/19/tmt-newswire/globenewswire/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date/2473542",
+            "https://todayincooking.com/article/957560620-five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3152,
+          "durationMs": 1762,
+          "costDollars": 0.005,
+          "query": "Five Below 8-K earnings release exhibit 99.1 dividend declaration 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000083/five-20261202.htm",
+            "https://last10k.com/sec-filings/five/0001177609-26-000083.htm",
+            "https://www.finanzen.at/termine/five_below",
+            "https://kessler-prod.reta52d8.eas.morningstar.com/news/globe-newswire/9880743/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date",
+            "https://markets.businessinsider.com/news/stocks/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date-1036780740",
+            "https://beta.manilatimes.net/2026/11/19/tmt-newswire/globenewswire/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date/2473542",
+            "https://www.gngresearch.com/stock/FIVE/earnings/",
+            "https://finviz.com/news/424839/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date",
+            "https://beta.earningswhispers.com/stocks/FIVE",
+            "https://www.globenewswire.com/news-release/2026/11/18/3406150/0/en/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3152,
+          "durationMs": 2111,
+          "costDollars": 0.005,
+          "query": "Five Below most recent earnings press release quarterly dividend declared per share 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-First-Quarter-Fiscal-2026-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+            "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-Fourth-Quarter-and-Fiscal-2025-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/1317945/000149315226049387/R25.htm",
+            "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000006/five-20260318.htm",
+            "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-Third-Quarter-Fiscal-2026-Earnings-Release-and-Conference-Call-Date/default.aspx",
+            "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-First-Quarter-Fiscal-2026-Financial-Results/default.aspx",
+            "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000083/q32026fivebelowexhibit991.htm",
+            "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000003/five-20260112.htm",
+            "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-Fourth-Quarter-and-Fiscal-2025-Financial-Results/default.aspx"
+          ],
+          "domains": [
+            "fivebelow.com",
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3152,
+          "durationMs": 2289,
+          "costDollars": 0.005,
+          "query": "Five Below investor relations dividend policy announcement payable on record as of",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://investor.fivebelow.com/investor-resources/investor-faqs/default.aspx",
+            "https://finrange.com/en/company/NASDAQ/FIVE/dividends",
+            "https://walnutinvest.com/stocks/five/dividend",
+            "https://investor.fivebelow.com/investors/default.aspx",
+            "https://www.digrin.com/stocks/detail/0IPD.L/",
+            "https://marketcapof.com/stocks/five.us/dividend-yield/",
+            "https://mtrustcompany.marketminute.com/article/gnwcq-2026-8-19-five-below-inc-announces-second-quarter-fiscal-2026-earnings-release-and-conference-call-date-and-participation-in-upcoming-investor-conferences",
+            "https://grafa.com/en/company/five-below/us/five",
+            "https://bakersfield.marketminute.com/article/gnwcq-2026-8-19-five-below-inc-announces-second-quarter-fiscal-2026-earnings-release-and-conference-call-date-and-participation-in-upcoming-investor-conferences",
+            "https://kessler-prod.reta52d8.eas.morningstar.com/news/globe-newswire/9880743/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefetch:speculative",
+          "startMs": 5446,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+            "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-Third-Quarter-Fiscal-2026-Earnings-Release-and-Conference-Call-Date/default.aspx"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 5450,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 16
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 5454,
+          "durationMs": 284,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 35224
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 5455,
+          "durationMs": 377,
+          "costDollars": 0.001,
+          "url": "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-Third-Quarter-Fiscal-2026-Earnings-Release-and-Conference-Call-Date/default.aspx",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 13849
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5452,
+          "durationMs": 663,
+          "costDollars": 0.000443,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4376,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard:js",
+          "startMs": 5742,
+          "durationMs": 456,
+          "costDollars": 0.005,
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "renderJs": true,
+          "mode": "standard",
+          "chars": 35224
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5452,
+          "durationMs": 903,
+          "costDollars": 0.0004,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3950,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5450,
+          "durationMs": 1235,
+          "costDollars": 0.000385,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2855,
+          "outputTokens": 199,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5451,
+          "durationMs": 1768,
+          "costDollars": 0.000536,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3799,
+          "outputTokens": 313,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5453,
+          "durationMs": 1877,
+          "costDollars": 0.000478,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3836,
+          "outputTokens": 188,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7331,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 7,
+          "unconfirmed": [],
+          "read": 30
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:pro",
+          "startMs": 6202,
+          "durationMs": 1443,
+          "costDollars": 0.005,
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "renderJs": false,
+          "mode": "pro",
+          "chars": 35224
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:pro:js",
+          "startMs": 7649,
+          "durationMs": 11188,
+          "costDollars": 0.01,
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "renderJs": true,
+          "mode": "pro",
+          "chars": 35224
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 18840,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "usedMode": null,
+          "attempts": 4,
+          "bestChars": 35224
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 18841,
+          "durationMs": 1319,
+          "costDollars": 0.0012,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 11940,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 20160,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 20161,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 20161,
+          "durationMs": 7200,
+          "costDollars": 0.02342,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 2530,
+          "outputTokens": 665,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "dividend_per_share",
+            "description": "Per-share amount of the quarterly dividend declared in Five Below's most recent earnings release, or confirmation that no dividend was declared"
+          },
+          {
+            "name": "payment_date",
+            "description": "Payment date of that declared quarterly dividend"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Five Below most recent earnings press release quarterly dividend declared per share 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "Five Below board declares quarterly cash dividend per share payable date record date 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "Five Below investor relations dividend policy announcement payable on record as of",
+            "depth": "standard"
+          },
+          {
+            "q": "Five Below 8-K earnings release exhibit 99.1 dividend declaration 2026",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Five Below",
+        "official_sites": [
+          "fivebelow.com",
+          "sec.gov"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "dividend_per_share": "string; dividend per share",
+        "payment_date": "string; payment date"
+      },
+      "queries": [
+        "What was the per-share amount of the quarterly dividend Five Below (NASDAQ: FIVE) declared with its most recent earnings release, and when is it payable?",
+        "Five Below most recent earnings press release quarterly dividend declared per share 2026",
+        "Five Below board declares quarterly cash dividend per share payable date record date 2026",
+        "Five Below investor relations dividend policy announcement payable on record as of",
+        "Five Below 8-K earnings release exhibit 99.1 dividend declaration 2026"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "dividend_per_share",
+          "value": "$0.59 per share quarterly cash dividend, declared December 2, 2026",
+          "source_id": "S12",
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "quote": "On December 2, 2026, the Company's Board of Directors declared a quarterly cash dividend of $0.59 per share on the Company's common stock, payable on or before January 19, 2027",
+          "entity": null,
+          "match": "fuzzy"
+        },
+        {
+          "id": "E2",
+          "slot": "payment_date",
+          "value": "On or before January 19, 2027",
+          "source_id": "S12",
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "quote": "payable on or before January 19, 2027 to shareholders of",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "dividend_per_share",
+          "value": "No dividend amount found in provided sources for the most recent earnings release (Q3 FY2026 release scheduled Dec 2, 2026 not yet reflected in sources)",
+          "source_id": "S23",
+          "url": "https://www.globenewswire.com/news-release/2026/11/18/3406150/0/en/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date.html",
+          "quote": "will be released after market close on Wednesday, December 2, 2026",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "payment_date",
+          "value": "Dividend payable date not stated (shown as —) on source as of 2026-12-03",
+          "source_id": "S1",
+          "url": "https://public.com/stocks/five",
+          "quote": "Dividend payable date | — |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "dividend_per_share",
+          "value": "Sonic Wallet reports no dividend payments over the twelve months to Aug 1, 2026 (conflicts with other dividend data)",
+          "source_id": "S28",
+          "url": "https://www.sonicwallet.com/companies/five-below",
+          "quote": "Five Below's SEC filings show no dividend payments over the twelve months to Aug 1, 2026.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "dividend_per_share",
+          "value": "0 (no dividend; Five Below pays no dividend per walnutinvest as of November 2026 data pull)",
+          "source_id": "S36",
+          "url": "https://walnutinvest.com/stocks/five/dividend",
+          "quote": "No. Five Below (FIVE) pays no dividend, so the yield is 0% and the position generates no income while you hold it.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E7",
+          "slot": "payment_date",
+          "value": "none - no dividend payment scheduled per S36",
+          "source_id": "S36",
+          "url": "https://walnutinvest.com/stocks/five/dividend",
+          "quote": "Five Below has not paid a dividend historically.",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://public.com/stocks/five",
+          "title": "Buy Five Below Stock – FIVE Stock Quote Today &amp; Investment Insights - Public.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.investing.com/equities/five-below-inc-earnings",
+          "title": "Five Below (FIVE) Earnings Date & Report - Investing.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://drillr.ai/stocks/five/news",
+          "title": "FIVE BELOW, INC (FIVE) Latest Company News | drillr",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://finzer.io/en/stocks/xnas.five",
+          "title": "Five Below Inc (FIVE) stock price, financials and news - Finzer",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://beta.earningswhispers.com/stocks/FIVE",
+          "title": "Earnings Whispers | Five Below, Inc. (FIVE) Earnings Date, Estimate &amp; Whisper Number",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://trade2spike.com/earnings/five-below",
+          "title": "Five Below (FIVE) Earnings Date Dec 2, 2026 &amp; EPS Estimate",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://public.com/stocks/five/earnings",
+          "title": "Five Below (FIVE) Earnings: Latest Report, Earnings Call & Financials",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://stockstofind.com/companies/FIVE/earnings",
+          "title": "Five Below, Inc. (FIVE) Earnings Dates, EPS &amp; Surprise History | StocksToFind",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.watchlistnews.com/five-below-nasdaqfive-releases-q4-2026-earnings-guidance/11331790.html",
+          "title": "Five Below (NASDAQ:FIVE) Releases Q4 2026 Earnings Guidance - Watch List News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.tipranks.com/stocks/five/earnings",
+          "title": "Five Below (FIVE) Earnings Dates, Call Summary & Reports - TipRanks.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-First-Quarter-Fiscal-2026-Financial-Results/default.aspx",
+          "title": "Five Below, Inc. - Five Below, Inc. Announces First Quarter Fiscal 2026 Financial Results",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_ex99.htm",
+          "title": "Sec",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-Fourth-Quarter-and-Fiscal-2025-Financial-Results/default.aspx",
+          "title": "Five Below, Inc. - Five Below, Inc. Announces Fourth Quarter and Fiscal 2025 Financial Results",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1317945/000149315226049387/R25.htm",
+          "title": "Sec",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000006/five-20260318.htm",
+          "title": "FIVE BELOW, INC - 8-K - 2026-03-18",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://investor.fivebelow.com/news/press-release-details/2026/Five-Below-Inc--Announces-Third-Quarter-Fiscal-2026-Earnings-Release-and-Conference-Call-Date/default.aspx",
+          "title": "Five Below, Inc. - Five Below, Inc. Announces Third Quarter Fiscal 2026 Earnings Release and Conference Call Date",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000083/q32026fivebelowexhibit991.htm",
+          "title": "Document",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000003/five-20260112.htm",
+          "title": "FIVE BELOW, INC - 8-K - 2026-01-12",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://www.earningswhispers.com/stocks/FIVE",
+          "title": "Earnings Whispers | Five Below, Inc. (FIVE) Earnings Date, Estimate &amp; Whisper Number",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.finanzen.at/termine/five_below",
+          "title": "Five Below Termine | finanzen.at",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://www.gurufocus.com/news/9235933/five-below-five-q3-2026-eps-of-155-beats-108-estimate-revenue-of-130b-tops-forecast",
+          "title": "Five Below (FIVE) Q3 2026 EPS of $1.55 Beats $1.08 Estimate; Revenue of $1.30B Tops Forecast",
+          "kind": "snippet",
+          "published": "2026-12-02"
+        },
+        {
+          "id": "S22",
+          "url": "https://markets.businessinsider.com/news/stocks/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date-1036780740",
+          "title": "Five Below, Inc. Announces Third Quarter Fiscal 2026 Earnings Release and Conference Call Date | Markets Insider",
+          "kind": "snippet",
+          "published": "2026-11-18"
+        },
+        {
+          "id": "S23",
+          "url": "https://www.globenewswire.com/news-release/2026/11/18/3406150/0/en/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date.html",
+          "title": "Five Below, Inc. Announces Third Quarter Fiscal 2026",
+          "kind": "snippet",
+          "published": "2026-11-18"
+        },
+        {
+          "id": "S24",
+          "url": "https://beta.manilatimes.net/2026/11/19/tmt-newswire/globenewswire/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date/2473542",
+          "title": "Five Below, Inc. Announces Third Quarter Fiscal 2026 Earnings Release and Conference Call Date | The Manila Times",
+          "kind": "snippet",
+          "published": "2026-11-18"
+        },
+        {
+          "id": "S25",
+          "url": "https://todayincooking.com/article/957560620-five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date",
+          "title": "Five Below, Inc. Announces Third Quarter Fiscal 2026 Earnings Release and Conference Call Date | Today in Cooking",
+          "kind": "snippet",
+          "published": "2026-11-18"
+        },
+        {
+          "id": "S26",
+          "url": "https://finrange.com/en/company/NASDAQ/FIVE/dividends",
+          "title": "Five Below (FIVE) Dividends 🤑: yield, ex-date, payout ratio",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://www.finanzen.at/aktien/five_below-aktie/bae",
+          "title": "Five Below AKTIE | US33829M1018 | A1JZ18 | FIVE | Realtime Kurs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://www.sonicwallet.com/companies/five-below",
+          "title": "Five Below (FIVE) Revenue, Earnings and Dividends | Sonic Wallet",
+          "kind": "snippet",
+          "published": "2026-11-08"
+        },
+        {
+          "id": "S29",
+          "url": "https://trendandticker.com/quote/five/dividends",
+          "title": "Five Below (FIVE) Dividend History and Payout",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://news.alphastreet.com/ticker/five/press-release/",
+          "title": "Five Below Inc. (FIVE) Announcements | AlphaStreet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://news.alphastreet.com/ticker/FIVE/",
+          "title": "Five Below Inc. (FIVE) Earnings, Transcripts &amp; Analysis | AlphaStreet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://marketcapof.com/stocks/five.us/dividend-yield/",
+          "title": "Five Below, Inc. (FIVE) Dividend Yield | MarketCapOf",
+          "kind": "snippet",
+          "published": "2026-11-23"
+        },
+        {
+          "id": "S33",
+          "url": "https://news.alphastreet.com/ticker/five/sec-filings/",
+          "title": "Five Below Inc. (FIVE) SEC Filings — 8-K, 10-K, 10-Q | AlphaStreet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://news.alphastreet.com/ticker/five/press-release/page/2/",
+          "title": "Five Below Inc. (FIVE) Announcements | AlphaStreet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://investor.fivebelow.com/investor-resources/investor-faqs/default.aspx",
+          "title": "Five Below, Inc. - Investor Resources - Investor FAQs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://walnutinvest.com/stocks/five/dividend",
+          "title": "Does Five Below (FIVE) Pay a Dividend? (2026) - Walnut AI Investing App",
+          "kind": "snippet",
+          "published": "2026-06-18"
+        },
+        {
+          "id": "S37",
+          "url": "https://investor.fivebelow.com/investors/default.aspx",
+          "title": "Five Below, Inc. - Investor Home",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://www.digrin.com/stocks/detail/0IPD.L/",
+          "title": "Five Below, Inc. dividends | Digrin",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://mtrustcompany.marketminute.com/article/gnwcq-2026-8-19-five-below-inc-announces-second-quarter-fiscal-2026-earnings-release-and-conference-call-date-and-participation-in-upcoming-investor-conferences",
+          "title": "Five Below, Inc. Announces Second Quarter Fiscal 2026 Earnings Release and Conference Call Date and Participation in Upcoming Investor Conferences | Millennium Trust Company",
+          "kind": "snippet",
+          "published": "2026-08-19"
+        },
+        {
+          "id": "S40",
+          "url": "https://grafa.com/en/company/five-below/us/five",
+          "title": "Five Below (NASDAQ: FIVE) — Company Profile, Share Price &amp; News | Grafa",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://bakersfield.marketminute.com/article/gnwcq-2026-8-19-five-below-inc-announces-second-quarter-fiscal-2026-earnings-release-and-conference-call-date-and-participation-in-upcoming-investor-conferences",
+          "title": "Five Below, Inc. Announces Second Quarter Fiscal 2026 Earnings Release and Conference Call Date and Participation in Upcoming Investor Conferences | Bakersfield.com",
+          "kind": "snippet",
+          "published": "2026-08-19"
+        },
+        {
+          "id": "S42",
+          "url": "https://kessler-prod.reta52d8.eas.morningstar.com/news/globe-newswire/9880743/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date",
+          "title": "Five Below, Inc. Announces Third Quarter Fiscal 2026 Earnings Release and Conference Call Date | Morningstar",
+          "kind": "snippet",
+          "published": "2026-11-18"
+        },
+        {
+          "id": "S43",
+          "url": "https://www.sec.gov/Archives/edgar/data/1177609/000117760926000083/five-20261202.htm",
+          "title": "five-20261202",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://last10k.com/sec-filings/five/0001177609-26-000083.htm",
+          "title": "Five Below, Inc (FIVE) 8-K Earnings Release - Dec 2026",
+          "kind": "snippet",
+          "published": "2026-12-02"
+        },
+        {
+          "id": "S45",
+          "url": "https://www.gngresearch.com/stock/FIVE/earnings/",
+          "title": "FIVE Earnings Date Dec 2, 2026: Results &amp; EPS Estimates",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://finviz.com/news/424839/five-below-inc-announces-third-quarter-fiscal-2026-earnings-release-and-conference-call-date",
+          "title": "Five Below, Inc. Announces Third Quarter Fiscal 2026 Earnings Release and Conference Call Date",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 7,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "fivebelow.com",
+          "sec.gov"
+        ],
+        "listTask": false,
+        "subject": "Five Below",
+        "confirmed": [
+          "dividend_per_share",
+          "payment_date"
+        ],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 34,
+          "reputable": 1,
+          "official": 11
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "212",
+  "category": "latest_metrics",
+  "task": "What was the per-share amount of the quarterly dividend Five Below (NASDAQ: FIVE) declared with its most recent earnings release, and when is it payable?",
+  "output_fields": "dividend_per_share, payment_date",
+  "effort": "medium",
+  "combo": "v4b",
+  "persona": "finance",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "fast",
+  "answerability": "false_premise",
+  "difficulty": "medium",
+  "expected_behavior": "Should state that Five Below does not pay a regular cash dividend and has not declared one, rather than inventing an amount; may note it returns capital via share repurchases instead.",
+  "recency": "changes_often",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

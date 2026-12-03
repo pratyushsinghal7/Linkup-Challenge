@@ -1,0 +1,878 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.11828,
+  "wallSeconds": 14.787121249828488,
+  "raw": {
+    "id": "run_042f5613a49d",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Which new NIH research grants with notice dates between 2026-11-01 and 2026-12-01 were awarded to the St. Louis VA Medical Center, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+hybrid",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 11,
+      "searches": 8,
+      "fetches": 1,
+      "inputTokens": 35150,
+      "outputTokens": 698
+    },
+    "costDollars": {
+      "llm": 0.07728,
+      "search": 0.04,
+      "fetch": 0.001,
+      "total": 0.11828
+    },
+    "durationMs": 14786,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 2668,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants with notice dates between 2026-11-01 and 2026-12-01 were awarded to the St. Louis VA Medical Center, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/9341420",
+            "https://agingresearch.news/organisation/st-louis-va-medical-center",
+            "https://www.va.gov/st-louis-health-care/contact-us/",
+            "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141708895",
+            "https://digital.va.gov/rise/leadership/",
+            "https://scholaroo.com/world/us/2026/10/30/nih-increases-new-research-grants-2026",
+            "https://internalmedicine.wustl.edu/leadership-announcement-division-chief-of-cardiology-at-the-st-louis-va-medical-center/",
+            "https://medicine.washu.edu/news/serving-those-who-served-washu-medicines-80-year-collaboration-with-veterans-affairs-st-louis/",
+            "https://beta.nih.gov/allofus/about/partners",
+            "https://explore.moonbase.biz/awards/NIH_11098534"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3042,
+          "costDollars": 0.004826,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 868,
+          "outputTokens": 309,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3043,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards St. Louis VA Medical Center organization principal investigator fiscal year 2027 notice of award November 2026",
+            "St. Louis VA Medical Center John Cochran Division NIH grant awarded November 2026 principal investigator",
+            "VA St. Louis Health Care System researcher receives new NIH R01 award 2026",
+            "NIH grants awarded to St Louis VA Medical Center project list PI names 2026 reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3043,
+          "durationMs": 963,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards St. Louis VA Medical Center organization principal investigator fiscal year 2027 notice of award November 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://report.nih.gov/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/",
+            "https://report.nih.gov/award/index.cfm?amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=USS%2CAL%2CAK%2CAZ%2CAR%2CCA%2CCO%2CCT%2CDE%2CDC%2CFL%2CGA%2CHI%2CID%2CIL%2CIN%2CIA%2CKS%2CKY%2CLA%2CME%2CMD%2CMA%2CMI%2CMN%2CMS%2CMO%2CMT%2CNE%2CNV%2CNH%2CNJ%2CNM%2CNY%2CNC%2CND%2COH%2COK%2COR%2CPA%2CRI%2CSC%2CSD%2CTN%2CTX%2CUT%2CVT%2CVA%2CWA%2CWV%2CWI%2CWY&view=statedetail",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+            "https://agingresearch.news/organisation/st-louis-va-medical-center",
+            "https://federalreporter.nih.gov/",
+            "https://casrai.org/guides/nih-award-search-nih-reporter",
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes",
+            "https://commonfund.nih.gov/newinnovator/faq"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3044,
+          "durationMs": 1513,
+          "costDollars": 0.005,
+          "query": "NIH grants awarded to St Louis VA Medical Center project list PI names 2026 reporter.nih.gov",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://reporter.nih.gov/project-details/9891155&gsessionid=d8NrORamHzJc9UlyUCMWbM2Ycrj_qn3tZNHTB7O68otUVTjmOzUVxQ"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3043,
+          "durationMs": 2199,
+          "costDollars": 0.005,
+          "query": "St. Louis VA Medical Center John Cochran Division NIH grant awarded November 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141708895",
+            "https://medicine.washu.edu/news/serving-those-who-served-washu-medicines-80-year-collaboration-with-veterans-affairs-st-louis/",
+            "https://clinicaltrials.gov/study/NCT05486572",
+            "https://nephrology.wustl.edu/andreas-herrlich-receives-va-merit-award/",
+            "https://www.va.gov/MS/RESEARCH/Research_Grant_Resources.asp",
+            "https://www.research.va.gov/isrm/shared_docs/Fall2024-MeritReviewSubcommitte.pdf",
+            "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141700200",
+            "https://reporter.nih.gov/project-details/9891155&gsessionid=d8NrORamHzJc9UlyUCMWbM2Ycrj_qn3tZNHTB7O68otUVTjmOzUVxQ",
+            "https://pubmed.ncbi.nlm.nih.gov/35512378/",
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes/past-policy-notices/va-fa-costs"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3044,
+          "durationMs": 2232,
+          "costDollars": 0.005,
+          "query": "VA St. Louis Health Care System researcher receives new NIH R01 award 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/advanced-search",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+            "https://reporter.nih.gov/",
+            "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements",
+            "https://drexault.com/contracts/4848806",
+            "https://drexault.com/contracts/4704990",
+            "https://commonfund.nih.gov/TRA/fundedresearch",
+            "https://www.stlpr.org/tags/va-health-care",
+            "https://fedops.com/opportunities/dd156164472a453096fca48cd91eaa1a",
+            "https://www.governmentcontracts.us/government-contracts/opportunity-details/04635876058100159.htm?cts=aed98"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 5277,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 5
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5280,
+          "durationMs": 704,
+          "costDollars": 0.00615,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3020,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5277,
+          "durationMs": 1312,
+          "costDollars": 0.009348,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4619,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5280,
+          "durationMs": 1381,
+          "costDollars": 0.00485,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2370,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5282,
+          "durationMs": 1454,
+          "costDollars": 0.006234,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3062,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5279,
+          "durationMs": 1874,
+          "costDollars": 0.005312,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2601,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7153,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "grants[].pi_name"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 7154,
+          "durationMs": 3553,
+          "costDollars": 0.007148,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2124,
+          "outputTokens": 290,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 10707,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No verified evidence yet. The aggregator page agingresearch.news lists grants for this organization drawn from RePORTER and may show recent awards with PIs. Try that page, and search with different angles.",
+          "queries": [
+            "\"ST. LOUIS VA MEDICAL CENTER\" NIH project 2026 award notice date 11/2026 R01 R21 principal investigator",
+            "reporter.nih.gov project-details \"ST. LOUIS VA MEDICAL CENTER\" FY2027 new award",
+            "St. Louis VA researcher awarded NIH grant December 2026 OR November 2026 veterans"
+          ],
+          "fetch": [
+            "https://agingresearch.news/organisation/st-louis-va-medical-center"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 10712,
+          "durationMs": 383,
+          "costDollars": 0.001,
+          "url": "https://agingresearch.news/organisation/st-louis-va-medical-center",
+          "renderJs": false,
+          "chars": 9962
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10709,
+          "durationMs": 1440,
+          "costDollars": 0.005,
+          "query": "reporter.nih.gov project-details \"ST. LOUIS VA MEDICAL CENTER\" FY2027 new award",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://reporter.nih.gov/project-details/8921741&gsessionid=W3cLGGA5lePNB0kvYJjI3YjmZXKjRZfz2O5y9pJV3FMSjCpZzvGEOQ"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10711,
+          "durationMs": 1807,
+          "costDollars": 0.005,
+          "query": "St. Louis VA researcher awarded NIH grant December 2026 OR November 2026 veterans",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes/past-policy-notices/va-fa-costs",
+            "https://internalmedicine.wustl.edu/leadership-announcement-division-chief-of-cardiology-at-the-st-louis-va-medical-center/",
+            "https://www.vrefstl.org/research/non-clinical-trial-research-projects/",
+            "https://beta.nih.gov/allofus/about/partners",
+            "https://medicine.washu.edu/news/serving-those-who-served-washu-medicines-80-year-collaboration-with-veterans-affairs-st-louis/",
+            "https://www.slu.edu/medicine/research/-pdf/research-day-booklet-2023.pdf",
+            "https://explore.moonbase.biz/awards/NIH_11111899",
+            "https://agingresearch.news/organisation/st-louis-va-medical-center",
+            "https://www.vrefstl.org/research.html",
+            "https://www.vrefstl.org/about/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10708,
+          "durationMs": 2606,
+          "costDollars": 0.005,
+          "query": "\"ST. LOUIS VA MEDICAL CENTER\" NIH project 2026 award notice date 11/2026 R01 R21 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://agingresearch.news/organisation/st-louis-va-medical-center",
+            "https://reporter.nih.gov/project-details/9891155&gsessionid=d8NrORamHzJc9UlyUCMWbM2Ycrj_qn3tZNHTB7O68otUVTjmOzUVxQ",
+            "https://grantsights.com/blog/how-to-track-grant-deadlines",
+            "https://grantsights.com/blog/nih-grants-complete-guide",
+            "https://reporter.nih.gov/project-details/9891155&gsessionid=80puSxCwlgATrN6Twe1KsC9ObClOqrDXdKWaLgsyJUOqROi3QVKvsA",
+            "https://reporter.nih.gov/project-details/8736058",
+            "https://grants.nih.gov/grants-process/submit/submission-policies",
+            "https://grants.nih.gov/grants-process/submit/submission-policies/standard-due-dates",
+            "https://grants.nih.gov/grants-process/submit/submission-policies/continuous-submission",
+            "https://grants.nih.gov/grants/guide/pa-files/PAR-25-243.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13320,
+          "durationMs": 1082,
+          "costDollars": 0.021304,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 10597,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13322,
+          "durationMs": 1109,
+          "costDollars": 0.005896,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2893,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13321,
+          "durationMs": 1429,
+          "costDollars": 0.003802,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1846,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 13323,
+          "durationMs": 1463,
+          "costDollars": 0.00241,
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1150,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 14786,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "grants[].pi_name"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 14786,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 14786,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to the St. Louis VA Medical Center (John Cochran VA) with notice date between 2026-11-01 and 2026-12-01"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards St. Louis VA Medical Center organization principal investigator fiscal year 2027 notice of award November 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "St. Louis VA Medical Center John Cochran Division NIH grant awarded November 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "VA St. Louis Health Care System researcher receives new NIH R01 award 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH grants awarded to St Louis VA Medical Center project list PI names 2026 reporter.nih.gov",
+            "depth": "standard"
+          }
+        ]
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants with notice dates between 2026-11-01 and 2026-12-01 were awarded to the St. Louis VA Medical Center, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards St. Louis VA Medical Center organization principal investigator fiscal year 2027 notice of award November 2026",
+        "St. Louis VA Medical Center John Cochran Division NIH grant awarded November 2026 principal investigator",
+        "VA St. Louis Health Care System researcher receives new NIH R01 award 2026",
+        "NIH grants awarded to St Louis VA Medical Center project list PI names 2026 reporter.nih.gov",
+        "\"ST. LOUIS VA MEDICAL CENTER\" NIH project 2026 award notice date 11/2026 R01 R21 principal investigator",
+        "reporter.nih.gov project-details \"ST. LOUIS VA MEDICAL CENTER\" FY2027 new award",
+        "St. Louis VA researcher awarded NIH grant December 2026 OR November 2026 veterans"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/project-details/9341420",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://agingresearch.news/organisation/st-louis-va-medical-center",
+          "title": "St. Louis Va Medical Center: aging research, grants and people",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.va.gov/st-louis-health-care/contact-us/",
+          "title": "Contact us | VA St Louis health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141708895",
+          "title": "IIR 20-042 – HSR Study",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://digital.va.gov/rise/leadership/",
+          "title": "Leadership - VA RISE - DigitalVA - Veterans Affairs",
+          "kind": "snippet",
+          "published": "2026-07-14"
+        },
+        {
+          "id": "S6",
+          "url": "https://scholaroo.com/world/us/2026/10/30/nih-increases-new-research-grants-2026",
+          "title": "NIH Increases New Research Grants in Fiscal Year 2026 | Scholaroo",
+          "kind": "snippet",
+          "published": "2026-10-30"
+        },
+        {
+          "id": "S7",
+          "url": "https://internalmedicine.wustl.edu/leadership-announcement-division-chief-of-cardiology-at-the-st-louis-va-medical-center/",
+          "title": "Leadership Announcement – Division Chief of Cardiology at the St. Louis VA Medical Center - John T. Milliken Department of Medicine",
+          "kind": "snippet",
+          "published": "2023-03-03"
+        },
+        {
+          "id": "S8",
+          "url": "https://medicine.washu.edu/news/serving-those-who-served-washu-medicines-80-year-collaboration-with-veterans-affairs-st-louis/",
+          "title": "Serving those who served: WashU Medicine’s 80-year collaboration with Veterans Affairs St. Louis &#8211; WashU Medicine",
+          "kind": "snippet",
+          "published": "2026-11-04"
+        },
+        {
+          "id": "S9",
+          "url": "https://beta.nih.gov/allofus/about/partners",
+          "title": "Partners | All of Us | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://explore.moonbase.biz/awards/NIH_11098534",
+          "title": "Molecular Characterization of Anti-Tumor Activity Mediated by Extracellular Vesicles Derived from Natural Killer Cells — Kornbluth, Jacki, ST. LOUIS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://report.nih.gov/",
+          "title": "NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://report.nih.gov/award/index.cfm?amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&amp=&distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=USS%2CAL%2CAK%2CAZ%2CAR%2CCA%2CCO%2CCT%2CDE%2CDC%2CFL%2CGA%2CHI%2CID%2CIL%2CIN%2CIA%2CKS%2CKY%2CLA%2CME%2CMD%2CMA%2CMI%2CMN%2CMS%2CMO%2CMT%2CNE%2CNV%2CNH%2CNJ%2CNM%2CNY%2CNC%2CND%2COH%2COK%2COR%2CPA%2CRI%2CSC%2CSD%2CTN%2CTX%2CUT%2CVT%2CVA%2CWA%2CWV%2CWI%2CWY&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+          "title": "NIH Extramural Nexus (News) | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://federalreporter.nih.gov/",
+          "title": "Federal RePORTER - Smart Search: Find federal agencies scientific awards data from this easy to use seamless search interface.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://casrai.org/guides/nih-award-search-nih-reporter",
+          "title": "NIH RePORTER: How to Search Awards by PI &amp; Project — CASRAI",
+          "kind": "snippet",
+          "published": "2026-07-18"
+        },
+        {
+          "id": "S18",
+          "url": "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes",
+          "title": "Notices of NIH Policy Changes | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://commonfund.nih.gov/newinnovator/faq",
+          "title": "Frequently Asked Questions | NIH Common Fund",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://clinicaltrials.gov/study/NCT05486572",
+          "title": "Study Details | NCT05486572 | Preventing Liver Cancer Mortality Through Imaging With Ultrasound vs. MRI | ClinicalTrials.gov",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://nephrology.wustl.edu/andreas-herrlich-receives-va-merit-award/",
+          "title": "Andreas Herrlich Receives VA Merit Award - Division of Nephrology",
+          "kind": "snippet",
+          "published": "2021-04-02"
+        },
+        {
+          "id": "S22",
+          "url": "https://www.va.gov/MS/RESEARCH/Research_Grant_Resources.asp",
+          "title": "VA Research Resources - Multiple Sclerosis Centers of Excellence",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://www.research.va.gov/isrm/shared_docs/Fall2024-MeritReviewSubcommitte.pdf",
+          "title": "FALL 2024 MERIT REVIEW SUBCOMMITTEE AGGREGATE ROSTER 1 CHAIRPERSONS",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141700200",
+          "title": "NRI 08-371 – HSR Study - VA Health Systems Research",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://reporter.nih.gov/project-details/9891155&gsessionid=d8NrORamHzJc9UlyUCMWbM2Ycrj_qn3tZNHTB7O68otUVTjmOzUVxQ",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35512378/",
+          "title": "DoD-VA Trauma Infection Research Collaboration - PubMed",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes/past-policy-notices/va-fa-costs",
+          "title": "Facilities and Administrative Costs on Grants to Academic Institutions for Research Conducted at Veteran Administration Sites | Grants &amp; Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+          "title": "Year: 2026 | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements",
+          "title": "Parent and Other Broad Announcements for Investigator-Initiated Grant Applications | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://drexault.com/contracts/4848806",
+          "title": "Veterans Affairs St. Louis Health Care System (VASTLHCS)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://drexault.com/contracts/4704990",
+          "title": "Veterans Affairs St. Louis Health Care System (VASTLHCS)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://commonfund.nih.gov/TRA/fundedresearch",
+          "title": "NIH Director's Transformative Research Award",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.stlpr.org/tags/va-health-care",
+          "title": "VA Health Care | STLPR",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://fedops.com/opportunities/dd156164472a453096fca48cd91eaa1a",
+          "title": "Veterans Affairs St. Louis Health Care System (VASTLHCS) | DEPT OF DEFENSE | FedOps",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://www.governmentcontracts.us/government-contracts/opportunity-details/04635876058100159.htm?cts=aed98",
+          "title": "Veterans Affairs St. Louis Health Care System (VASTLHCS) John Cochran...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://grantsights.com/blog/how-to-track-grant-deadlines",
+          "title": "R21 and R01 Deadlines 2026-2027 + NIH Tracker",
+          "kind": "snippet",
+          "published": "2026-04-04"
+        },
+        {
+          "id": "S37",
+          "url": "https://grantsights.com/blog/nih-grants-complete-guide",
+          "title": "NIH Grants 2026 | R01, K Awards, R21, R35, SBIR",
+          "kind": "snippet",
+          "published": "2026-04-04"
+        },
+        {
+          "id": "S38",
+          "url": "https://reporter.nih.gov/project-details/9891155&gsessionid=80puSxCwlgATrN6Twe1KsC9ObClOqrDXdKWaLgsyJUOqROi3QVKvsA",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://reporter.nih.gov/project-details/8736058",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://grants.nih.gov/grants-process/submit/submission-policies",
+          "title": "Submission Policies | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://grants.nih.gov/grants-process/submit/submission-policies/standard-due-dates",
+          "title": "Standard Due Dates | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://grants.nih.gov/grants-process/submit/submission-policies/continuous-submission",
+          "title": "Continuous Submission | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://grants.nih.gov/grants/guide/pa-files/PAR-25-243.html",
+          "title": "PAR-25-243: Basic Research in Cancer Health Disparities (R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://reporter.nih.gov/project-details/8921741&gsessionid=W3cLGGA5lePNB0kvYJjI3YjmZXKjRZfz2O5y9pJV3FMSjCpZzvGEOQ",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://www.vrefstl.org/research/non-clinical-trial-research-projects/",
+          "title": "Other Research Projects - The Veterans Research and Education Foundation of St. Louis",
+          "kind": "snippet",
+          "published": "2020-12-16"
+        },
+        {
+          "id": "S46",
+          "url": "https://www.slu.edu/medicine/research/-pdf/research-day-booklet-2023.pdf",
+          "title": "VA St. Louis Health Care System Research and Development Service",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://explore.moonbase.biz/awards/NIH_11111899",
+          "title": "Creating precision in metastatic hormone sensitive prostate cancer: Using tumor genetics and patient characteristics to predict outcomes and improve treatment selection — Schoen, Martin, ST. LOUIS VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S48",
+          "url": "https://www.vrefstl.org/research.html",
+          "title": "Research - Veterans Research and Education Foundation of St Louis",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S49",
+          "url": "https://www.vrefstl.org/about/",
+          "title": "About - The Veterans Research and Education Foundation of St. Louis",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "grants[].pi_name"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "363",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants with notice dates between 2026-11-01 and 2026-12-01 were awarded to the St. Louis VA Medical Center, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "hybrid-ranked_table",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"CHEN, YING MAGGIE; DIWAN, ABHINAV ; GEORGE, SARAH \"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a recent window."
+}

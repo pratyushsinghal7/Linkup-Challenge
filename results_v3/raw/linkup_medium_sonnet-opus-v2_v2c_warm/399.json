@@ -1,0 +1,2160 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**Row 0:** **Litewave.AI, Inc: $300,000.** I could only fill one row, because the input contained just one company (Litewave.AI, Inc). Values for rows 1 and 2 could not be provided.\n\n- **Most recent raise:** The latest SEC filing is a Form D/A filed Nov 20, 2026. It reports **$300,000 sold** of a $3,000,000 offering under Rule 506(b) [E7][E10]. Other sources report the same figure [E6][E11][E12][E15].\n- **Earlier filings for this offering:** The original Form D (Sep 9, 2026) reported $100,000 sold [E9]. An Oct 7, 2026 amendment reported $200,000 [E8].\n- **Older, separate offering:** A different $3,500,000 offering, with its first sale on Jan 29, 2025, was amended Nov 9, 2026. It reports $1,525,000 sold [E13][E2]. Some aggregators show roughly $1.5M as the latest round [E4][E5]. I treated the $3M offering, with the newer Nov 20, 2026 filing, as the most recent fundraise.\n- **Caveat:** All sources are third-party aggregators or mirrors of EDGAR, not sec.gov directly.\n\n**Row 1:** **Great Many, Inc.** reported raising **$7,799,984** (Total Amount Sold, in USD) in its most recent private fundraise. This figure comes from its SEC Form D, accession 0002161214-26-000001 [E1][E2]. That Form D was signed on 2026-11-30, and the date of first sale was 2026-09-14 [E3].\n\nThe input contained only one row (Great Many, Inc.). I could not verify amounts for any other companies from the evidence provided.\n\n**Row 2:** **Levering Holdings, Inc.: $15.6M raised** (of a $16.0M offering), per a Form D filed November 16, 2026 [E1][E2][E3].\n\n- One source says this is the company's only Form D on record [E1].\n- Another reports 7 investors and that the security was preferred stock [E2].\n- All four sources agree on $15.6M [E1][E2][E3][E4]. However, all are third-party aggregators with `unknown` trust, and none is the SEC filing itself. They also give only the rounded figure, so the exact dollar amount could not be verified.\n\nOnly one company (Levering Holdings, Inc.) was in the input row, so I could fill just that row. The other two companies from your list were not provided.",
+  "structured": [
+    {
+      "amount_raised_usd": "$300,000"
+    },
+    {
+      "amount_raised_usd": "$7,799,984"
+    },
+    {
+      "amount_raised_usd": "$15.6M"
+    }
+  ],
+  "grounding": [
+    {
+      "field": "[0].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://app.edgar.tools/filing/2060763/0002060763-26-000007/formd",
+          "title": "Form D/A · Litewave.AI, Inc",
+          "excerpt": "Total offering$3,000,000 Sold$300,000",
+          "evidenceId": "E7"
+        },
+        {
+          "url": "https://www.techechelon.com/rounds/litewave-ai-inc-2060763",
+          "title": "Litewave.AI, Inc funding: $300K round update filed Nov. 20, 2026 · Quiet Rounds · TechEchelon",
+          "excerpt": "Litewave.AI, Inc reported $300K sold of a $3M offering in a Form D amendment filed Nov. 20, 2026.",
+          "evidenceId": "E6"
+        },
+        {
+          "url": "https://filingflow.app/filings/0002060763-26-000007",
+          "title": "Litewave.AI, Inc Form D Filing — $3,000,000 | FilingFlow",
+          "excerpt": "$3,000,000  \n$300,000  \n1  \nAug 27, 2026",
+          "evidenceId": "E12"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "[1].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Total Amount Sold\n\n$7,799,984",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "[2].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+          "title": "Levering Holdings, Inc. funding: $15.6M round filed Nov. 16, 2026 · Quiet Rounds · TechEchelon",
+          "excerpt": "Levering Holdings, Inc. reported $15.6M sold of a $16M offering in a Form D filed Nov. 16, 2026. It is the company's only Form D on record.",
+          "evidenceId": "E1"
+        },
+        {
+          "url": "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+          "title": "Find startups that just raised money, straight from SEC Form D filings (a free-data take on funding alerts) - DEV Community",
+          "excerpt": "Company: Levering Holdings, Inc.; City: San Jose; Sold / offered: $15.6M / $16.0M; Investors: 7; Security: Preferred stock;",
+          "evidenceId": "E2"
+        },
+        {
+          "url": "https://justraisedfunding.com/companies/levering-holdings",
+          "title": "Levering Holdings, Inc. raised $15.6M | Funding and founders | JustRaised",
+          "excerpt": "Levering Holdings, Inc. raised $15.6M on November 16, 2026.",
+          "evidenceId": "E3"
+        },
+        {
+          "url": "https://fundingsignals.net/company/nexus-networks-inc",
+          "title": "Nexus Networks, Inc. — Funding History & Form D Filings | Funding Signals",
+          "excerpt": "Levering Holdings, Inc. ($15.6M)",
+          "evidenceId": "E4"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.24082,
+  "wallSeconds": 31.88522387482226,
+  "raw": {
+    "id": "run_f103e8c2a4a3",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+    "effort": "medium",
+    "preset": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]+v2",
+    "output": {
+      "text": "**Row 0:** **Litewave.AI, Inc: $300,000.** I could only fill one row, because the input contained just one company (Litewave.AI, Inc). Values for rows 1 and 2 could not be provided.\n\n- **Most recent raise:** The latest SEC filing is a Form D/A filed Nov 20, 2026. It reports **$300,000 sold** of a $3,000,000 offering under Rule 506(b) [E7][E10]. Other sources report the same figure [E6][E11][E12][E15].\n- **Earlier filings for this offering:** The original Form D (Sep 9, 2026) reported $100,000 sold [E9]. An Oct 7, 2026 amendment reported $200,000 [E8].\n- **Older, separate offering:** A different $3,500,000 offering, with its first sale on Jan 29, 2025, was amended Nov 9, 2026. It reports $1,525,000 sold [E13][E2]. Some aggregators show roughly $1.5M as the latest round [E4][E5]. I treated the $3M offering, with the newer Nov 20, 2026 filing, as the most recent fundraise.\n- **Caveat:** All sources are third-party aggregators or mirrors of EDGAR, not sec.gov directly.\n\n**Row 1:** **Great Many, Inc.** reported raising **$7,799,984** (Total Amount Sold, in USD) in its most recent private fundraise. This figure comes from its SEC Form D, accession 0002161214-26-000001 [E1][E2]. That Form D was signed on 2026-11-30, and the date of first sale was 2026-09-14 [E3].\n\nThe input contained only one row (Great Many, Inc.). I could not verify amounts for any other companies from the evidence provided.\n\n**Row 2:** **Levering Holdings, Inc.: $15.6M raised** (of a $16.0M offering), per a Form D filed November 16, 2026 [E1][E2][E3].\n\n- One source says this is the company's only Form D on record [E1].\n- Another reports 7 investors and that the security was preferred stock [E2].\n- All four sources agree on $15.6M [E1][E2][E3][E4]. However, all are third-party aggregators with `unknown` trust, and none is the SEC filing itself. They also give only the rounded figure, so the exact dollar amount could not be verified.\n\nOnly one company (Levering Holdings, Inc.) was in the input row, so I could fill just that row. The other two companies from your list were not provided.",
+      "structured": [
+        {
+          "amount_raised_usd": "$300,000"
+        },
+        {
+          "amount_raised_usd": "$7,799,984"
+        },
+        {
+          "amount_raised_usd": "$15.6M"
+        }
+      ],
+      "grounding": [
+        {
+          "field": "[0].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://app.edgar.tools/filing/2060763/0002060763-26-000007/formd",
+              "title": "Form D/A · Litewave.AI, Inc",
+              "excerpt": "Total offering$3,000,000 Sold$300,000",
+              "evidenceId": "E7"
+            },
+            {
+              "url": "https://www.techechelon.com/rounds/litewave-ai-inc-2060763",
+              "title": "Litewave.AI, Inc funding: $300K round update filed Nov. 20, 2026 · Quiet Rounds · TechEchelon",
+              "excerpt": "Litewave.AI, Inc reported $300K sold of a $3M offering in a Form D amendment filed Nov. 20, 2026.",
+              "evidenceId": "E6"
+            },
+            {
+              "url": "https://filingflow.app/filings/0002060763-26-000007",
+              "title": "Litewave.AI, Inc Form D Filing — $3,000,000 | FilingFlow",
+              "excerpt": "$3,000,000  \n$300,000  \n1  \nAug 27, 2026",
+              "evidenceId": "E12"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "[1].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Total Amount Sold\n\n$7,799,984",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "[2].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+              "title": "Levering Holdings, Inc. funding: $15.6M round filed Nov. 16, 2026 · Quiet Rounds · TechEchelon",
+              "excerpt": "Levering Holdings, Inc. reported $15.6M sold of a $16M offering in a Form D filed Nov. 16, 2026. It is the company's only Form D on record.",
+              "evidenceId": "E1"
+            },
+            {
+              "url": "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+              "title": "Find startups that just raised money, straight from SEC Form D filings (a free-data take on funding alerts) - DEV Community",
+              "excerpt": "Company: Levering Holdings, Inc.; City: San Jose; Sold / offered: $15.6M / $16.0M; Investors: 7; Security: Preferred stock;",
+              "evidenceId": "E2"
+            },
+            {
+              "url": "https://justraisedfunding.com/companies/levering-holdings",
+              "title": "Levering Holdings, Inc. raised $15.6M | Funding and founders | JustRaised",
+              "excerpt": "Levering Holdings, Inc. raised $15.6M on November 16, 2026.",
+              "evidenceId": "E3"
+            },
+            {
+              "url": "https://fundingsignals.net/company/nexus-networks-inc",
+              "title": "Nexus Networks, Inc. — Funding History & Form D Filings | Funding Signals",
+              "excerpt": "Levering Holdings, Inc. ($15.6M)",
+              "evidenceId": "E4"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 22,
+      "searches": 17,
+      "fetches": 3,
+      "inputTokens": 63084,
+      "outputTokens": 5030
+    },
+    "costDollars": {
+      "llm": 0.20582,
+      "search": 0.035,
+      "fetch": 0.0,
+      "total": 0.24082
+    },
+    "durationMs": 31885,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v1[worker=claude-sonnet-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 4,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 30,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 1,
+        "max_gap_queries": 3,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-sonnet-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.2,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 4,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "row": "0",
+          "query": "Litewave.AI, Inc For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 5,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "query": "Litewave.AI, Inc For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+          "depth": "standard",
+          "results": 1,
+          "cached": true,
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2477,
+          "costDollars": 0.004794,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1252,
+          "outputTokens": 229,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2477,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "mode": "research",
+          "slots": [
+            "amount_raised_usd"
+          ],
+          "subject": "Litewave.AI, Inc",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "Litewave.AI, Inc Form D SEC filing total amount sold offering",
+            "Litewave.AI funding round amount raised investors",
+            "Litewave.AI Inc EDGAR Form D total offering amount date of first sale"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2478,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "query": "Litewave.AI, Inc Form D SEC filing total amount sold offering",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2478,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "row": "0",
+          "query": "Litewave.AI funding round amount raised investors",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2479,
+          "durationMs": 1747,
+          "costDollars": 0.005,
+          "row": "0",
+          "query": "Litewave.AI Inc EDGAR Form D total offering amount date of first sale",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://specstream.ai/data/form-d/company/litewave-ai-inc-2060763",
+            "https://formds.com/issuers/litewave-ai-inc",
+            "https://fundraisingfox.com/companies/litewave-ai",
+            "https://www.techechelon.com/rounds/litewave-ai-inc-2060763",
+            "https://specstream.ai/data/form-d/company/konstructiq-inc-1989361",
+            "https://www.tinytechfund.com/people/anil-chandrupatla",
+            "https://specstream.ai/data/form-d/company/hexagon-labs-inc-2163480",
+            "https://specstream.ai/data/form-d/company/melten-ai-inc-2127722",
+            "https://specstream.ai/data/form-d/company/health-alert-inc-2005718",
+            "https://specstream.ai/data/form-d/company/abstract-ice-inc-2029788"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 4235,
+          "durationMs": 1311,
+          "costDollars": 0.0034,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1645,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 5546,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "verified": 0,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 1
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5550,
+          "durationMs": 1873,
+          "costDollars": 0.0038,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1300,
+          "outputTokens": 120,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5549,
+          "durationMs": 3784,
+          "costDollars": 0.014004,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4557,
+          "outputTokens": 489,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5548,
+          "durationMs": 3818,
+          "costDollars": 0.015346,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5223,
+          "outputTokens": 490,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 9369,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "verified": 9,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 13
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 9369,
+          "durationMs": 6288,
+          "costDollars": 0.009352,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 3086,
+          "outputTokens": 318,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 15657,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "done": false,
+          "reason": "Evidence conflicts: aggregators report $300K sold of $3M (Form D/A Nov 20, 2026) versus $1.5M sold of $3.5M (Nov 9, 2026). Need the primary SEC filing list to confirm which is the latest and its amount sold. Fetching the EDGAR-derived pages for the latest amendment and the full filing list should resolve it.",
+          "listMode": false,
+          "queries": [
+            "Litewave.AI, Inc CIK 0002060763 Form D/A sec.gov Archives edgar",
+            "sec.gov cgi-bin browse-edgar CIK 2060763 Litewave.AI Form D 2026"
+          ],
+          "fetch": [
+            "https://app.edgar.tools/filing/2060763/0002060763-26-000007/formd",
+            "https://www.techechelon.com/rounds/litewave-ai-inc-2060763"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 15659,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "url": "https://app.edgar.tools/filing/2060763/0002060763-26-000007/formd",
+          "renderJs": false,
+          "chars": 1702,
+          "cached": true
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch",
+          "startMs": 15659,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "row": "0",
+          "url": "https://www.techechelon.com/rounds/litewave-ai-inc-2060763",
+          "renderJs": false,
+          "chars": 4881,
+          "cached": true
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 15659,
+          "durationMs": 1254,
+          "costDollars": 0.005,
+          "row": "0",
+          "query": "sec.gov cgi-bin browse-edgar CIK 2060763 Litewave.AI Form D 2026",
+          "depth": "standard",
+          "results": 4,
+          "urls": [
+            "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d",
+            "https://www.sec.gov/cgi-bin/browse-edgar?company=&CIK=&type=&owner=exclude&count=40&action=getcurrent",
+            "https://www.sec.gov/cgi-bin/browse-edgar?CIK=0001772757&action=getcompany",
+            "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&owner=include&count=100&CIK=1110176"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 15657,
+          "durationMs": 1420,
+          "costDollars": 0.005,
+          "row": "0",
+          "query": "Litewave.AI, Inc CIK 0002060763 Form D/A sec.gov Archives edgar",
+          "depth": "standard",
+          "results": 6,
+          "urls": [
+            "https://www.sec.gov/search-filings",
+            "https://www.sec.gov/edgar/search/",
+            "https://www.sec.gov/edgar/eprints/request.html",
+            "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+            "https://www.sec.gov/files/edgar/filermanual/efmvol2.pdf",
+            "https://www.sec.gov/submit-filings"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 15658,
+          "durationMs": 1508,
+          "costDollars": 0.005,
+          "row": "0",
+          "query": "Litewave.AI, Inc CIK 0002060763 Form D/A sec.gov Archives edgar",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://app.edgar.tools/filing/2060763/0002060763-26-000007/formd",
+            "https://fundraisingfox.com/companies/litewave-ai",
+            "https://www.tinytechfund.com/company/litewaveai-inc",
+            "https://www.techechelon.com/rounds/litewave-ai-inc-2060763",
+            "https://app.edgar.tools/filing/2060763/0002060763-26-000004/formd",
+            "https://filingflow.app/filings/0002060763-26-000007",
+            "https://specstream.ai/data/form-d/company/litewave-ai-inc-2060763",
+            "https://www.tinytechfund.com/people/anil-chandrupatla",
+            "https://filingflow.app/filings/0002060763-26-000006",
+            "https://specstream.ai/data/form-d/company/statics-inc-2029573"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 17174,
+          "durationMs": 1515,
+          "costDollars": 0.00498,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 2435,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 17172,
+          "durationMs": 2917,
+          "costDollars": 0.015572,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 6371,
+          "outputTokens": 283,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 20091,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "verified": 2,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 12
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 20092,
+          "durationMs": 3831,
+          "costDollars": 0.012802,
+          "row": "0",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 4011,
+          "outputTokens": 478,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 23924,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "0",
+          "verified": 4,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 5
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 23925,
+          "durationMs": 7957,
+          "costDollars": 0.032896,
+          "row": "0",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 4454,
+          "outputTokens": 754,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 4,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "query": "Great Many, Inc. For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+          "depth": "standard",
+          "results": 2,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 4,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "query": "Great Many, Inc. For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+          "depth": "standard",
+          "results": 7,
+          "cached": true,
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2263,
+          "costDollars": 0.004308,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1249,
+          "outputTokens": 181,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2263,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "mode": "research",
+          "slots": [
+            "amount_raised_usd"
+          ],
+          "subject": "Great Many, Inc.",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "Great Many, Inc. Form D total amount sold SEC filing",
+            "Great Many, Inc. private fundraise offering amount raised"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "cache:used",
+          "startMs": 2264,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "subject": "Great Many, Inc.",
+          "facts": [
+            "amount_raised_usd"
+          ],
+          "routes": []
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2264,
+          "durationMs": 1456,
+          "costDollars": 0.005,
+          "row": "1",
+          "query": "Great Many, Inc. Form D total amount sold SEC filing",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://recentfunding.com/tools/form-d-lookup/",
+            "https://www.1lookup.io/tools/form-d-funding-lookup",
+            "https://sec-api.io/docs/form-d-xml-json-api",
+            "https://sec-api.io/datasets/form-d-files",
+            "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-d-offerings/regulation-d-offerings-total-amount-raised-issuer-type",
+            "https://www.sec.gov/files/Form_D.pdf",
+            "https://www.winsteadinvestmentmanagement.com/2026/02/requirements-of-a-form-d-notice-filing/",
+            "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-d-offerings",
+            "https://www.sec.gov/files/formd.pdf",
+            "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/xslFormDX01/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2265,
+          "durationMs": 1565,
+          "costDollars": 0.005,
+          "row": "1",
+          "query": "Great Many, Inc. private fundraise offering amount raised",
+          "depth": "standard",
+          "results": 6,
+          "urls": [
+            "https://www.cbinsights.com/company/great-many",
+            "https://www.gritt.io/company/greatmany/",
+            "https://startupfundraising.com/founders/steve-klebanow-great-many",
+            "https://compworth.com/company/great-many",
+            "https://www.zoominfo.com/c/great-many-inc/5000047421",
+            "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/0002161214-26-000001-index.htm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 3836,
+          "durationMs": 1572,
+          "costDollars": 0.00408,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1985,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 3834,
+          "durationMs": 2137,
+          "costDollars": 0.007388,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3139,
+          "outputTokens": 111,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 5972,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "verified": 1,
+          "unconfirmed": [],
+          "read": 10
+        },
+        {
+          "kind": "decision",
+          "step": "extract:stopped-early",
+          "startMs": 5972,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "skipped": 10,
+          "reason": "the official record answered every field"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official",
+          "startMs": 5972,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "row": "1",
+          "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/xslFormDX01/primary_doc.xml",
+          "renderJs": false,
+          "chars": 10627,
+          "cached": true
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5974,
+          "durationMs": 2034,
+          "costDollars": 0.01162,
+          "row": "1",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 5215,
+          "outputTokens": 119,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8010,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "verified": 1,
+          "unconfirmed": [],
+          "read": 1
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 8010,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "1",
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 8011,
+          "durationMs": 3276,
+          "costDollars": 0.011368,
+          "row": "1",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 1667,
+          "outputTokens": 235,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 3,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "query": "Levering Holdings, Inc. For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "query": "Levering Holdings, Inc. For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+          "depth": "standard",
+          "results": 0,
+          "cached": true,
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2257,
+          "costDollars": 0.004994,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1252,
+          "outputTokens": 249,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2257,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "mode": "research",
+          "slots": [
+            "amount_raised_usd"
+          ],
+          "subject": "Levering Holdings, Inc.",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "Levering Holdings, Inc. Form D total amount sold offering SEC filing",
+            "Levering Holdings Inc. private funding round raised amount",
+            "Levering Holdings, Inc. SEC EDGAR Form D notice of exempt offering of securities"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2258,
+          "durationMs": 1,
+          "costDollars": 0.0,
+          "row": "2",
+          "query": "Levering Holdings, Inc. Form D total amount sold offering SEC filing",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2261,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "query": "Levering Holdings, Inc. SEC EDGAR Form D notice of exempt offering of securities",
+          "depth": "standard",
+          "results": 10,
+          "cached": true,
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2259,
+          "durationMs": 1531,
+          "costDollars": 0.005,
+          "row": "2",
+          "query": "Levering Holdings Inc. private funding round raised amount",
+          "depth": "standard",
+          "results": 8,
+          "urls": [
+            "https://fundraisingfox.com/companies/levering-holdings",
+            "https://streetzero.com/deals/levering-holdings-inc-eeae61",
+            "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+            "https://justraisedfunding.com/companies/levering-holdings",
+            "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+            "https://fundingsignals.net/company/nexus-networks-inc",
+            "https://www.bizprofile.net/ca/san-jose/levering-holdings-inc",
+            "https://aum13f.com/fund/levering-holdings-inc"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 3797,
+          "durationMs": 1108,
+          "costDollars": 0.002942,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1416,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 3795,
+          "durationMs": 1556,
+          "costDollars": 0.00675,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3320,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 5352,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "verified": 0,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 7
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5353,
+          "durationMs": 1744,
+          "costDollars": 0.002158,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 1024,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5352,
+          "durationMs": 3384,
+          "costDollars": 0.012154,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "low",
+          "inputTokens": 3867,
+          "outputTokens": 442,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 8737,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "verified": 4,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 7
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 8737,
+          "durationMs": 2511,
+          "costDollars": 0.006672,
+          "row": "2",
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 2601,
+          "outputTokens": 147,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 11248,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "row": "2",
+          "done": true,
+          "reason": "Multiple independent aggregators that republish Form D data agree on $15.6M sold of a $16.0M offering (exact figure $15,641,674 per StreetZero), filed Nov. 16, 2026. This is the company's only Form D on record, so it is the most recent raise. The task input lists only Levering Holdings, so the other rows have no named company to look up.",
+          "listMode": false,
+          "queries": [],
+          "fetch": []
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 11248,
+          "durationMs": 4311,
+          "costDollars": 0.01444,
+          "row": "2",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 2015,
+          "outputTokens": 319,
+          "stopReason": "end_turn"
+        }
+      ],
+      "rows": [
+        {
+          "input": {
+            "company": "Litewave.AI, Inc"
+          },
+          "plan": {
+            "mode": "research",
+            "slots": [
+              {
+                "name": "amount_raised_usd",
+                "description": "Total amount sold/raised in the most recent private fundraise (Form D) by Litewave.AI, Inc, in USD"
+              }
+            ],
+            "queries": [
+              {
+                "q": "Litewave.AI, Inc Form D SEC filing total amount sold offering",
+                "depth": "standard"
+              },
+              {
+                "q": "Litewave.AI funding round amount raised investors",
+                "depth": "standard"
+              },
+              {
+                "q": "Litewave.AI Inc EDGAR Form D total offering amount date of first sale",
+                "depth": "standard"
+              }
+            ],
+            "subject": "Litewave.AI, Inc",
+            "official_sites": [
+              "sec.gov"
+            ],
+            "date_from": ""
+          },
+          "slots": {
+            "amount_raised_usd": "string; amount raised usd"
+          },
+          "queries": [
+            "Litewave.AI, Inc For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+            "Litewave.AI, Inc Form D SEC filing total amount sold offering",
+            "Litewave.AI funding round amount raised investors",
+            "Litewave.AI Inc EDGAR Form D total offering amount date of first sale",
+            "Litewave.AI, Inc CIK 0002060763 Form D/A sec.gov Archives edgar",
+            "sec.gov cgi-bin browse-edgar CIK 2060763 Litewave.AI Form D 2026"
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "slot": "amount_raised_usd",
+              "value": "$1.1M total funding (most recent round Angel, announced February 2025); not from an SEC filing",
+              "source_id": "S22",
+              "url": "https://www.vcbacked.co/company/litewave-ai",
+              "quote": "Litewave AI has raised $1.1M in total funding. The most recent round was Angel.",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E2",
+              "slot": "amount_raised_usd",
+              "value": "$1.525M (Form D amended Nov 9, 2026, offering of $3.5M, option to acquire)",
+              "source_id": "S25",
+              "url": "https://www.tinytechfund.com/people/anil-chandrupatla",
+              "quote": "Nov 9, 2026$1.525M[Form D](https://www.sec.gov/Archives/edgar/data/2060763/000206076326000006/0002060763-26-000006-index.htm)",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E3",
+              "slot": "amount_raised_usd",
+              "value": "$300K sold of $3M (Form D Sep 9, 2026, latest Nov 20, 2026)",
+              "source_id": "S25",
+              "url": "https://www.tinytechfund.com/people/anil-chandrupatla",
+              "quote": "$300K  \nof $3M  \nSep 9, 2026  \nLatest Nov 20, 2026",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E4",
+              "slot": "amount_raised_usd",
+              "value": "$1.5M (most recent round Nov 2026, per SEC filing)",
+              "source_id": "S20",
+              "url": "https://millionrounds.com/company/litewave-ai",
+              "quote": "Litewave.AI's most recent round, $1.5M, was in Nov 2026.",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E5",
+              "slot": "amount_raised_usd",
+              "value": "$1,500,000 (Form D filed 2026-06-11)",
+              "source_id": "S1",
+              "url": "https://whoraisedwhat.com/c/litewave-ai",
+              "quote": "US private placement (SEC Form D) raise of $1,500,000 in Other Technology, filed 2026-06-11.",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E6",
+              "slot": "amount_raised_usd",
+              "value": "$300K sold of $3M offering (Form D/A filed Nov. 20, 2026, newest)",
+              "source_id": "S7",
+              "url": "https://www.techechelon.com/rounds/litewave-ai-inc-2060763",
+              "quote": "Litewave.AI, Inc reported $300K sold of a $3M offering in a Form D amendment filed Nov. 20, 2026.",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E7",
+              "slot": "amount_raised_usd",
+              "value": "$300,000 sold of $3,000,000 offering (Form D/A filed 2026-11-20, newest)",
+              "source_id": "S15",
+              "url": "https://app.edgar.tools/filing/2060763/0002060763-26-000007/formd",
+              "quote": "Total offering$3,000,000 Sold$300,000",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E8",
+              "slot": "amount_raised_usd",
+              "value": "$200,000 (Form D/A filed Oct 7, 2026)",
+              "source_id": "S6",
+              "url": "https://formds.com/issuers/litewave-ai-inc",
+              "quote": "| Oct 7, 2026 | Amendment | $200,000 | $100,000vs [Sep 9, 2026](#form-d-856215) | 1 |",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E9",
+              "slot": "amount_raised_usd",
+              "value": "$100,000 of $3,000,000 offering (Form D filed 2026-09-09)",
+              "source_id": "S10",
+              "url": "https://app.edgar.tools/filing/2060763/0002060763-26-000004/formd",
+              "quote": "AI, Inc raised $100,000 of a $3,000,000 offering in an exempt private placement under Rule 506(b) (Form D).",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E10",
+              "slot": "amount_raised_usd",
+              "value": "$300,000 sold of a $3,000,000 offering (Form D/A filed Nov. 20, 2026, latest filing)",
+              "source_id": "S15",
+              "url": "https://app.edgar.tools/filing/2060763/0002060763-26-000007/formd",
+              "quote": "Litewave.AI, Inc raised $300,000 of a $3,000,000 offering in an exempt private placement under Rule 506(b) (Form D/A).",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E11",
+              "slot": "amount_raised_usd",
+              "value": "$300K sold of $3M offering (Form D amendment filed Nov. 20, 2026, latest)",
+              "source_id": "S7",
+              "url": "https://www.techechelon.com/rounds/litewave-ai-inc-2060763",
+              "quote": "Litewave.AI, Inc reported $300K sold of a $3M offering in a Form D amendment filed Nov. 20, 2026.",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E12",
+              "slot": "amount_raised_usd",
+              "value": "$300,000 sold of $3,000,000 offering (Form D/A filed Nov 20, 2026, newest filing)",
+              "source_id": "S36",
+              "url": "https://filingflow.app/filings/0002060763-26-000007",
+              "quote": "$3,000,000  \n$300,000  \n1  \nAug 27, 2026",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E13",
+              "slot": "amount_raised_usd",
+              "value": "$1,525,000 sold of $3,500,000 offering (Form D/A filed Nov 9, 2026)",
+              "source_id": "S37",
+              "url": "https://filingflow.app/filings/0002060763-26-000006",
+              "quote": "$3,500,000  \n$1,525,000  \n13  \nJan 29, 2025",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E14",
+              "slot": "amount_raised_usd",
+              "value": "$100,000 of a $3,000,000 offering (Form D, published 2026-09-09)",
+              "source_id": "S10",
+              "url": "https://app.edgar.tools/filing/2060763/0002060763-26-000004/formd",
+              "quote": "AI, Inc raised $100,000 of a $3,000,000 offering in an exempt private placement under Rule 506(b) (Form D).",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            },
+            {
+              "id": "E15",
+              "slot": "amount_raised_usd",
+              "value": "$300K of $3M offering, latest amendment Nov 20, 2026",
+              "source_id": "S25",
+              "url": "https://www.tinytechfund.com/people/anil-chandrupatla",
+              "quote": "$300K  \nof $3M  \nSep 9, 2026  \nLatest Nov 20, 2026",
+              "entity": "Litewave.AI, Inc",
+              "match": "exact"
+            }
+          ],
+          "rejectedEvidence": [],
+          "sources": [
+            {
+              "id": "S1",
+              "url": "https://whoraisedwhat.com/c/litewave-ai",
+              "title": "Litewave.AI, Inc: funding, investors and profile | Who Raised What",
+              "kind": "snippet",
+              "published": "2026-10-21"
+            },
+            {
+              "id": "S2",
+              "url": "https://streetzero.com/deals/litewave-ai-inc-b8a017",
+              "title": "Litewave.AI, Inc Funding: Raised $300K (Form D, Nov 2026) | StreetZero",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S3",
+              "url": "https://streetzero.com/deals/litewave-ai-inc-a7bbb2",
+              "title": "Litewave.AI, Inc Funding: Raised $100K (Form D, Sep 2026) · StreetZero",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S4",
+              "url": "https://specstream.ai/data/form-d/company/litewave-ai-inc-2060763",
+              "title": "Litewave.AI, Inc: Form D filings, $1.5 million raised (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S5",
+              "url": "https://fundraisingfox.com/raises",
+              "title": "Recent Private Raises — SEC Form D Filings | Fundraising Fox",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S6",
+              "url": "https://formds.com/issuers/litewave-ai-inc",
+              "title": "Litewave.AI, Inc - fund raising filing",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S7",
+              "url": "https://www.techechelon.com/rounds/litewave-ai-inc-2060763",
+              "title": "Litewave.AI, Inc funding: $300K round update filed Nov. 20, 2026 · Quiet Rounds · TechEchelon",
+              "kind": "page",
+              "published": null
+            },
+            {
+              "id": "S8",
+              "url": "https://fundup.ai/recently-funded-startups/company/1100c270fc8af84d52660f705590dfbb67881ef4a805d1daa363e5b24110b524/litewaveai",
+              "title": "Litewave.AI $1.5M Seed Funding (2026) | Investors & Contacts | Fundup AI",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S9",
+              "url": "https://streetzero.com/deals/litewave-ai-inc-abe5cd",
+              "title": "Litewave.AI, Inc Funding: Raised $2M (Form D, Nov 2026) | StreetZero",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S10",
+              "url": "https://app.edgar.tools/filing/2060763/0002060763-26-000004/formd",
+              "title": "Form D · Litewave.AI, Inc",
+              "kind": "snippet",
+              "published": "2026-09-09"
+            },
+            {
+              "id": "S11",
+              "url": "https://www.sec.gov/Archives/edgar/data/926282/000119312526444397/adtn-ex99_2.htm",
+              "title": "Sec",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S12",
+              "url": "https://fundraisingfox.com/companies/litewave-ai",
+              "title": "Litewave AI — Investors &amp; Founders | Fundraising Fox",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S13",
+              "url": "https://www.streetinsider.com/SEC+Filings/Form+D+Litewave.AI,+Inc/24502564.html",
+              "title": "Form D Litewave.AI, Inc",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S14",
+              "url": "https://specstream.ai/data/form-d/company/jawbreaker-topco-l-p-2108870",
+              "title": "Jawbreaker Topco, L.P.: Form D filing, offering (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S15",
+              "url": "https://app.edgar.tools/filing/2060763/0002060763-26-000007/formd",
+              "title": "Form D/A · Litewave.AI, Inc",
+              "kind": "page",
+              "published": "2026-11-20"
+            },
+            {
+              "id": "S16",
+              "url": "https://specstream.ai/data/form-d/company/flexcorp-inc-2029727",
+              "title": "FlexCorp Inc: Form D filing, $16.6 million raised (2024)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S17",
+              "url": "https://specstream.ai/data/form-d/company/abstract-ice-inc-2029788",
+              "title": "Abstract Ice, Inc.: Form D filings, $11.2 million raised (2025)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S18",
+              "url": "https://specstream.ai/data/form-d/company/futurco-health-technologies-inc-2005515",
+              "title": "FUTURCO HEALTH TECHNOLOGIES, INC.: Form D filing, $5 million raised (2023)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S19",
+              "url": "https://pitchbook.com/profiles/company/762447-43",
+              "title": "Litewave AI 2026 Company Profile: Valuation, Funding & Investors | PitchBook",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S20",
+              "url": "https://millionrounds.com/company/litewave-ai",
+              "title": "Litewave.AI funding: rounds and investors | Millionrounds",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S21",
+              "url": "https://castleplacement.com/top-10-artificial-intelligence-capital-raises-and-investors-in-the-u-s-september-16th-30th-2025/",
+              "title": "Top 10 Artificial Intelligence Capital Raises and Investors in the U.S. - September 16th - 30th, 2025",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S22",
+              "url": "https://www.vcbacked.co/company/litewave-ai",
+              "title": "Litewave AI Funding - Angel - San Francisco | VCBacked",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S23",
+              "url": "https://www.caplight.com/company/litewave",
+              "title": "Litewave AI Valuation &amp; Funding History | Caplight",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S24",
+              "url": "https://specstream.ai/data/form-d/company/konstructiq-inc-1989361",
+              "title": "KONSTRUCTIQ, INC.: Form D filings, $4.8 million raised (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S25",
+              "url": "https://www.tinytechfund.com/people/anil-chandrupatla",
+              "title": "Anil Chandrupatla, CEO at Litewave.AI (raised $1.8M) | tinytech",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S26",
+              "url": "https://specstream.ai/data/form-d/company/hexagon-labs-inc-2163480",
+              "title": "Hexagon Labs, Inc.: Form D filing, $5.8 million raised (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S27",
+              "url": "https://specstream.ai/data/form-d/company/melten-ai-inc-2127722",
+              "title": "melten.ai, Inc.: Form D filings, $2,285 raised (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S28",
+              "url": "https://specstream.ai/data/form-d/company/health-alert-inc-2005718",
+              "title": "Health Alert, Inc.: Form D filings, $50,000 raised (2025)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S29",
+              "url": "https://www.sec.gov/search-filings",
+              "title": "SEC.gov | Search Filings",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S30",
+              "url": "https://www.sec.gov/edgar/search/",
+              "title": "SEC.gov | EDGAR Full Text Search",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S31",
+              "url": "https://www.sec.gov/edgar/eprints/request.html",
+              "title": "SEC.gov | Electronic Print EDGAR Filings",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S32",
+              "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+              "title": "SEC.gov | EDGAR Application Programming Interfaces (APIs)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S33",
+              "url": "https://www.sec.gov/files/edgar/filermanual/efmvol2.pdf",
+              "title": "EDGAR Filer Manual (Volume II) | i | June 2025 Filer Manual – Volume II EDGAR",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S34",
+              "url": "https://www.sec.gov/submit-filings",
+              "title": "SEC.gov | Submit Filings",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S35",
+              "url": "https://www.tinytechfund.com/company/litewaveai-inc",
+              "title": "Litewave.AI | Other Technology Startup | TinyTechFund",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S36",
+              "url": "https://filingflow.app/filings/0002060763-26-000007",
+              "title": "Litewave.AI, Inc Form D Filing — $3,000,000 | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S37",
+              "url": "https://filingflow.app/filings/0002060763-26-000006",
+              "title": "Litewave.AI, Inc Form D Filing — $3,500,000 | FilingFlow",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S38",
+              "url": "https://specstream.ai/data/form-d/company/statics-inc-2029573",
+              "title": "Statics Inc.: Form D filing, $6.2 million raised (2024)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S39",
+              "url": "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d",
+              "title": "SEC.gov | What is Form D?",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S40",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?company=&CIK=&type=&owner=exclude&count=40&action=getcurrent",
+              "title": "https://www.sec.gov/cgi-bin/browse-edgar?company=&...",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S41",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=0001772757&action=getcompany",
+              "title": "EDGAR Entity Landing Page",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S42",
+              "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&owner=include&count=100&CIK=1110176",
+              "title": "EDGAR Search Results",
+              "kind": "snippet",
+              "published": null
+            }
+          ],
+          "metrics": {
+            "verifiedEvidence": 15,
+            "rejectedEvidence": 0,
+            "missingSlots": [],
+            "ungroundedFields": [],
+            "schemaErrors": []
+          },
+          "v2": {
+            "route": "hard",
+            "authority": [
+              "sec.gov"
+            ],
+            "listTask": false,
+            "subject": "Litewave.AI, Inc",
+            "confirmed": [],
+            "sourceTiers": {
+              "copycat": 15,
+              "unknown": 16,
+              "reputable": 0,
+              "official": 11
+            },
+            "cacheHits": {
+              "search": 349,
+              "page": 126,
+              "fact": 105,
+              "route": 0
+            }
+          },
+          "stopReason": "schema_satisfied"
+        },
+        {
+          "input": {
+            "company": "Great Many, Inc."
+          },
+          "plan": {
+            "mode": "research",
+            "slots": [
+              {
+                "name": "amount_raised_usd",
+                "description": "Total amount sold/raised in USD in the most recent private offering (Form D) reported by Great Many, Inc."
+              }
+            ],
+            "queries": [
+              {
+                "q": "Great Many, Inc. Form D total amount sold SEC filing",
+                "depth": "standard"
+              },
+              {
+                "q": "Great Many, Inc. private fundraise offering amount raised",
+                "depth": "standard"
+              }
+            ],
+            "subject": "Great Many, Inc.",
+            "official_sites": [
+              "sec.gov"
+            ],
+            "date_from": ""
+          },
+          "slots": {
+            "amount_raised_usd": "string; amount raised usd"
+          },
+          "queries": [
+            "Great Many, Inc. For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+            "Great Many, Inc. Form D total amount sold SEC filing",
+            "Great Many, Inc. private fundraise offering amount raised"
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "slot": "amount_raised_usd",
+              "value": "$7,799,984",
+              "source_id": "S2",
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/xslFormDX01/primary_doc.xml",
+              "quote": "Total Amount Sold\n\n$7,799,984",
+              "entity": null,
+              "match": "exact"
+            },
+            {
+              "id": "E2",
+              "slot": "amount_raised_usd",
+              "value": "$7,799,984 (Total Amount Sold, Form D, accession 0002161214-26-000001)",
+              "source_id": "S2",
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/xslFormDX01/primary_doc.xml",
+              "quote": "Total Amount Sold · $7,799,984 · USD",
+              "entity": "Great Many, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E3",
+              "slot": "amount_raised_usd",
+              "value": "$7,799,984 (Total Amount Sold, Form D signed 2026-11-30; date of first sale 2026-09-14)",
+              "source_id": "S2",
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/xslFormDX01/primary_doc.xml",
+              "quote": "Total Amount Sold\n\n$7,799,984",
+              "entity": "Great Many, Inc.",
+              "match": "exact"
+            }
+          ],
+          "rejectedEvidence": [],
+          "sources": [
+            {
+              "id": "S1",
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/0002161214-26-000001-index.htm",
+              "title": "EDGAR Filing Documents for 0002161214-26-000001",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S2",
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "kind": "page",
+              "published": null
+            },
+            {
+              "id": "S3",
+              "url": "https://www.sec.gov/oiea/investor-alerts-and-bulletins/private-placements-under-regulation-d-investor-bulletin",
+              "title": "SEC.gov | Private Placements under Regulation D – Investor Bulletin",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S4",
+              "url": "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-d-offerings",
+              "title": "SEC.gov | Regulation D Offerings",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S5",
+              "url": "https://www.sec.gov/about/divisions-offices/division-economic-risk-analysis/staff-papers-analyses/1feb12_ivanov_captial-raising",
+              "title": "SEC.gov | Capital Raising in the U.S.: The Significance of Unregistered Offerings Using the Regulation D Exemption",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S6",
+              "url": "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-d-offerings/regulation-d-offerings-number-offerings-capital-raised",
+              "title": "SEC.gov | Regulation D Offerings: Number of Offerings and Capital Raised",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S7",
+              "url": "https://www.sec.gov/files/sec-stats-guide-regulation-d-offerings.pdf",
+              "title": "Page | 1 Regulation D (Reg D) Offering Statistics1",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S8",
+              "url": "https://www.sec.gov/data-research/statistics-data-visualizations/regulation-d-offerings/regulation-d-offerings-total-amount-raised-issuer-type",
+              "title": "SEC.gov | Regulation D Offerings: Total Amount Raised by Issuer Type",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S9",
+              "url": "https://recentfunding.com/tools/form-d-lookup/",
+              "title": "Form D lookup: search SEC Form D filings by company",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S10",
+              "url": "https://www.1lookup.io/tools/form-d-funding-lookup",
+              "title": "Free Form D Lookup: Check a Company's SEC Filing | 1Lookup",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S11",
+              "url": "https://sec-api.io/docs/form-d-xml-json-api",
+              "title": "Private Placements & Exempt Offerings Database - SEC Form D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S12",
+              "url": "https://sec-api.io/datasets/form-d-files",
+              "title": "Form D Files Dataset",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S13",
+              "url": "https://www.sec.gov/files/Form_D.pdf",
+              "title": "Form D Data Contents 1 Overview 2 Scope 3 Organization",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S14",
+              "url": "https://www.winsteadinvestmentmanagement.com/2026/02/requirements-of-a-form-d-notice-filing/",
+              "title": "Requirements of a Form D Notice Filing | Winstead - Investment Management",
+              "kind": "snippet",
+              "published": "2026-02-09"
+            },
+            {
+              "id": "S15",
+              "url": "https://www.sec.gov/files/formd.pdf",
+              "title": "Form D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S16",
+              "url": "https://www.cbinsights.com/company/great-many",
+              "title": "Great Many - Products, Competitors, Financials, Employees, Headquarters Locations",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S17",
+              "url": "https://www.gritt.io/company/greatmany/",
+              "title": "Great Many — investors &amp; funding | gritt.io",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S18",
+              "url": "https://startupfundraising.com/founders/steve-klebanow-great-many",
+              "title": "Steve Klebanow, Founder of Great Many — Healthtech",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S19",
+              "url": "https://compworth.com/company/great-many",
+              "title": "Great Many – Financial Footprint & Growth Factors – 2026",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S20",
+              "url": "https://www.zoominfo.com/c/great-many-inc/5000047421",
+              "title": "Great Many - Overview, News & Similar companies | ZoomInfo.com",
+              "kind": "snippet",
+              "published": null
+            }
+          ],
+          "metrics": {
+            "verifiedEvidence": 3,
+            "rejectedEvidence": 0,
+            "missingSlots": [],
+            "ungroundedFields": [],
+            "schemaErrors": []
+          },
+          "v2": {
+            "route": "hard",
+            "authority": [
+              "sec.gov"
+            ],
+            "listTask": false,
+            "subject": "Great Many, Inc.",
+            "confirmed": [
+              "amount_raised_usd"
+            ],
+            "sourceTiers": {
+              "copycat": 2,
+              "unknown": 8,
+              "reputable": 0,
+              "official": 10
+            },
+            "cacheHits": {
+              "search": 305,
+              "page": 119,
+              "fact": 90,
+              "route": 0
+            }
+          },
+          "stopReason": "schema_satisfied"
+        },
+        {
+          "input": {
+            "company": "Levering Holdings, Inc."
+          },
+          "plan": {
+            "mode": "research",
+            "slots": [
+              {
+                "name": "amount_raised_usd",
+                "description": "Total amount sold/raised in the most recent private fundraise (e.g., Form D total amount sold) for Levering Holdings, Inc., in USD"
+              }
+            ],
+            "queries": [
+              {
+                "q": "Levering Holdings, Inc. Form D total amount sold offering SEC filing",
+                "depth": "standard"
+              },
+              {
+                "q": "Levering Holdings Inc. private funding round raised amount",
+                "depth": "standard"
+              },
+              {
+                "q": "Levering Holdings, Inc. SEC EDGAR Form D notice of exempt offering of securities",
+                "depth": "standard"
+              }
+            ],
+            "subject": "Levering Holdings, Inc.",
+            "official_sites": [
+              "sec.gov"
+            ],
+            "date_from": ""
+          },
+          "slots": {
+            "amount_raised_usd": "string; amount raised usd"
+          },
+          "queries": [
+            "Levering Holdings, Inc. For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+            "Levering Holdings, Inc. Form D total amount sold offering SEC filing",
+            "Levering Holdings Inc. private funding round raised amount",
+            "Levering Holdings, Inc. SEC EDGAR Form D notice of exempt offering of securities"
+          ],
+          "evidence": [
+            {
+              "id": "E1",
+              "slot": "amount_raised_usd",
+              "value": "$15.6M sold (of $16.0M offering), Form D filed Nov. 16, 2026",
+              "source_id": "S2",
+              "url": "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+              "quote": "Levering Holdings, Inc. reported $15.6M sold of a $16M offering in a Form D filed Nov. 16, 2026. It is the company's only Form D on record.",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E2",
+              "slot": "amount_raised_usd",
+              "value": "$15.6M sold (of $16.0M offered)",
+              "source_id": "S5",
+              "url": "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+              "quote": "Company: Levering Holdings, Inc.; City: San Jose; Sold / offered: $15.6M / $16.0M; Investors: 7; Security: Preferred stock;",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E3",
+              "slot": "amount_raised_usd",
+              "value": "$15.6M raised on November 16, 2026",
+              "source_id": "S18",
+              "url": "https://justraisedfunding.com/companies/levering-holdings",
+              "quote": "Levering Holdings, Inc. raised $15.6M on November 16, 2026.",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            },
+            {
+              "id": "E4",
+              "slot": "amount_raised_usd",
+              "value": "$15.6M",
+              "source_id": "S19",
+              "url": "https://fundingsignals.net/company/nexus-networks-inc",
+              "quote": "Levering Holdings, Inc. ($15.6M)",
+              "entity": "Levering Holdings, Inc.",
+              "match": "exact"
+            }
+          ],
+          "rejectedEvidence": [],
+          "sources": [
+            {
+              "id": "S1",
+              "url": "https://fundraisingfox.com/companies/levering-holdings",
+              "title": "Levering Holdings — Investors &amp; Founders | Fundraising Fox",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S2",
+              "url": "https://www.techechelon.com/rounds/levering-holdings-inc-2164258",
+              "title": "Levering Holdings, Inc. funding: $15.6M round filed Nov. 16, 2026 · Quiet Rounds · TechEchelon",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S3",
+              "url": "https://streetzero.com/deals/levering-holdings-inc-eeae61",
+              "title": "Levering Holdings, Inc. Funding: Raised $16M (Form D, Nov 2026) | StreetZero",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S4",
+              "url": "https://specstream.ai/data/form-d/company/highlight-holding-inc-2040303",
+              "title": "Highlight Holding Inc.: Form D filing, $10.1 million raised (2024)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S5",
+              "url": "https://dev.to/lindenbyte/find-startups-that-just-raised-money-straight-from-sec-form-d-filings-a-free-data-take-on-funding-3lc6",
+              "title": "Find startups that just raised money, straight from SEC Form D filings (a free-data take on funding alerts) - DEV Community",
+              "kind": "snippet",
+              "published": "2026-11-17"
+            },
+            {
+              "id": "S6",
+              "url": "https://specstream.ai/data/form-d/company/campfire-software-inc-2081415",
+              "title": "Campfire Software, Inc. funding: $57.3 million raised, Form D (2025)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S7",
+              "url": "https://specstream.ai/data/form-d/company/above-data-inc-1995105",
+              "title": "Above Data, Inc. funding: $1.3 million raised, Form D (2023)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S8",
+              "url": "https://specstream.ai/data/form-d/company/realkey-inc-1651878",
+              "title": "REALKEY, INC. funding: $2 million raised, Form D (2023)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S9",
+              "url": "https://specstream.ai/data/form-d/company/caban-systems-holding-inc-2061108",
+              "title": "Caban Systems Holding, Inc.: Form D filing, $122.7 million raised (2025)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S10",
+              "url": "https://aum13f.com/fund/levering-holdings-inc",
+              "title": "Levering Holdings Inc | AUM 13F",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S11",
+              "url": "https://specstream.ai/data/form-d/company/kitchenoid-inc-2156301",
+              "title": "Kitchenoid Inc: Form D offering (2026) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S12",
+              "url": "https://specstream.ai/data/form-d/company/fred-global-asset-management-service-inc-2022165",
+              "title": "Fred Global Asset Management Service Inc: Form D offering (2024)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S13",
+              "url": "https://specstream.ai/data/form-d/company/larkspire-inc-2158123",
+              "title": "Larkspire, Inc.: Form D offering (2026) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S14",
+              "url": "https://specstream.ai/data/form-d/company/flipur-technologies-inc-2146624",
+              "title": "Flipur Technologies, Inc: Form D offering (2026)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S15",
+              "url": "https://specstream.ai/data/form-d/company/mobix-labs-inc-1855467",
+              "title": "MOBIX LABS, INC: Form D offering (2024) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S16",
+              "url": "https://specstream.ai/data/form-d/company/tribble-inc-1977918",
+              "title": "Tribble Inc.: Form D offering (2023) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S17",
+              "url": "https://specstream.ai/data/form-d/company/uptimeai-inc-1841405",
+              "title": "UptimeAI Inc.: Form D offering (2024) · SpecStream",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S18",
+              "url": "https://justraisedfunding.com/companies/levering-holdings",
+              "title": "Levering Holdings, Inc. raised $15.6M | Funding and founders | JustRaised",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S19",
+              "url": "https://fundingsignals.net/company/nexus-networks-inc",
+              "title": "Nexus Networks, Inc. — Funding History & Form D Filings | Funding Signals",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S20",
+              "url": "https://www.bizprofile.net/ca/san-jose/levering-holdings-inc",
+              "title": "Levering Holdings, Inc. San Jose, CA - filing information",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S21",
+              "url": "https://specstream.ai/data/form-d/company/aarmorics-security-inc-1967688",
+              "title": "Aarmorics Security Inc.: Form D filing, $40,000 raised (2023)",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S22",
+              "url": "https://www.sec.gov/submit-filings/forms-index/form-d",
+              "title": "SEC.gov | Form D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S23",
+              "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+              "title": "SEC.gov | Filing a Form D Notice",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S24",
+              "url": "https://sec-api.io/datasets/form-d-files",
+              "title": "Form D Files Dataset",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S25",
+              "url": "https://catalog.data.gov/dataset/form-d-data-sets",
+              "title": "Securities and Exchange Commission - Form D Data Sets",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S26",
+              "url": "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
+              "title": "SEC.gov | Form D Data Sets",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S27",
+              "url": "https://www.sec.gov/files/formd.pdf",
+              "title": "Form D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S28",
+              "url": "https://www.sec.gov/about/forms/formd.pdf",
+              "title": "Form D",
+              "kind": "snippet",
+              "published": null
+            },
+            {
+              "id": "S29",
+              "url": "https://www.sec.gov/Archives/edgar/data/1351541/000135154115000052/xslFormDX07/primary_doc.xml",
+              "title": "Form D",
+              "kind": "snippet",
+              "published": null
+            }
+          ],
+          "metrics": {
+            "verifiedEvidence": 4,
+            "rejectedEvidence": 0,
+            "missingSlots": [],
+            "ungroundedFields": [],
+            "schemaErrors": []
+          },
+          "v2": {
+            "route": "hard",
+            "authority": [
+              "sec.gov"
+            ],
+            "listTask": false,
+            "subject": "Levering Holdings, Inc.",
+            "confirmed": [],
+            "sourceTiers": {
+              "copycat": 15,
+              "unknown": 7,
+              "reputable": 0,
+              "official": 7
+            },
+            "cacheHits": {
+              "search": 311,
+              "page": 119,
+              "fact": 94,
+              "route": 0
+            }
+          },
+          "stopReason": "schema_satisfied"
+        }
+      ]
+    }
+  },
+  "task_id": "399",
+  "category": "enrichment_rows",
+  "task": "For three companies, I need the amount each one reported raising in its most recent private fundraise, as disclosed in SEC filings (for example Form D). Please give the amount in USD for the first, second, and third companies in the list I provided, so I can fill in the amount_raised_usd values for rows 0, 1, and 2.",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "sonnet-opus-v2",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Litewave.AI, Inc\"}, {\"company\": \"Great Many, Inc.\"}, {\"company\": \"Levering Holdings, Inc.\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$300,000\", \"[1].amount_raised_usd\": \"$7,799,984\", \"[2].amount_raised_usd\": \"$15,641,674\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2060763/000206076326000007/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

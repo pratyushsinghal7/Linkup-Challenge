@@ -1,0 +1,242 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Latest reported full-year figures are for fiscal 2025. Tickers are the home-exchange listings: Hong Kong, Frankfurt, and Nasdaq Stockholm, respectively.",
+  "structured": {
+    "rows": [
+      {
+        "domain": "kingdee.com",
+        "ticker": "268",
+        "company": "Kingdee International Software Group",
+        "currency": "RMB",
+        "latest_annual_revenue": "RMB 7,006,036,000"
+      },
+      {
+        "domain": "sartorius.com",
+        "ticker": "SRT3",
+        "company": "Sartorius AG",
+        "currency": "EUR",
+        "latest_annual_revenue": "€3,538.1 million"
+      },
+      {
+        "domain": "atlascopco.com",
+        "ticker": "ATCO A",
+        "company": "Atlas Copco",
+        "currency": "SEK",
+        "latest_annual_revenue": "SEK 168,343 million"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0]",
+      "citations": [
+        {
+          "url": "https://investor.kingdee.com/static/temp/Press_Release_FY25_final_1773750384965.pdf",
+          "title": "Kingdee International Announces FY2025 Annual Results"
+        },
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0317/2026031701448.pdf",
+          "title": "Kingdee FY2025 Annual Results Announcement"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1]",
+      "citations": [
+        {
+          "url": "https://www.sartorius.com/download/1796536/fy-2025-download-annual-report-sag-en-data.pdf",
+          "title": "Sartorius Annual Report 2025"
+        },
+        {
+          "url": "https://www.sartorius.com/en/company/sartorius-ag-investor-relations/shares",
+          "title": "Sartorius AG Shares"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2]",
+      "citations": [
+        {
+          "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260320-annual-report-2025-incl-sustainability-report-and-corporate-governance-report-copy-of-the-official-ESEF-format.pdf",
+          "title": "Atlas Copco Annual Report 2025"
+        },
+        {
+          "url": "https://www.atlascopcogroup.com/en/investors/atlas-copco-ab-share/share-information",
+          "title": "Atlas Copco Share Information"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 28.535870584193617,
+  "raw": {
+    "id": "agent_run_3cff79c893e34f35b81b12c99890b610",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T20:36:47.601Z",
+    "completedAt": "2026-12-03T20:37:14.210Z",
+    "request": {
+      "query": "Enrich these prospects with their primary listing ticker (home exchange) and latest full-year revenue as reported, in the reporting currency.",
+      "input": {
+        "data": [
+          {
+            "domain": "kingdee.com",
+            "company": "Kingdee International Software Group"
+          },
+          {
+            "domain": "sartorius.com",
+            "company": "Sartorius AG"
+          },
+          {
+            "domain": "atlascopco.com",
+            "company": "Atlas Copco"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "ticker": {
+                  "type": "string",
+                  "description": "ticker"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "currency"
+                },
+                "latest_annual_revenue": {
+                  "type": "string",
+                  "description": "latest annual revenue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Latest reported full-year figures are for fiscal 2025. Tickers are the home-exchange listings: Hong Kong, Frankfurt, and Nasdaq Stockholm, respectively.",
+      "structured": {
+        "rows": [
+          {
+            "domain": "kingdee.com",
+            "ticker": "268",
+            "company": "Kingdee International Software Group",
+            "currency": "RMB",
+            "latest_annual_revenue": "RMB 7,006,036,000"
+          },
+          {
+            "domain": "sartorius.com",
+            "ticker": "SRT3",
+            "company": "Sartorius AG",
+            "currency": "EUR",
+            "latest_annual_revenue": "€3,538.1 million"
+          },
+          {
+            "domain": "atlascopco.com",
+            "ticker": "ATCO A",
+            "company": "Atlas Copco",
+            "currency": "SEK",
+            "latest_annual_revenue": "SEK 168,343 million"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0]",
+          "citations": [
+            {
+              "url": "https://investor.kingdee.com/static/temp/Press_Release_FY25_final_1773750384965.pdf",
+              "title": "Kingdee International Announces FY2025 Annual Results"
+            },
+            {
+              "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0317/2026031701448.pdf",
+              "title": "Kingdee FY2025 Annual Results Announcement"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1]",
+          "citations": [
+            {
+              "url": "https://www.sartorius.com/download/1796536/fy-2025-download-annual-report-sag-en-data.pdf",
+              "title": "Sartorius Annual Report 2025"
+            },
+            {
+              "url": "https://www.sartorius.com/en/company/sartorius-ag-investor-relations/shares",
+              "title": "Sartorius AG Shares"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2]",
+          "citations": [
+            {
+              "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260320-annual-report-2025-incl-sustainability-report-and-corporate-governance-report-copy-of-the-official-ESEF-format.pdf",
+              "title": "Atlas Copco Annual Report 2025"
+            },
+            {
+              "url": "https://www.atlascopcogroup.com/en/investors/atlas-copco-ab-share/share-information",
+              "title": "Atlas Copco Share Information"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "157",
+  "category": "enrichment",
+  "task": "Enrich these prospects with their primary listing ticker (home exchange) and latest full-year revenue as reported, in the reporting currency.",
+  "output_fields": "ticker, latest_annual_revenue, currency",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales_gtm",
+  "schema_json": "",
+  "input_data_json": "[{\"company\":\"Kingdee International Software Group\",\"domain\":\"kingdee.com\"},{\"company\":\"Sartorius AG\",\"domain\":\"sartorius.com\"},{\"company\":\"Atlas Copco\",\"domain\":\"atlascopco.com\"}]",
+  "freshness": "slow",
+  "answerability": "answerable",
+  "difficulty": "hard",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

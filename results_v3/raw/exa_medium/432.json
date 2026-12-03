@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Amounts reported as sold (raised) in each company’s most recent Form D filing, in the order provided.",
+  "structured": {
+    "rows": [
+      {
+        "company": "Levering Holdings, Inc.",
+        "amount_raised_usd": "$15,641,674"
+      },
+      {
+        "company": "Elvictor Group, Inc.",
+        "amount_raised_usd": "$200,000"
+      },
+      {
+        "company": "Great Many, Inc.",
+        "amount_raised_usd": "$7,799,984"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/0002164258-26-000002.txt",
+          "title": "SEC Form D filing — Levering Holdings, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1741489/000121390026124036/0001213900-26-124036.txt",
+          "title": "SEC Form D filing — Elvictor Group, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/0002161214-26-000001.txt",
+          "title": "SEC Form D filing — Great Many, Inc."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 25.434513291809708,
+  "raw": {
+    "id": "agent_run_c60164ee4a7b40e59d5806479fe67570",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:21:01.150Z",
+    "completedAt": "2026-12-02T15:21:24.796Z",
+    "request": {
+      "query": "For each of the three companies listed in the rows, what amount did it report raising in its most recent private fundraise, according to its SEC disclosure (Form D)? Please give the amount in USD for the first, second, and third company in the list.",
+      "input": {
+        "data": [
+          {
+            "company": "Levering Holdings, Inc."
+          },
+          {
+            "company": "Elvictor Group, Inc."
+          },
+          {
+            "company": "Great Many, Inc."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Amounts reported as sold (raised) in each company’s most recent Form D filing, in the order provided.",
+      "structured": {
+        "rows": [
+          {
+            "company": "Levering Holdings, Inc.",
+            "amount_raised_usd": "$15,641,674"
+          },
+          {
+            "company": "Elvictor Group, Inc.",
+            "amount_raised_usd": "$200,000"
+          },
+          {
+            "company": "Great Many, Inc.",
+            "amount_raised_usd": "$7,799,984"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/0002164258-26-000002.txt",
+              "title": "SEC Form D filing — Levering Holdings, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1741489/000121390026124036/0001213900-26-124036.txt",
+              "title": "SEC Form D filing — Elvictor Group, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/0002161214-26-000001.txt",
+              "title": "SEC Form D filing — Great Many, Inc."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "432",
+  "category": "enrichment_rows",
+  "task": "For each of the three companies listed in the rows, what amount did it report raising in its most recent private fundraise, according to its SEC disclosure (Form D)? Please give the amount in USD for the first, second, and third company in the list.",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Levering Holdings, Inc.\"}, {\"company\": \"Elvictor Group, Inc.\"}, {\"company\": \"Great Many, Inc.\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$15,641,674\", \"[1].amount_raised_usd\": \"$200,000\", \"[2].amount_raised_usd\": \"$7,799,984\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml https://www.sec.gov/Archives/edgar/data/1741489/000121390026124036/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

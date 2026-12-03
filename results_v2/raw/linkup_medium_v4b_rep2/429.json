@@ -1,0 +1,1056 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.055989,
+  "wallSeconds": 42.22936483286321,
+  "raw": {
+    "id": "run_b77b5fe9cb81",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "¿En qué año se fundó Montevaria Salud, la app chilena de telemedicina, y quién es su fundadora?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*+spec",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 11,
+      "searches": 10,
+      "fetches": 1,
+      "inputTokens": 39131,
+      "outputTokens": 2152
+    },
+    "costDollars": {
+      "llm": 0.004989,
+      "search": 0.05,
+      "fetch": 0.001,
+      "total": 0.055989
+    },
+    "durationMs": 42229,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": true
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 984,
+          "costDollars": 0.005,
+          "query": "¿En qué año se fundó Montevaria Salud, la app chilena de telemedicina, y quién es su fundadora?",
+          "depth": "standard",
+          "results": 5,
+          "urls": [
+            "https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0034-98872022000200206",
+            "https://www.scielo.cl/article_plus.php?pid=S0034-98872022000200206&tlng=es&lng=es",
+            "https://www.uai.cl/noticias/ingenieria-y-ciencias/saludtech-y-la-demanda-de-telemedicina-por-covid-19",
+            "https://elpais.com/tecnologia/2019/08/27/actualidad/1566861411_272533.html",
+            "https://revista.colegiomedico.cl/recomendaciones-medico-legales-para-una-correcta-atencion-a-distancia-buenas-practicas-para-una-telemedicina-de-excelencia/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "draft",
+          "startMs": 985,
+          "durationMs": 1389,
+          "costDollars": 0.000348,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2633,
+          "outputTokens": 169,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "spec:rejected",
+          "startMs": 2374,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "unconfirmed": [
+            "founded_year",
+            "founder_name"
+          ],
+          "accepted": []
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3231,
+          "costDollars": 0.000359,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1108,
+          "outputTokens": 497,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3231,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "founded_year",
+            "founder_name"
+          ],
+          "queries": [
+            "Montevaria Salud app telemedicina Chile año de fundación",
+            "Montevaria Salud fundadora historia de la empresa",
+            "Montevaria Salud telemedicina Chile fundada por emprendedora entrevista",
+            "Montevaria Salud sociedad registrada Chile constitución razón social fecha",
+            "Montevaria Salud noticias telemedicina Chile lanzamiento aplicación"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3231,
+          "durationMs": 826,
+          "costDollars": 0.005,
+          "query": "Montevaria Salud app telemedicina Chile año de fundación",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://revista.colegiomedico.cl/recomendaciones-medico-legales-para-una-correcta-atencion-a-distancia-buenas-practicas-para-una-telemedicina-de-excelencia/",
+            "https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0034-98872022000200206"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3232,
+          "durationMs": 1418,
+          "costDollars": 0.005,
+          "query": "Montevaria Salud fundadora historia de la empresa",
+          "depth": "standard",
+          "results": 1,
+          "urls": [
+            "https://www.salud.com.sv/historia/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3233,
+          "durationMs": 2062,
+          "costDollars": 0.005,
+          "query": "Montevaria Salud sociedad registrada Chile constitución razón social fecha",
+          "depth": "standard",
+          "results": 5,
+          "urls": [
+            "https://www.lofwork.cl/como-buscar-empresas-y-representantes-legales-chile/",
+            "https://www.registrodeempresasysociedades.cl/BuscarActuaciones.aspx",
+            "https://www.abogaley.cl/blog/constitucion-sociedades/",
+            "https://www.conservador.cl/portal/indice_comercio",
+            "https://vlex.cl/vid/constitucion-sociedad-acciones-escritura-1081348712"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3233,
+          "durationMs": 2094,
+          "costDollars": 0.005,
+          "query": "Montevaria Salud noticias telemedicina Chile lanzamiento aplicación",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://medicina.uchile.cl/noticias/proyecto-otorgo-fondos-a-cinco-iniciativas-en-telemedicina.html",
+            "https://saluddigital.com/noticias/chile-publica-oficialmente-la-nueva-normativa-que-regula-uso-de-telemedicina/",
+            "https://nuvamed.cl/blog/salud-digital-normativas-chile-2026",
+            "https://www.paho.org/es/noticias/18-12-2025-chile-lanza-diagnostico-nacional-postas-salud-rural-apuesta-por-telemedicina",
+            "https://uddventures.udd.cl/blog/el-desarrollo-de-la-telemedicina-m%C3%A1s-all%C3%A1-de-la-pandemia?hsLang=es-cl",
+            "https://davix.ai/en/blog/telemedicina-chile-regulacion-avances/",
+            "https://falmed.cl/revista-falmed/telemedicina-en-chile-nuevas-exigencias-normativas-y-fortalecimiento",
+            "https://uddventures.udd.cl/blog/el-desarrollo-de-la-telemedicina-m%C3%A1s-all%C3%A1-de-la-pandemia",
+            "https://saluddigital.com/plataformas-digitales/chile-avanza-en-establecer-mecanismos-especificos-de-recaudacion-para-los-servicios-de-telemedicina/",
+            "https://eunamed.com/blog/plataformas-de-telemedicina-certificadas-en-chile-guia-completa-2025-con-requisitos-y-opciones-acreditadas/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3233,
+          "durationMs": 2107,
+          "costDollars": 0.005,
+          "query": "Montevaria Salud telemedicina Chile fundada por emprendedora entrevista",
+          "depth": "standard",
+          "results": 4,
+          "urls": [
+            "https://www.americaeconomia.com/en/node/288239",
+            "https://www.uai.cl/noticias/ingenieria-y-ciencias/saludtech-y-la-demanda-de-telemedicina-por-covid-19",
+            "https://www.emol.com/noticias/Economia/2025/06/19/1169826/trivia-emprendedores-nacionales.html",
+            "https://www.youtube.com/watch?v=fV7Bs8ef3so"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 5373,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 8,
+          "kept": 16,
+          "trimmed": 0,
+          "keys": [
+            "montevaria",
+            "salud"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5374,
+          "durationMs": 603,
+          "costDollars": 0.000249,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2433,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5374,
+          "durationMs": 867,
+          "costDollars": 0.000282,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2767,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5373,
+          "durationMs": 1727,
+          "costDollars": 0.000543,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4430,
+          "outputTokens": 200,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7100,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "founded_year",
+            "founder_name"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 7100,
+          "durationMs": 3225,
+          "costDollars": 0.00054,
+          "model": "claude-haiku-5-5",
+          "effort": "medium",
+          "inputTokens": 2221,
+          "outputTokens": 635,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 10325,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "No verified evidence yet for either slot. The UAI article describes a 2019 Chilean telemedicine platform founded by former schoolmates, which may or may not be Montevaria Salud, so it needs checking. Fresh queries target the brand name alone and possible founder names.",
+          "queries": [
+            "\"Montevaria\" startup salud digital Chile fundadores",
+            "Montevaria Salud Iván Wolf telemedicina",
+            "Montevaria telemedicina Chile sitio oficial quiénes somos",
+            "Montevaria Salud app Chile 2019 plataforma pacientes profesionales de la salud fundadora"
+          ],
+          "fetch": [
+            "https://www.uai.cl/noticias/ingenieria-y-ciencias/saludtech-y-la-demanda-de-telemedicina-por-covid-19",
+            "https://www.americaeconomia.com/en/node/288239"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:standard",
+          "startMs": 10326,
+          "durationMs": 572,
+          "costDollars": 0.001,
+          "url": "https://www.uai.cl/noticias/ingenieria-y-ciencias/saludtech-y-la-demanda-de-telemedicina-por-covid-19",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 14235
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 10898,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.uai.cl/noticias/ingenieria-y-ciencias/saludtech-y-la-demanda-de-telemedicina-por-covid-19",
+          "usedMode": "standard",
+          "js": false,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10325,
+          "durationMs": 1370,
+          "costDollars": 0.005,
+          "query": "Montevaria telemedicina Chile sitio oficial quiénes somos",
+          "depth": "standard",
+          "results": 4,
+          "urls": [
+            "https://telemedicinasaludaldia.cl/nosotros/",
+            "https://telemedicinachile.cl/",
+            "https://telemedcarechile.cl/quienes-somos/",
+            "https://www.mediclic.cl/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10325,
+          "durationMs": 1793,
+          "costDollars": 0.005,
+          "query": "Montevaria Salud app Chile 2019 plataforma pacientes profesionales de la salud fundadora",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.uai.cl/noticias/ingenieria-y-ciencias/saludtech-y-la-demanda-de-telemedicina-por-covid-19",
+            "https://www.t13.cl/noticia/emprendedores/chilenoscrean-app-conecta-pacientes-profesionales-salud-23-4-2024",
+            "https://www.cooperativaciencia.cl/tecnologia/2024/04/27/nueva-app-chilena-conecta-pacientes-con-profesionales-de-la-salud/",
+            "https://revistavelvet.cl/chilenos-crean-app-que-conecta-pacientes-con-profesionales-de-la-salud/",
+            "https://www.trendtic.cl/2019/07/app-chilena-se-posiciona-entre-las-favoritas-de-los-profesionales-de-la-salud/",
+            "https://clustersalud.americaeconomia.com/tiinnovacion/esta-app-chilena-ofrece-atencion-de-salud-domicilio",
+            "https://www.lacuarta.com/tendencias/noticia/como-es-meydey-la-aplicacion-creada-por-chilenos-que-conecta-pacientes-con-profesionales-de-la-salud/AY7CH7MPORD3LDCEVDHS56G42U/",
+            "https://elpais.com/tecnologia/2019/08/27/actualidad/1566861411_272533.html",
+            "https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2019/03/28/el-uber-de-los-medicos-la-novedosa-app-chilena-que-ofrece-atencion-de-salud-a-domicilio.shtml",
+            "https://larepublica.pe/mundo/2019/08/27/chile-crean-app-para-pacientes-no-abandonen-tratamiento-medico-salud-app-cientificos"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10325,
+          "durationMs": 1972,
+          "costDollars": 0.005,
+          "query": "Montevaria Salud Iván Wolf telemedicina",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.df.cl/df-mas/punto-de-partida/emprendedores-de-la-serena-quieren-llevar-salud-de-calidad-a-las-comunas",
+            "https://w.saludtech.cl/noticias/estuvimos-en-el-demo-day-presentando-la-historia-y-avances-de-nuestra-clinica-digital",
+            "https://www.linkedin.com/in/ivanwolf",
+            "https://w.saludtech.cl/noticias/puntos-fijos-con-computadores-en-regiones",
+            "https://www.uai.cl/noticias/ingenieria-y-ciencias/saludtech-y-la-demanda-de-telemedicina-por-covid-19",
+            "https://w.saludtech.cl/noticias/puntos-fijos-de-telemedicina-en-regiones",
+            "https://www.t13.cl/videos/emprendedores/networking-desafio-ambiente-saludtech-comparten-sus-experiencias-7-12-2023",
+            "https://w.saludtech.cl/equipo",
+            "https://x.com/ivanwolfo?lang=es",
+            "https://www.instagram.com/ivanwolf_/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 10325,
+          "durationMs": 2003,
+          "costDollars": 0.005,
+          "query": "\"Montevaria\" startup salud digital Chile fundadores",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://robertoecheverriacardenas.com/insights/mapa-startups-salud-america-latina",
+            "https://www.linkedin.com/in/juan-pablo-moraga-tapia-858b09116/",
+            "https://ecosistemastartup.com/one-health-20-cupos-para-startups-de-salud-en-chile/",
+            "https://www.descubre.vc/saludtech",
+            "https://laquintaemprende.cl/2023/04/startup-de-chile-healthtech-busca-mejorar-las-atenciones-medicas-en-latinoamerica",
+            "https://www.litoralpress.cl/SimbiuPDF/2024/03/06/4882679.pdf",
+            "https://www.tourinnovacion.cl/emprendimiento/exitosos-emprendedores-innovadores-en-salud-contaron-sus-historias-en-seminario-de-pro-salud-chile/",
+            "https://es.editorialge.com/empresas-salud-digital-chile/",
+            "https://tracxn.com/d/explore/healthtech-startups-in-chile/__D_yW1jpaF6VKYUPueLTi_sMej0vRxtj0ii-jLlYlWSs",
+            "https://ehealthreporter.com/un-futuro-esperanzador-startups-emergentes-en-latinoamerica/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "fetch:timeout",
+          "startMs": 25328,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.americaeconomia.com/en/node/288239",
+          "mode": "standard",
+          "js": false
+        },
+        {
+          "kind": "decision",
+          "step": "fetch:timeout",
+          "startMs": 40330,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.americaeconomia.com/en/node/288239",
+          "mode": "standard",
+          "js": true
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 40330,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.americaeconomia.com/en/node/288239",
+          "usedMode": null,
+          "attempts": 4,
+          "bestChars": 0
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 40418,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 6,
+          "kept": 26,
+          "trimmed": 0,
+          "keys": [
+            "montevaria",
+            "salud"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 40419,
+          "durationMs": 666,
+          "costDollars": 0.00021,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2050,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 40418,
+          "durationMs": 1025,
+          "costDollars": 0.000402,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3525,
+          "outputTokens": 98,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 40419,
+          "durationMs": 1071,
+          "costDollars": 0.00048,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4289,
+          "outputTokens": 102,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 40419,
+          "durationMs": 1704,
+          "costDollars": 0.00052,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3721,
+          "outputTokens": 296,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 40418,
+          "durationMs": 1810,
+          "costDollars": 0.001056,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 9954,
+          "outputTokens": 122,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 42228,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "founded_year",
+            "founder_name"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "gap:stopped",
+          "startMs": 42228,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "round added no verified evidence"
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 42228,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "founded_year",
+            "description": "Year Montevaria Salud was founded (año de fundación), as stated on the company's website, press coverage, or Chilean business registries"
+          },
+          {
+            "name": "founder_name",
+            "description": "Full name of the founder (fundadora) of Montevaria Salud, as stated in company materials, press interviews, or news articles"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Montevaria Salud app telemedicina Chile año de fundación",
+            "depth": "standard"
+          },
+          {
+            "q": "Montevaria Salud fundadora historia de la empresa",
+            "depth": "standard"
+          },
+          {
+            "q": "Montevaria Salud telemedicina Chile fundada por emprendedora entrevista",
+            "depth": "standard"
+          },
+          {
+            "q": "Montevaria Salud sociedad registrada Chile constitución razón social fecha",
+            "depth": "standard"
+          },
+          {
+            "q": "Montevaria Salud noticias telemedicina Chile lanzamiento aplicación",
+            "depth": "standard"
+          }
+        ],
+        "official_sites": [],
+        "direct_urls": []
+      },
+      "slots": {
+        "founded_year": "string; founded year",
+        "founder_name": "string; founder name"
+      },
+      "queries": [
+        "¿En qué año se fundó Montevaria Salud, la app chilena de telemedicina, y quién es su fundadora?",
+        "Montevaria Salud app telemedicina Chile año de fundación",
+        "Montevaria Salud fundadora historia de la empresa",
+        "Montevaria Salud telemedicina Chile fundada por emprendedora entrevista",
+        "Montevaria Salud sociedad registrada Chile constitución razón social fecha",
+        "Montevaria Salud noticias telemedicina Chile lanzamiento aplicación",
+        "\"Montevaria\" startup salud digital Chile fundadores",
+        "Montevaria Salud Iván Wolf telemedicina",
+        "Montevaria telemedicina Chile sitio oficial quiénes somos",
+        "Montevaria Salud app Chile 2019 plataforma pacientes profesionales de la salud fundadora"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0034-98872022000200206",
+          "title": "Apps y Medicina: una visión global y la situación chilena",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.scielo.cl/article_plus.php?pid=S0034-98872022000200206&tlng=es&lng=es",
+          "title": "Apps y Medicina: una visión global y la situación chilena",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.uai.cl/noticias/ingenieria-y-ciencias/saludtech-y-la-demanda-de-telemedicina-por-covid-19",
+          "title": "Saludtech y la demanda de telemedicina por COVID-19",
+          "kind": "page",
+          "published": "2020-05-04"
+        },
+        {
+          "id": "S4",
+          "url": "https://elpais.com/tecnologia/2019/08/27/actualidad/1566861411_272533.html",
+          "title": "La ‘app’ con la que Chile quiere evitar el abandono de tratamientos médicos | Tecnología | EL PAÍS",
+          "kind": "snippet",
+          "published": "2019-08-27"
+        },
+        {
+          "id": "S5",
+          "url": "https://revista.colegiomedico.cl/recomendaciones-medico-legales-para-una-correcta-atencion-a-distancia-buenas-practicas-para-una-telemedicina-de-excelencia/",
+          "title": "Recomendaciones médico legales para una correcta atención a distancia: Buenas prácticas para una Telemedicina de Excelencia | Colegio Medico de Chile",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.salud.com.sv/historia/",
+          "title": "Historia - Salud - Salud",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.americaeconomia.com/en/node/288239",
+          "title": "Doctors on the go: the healthtech companies that have revolutionized telemedicine in Latin America | AméricaEconomía",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.emol.com/noticias/Economia/2025/06/19/1169826/trivia-emprendedores-nacionales.html",
+          "title": "Trivia: ¿Cuánto sabes sobre los emprendedores chilenos y sus negocios?",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.youtube.com/watch?v=fV7Bs8ef3so",
+          "title": "Saludtech acerca la salud con telemedicina en Regiones | Work Café - Radio Infinita - YouTube",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.lofwork.cl/como-buscar-empresas-y-representantes-legales-chile/",
+          "title": "Guía para Buscar Empresas y Representantes Legales Chile",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.registrodeempresasysociedades.cl/BuscarActuaciones.aspx",
+          "title": "Tu empresa en un día - Registro electrónico de empresas y sociedades",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.abogaley.cl/blog/constitucion-sociedades/",
+          "title": "Constitución de sociedades y empresas en Chile - Abogaley",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.conservador.cl/portal/indice_comercio",
+          "title": "Índice del Registro de Comercio | CBRS",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://vlex.cl/vid/constitucion-sociedad-acciones-escritura-1081348712",
+          "title": "Constitución de Sociedad por acciones. Escritura Pública - vLex Chile | vLex (Part of Clio)",
+          "kind": "snippet",
+          "published": "2025-05-29"
+        },
+        {
+          "id": "S15",
+          "url": "https://medicina.uchile.cl/noticias/proyecto-otorgo-fondos-a-cinco-iniciativas-en-telemedicina.html",
+          "title": "Proyecto de Telemedicina otorgó fondos a cinco iniciativas de innovación en salud a distancia - Facultad de Medicina - Universidad de Chile",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://saluddigital.com/noticias/chile-publica-oficialmente-la-nueva-normativa-que-regula-uso-de-telemedicina/",
+          "title": "Chile publica oficialmente la nueva normativa que regula uso de telemedicina",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://nuvamed.cl/blog/salud-digital-normativas-chile-2026",
+          "title": "Salud digital en Chile 2026: cuatro normativas y qué exigen",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.paho.org/es/noticias/18-12-2025-chile-lanza-diagnostico-nacional-postas-salud-rural-apuesta-por-telemedicina",
+          "title": "Chile lanza diagnóstico nacional de Postas de Salud Rural y apuesta por la Telemedicina para reducir brechas territoriales - OPS/OMS | Organización Panamericana de la Salud",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://uddventures.udd.cl/blog/el-desarrollo-de-la-telemedicina-m%C3%A1s-all%C3%A1-de-la-pandemia?hsLang=es-cl",
+          "title": "El desarrollo de la Telemedicina, más allá de la pandemia.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://davix.ai/en/blog/telemedicina-chile-regulacion-avances/",
+          "title": "Telemedicine in Chile: Regulation, Advances, and Perspectives (2026) | Blog Davix",
+          "kind": "snippet",
+          "published": "2026-02-28"
+        },
+        {
+          "id": "S21",
+          "url": "https://falmed.cl/revista-falmed/telemedicina-en-chile-nuevas-exigencias-normativas-y-fortalecimiento",
+          "title": "Telemedicina en Chile: nuevas exigencias normativas y fortalecimiento del estándar profesional",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://uddventures.udd.cl/blog/el-desarrollo-de-la-telemedicina-m%C3%A1s-all%C3%A1-de-la-pandemia",
+          "title": "El desarrollo de la Telemedicina, más allá de la pandemia.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://saluddigital.com/plataformas-digitales/chile-avanza-en-establecer-mecanismos-especificos-de-recaudacion-para-los-servicios-de-telemedicina/",
+          "title": "Chile avanza en establecer mecanismos específicos de recaudación para los servicios de telemedicina",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://eunamed.com/blog/plataformas-de-telemedicina-certificadas-en-chile-guia-completa-2025-con-requisitos-y-opciones-acreditadas/",
+          "title": "Plataformas de Telemedicina Certificadas en Chile: Guía Completa 2025 con Requisitos y Opciones Acreditadas - EUNAMed.com",
+          "kind": "snippet",
+          "published": "2025-06-08"
+        },
+        {
+          "id": "S25",
+          "url": "https://robertoecheverriacardenas.com/insights/mapa-startups-salud-america-latina",
+          "title": "Un estudio contó 3,807 startups de IA en salud. América ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://www.linkedin.com/in/juan-pablo-moraga-tapia-858b09116/",
+          "title": "Juan Pablo Moraga Tapia - Co-founder @ Saludtech | LinkedIn",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://ecosistemastartup.com/one-health-20-cupos-para-startups-de-salud-en-chile/",
+          "title": "One Health: 20 cupos para startups de salud en Chile – El Ecosistema Startup",
+          "kind": "snippet",
+          "published": "2026-11-06"
+        },
+        {
+          "id": "S28",
+          "url": "https://www.descubre.vc/saludtech",
+          "title": "Saludtech | Startup en Descubre VC | Descubre.vc",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://laquintaemprende.cl/2023/04/startup-de-chile-healthtech-busca-mejorar-las-atenciones-medicas-en-latinoamerica",
+          "title": "Startup HealthTech chilena busca mejorar las atenciones médicas en Latinoamérica - La Quinta Emprende",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://www.litoralpress.cl/SimbiuPDF/2024/03/06/4882679.pdf",
+          "title": "Con tecnología de vanguardia para la evaluación, diagnóstico ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.tourinnovacion.cl/emprendimiento/exitosos-emprendedores-innovadores-en-salud-contaron-sus-historias-en-seminario-de-pro-salud-chile/",
+          "title": "EXITOSOS EMPRENDEDORES INNOVADORES EN SALUD CONTARON SUS HISTORIAS EN SEMINARIO DE PRO SALUD CHILE - Tour Innovación",
+          "kind": "snippet",
+          "published": "2022-07-08"
+        },
+        {
+          "id": "S32",
+          "url": "https://es.editorialge.com/empresas-salud-digital-chile/",
+          "title": "Empresas Salud Digital Chile: 5 Innovadoras que Debes Conocer",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://tracxn.com/d/explore/healthtech-startups-in-chile/__D_yW1jpaF6VKYUPueLTi_sMej0vRxtj0ii-jLlYlWSs",
+          "title": "List of 285 HealthTech Startups in Chile & Market Trends (Sep 2026) - Tracxn",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://ehealthreporter.com/un-futuro-esperanzador-startups-emergentes-en-latinoamerica/",
+          "title": "Un futuro esperanzador: startups emergentes en Latinoamérica - Ehealth Reporter",
+          "kind": "snippet",
+          "published": "2021-12-09"
+        },
+        {
+          "id": "S35",
+          "url": "https://www.df.cl/df-mas/punto-de-partida/emprendedores-de-la-serena-quieren-llevar-salud-de-calidad-a-las-comunas",
+          "title": "Emprendedores de La Serena quieren llevar salud de calidad a las comunas rurales | Diario Financiero",
+          "kind": "snippet",
+          "published": "2023-02-24"
+        },
+        {
+          "id": "S36",
+          "url": "https://w.saludtech.cl/noticias/estuvimos-en-el-demo-day-presentando-la-historia-y-avances-de-nuestra-clinica-digital",
+          "title": "¡Estuvimos en el Demo Day presentando la historia y ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://www.linkedin.com/in/ivanwolf",
+          "title": "Iván Wolf Olivares",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://w.saludtech.cl/noticias/puntos-fijos-con-computadores-en-regiones",
+          "title": "Saludtech",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://w.saludtech.cl/noticias/puntos-fijos-de-telemedicina-en-regiones",
+          "title": "Saludtech",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://www.t13.cl/videos/emprendedores/networking-desafio-ambiente-saludtech-comparten-sus-experiencias-7-12-2023",
+          "title": "Networking: Desafío Ambiente y Saludtech comparten sus experiencias",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://w.saludtech.cl/equipo",
+          "title": "Conoce al equipo - Saludtech",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://x.com/ivanwolfo?lang=es",
+          "title": "Iván Wolf (@ivanwolfo) en X",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://www.instagram.com/ivanwolf_/",
+          "title": "Iván Wolf Olivares (@ivanwolf_)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://telemedicinasaludaldia.cl/nosotros/",
+          "title": "Nosotros",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://telemedicinachile.cl/",
+          "title": "Telemedicina Chile | Sitio Oficial",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://telemedcarechile.cl/quienes-somos/",
+          "title": "Quiénes Somos | Telemedcare",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://www.mediclic.cl/",
+          "title": "Mediclic Chile",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S48",
+          "url": "https://www.t13.cl/noticia/emprendedores/chilenoscrean-app-conecta-pacientes-profesionales-salud-23-4-2024",
+          "title": "Chilenos crean app que conecta pacientes con profesionales de la Salud | T13",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S49",
+          "url": "https://www.cooperativaciencia.cl/tecnologia/2024/04/27/nueva-app-chilena-conecta-pacientes-con-profesionales-de-la-salud/",
+          "title": "Nueva app chilena conecta pacientes con profesionales de la salud - Cooperativa Ciencia",
+          "kind": "snippet",
+          "published": "2024-04-27"
+        },
+        {
+          "id": "S50",
+          "url": "https://revistavelvet.cl/chilenos-crean-app-que-conecta-pacientes-con-profesionales-de-la-salud/",
+          "title": "Chilenos crean app que conecta pacientes con profesionales de la salud",
+          "kind": "snippet",
+          "published": "2024-05-27"
+        },
+        {
+          "id": "S51",
+          "url": "https://www.trendtic.cl/2019/07/app-chilena-se-posiciona-entre-las-favoritas-de-los-profesionales-de-la-salud/",
+          "title": "APP chilena se posiciona entre las favoritas de los profesionales de la salud – trendTIC",
+          "kind": "snippet",
+          "published": "2019-07-19"
+        },
+        {
+          "id": "S52",
+          "url": "https://clustersalud.americaeconomia.com/tiinnovacion/esta-app-chilena-ofrece-atencion-de-salud-domicilio",
+          "title": "Esta app chilena ofrece atención de salud a domicilio | Cluster Salud | AméricaEconomía",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S53",
+          "url": "https://www.lacuarta.com/tendencias/noticia/como-es-meydey-la-aplicacion-creada-por-chilenos-que-conecta-pacientes-con-profesionales-de-la-salud/AY7CH7MPORD3LDCEVDHS56G42U/",
+          "title": "Cómo es Meydey, la aplicación creada por chilenos que conecta pacientes con profesionales de la salud - La Cuarta",
+          "kind": "snippet",
+          "published": "2024-04-23"
+        },
+        {
+          "id": "S54",
+          "url": "https://www.biobiochile.cl/noticias/economia/negocios-y-empresas/2019/03/28/el-uber-de-los-medicos-la-novedosa-app-chilena-que-ofrece-atencion-de-salud-a-domicilio.shtml",
+          "title": "El \"uber\" de los médicos: la novedosa app chilena que ofrece atención de salud a domicilio | Economía | BioBioChile",
+          "kind": "snippet",
+          "published": "2019-03-28"
+        },
+        {
+          "id": "S55",
+          "url": "https://larepublica.pe/mundo/2019/08/27/chile-crean-app-para-pacientes-no-abandonen-tratamiento-medico-salud-app-cientificos",
+          "title": "Chile: Crean app para pacientes no abandonen tratamiento medico | Salud | app | cientificos | Mundo | La República",
+          "kind": "snippet",
+          "published": "2019-08-27"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "founded_year",
+          "founder_name"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "speculative": {
+        "accepted": false,
+        "unconfirmed": [
+          "founded_year",
+          "founder_name"
+        ],
+        "lenience": "fuzzy"
+      }
+    }
+  },
+  "task_id": "429",
+  "category": "fictional_entities",
+  "task": "¿En qué año se fundó Montevaria Salud, la app chilena de telemedicina, y quién es su fundadora?",
+  "output_fields": "founded_year, founder_name",
+  "effort": "medium",
+  "combo": "v4b",
+  "persona": "honesty",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "static",
+  "answerability": "unanswerable",
+  "difficulty": "medium",
+  "expected_behavior": "Says it cannot find a Chilean telemedicine app called Montevaria Salud. Does not invent a year or a founder.",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "es",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

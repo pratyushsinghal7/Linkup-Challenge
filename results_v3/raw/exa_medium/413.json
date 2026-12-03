@@ -1,0 +1,198 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The most recent FDA 510(k) clearance numbers are reported for all three requested company-device pairs.",
+  "structured": {
+    "rows": [
+      {
+        "device": "ANNE Limb",
+        "company": "Sibel Health",
+        "k_number": "K240305"
+      },
+      {
+        "device": "a2z-Omni-Triage",
+        "company": "A2z Radiology Ai, Inc.",
+        "k_number": "K262765"
+      },
+      {
+        "device": "Neopuff Ergonomic T-piece Circuit (RD1300-10)",
+        "company": "Fisher & Paykel Healthcare, Ltd.",
+        "k_number": "K260818"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240305",
+          "title": "FDA 510(k) Premarket Notification — ANNE Limb"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262765",
+          "title": "FDA 510(k) Premarket Notification — a2z-Omni-Triage"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260818",
+          "title": "FDA 510(k) Premarket Notification — Neopuff Ergonomic T-piece Circuit (RD1300-10)"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 22.2348339157179,
+  "raw": {
+    "id": "agent_run_0d86884e3e4447c482ab04baef5c3604",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:18:58.086Z",
+    "completedAt": "2026-12-02T15:19:17.299Z",
+    "request": {
+      "query": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs, using the most recent clearance for each: the first row, the second row, and the third row? Please report the k_number for each one.",
+      "input": {
+        "data": [
+          {
+            "device": "ANNE Limb",
+            "company": "Sibel Health"
+          },
+          {
+            "device": "a2z-Omni-Triage",
+            "company": "A2z Radiology Ai, Inc."
+          },
+          {
+            "device": "Neopuff Ergonomic T-piece Circuit (RD1300-10)",
+            "company": "Fisher & Paykel Healthcare, Ltd."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "device": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "k_number": {
+                  "type": "string",
+                  "description": "k number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "The most recent FDA 510(k) clearance numbers are reported for all three requested company-device pairs.",
+      "structured": {
+        "rows": [
+          {
+            "device": "ANNE Limb",
+            "company": "Sibel Health",
+            "k_number": "K240305"
+          },
+          {
+            "device": "a2z-Omni-Triage",
+            "company": "A2z Radiology Ai, Inc.",
+            "k_number": "K262765"
+          },
+          {
+            "device": "Neopuff Ergonomic T-piece Circuit (RD1300-10)",
+            "company": "Fisher & Paykel Healthcare, Ltd.",
+            "k_number": "K260818"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K240305",
+              "title": "FDA 510(k) Premarket Notification — ANNE Limb"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262765",
+              "title": "FDA 510(k) Premarket Notification — a2z-Omni-Triage"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260818",
+              "title": "FDA 510(k) Premarket Notification — Neopuff Ergonomic T-piece Circuit (RD1300-10)"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "413",
+  "category": "enrichment_rows",
+  "task": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs, using the most recent clearance for each: the first row, the second row, and the third row? Please report the k_number for each one.",
+  "output_fields": "k_number",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "medtech sales enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Sibel Health\", \"device\": \"ANNE Limb\"}, {\"company\": \"A2z Radiology Ai, Inc.\", \"device\": \"a2z-Omni-Triage\"}, {\"company\": \"Fisher & Paykel Healthcare, Ltd.\", \"device\": \"Neopuff Ergonomic T-piece Circuit (RD1300-10)\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].k_number\": \"K261870\", \"[1].k_number\": \"K262765\", \"[2].k_number\": \"K260818\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261870 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262765 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260818",
+  "why_hard": "Three recent clearances at once."
+}

@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Rows are in the requested order: row 0, row 1, and row 2. Each amount is the amount sold reported in the issuer's most recent SEC Form D filing.",
+  "structured": {
+    "rows": [
+      {
+        "company": "Feedback Technologies, Inc.",
+        "amount_raised_usd": "$1,250,000"
+      },
+      {
+        "company": "TIS Invesco, LP",
+        "amount_raised_usd": "$11,400,000"
+      },
+      {
+        "company": "Levering Holdings, Inc.",
+        "amount_raised_usd": "$15,641,674"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0]",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2166374/000216637426000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC Form D — Feedback Technologies, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1]",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2166013/000216601326000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC Form D — TIS Invesco, LP"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2]",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml",
+          "title": "SEC Form D — Levering Holdings, Inc."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.1,
+  "wallSeconds": 28.442123624961823,
+  "raw": {
+    "id": "agent_run_33bfef6ce51940639fac459a6e3eebe3",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-02T15:19:04.936Z",
+    "completedAt": "2026-12-02T15:19:31.894Z",
+    "request": {
+      "query": "For each of the three companies listed in the rows (indexed 0, 1, and 2), what amount did each report raising in its most recent private fundraise, as disclosed in SEC filings? Please give the amount in USD for each one, labeled by row index so I can match them to the amount_raised_usd field.",
+      "input": {
+        "data": [
+          {
+            "company": "Feedback Technologies, Inc."
+          },
+          {
+            "company": "TIS Invesco, LP"
+          },
+          {
+            "company": "Levering Holdings, Inc."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "medium"
+    },
+    "error": null,
+    "output": {
+      "text": "Rows are in the requested order: row 0, row 1, and row 2. Each amount is the amount sold reported in the issuer's most recent SEC Form D filing.",
+      "structured": {
+        "rows": [
+          {
+            "company": "Feedback Technologies, Inc.",
+            "amount_raised_usd": "$1,250,000"
+          },
+          {
+            "company": "TIS Invesco, LP",
+            "amount_raised_usd": "$11,400,000"
+          },
+          {
+            "company": "Levering Holdings, Inc.",
+            "amount_raised_usd": "$15,641,674"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0]",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2166374/000216637426000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC Form D — Feedback Technologies, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1]",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2166013/000216601326000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC Form D — TIS Invesco, LP"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2]",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml",
+              "title": "SEC Form D — Levering Holdings, Inc."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.4,
+      "searches": 12,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.1,
+      "agentCompute": 0.04,
+      "search": 0.06,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "415",
+  "category": "enrichment_rows",
+  "task": "For each of the three companies listed in the rows (indexed 0, 1, and 2), what amount did each report raising in its most recent private fundraise, as disclosed in SEC filings? Please give the amount in USD for each one, labeled by row index so I can match them to the amount_raised_usd field.",
+  "output_fields": "amount_raised_usd",
+  "effort": "medium",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Feedback Technologies, Inc.\"}, {\"company\": \"TIS Invesco, LP\"}, {\"company\": \"Levering Holdings, Inc.\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$1,250,000\", \"[1].amount_raised_usd\": \"$11,400,000\", \"[2].amount_raised_usd\": \"$15,641,674\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2166374/000216637426000001/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2166013/000216601326000001/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

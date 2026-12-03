@@ -1,0 +1,134 @@
+[
+ {
+  "task": "We sell a Jira Cloud app (Connect/OAuth). Atlassian has moved us to the per-tenant pool under its new points-based REST API rate limits. One customer is on Jira Enterprise with 12,000 users. What hourly points quota does our app get for that customer's site, and on what date did Atlassian start enforcing these points-based limits?",
+  "output_fields": [
+   "hourly_points_quota",
+   "enforcement_start_date"
+  ],
+  "gold": [
+   {
+    "field": "hourly_points_quota",
+    "value": "500,000 points per hour"
+   },
+   {
+    "field": "enforcement_start_date",
+    "value": "2026-03-02"
+   }
+  ],
+  "acceptable_variants": "500k; 500000 points per hour (capped). March 2, 2026; 2 Mar 2026. Wrong: 510,000 (uncapped formula result) or 65,000 (default shared pool).",
+  "source_urls": [
+   "https://developer.atlassian.com/cloud/jira/platform/rate-limiting/"
+  ],
+  "evidence_quote": "Enterprise: 150,000 base + 30 points per user per hour ... Per-tenant rate limits are capped at 500,000 points per hour for Standard, Premium, and Enterprise editions. ... Enforcement of the new points-based API rate limits and tiered quota rate limits for Jira and Confluence Cloud apps will begin on March 2, 2026",
+  "published_date": "2026-11-30",
+  "why_hard": "The answer must be computed from a docs table. The formula gives 150,000 + 30×12,000 = 510,000, but the 500,000 cap applies. The doc's worked example uses 15,000 users, so the figure cannot be copied. A snippet-only agent will likely answer 510,000 or the shared-pool default of 65,000.",
+  "customer_segment": "procurement, sales, AI apps",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "dynamic_and_gated",
+  "slice": "API docs limits and changelogs"
+ },
+ {
+  "task": "We're about to submit our Slack app to the Slack Marketplace. Under Slack's current low-usage rule, below what number of active workspace installs and what number of active users will a submission not be reviewed? And if we're turned away for low usage, how many days must we wait before resubmitting?",
+  "output_fields": [
+   "active_workspace_threshold",
+   "active_user_threshold",
+   "resubmission_wait_days"
+  ],
+  "gold": [
+   {
+    "field": "active_workspace_threshold",
+    "value": "fewer than 10 active workspaces"
+   },
+   {
+    "field": "active_user_threshold",
+    "value": "fewer than 20 monthly active users"
+   },
+   {
+    "field": "resubmission_wait_days",
+    "value": "30"
+   }
+  ],
+  "acceptable_variants": "<10 workspaces; <20 MAU (must be monthly, not weekly); 30 days or one month.",
+  "source_urls": [
+   "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria"
+  ],
+  "evidence_quote": "has fewer than 20 monthly active users (previously: fewer than 10 weekly active users) ... Apps that don't meet these thresholds will be unable to resubmit for 30 days",
+  "published_date": "2026-11-02",
+  "why_hard": "This is a short, recent changelog entry. Agents relying on older information will give the replaced rule of 10 weekly active users. They may also confuse it with a separate 2026-09-01 post about a 10-install minimum.",
+  "customer_segment": "procurement, sales, AI apps",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "dynamic_and_gated",
+  "slice": "API docs limits and changelogs"
+ },
+ {
+  "task": "Our SaaS uses an internal Notion integration to write pages into customers' workspaces. Some customers are on Free plans with several members. Since what date has the Notion REST API enforced the Free workspace block limit on these writes? What HTTP status and error code does a blocked write return? And how long is the grace period after the limit is first hit?",
+  "output_fields": [
+   "enforcement_start_date",
+   "error_status_and_code",
+   "grace_period"
+  ],
+  "gold": [
+   {
+    "field": "enforcement_start_date",
+    "value": "2026-09-01"
+   },
+   {
+    "field": "error_status_and_code",
+    "value": "HTTP 403 restricted_resource"
+   },
+   {
+    "field": "grace_period",
+    "value": "3 days"
+   }
+  ],
+  "acceptable_variants": "Sept 1, 2026; 403 / restricted_resource; three days or 72 hours.",
+  "source_urls": [
+   "https://developers.notion.com/page/changelog",
+   "https://developers.notion.com/reference/workspace-block-limits.md"
+  ],
+  "evidence_quote": "Starting today, the REST API enforces the existing Free workspace block limit for internal connections and OAuth connections restricted to selected workspaces. ... Blocked writes return HTTP 403 with the `restricted_resource` code ... starts the existing three-day grace period",
+  "published_date": "2026-09-01",
+  "why_hard": "The answer spans a long JS-rendered changelog (for the date) and a separate reference page (for the error details). Search results are dominated by Notion's 1,000-block UI limit and its payload limits, which are easy to confuse with this rule.",
+  "customer_segment": "procurement, sales, AI apps",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "dynamic_and_gated",
+  "slice": "API docs limits and changelogs"
+ },
+ {
+  "task": "Our integration talks to customers' Notion workspaces on Business plans. After Notion's 2026 rate-limit change, how many requests per minute does one connection get on Business? What is the longest Retry-After wait a per-connection 429 can now return, and what was the longest wait before the change?",
+  "output_fields": [
+   "requests_per_minute_business",
+   "max_retry_after_now",
+   "max_retry_after_before"
+  ],
+  "gold": [
+   {
+    "field": "requests_per_minute_business",
+    "value": "600"
+   },
+   {
+    "field": "max_retry_after_now",
+    "value": "60 seconds"
+   },
+   {
+    "field": "max_retry_after_before",
+    "value": "15 minutes"
+   }
+  ],
+  "acceptable_variants": "600/min (~10 rps); 60 s or 1 minute; up to 15 min.",
+  "source_urls": [
+   "https://developers.notion.com/page/changelog"
+  ],
+  "evidence_quote": "`Retry-After` for this limit never exceeds 60 seconds, down from up to 15 minutes",
+  "published_date": "2026-09-09",
+  "why_hard": "The previous 15-minute maximum appears only in the wording of the changelog entry. Older blogs still cite 3 requests per second, which is out of date. This task is only moderately hard because the 600/min figure does appear in snippets.",
+  "customer_segment": "procurement, sales, AI apps",
+  "language": "English",
+  "answerability": "answerable",
+  "category": "dynamic_and_gated",
+  "slice": "API docs limits and changelogs"
+ }
+]

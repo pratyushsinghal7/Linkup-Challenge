@@ -1,0 +1,2188 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**No grant with a notice date between September 17 and October 31, 2026 could be verified together with its principal investigator.** None of the sources gives a notice date for a specific award, so no entries are returned.\n\n- **Closest match:** a news item dated September 25, 2026 reports that the Indiana Alzheimer's Disease Research Center secured a $22.8 million grant renewal [E24]. That source does not name a PI or give the NIH notice date.\n- **Possible PI for that renewal, unconfirmed:** a separate record lists Andrew J. Saykin as PI of the Indiana Alzheimer's Disease Research Center for 2021–2026 [E20]. That record has no notice date, so it is not confirmed that he leads the 2026 renewal.\n- **FY2026 award without a PI:** an R01 at Indiana University Indianapolis titled \"Respiratory and real-time laryngeal dynamics in Exercise-Induced Paradoxical Vocal Fold Motion\" ($618,089) appears in the sources [E28]. No PI or notice date is given.\n- **Other FY2026 records without dates:** two FY2026 awards have named PIs but no notice dates: T32GM008425-34 (Zeruesenay Desta) [E1] and an award for Kathleen I. Crum [E21]. The T32 is also a type-5 continuation, so it is likely not new.\n- **Remaining awards:** the other awards found (Brosch, Machado, Kapur, Singh, Foroud, Landreth, Wilcock, Turner, Vidal and others) have no notice dates in the window, or are clearly older [E3–E5, E7–E11, E13–E16, E19, E22, E25–E27, E31].\n\nTo confirm which awards are new and fall in the window, filter NIH RePORTER by notice date and organization.",
+  "structured": {
+    "grants": null
+  },
+  "grounding": [],
+  "costDollars": 0.171136,
+  "wallSeconds": 41.71750974981114,
+  "raw": {
+    "id": "run_11f8743b01f5",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Which new NIH research grants were awarded to Indiana University Indianapolis with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*+spec",
+    "output": {
+      "text": "**No grant with a notice date between September 17 and October 31, 2026 could be verified together with its principal investigator.** None of the sources gives a notice date for a specific award, so no entries are returned.\n\n- **Closest match:** a news item dated September 25, 2026 reports that the Indiana Alzheimer's Disease Research Center secured a $22.8 million grant renewal [E24]. That source does not name a PI or give the NIH notice date.\n- **Possible PI for that renewal, unconfirmed:** a separate record lists Andrew J. Saykin as PI of the Indiana Alzheimer's Disease Research Center for 2021–2026 [E20]. That record has no notice date, so it is not confirmed that he leads the 2026 renewal.\n- **FY2026 award without a PI:** an R01 at Indiana University Indianapolis titled \"Respiratory and real-time laryngeal dynamics in Exercise-Induced Paradoxical Vocal Fold Motion\" ($618,089) appears in the sources [E28]. No PI or notice date is given.\n- **Other FY2026 records without dates:** two FY2026 awards have named PIs but no notice dates: T32GM008425-34 (Zeruesenay Desta) [E1] and an award for Kathleen I. Crum [E21]. The T32 is also a type-5 continuation, so it is likely not new.\n- **Remaining awards:** the other awards found (Brosch, Machado, Kapur, Singh, Foroud, Landreth, Wilcock, Turner, Vidal and others) have no notice dates in the window, or are clearly older [E3–E5, E7–E11, E13–E16, E19, E22, E25–E27, E31].\n\nTo confirm which awards are new and fall in the window, filter NIH RePORTER by notice date and organization.",
+      "structured": {
+        "grants": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 24,
+      "searches": 21,
+      "fetches": 0,
+      "inputTokens": 89760,
+      "outputTokens": 15120
+    },
+    "costDollars": {
+      "llm": 0.066136,
+      "search": 0.105,
+      "fetch": 0.0,
+      "total": 0.171136
+    },
+    "durationMs": 41717,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v2[worker=claude-haiku-5-5+synth=claude-opus-5-5]*",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2226,
+          "costDollars": 0.000273,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1115,
+          "outputTokens": 323,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2226,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards Indiana University Indianapolis notice of award date September 2026 principal investigator",
+            "NIH grants awarded Indiana University Indianapolis October 2026 new project list with PI names",
+            "Indiana University School of Medicine NIH new grant award announcement fall 2026 principal investigator",
+            "NIH RePORTER Indiana University Indianapolis fiscal year 2026 new awards award notice date and project leader"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 0,
+          "durationMs": 3056,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants were awarded to Indiana University Indianapolis with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11046691",
+            "https://report.nih.gov/award/index.cfm",
+            "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+            "https://reporter.nih.gov/",
+            "https://grants.nih.gov/funding/explore-nih-opportunities",
+            "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements",
+            "https://engage.indianapolis.iu.edu/",
+            "https://commencement.indianapolis.iu.edu/doc/indy_commencementsp26_book_accessible-1.pdf",
+            "https://research.iu.edu/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3059,
+          "durationMs": 1456,
+          "costDollars": 0.005,
+          "query": "Indiana University School of Medicine NIH new grant award announcement fall 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-researcher-awarded-1-8-million-nih-grant-for-cirrhosis-clinical-trial",
+            "https://medicine.iu.edu/news/2026/09/iadrc-grant-renewal-2026",
+            "https://www.eurekalert.org/news-releases/465445",
+            "https://reporter.nih.gov/project-details/11046691",
+            "https://www.linkedin.com/showcase/indiana-alzheimer-s-disease-research-center",
+            "https://iadrp.nia.nih.gov/project/academic-leadership-award-indiana-university-school-medicine-0",
+            "https://www.linkedin.com/school/indiana-university-school-of-medicine",
+            "https://www.ibj.com/articles/iu-lands-6m-grant-to-support-alzheimers-research",
+            "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-awarded-36-million-nih-grant-for-alzheimers-disease-drug-discovery-center",
+            "https://explore.moonbase.biz/awards/NIH_11170452"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3058,
+          "durationMs": 1460,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards Indiana University Indianapolis notice of award date September 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grants.nih.gov/grants/guide/rfa-files/RFA-AG-26-002.html",
+            "https://specstream.ai/data/research-funding/organization/indiana-university-indianapolis-shhbrbapsm35",
+            "https://welltoldgrants.com/research/institutions/indiana/indiana-university-indianapolis/",
+            "https://welltoldgrants.com/research/institutions/indiana/indiana-university/",
+            "https://specstream.ai/data/research-funding/state/indiana",
+            "https://explore.moonbase.biz/awards/NIH_11142996",
+            "https://specstream.ai/data/research-funding/topic/stem-cell-research-umbilical-cord-blood-placenta",
+            "https://fundingradar.org/org/indiana-university-indianapolis-32052",
+            "https://explore.moonbase.biz/awards/NIH_11017036",
+            "https://explore.moonbase.biz/awards/NIH_11040983"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3059,
+          "durationMs": 1978,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER Indiana University Indianapolis fiscal year 2026 new awards award notice date and project leader",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://nigms.nih.gov/training/Pages/TWD-Dashboard/state/project?state=IN",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/",
+            "https://welltoldgrants.com/grants/par-25-124-ncmrr-early-career-research-award-r03-clinical-trial/",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=10&pid=&rfa=&state=",
+            "https://welltoldgrants.com/grants/par-25-120-nidcd-early-career-research-ecr-award-r21-clinical/",
+            "https://agingresearch.news/organisation/indiana-university-indianapolis",
+            "https://conductscience.com/sciencedex/investigators/kathleen-i-crum",
+            "https://specstream.ai/data/research-funding/organization/indiana-university-indianapolis-shhbrbapsm35"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3058,
+          "durationMs": 1980,
+          "costDollars": 0.005,
+          "query": "NIH grants awarded Indiana University Indianapolis October 2026 new project list with PI names",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://nigms.nih.gov/training/Pages/TWD-Dashboard/state/project?state=IN",
+            "https://commonfund.nih.gov/newinnovator/fundedresearch",
+            "https://report.nih.gov/award/index.cfm?fm=&fy=1999&ic=&orgid=&ot=DH&state=IN&view=statedetail",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://research.iu.edu/",
+            "https://publichealth.indiana.edu/news-events/_news/2026/2026-four-r01-grant-recipients.html",
+            "https://orip.nih.gov/division-comparative-medicine/search-awarded-grants",
+            "https://davidwilliams.lab.iu.edu/news-events/news-newsroom.html",
+            "https://research.iu.edu/index.html"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 5116,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 10,
+          "kept": 32,
+          "trimmed": 0,
+          "keys": [
+            "2026",
+            "indiana",
+            "indianapolis",
+            "october",
+            "september",
+            "university"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5118,
+          "durationMs": 636,
+          "costDollars": 0.000211,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2055,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5116,
+          "durationMs": 1851,
+          "costDollars": 0.000576,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4828,
+          "outputTokens": 187,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5118,
+          "durationMs": 2874,
+          "costDollars": 0.000537,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3580,
+          "outputTokens": 358,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5117,
+          "durationMs": 4985,
+          "costDollars": 0.000731,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3681,
+          "outputTokens": 725,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5117,
+          "durationMs": 5820,
+          "costDollars": 0.001051,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3781,
+          "outputTokens": 1346,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5117,
+          "durationMs": 7169,
+          "costDollars": 0.001109,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3526,
+          "outputTokens": 1513,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 12287,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 11,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "llm",
+          "step": "slices",
+          "startMs": 12288,
+          "durationMs": 1614,
+          "costDollars": 0.000209,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 925,
+          "outputTokens": 233,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1:site",
+          "startMs": 13904,
+          "durationMs": 1504,
+          "costDollars": 0.005,
+          "query": "Indiana University Indianapolis NIH R01 R21 U01 new project FY 2027 awarded September October 2026 principal investigator",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11195027",
+            "https://reporter.nih.gov/PISearch/1902889"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1",
+          "startMs": 13905,
+          "durationMs": 1629,
+          "costDollars": 0.005,
+          "query": "Indiana University Indianapolis NIH R01 R21 U01 new project FY 2027 awarded September October 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.rhirehab.com/about-us/news/2021/iu-and-rhi-partner-after-receiving-15-million-nih-grant/",
+            "https://news.iu.edu/luddy/live/news/53491-luddy-schools-guan-receives-nih-r21-award",
+            "https://news.iu.edu/luddy/live/news/nih-grant-awarded-to-luddy-professor-wang",
+            "https://agingresearch.news/organisation/indiana-university-indianapolis",
+            "https://www.niaid.nih.gov/grants-contracts/sample-applications",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+            "https://www.cbmlab.org/grants-publications",
+            "https://publichealth.indiana.edu/news-events/_news/2026/2026-four-r01-grant-recipients.html",
+            "https://reporter.nih.gov/",
+            "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1",
+          "startMs": 13906,
+          "durationMs": 1674,
+          "costDollars": 0.005,
+          "query": "Indiana University School of Medicine NIH funded grant announced late September 2026 Indianapolis principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://news.iu.edu/live/news/26369-iu-school-of-medicine-awarded-36-million-nih-grant",
+            "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-awarded-36-million-nih-grant-for-alzheimers-disease-drug-discovery-center",
+            "https://medicine.iu.edu/news/tag/research-funding",
+            "https://treatad.org/iu-school-of-medicine-awarded-36-million-nih-grant-for-alzheimers-disease-drug-discovery-center/",
+            "https://www.ibj.com/articles/iu-medical-school-wins-1-25m-for-increasing-diversity",
+            "https://mc-34647c8d-0ad3-4e6c-832a-7092-cdn.azureedge.net/news/tag/research-funding",
+            "https://news.iu.edu/live/news/34143-iu-school-of-medicines-nih-funding-ranked-no-13",
+            "https://fairbanks.indianapolis.iu.edu/about/directory/zhang-jianjun.html",
+            "https://www.linkedin.com/school/indiana-university-school-of-medicine",
+            "https://www.ipm.org/news/2025-09-12/canceled-federal-grants-cost-indiana-institutions-millions-in-disrupted-projects"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1:site",
+          "startMs": 13903,
+          "durationMs": 1743,
+          "costDollars": 0.005,
+          "query": "NIH grant Indiana University Indianapolis notice of award October 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/PISearch/6377535",
+            "https://reporter.nih.gov/search/47e32W4LTUeixNtvnU0M2A/project-details/11137066",
+            "https://reporter.nih.gov/project-details/9752987",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/search/Spvbr_Ctk06EXYZnjBcpzQ/project-details/10986132",
+            "https://reporter.nih.gov/project-details/11046691",
+            "https://reporter.nih.gov/matchmaker",
+            "https://reporter.nih.gov/search/13EDCF0A4888C1D07598B8961CAA4A01A2FFCEB861BF/projects",
+            "https://reporter.nih.gov/project-details/10611503"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1",
+          "startMs": 13905,
+          "durationMs": 1861,
+          "costDollars": 0.005,
+          "query": "NIH grant Indiana University Indianapolis notice of award October 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grants.nih.gov/grants/guide/rfa-files/RFA-AG-26-002.html",
+            "https://explore.moonbase.biz/awards/NIH_11142992",
+            "https://explore.moonbase.biz/awards/NIH_11142996",
+            "https://explore.moonbase.biz/awards/NIH_11039986",
+            "https://explore.moonbase.biz/awards/NIH_11099671",
+            "https://explore.moonbase.biz/awards/NIH_11040983",
+            "https://explore.moonbase.biz/awards/NIH_11017036",
+            "https://explore.moonbase.biz/awards/NIH_11135342",
+            "https://explore.moonbase.biz/awards/NIH_11046691",
+            "https://explore.moonbase.biz/awards/NIH_11143007"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1:site",
+          "startMs": 13904,
+          "durationMs": 1895,
+          "costDollars": 0.005,
+          "query": "Indiana University School of Medicine NIH funded grant announced late September 2026 Indianapolis principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://news.iu.edu/live/news/26369-iu-school-of-medicine-awarded-36-million-nih-grant",
+            "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-awarded-36-million-nih-grant-for-alzheimers-disease-drug-discovery-center",
+            "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-researcher-awarded-1-8-million-nih-grant-for-cirrhosis-clinical-trial",
+            "https://medicine.iu.edu/news/2017/10/new-grant-to-fund-ophthalmology-study",
+            "https://news.iu.edu/live/news/24982-indiana-university-research-institute-receives-33",
+            "https://medicine.iu.edu/news/tag/research-funding",
+            "https://inscope.medicine.iu.edu/issues/2021/2021-09-16.html",
+            "https://indianareview.iu.edu/news-events/news-newsroom.html",
+            "https://nursing.iu.edu/news-events/vital-signs/2024/2024-09-dr-hickman-nih.html",
+            "https://fairbanks.indianapolis.iu.edu/about/directory/zhang-jianjun.html"
+          ],
+          "domains": [
+            "iu.edu"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1",
+          "startMs": 13905,
+          "durationMs": 2030,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new award Indiana University Indianapolis notice of award September 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2006&state=IN&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=data&pagenum=33&sortcol=pn&sortdir=asc",
+            "https://commonfund.nih.gov/newinnovator/fundedresearch",
+            "https://reporter.nih.gov/search/Spvbr_Ctk06EXYZnjBcpzQ/project-details/10986132",
+            "https://reporter.nih.gov/",
+            "https://api.reporter.nih.gov/",
+            "https://iadrp.nia.nih.gov/project/academic-leadership-award-indiana-university-school-medicine-0",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=10&pid=&rfa=&state=",
+            "https://research.iu.edu/news-events/announcements/index.html",
+            "https://conductscience.com/sciencedex/investigators/kathleen-i-crum",
+            "https://casrai.org/guides/nih-award-search-nih-reporter"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1:site",
+          "startMs": 13902,
+          "durationMs": 2048,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new award Indiana University Indianapolis notice of award September 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11046691",
+            "https://reporter.nih.gov/search/47e32W4LTUeixNtvnU0M2A/project-details/11137066",
+            "https://api.reporter.nih.gov/",
+            "https://reporter.nih.gov/search/Spvbr_Ctk06EXYZnjBcpzQ/project-details/10986132",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/matchmaker",
+            "https://reporter.nih.gov/search/13EDCF0A4888C1D07598B8961CAA4A01A2FFCEB861BF/projects",
+            "https://reporter.nih.gov/project-details/6490682",
+            "https://reporter.nih.gov/project-details/11313004"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 16083,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 13,
+          "kept": 38,
+          "trimmed": 1,
+          "keys": [
+            "2026",
+            "indiana",
+            "indianapolis",
+            "october",
+            "september",
+            "university"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 16085,
+          "durationMs": 1502,
+          "costDollars": 0.000417,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3217,
+          "outputTokens": 191,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 16084,
+          "durationMs": 1888,
+          "costDollars": 0.00069,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5024,
+          "outputTokens": 376,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 16085,
+          "durationMs": 1953,
+          "costDollars": 0.000265,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1367,
+          "outputTokens": 257,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 16084,
+          "durationMs": 4514,
+          "costDollars": 0.000826,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4150,
+          "outputTokens": 823,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 16084,
+          "durationMs": 4652,
+          "costDollars": 0.000806,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3511,
+          "outputTokens": 910,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 16085,
+          "durationMs": 5383,
+          "costDollars": 0.000867,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3103,
+          "outputTokens": 1114,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 16084,
+          "durationMs": 8907,
+          "costDollars": 0.001536,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5210,
+          "outputTokens": 2030,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 24991,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 12,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "slices:round",
+          "startMs": 24991,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "round": 1,
+          "newItems": 12,
+          "total": 23
+        },
+        {
+          "kind": "llm",
+          "step": "slices",
+          "startMs": 24992,
+          "durationMs": 1429,
+          "costDollars": 0.000244,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1385,
+          "outputTokens": 210,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2:site",
+          "startMs": 26421,
+          "durationMs": 1387,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new award Indiana University Indianapolis notice date September 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11400323",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/search/Spvbr_Ctk06EXYZnjBcpzQ/project-details/10986132",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/matchmaker",
+            "https://reporter.nih.gov/search/vXY0Ki0qPE63dUC2pzlypA/project-details/10695953",
+            "https://reporter.nih.gov/project-details/11046691",
+            "https://reporter.nih.gov/search/13EDCF0A4888C1D07598B8961CAA4A01A2FFCEB861BF/projects",
+            "https://reporter.nih.gov/project-details/10611503",
+            "https://reporter.nih.gov/project-details/11172191"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2:site",
+          "startMs": 26422,
+          "durationMs": 1636,
+          "costDollars": 0.005,
+          "query": "Indiana University School of Medicine NIH grant awarded September October 2026 new funding",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://medicine.iu.edu/news/tag/research-funding",
+            "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-awarded-36-million-nih-grant-for-alzheimers-disease-drug-discovery-center",
+            "https://news.iu.edu/live/news/26369-iu-school-of-medicine-awarded-36-million-nih-grant",
+            "https://news.iu.edu/live/news/24982-indiana-university-research-institute-receives-33",
+            "https://today.iu.edu/live/news/51962-grant-opportunity-aims-to-attract-new-investigators-in",
+            "https://medicine.iu.edu/news/tag/clinical-research",
+            "https://medicine.iu.edu/news/tag/radiology-and-imaging-sciences",
+            "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-researcher-awarded-1-8-million-nih-grant-for-cirrhosis-clinical-trial",
+            "https://medicine.iu.edu/blogs/surgery/IU-Surgery-celebrates-five-R01-grants-and-additional-NIH-awards",
+            "https://medicine.iu.edu/blogs/surgery/iu-surgery-celebrates-five-r01-grants-and-additional-nih-awards"
+          ],
+          "domains": [
+            "iu.edu"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2",
+          "startMs": 26423,
+          "durationMs": 1636,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new award Indiana University Indianapolis notice date September 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://specstream.ai/data/research-funding/topic/urinary-infection",
+            "https://specstream.ai/data/research-funding/organization/indiana-university-indianapolis-shhbrbapsm35",
+            "https://specstream.ai/data/research-funding/topic/neurofibromatosis",
+            "https://specstream.ai/data/research-funding/topic/transmissible-spongiform-encephalopathy-tse",
+            "https://specstream.ai/data/research-funding/topic/stem-cell-research-umbilical-cord-blood-placenta",
+            "https://specstream.ai/data/research-funding/state/indiana",
+            "https://welltoldgrants.com/research/institutions/indiana/indiana-university-indianapolis/",
+            "https://specstream.ai/data/research-funding/topic/scleroderma",
+            "https://welltoldgrants.com/research/states/indiana/",
+            "https://welltoldgrants.com/research/institutions/indiana/indiana-university/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2",
+          "startMs": 26423,
+          "durationMs": 1679,
+          "costDollars": 0.005,
+          "query": "Indiana University School of Medicine NIH grant awarded September October 2026 new funding",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://medicine.iu.edu/news/tag/research-funding",
+            "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-researcher-awarded-1-8-million-nih-grant-for-cirrhosis-clinical-trial",
+            "https://news.iu.edu/live/news/26369-iu-school-of-medicine-awarded-36-million-nih-grant",
+            "https://mc-34647c8d-0ad3-4e6c-832a-7092-cdn.azureedge.net/news/tag/research-funding",
+            "https://treatad.org/iu-school-of-medicine-awarded-36-million-nih-grant-for-alzheimers-disease-drug-discovery-center/",
+            "https://news.iu.edu/live/news/24982-indiana-university-research-institute-receives-33",
+            "https://reporter.nih.gov/project-details/11046691",
+            "https://medicine.iu.edu/news/2017/10/new-grant-to-fund-ophthalmology-study",
+            "https://www.linkedin.com/school/indiana-university-school-of-medicine",
+            "https://medicine.iu.edu/news/2026/09/iadrc-grant-renewal-2026"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2",
+          "startMs": 26423,
+          "durationMs": 1719,
+          "costDollars": 0.005,
+          "query": "Indiana University Indianapolis NIH R01 R21 new award notice of award 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://publichealth.indiana.edu/news-events/_news/2026/2026-four-r01-grant-recipients.html",
+            "https://welltoldgrants.com/grants/pa-25-305-nih-research-project-grant-parent-r01-clinical-trial/",
+            "https://welltoldgrants.com/grants/par-25-120-nidcd-early-career-research-ecr-award-r21-clinical/",
+            "https://welltoldgrants.com/grants/par-23-250-alcohol-treatment-pharmacotherapy-and-recovery-research-r01/",
+            "https://explore.moonbase.biz/awards/NIH_11081779",
+            "https://agingresearch.news/organisation/indiana-university-indianapolis",
+            "https://commonfund.nih.gov/newinnovator/faq",
+            "https://osr.ucsf.edu/nih-updates",
+            "https://www.linkedin.com/in/vladimir-jovic-39b5418a",
+            "https://specstream.ai/data/research-funding/organization/indiana-university-indianapolis-shhbrbapsm35"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2:site",
+          "startMs": 26422,
+          "durationMs": 1895,
+          "costDollars": 0.005,
+          "query": "Indiana University Indianapolis NIH R01 R21 new award notice of award 2026 principal investigator",
+          "depth": "standard",
+          "results": 7,
+          "urls": [
+            "https://projectreporter.nih.gov/reporter_searchresults.cfm",
+            "https://projectreporter.nih.gov/reporterapi.cfm?PROJECTNUM=R01HL131674-01&Fy=all",
+            "https://projectreporter.nih.gov/project_info_description.cfm?projectnumber=5R01MH103244-05",
+            "https://projectreporter.nih.gov/Reporter_Viewsh.cfm?sl=12EFCB0F468AC0D07598B8961CAA4A01A2FFCEB861BF",
+            "https://projectreporter.nih.gov/",
+            "https://projectreporter.nih.gov/reporter_matchmaker.cfm",
+            "https://projectreporter.nih.gov/noaccess.cfm"
+          ],
+          "domains": [
+            "projectreporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2",
+          "startMs": 26423,
+          "durationMs": 1975,
+          "costDollars": 0.005,
+          "query": "NIH grant Indiana University Indianapolis principal investigator awarded October 2026 new project",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://commonfund.nih.gov/newinnovator/fundedresearch",
+            "https://www.eurekalert.org/news-releases/465445",
+            "https://www.infectioncontroltoday.com/view/nih-awards-will-support-development-therapeutic-alternatives-traditional",
+            "https://research.iu.edu/",
+            "https://explore.moonbase.biz/awards/NIH_11129876",
+            "https://ctheory.indiana.edu/news-events/news-newsroom.html",
+            "https://reporter.nih.gov/project-details/11046691",
+            "https://davidwilliams.lab.iu.edu/news-events/news-newsroom.html",
+            "https://report.nih.gov/award/index.cfm?ot=DH,MS&fy=2011&state=IN&view=statedetail",
+            "https://explore.moonbase.biz/awards/NIH_11181020"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2:site",
+          "startMs": 26422,
+          "durationMs": 2050,
+          "costDollars": 0.005,
+          "query": "NIH grant Indiana University Indianapolis principal investigator awarded October 2026 new project",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/search/47e32W4LTUeixNtvnU0M2A/project-details/11137066",
+            "https://reporter.nih.gov/project-details/10814135",
+            "https://reporter.nih.gov/project-details/11046691",
+            "https://reporter.nih.gov/search/Spvbr_Ctk06EXYZnjBcpzQ/project-details/10986132",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/PISearch/6377535",
+            "https://reporter.nih.gov/PISearch/1959346",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/search/13EDCF0A4888C1D07598B8961CAA4A01A2FFCEB861BF/projects",
+            "https://reporter.nih.gov/project-details/6490682"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 28606,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 20,
+          "kept": 37,
+          "trimmed": 0,
+          "keys": [
+            "2026",
+            "indiana",
+            "indianapolis",
+            "october",
+            "september",
+            "university"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 28606,
+          "durationMs": 626,
+          "costDollars": 0.000481,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4757,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 28608,
+          "durationMs": 1062,
+          "costDollars": 0.000185,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1124,
+          "outputTokens": 145,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 28607,
+          "durationMs": 2709,
+          "costDollars": 0.000667,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3113,
+          "outputTokens": 711,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 28606,
+          "durationMs": 2956,
+          "costDollars": 0.001034,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 7827,
+          "outputTokens": 502,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 28607,
+          "durationMs": 3155,
+          "costDollars": 0.000608,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3484,
+          "outputTokens": 520,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 28606,
+          "durationMs": 4424,
+          "costDollars": 0.001159,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 7024,
+          "outputTokens": 913,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 28607,
+          "durationMs": 4430,
+          "costDollars": 0.000781,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3220,
+          "outputTokens": 918,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 33038,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 9,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "slices:round",
+          "startMs": 33038,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "round": 2,
+          "newItems": 8,
+          "total": 31
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 33038,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 33038,
+          "durationMs": 8678,
+          "costDollars": 0.050872,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 8753,
+          "outputTokens": 793,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH grant awarded to Indiana University Indianapolis with notice date between 2026-09-17 and 2026-10-31"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards Indiana University Indianapolis notice of award date September 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH grants awarded Indiana University Indianapolis October 2026 new project list with PI names",
+            "depth": "standard"
+          },
+          {
+            "q": "Indiana University School of Medicine NIH new grant award announcement fall 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH RePORTER Indiana University Indianapolis fiscal year 2026 new awards award notice date and project leader",
+            "depth": "standard"
+          }
+        ],
+        "official_sites": [
+          "reporter.nih.gov",
+          "grants.nih.gov"
+        ],
+        "direct_urls": []
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants were awarded to Indiana University Indianapolis with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards Indiana University Indianapolis notice of award date September 2026 principal investigator",
+        "NIH grants awarded Indiana University Indianapolis October 2026 new project list with PI names",
+        "Indiana University School of Medicine NIH new grant award announcement fall 2026 principal investigator",
+        "NIH RePORTER Indiana University Indianapolis fiscal year 2026 new awards award notice date and project leader",
+        "NIH RePORTER new award Indiana University Indianapolis notice of award September 2026 principal investigator",
+        "NIH grant Indiana University Indianapolis notice of award October 2026 principal investigator",
+        "Indiana University Indianapolis NIH R01 R21 U01 new project FY 2027 awarded September October 2026 principal investigator",
+        "Indiana University School of Medicine NIH funded grant announced late September 2026 Indianapolis principal investigator",
+        "NIH RePORTER new award Indiana University Indianapolis notice date September 2026",
+        "NIH grant Indiana University Indianapolis principal investigator awarded October 2026 new project",
+        "Indiana University Indianapolis NIH R01 R21 new award notice of award 2026 principal investigator",
+        "Indiana University School of Medicine NIH grant awarded September October 2026 new funding"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "grants[].pi_name",
+          "value": "DESTA, ZERUESENAY",
+          "source_id": "S20",
+          "url": "https://nigms.nih.gov/training/Pages/TWD-Dashboard/state/project?state=IN",
+          "quote": "Project Sort descending: 5 T32GM008425-34; Contact PI: DESTA, ZERUESENAY; Institution: INDIANA UNIVERSITY INDIANAPOLIS; FY: 2026; Award Amount: 562881",
+          "entity": "DESTA, ZERUESENAY (T32GM008425-34, Indiana University Indianapolis, FY 2026)",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "grants[].pi_name",
+          "value": "Amol P Yadav (Indiana Univ-Purdue Univ at Indianapolis; no notice date given in source)",
+          "source_id": "S21",
+          "url": "https://commonfund.nih.gov/newinnovator/fundedresearch",
+          "quote": "YADAV, AMOL P | INDIANA UNIV-PURDUE UNIV AT INDIANAPOLIS | Sensory Augmentation, Restoration, and Modulation Using a Spinal Neuroprosthesis",
+          "entity": "Sensory Augmentation, Restoration, and Modulation Using a Spinal Neuroprosthesis",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "grants[].pi_name",
+          "value": "Jared R Brosch (PI; $683K, 2021–2026; no notice date in window stated)",
+          "source_id": "S15",
+          "url": "https://explore.moonbase.biz/awards/NIH_11142996",
+          "quote": "Jared R Brosch",
+          "entity": "Clinical Core",
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "grants[].pi_name",
+          "value": "Roberto F. Machado (PI; $708K, 2022–2026; no notice date in window stated)",
+          "source_id": "S18",
+          "url": "https://explore.moonbase.biz/awards/NIH_11017036",
+          "quote": "Roberto F. Machado",
+          "entity": "NAD-dependent Signaling and Pulmonary Vascular Remodeling in PAH",
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "grants[].pi_name",
+          "value": "Reuben Kapur (PI; $857K, 2015–2026; no notice date in window stated)",
+          "source_id": "S36",
+          "url": "https://explore.moonbase.biz/awards/NIH_11170452",
+          "quote": "Reuben Kapur",
+          "entity": "Hematopoietic stem and progenitor cell regulation for enhanced clinical efficacy",
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "grants[].pi_name",
+          "value": "Bruce T. Lamb (co-principal investigator; no notice date in window stated)",
+          "source_id": "S30",
+          "url": "https://www.eurekalert.org/news-releases/465445",
+          "quote": "co-principal investigator is Bruce Lamb",
+          "entity": "IU School of Medicine Alzheimer's drug discovery center grant ($36M over five years)",
+          "match": "exact"
+        },
+        {
+          "id": "E7",
+          "slot": "grants[].pi_name",
+          "value": "Pratibha Singh (Indiana University Indianapolis; funding $396K; duration 2022–2026; no notice date given)",
+          "source_id": "S19",
+          "url": "https://explore.moonbase.biz/awards/NIH_11040983",
+          "quote": "Pratibha Singh",
+          "entity": "The role of NPY in stress-induced hematopoiesis",
+          "match": "exact"
+        },
+        {
+          "id": "E8",
+          "slot": "grants[].pi_name",
+          "value": "WANZHU TU (FY 2024, $4.7 million; no notice date given)",
+          "source_id": "S12",
+          "url": "https://welltoldgrants.com/research/institutions/indiana/indiana-university-indianapolis/",
+          "quote": "WANZHU TU",
+          "entity": "Integrated Therapies for Alcohol use in Alcohol-associated Liver Disease (ITAALD) - Indiana University Data Coordinating Center",
+          "match": "exact"
+        },
+        {
+          "id": "E9",
+          "slot": "grants[].pi_name",
+          "value": "RUBEN VIDAL (FY 2023, $3.9 million; no notice date given)",
+          "source_id": "S12",
+          "url": "https://welltoldgrants.com/research/institutions/indiana/indiana-university-indianapolis/",
+          "quote": "RUBEN VIDAL",
+          "entity": "Structure of amyloid fibrils in human neurodegenerative diseases and aging",
+          "match": "exact"
+        },
+        {
+          "id": "E10",
+          "slot": "grants[].pi_name",
+          "value": "Kara Kay Wools-Kaloustian (FY 2022, $3.6 million; no notice date given)",
+          "source_id": "S12",
+          "url": "https://welltoldgrants.com/research/institutions/indiana/indiana-university-indianapolis/",
+          "quote": "Kara Kay Wools-Kaloustian",
+          "entity": "East Africa International Epidemiology Database to evaluate AIDS (IeDEA) Regional Consortium",
+          "match": "exact"
+        },
+        {
+          "id": "E11",
+          "slot": "grants[].pi_name",
+          "value": "Sara K Quinney (FY 2022, $3.4 million; no notice date given)",
+          "source_id": "S12",
+          "url": "https://welltoldgrants.com/research/institutions/indiana/indiana-university-indianapolis/",
+          "quote": "Sara K Quinney",
+          "entity": "The Indiana University-Ohio State University Maternal and Pediatric Precision in Therapeutics Data, Model, Knowledge, and Research Coordination Center (IU-OSU MPRINT DMKRCC)",
+          "match": "exact"
+        },
+        {
+          "id": "E12",
+          "slot": "grants[].pi_name",
+          "value": "No PI named in source; the NOFO refers only to PD/PIs of the prior RFA-AG-21-005 award, without naming them",
+          "source_id": "S10",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-AG-26-002.html",
+          "quote": "Only the PD/PIs associated with the award issued under RFA-AG-21-005 to Indiana University Indianapolis is eligible to apply for this single source funding.",
+          "entity": "Indiana University Indianapolis - NIA single source NCRAD cooperative agreement (RFA-AG-26-002)",
+          "match": "exact"
+        },
+        {
+          "id": "E13",
+          "slot": "grants[].pi_name",
+          "value": "LANDRETH, GARY E.",
+          "source_id": "S32",
+          "url": "https://iadrp.nia.nih.gov/project/academic-leadership-award-indiana-university-school-medicine-0",
+          "quote": "LANDRETH, GARY E. … INDIANA UNIVERSITY AT INDIANAPOLIS Principal Investigator Last Name · LANDRETH · Awardee Organization · INDIANA UNIVERSITY AT INDIANAPOLIS",
+          "entity": "ACADEMIC LEADERSHIP AWARD AT THE INDIANA UNIVERSITY SCHOOL OF MEDICINE",
+          "match": "exact"
+        },
+        {
+          "id": "E14",
+          "slot": "grants[].pi_name",
+          "value": "Matthew J Turner (Indiana University Indianapolis; no notice date in source)",
+          "source_id": "S66",
+          "url": "https://explore.moonbase.biz/awards/NIH_11039986",
+          "quote": "Matthew J Turner",
+          "entity": "Pathologic consequences of epidermal lipase deficiencies",
+          "match": "exact"
+        },
+        {
+          "id": "E15",
+          "slot": "grants[].pi_name",
+          "value": "Gary E. Landreth (Indiana University Indianapolis; no notice date in source)",
+          "source_id": "S67",
+          "url": "https://explore.moonbase.biz/awards/NIH_11099671",
+          "quote": "Gary E. Landreth",
+          "entity": "Training Grant on Alzheimer's Disease and ADRD at Indiana University",
+          "match": "exact"
+        },
+        {
+          "id": "E16",
+          "slot": "grants[].pi_name",
+          "value": "Donna M Wilcock (Indiana University Indianapolis; no notice date in source)",
+          "source_id": "S70",
+          "url": "https://explore.moonbase.biz/awards/NIH_11143007",
+          "quote": "Donna M Wilcock",
+          "entity": "Genetic, Biomarker and Biospecimen Core",
+          "match": "exact"
+        },
+        {
+          "id": "E17",
+          "slot": "grants[].pi_name",
+          "value": "SHANNON, KEVIN M. (facet count 4 for Indiana University Indianapolis; grant notice dates not shown in source)",
+          "source_id": "S58",
+          "url": "https://reporter.nih.gov/PISearch/6377535",
+          "quote": "Principal Investigators · SHANNON, KEVIN M.(4) CLAPP, DAVID W(1)",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E18",
+          "slot": "grants[].pi_name",
+          "value": "CLAPP, DAVID W (facet count 1 for Indiana University Indianapolis; grant notice dates not shown in source)",
+          "source_id": "S58",
+          "url": "https://reporter.nih.gov/PISearch/6377535",
+          "quote": "Principal Investigators · SHANNON, KEVIN M.(4) CLAPP, DAVID W(1)",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E19",
+          "slot": "grants[].pi_name",
+          "value": "Roberto F. Machado; no notice date given in source (duration 2012–2027), so not confirmed within Sept 17–Oct 31, 2026 window",
+          "source_id": "S69",
+          "url": "https://explore.moonbase.biz/awards/NIH_11046691",
+          "quote": "Roberto F. Machado",
+          "entity": "Short-Term Training Program In Biomedical Sciences (Indiana University Indianapolis)",
+          "match": "exact"
+        },
+        {
+          "id": "E20",
+          "slot": "grants[].pi_name",
+          "value": "Andrew J Saykin; no notice date given in source (duration 2021–2026), so not confirmed within Sept 17–Oct 31, 2026 window",
+          "source_id": "S65",
+          "url": "https://explore.moonbase.biz/awards/NIH_11142992",
+          "quote": "Andrew J Saykin",
+          "entity": "Indiana Alzheimer's Disease Research Center (Indiana University Indianapolis)",
+          "match": "exact"
+        },
+        {
+          "id": "E21",
+          "slot": "grants[].pi_name",
+          "value": "Kathleen I. Crum (contact PI)",
+          "source_id": "S42",
+          "url": "https://conductscience.com/sciencedex/investigators/kathleen-i-crum",
+          "quote": "Organizations that administered FY2026 awards listing Kathleen I. Crum as a PI.",
+          "entity": "Kathleen I. Crum (FY2026 NIH award administered by Indiana University Indianapolis; notice date not stated in source)",
+          "match": "exact"
+        },
+        {
+          "id": "E22",
+          "slot": "grants[].pi_name",
+          "value": "Suthat Liangpunsakul, MD (principal investigator; 2019 award, outside the Sep 17–Oct 31, 2026 window)",
+          "source_id": "S28",
+          "url": "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-researcher-awarded-1-8-million-nih-grant-for-cirrhosis-clinical-trial",
+          "quote": "is funding the project led by [Suthat Liangpunsakul, MD](https://medicine.iu.edu/faculty/4795/liangpunsakul-suthat/), a professor with the [Department of Medicine]",
+          "entity": "Cirrhosis clinical trial grant (NIAAA, awarded 2019, $1.8M)",
+          "match": "exact"
+        },
+        {
+          "id": "E23",
+          "slot": "grants[].pi_name",
+          "value": "Paul Territo, PhD (MPI, Indiana University)",
+          "source_id": "S43",
+          "url": "https://reporter.nih.gov/project-details/11195027",
+          "quote": "Paul Territo, PhD (Indiana University, IU; MODEL-AD, TREAT-AD).",
+          "entity": "U01 toxic metal exposure mouse model project (RFA-AG-24-023; Indiana University is a partner site)",
+          "match": "exact"
+        },
+        {
+          "id": "E24",
+          "slot": "grants[].pi_name",
+          "value": "Indiana Alzheimer's Disease Research Center $22.8 million grant renewal (news dated Sep 25, 2026); principal investigator not named in source",
+          "source_id": "S87",
+          "url": "https://medicine.iu.edu/news/tag/radiology-and-imaging-sciences",
+          "quote": "Indiana Alzheimer’s Disease Research Center secures landmark $22.8 million grant renewal to advance precision medicine",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E25",
+          "slot": "grants[].pi_name",
+          "value": "Tatiana M. Foroud (Indiana University Indianapolis; duration 2002–2026; no notice date in source)",
+          "source_id": "S109",
+          "url": "https://explore.moonbase.biz/awards/NIH_11129876",
+          "quote": "National Centralized Repository for Alzheimer's Disease and Related Dementias (NCRAD)  Institution  INDIANA UNIVERSITY INDIANAPOLIS, IN  Principal investigator  Tatiana M. Foroud",
+          "entity": "National Centralized Repository for Alzheimer's Disease and Related Dementias (NCRAD)",
+          "match": "exact"
+        },
+        {
+          "id": "E26",
+          "slot": "grants[].pi_name",
+          "value": "Tatiana M. Foroud (2021–2026; no notice date in source)",
+          "source_id": "S109",
+          "url": "https://explore.moonbase.biz/awards/NIH_11129876",
+          "quote": "[Biospecimen Exchange for Neurological Disorders (BioSEND)](https://explore.moonbase.biz/awards/NIH_11140459)  Tatiana M. Foroud · $1.8M · 2021–2026",
+          "entity": "Biospecimen Exchange for Neurological Disorders (BioSEND)",
+          "match": "exact"
+        },
+        {
+          "id": "E27",
+          "slot": "grants[].pi_name",
+          "value": "Tatiana M. Foroud (2015–2026; no notice date in source)",
+          "source_id": "S109",
+          "url": "https://explore.moonbase.biz/awards/NIH_11129876",
+          "quote": "[Biospecimen and Pathology Core](https://explore.moonbase.biz/awards/NIH_11181014)  Tatiana M. Foroud · $288K · 2015–2026",
+          "entity": "Biospecimen and Pathology Core",
+          "match": "exact"
+        },
+        {
+          "id": "E28",
+          "slot": "grants[].pi_name",
+          "value": "PI not named in source (R01, Indiana University Indianapolis, FY2026, $618,089)",
+          "source_id": "S95",
+          "url": "https://welltoldgrants.com/grants/pa-25-305-nih-research-project-grant-parent-r01-clinical-trial/",
+          "quote": "Respiratory and real-time laryngeal dynamics in Exercise-Induced Paradoxical Vocal Fold Motion](https://reporter.nih.gov/project-details/11278986) R01 | Indiana University Indianapolis | 2026 | $618,089",
+          "entity": "Respiratory and real-time laryngeal dynamics in Exercise-Induced Paradoxical Vocal Fold Motion",
+          "match": "exact"
+        },
+        {
+          "id": "E29",
+          "slot": "grants[].pi_name",
+          "value": "Bruce Lamb (co-principal investigator) on the $36 million NIH-funded Alzheimer's drug discovery center grant (U54AG065181); grant notice date not stated in source",
+          "source_id": "S52",
+          "url": "https://treatad.org/iu-school-of-medicine-awarded-36-million-nih-grant-for-alzheimers-disease-drug-discovery-center/",
+          "quote": "The center’s co-principal investigator is Bruce Lamb, executive director of the Stark Neurosciences Research Institute",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E30",
+          "slot": "grants[].pi_name",
+          "value": "Bruce Lamb (co-principal investigator) on the $36 million NIH-funded Alzheimer's drug discovery center grant; grant notice date not stated in source",
+          "source_id": "S30",
+          "url": "https://www.eurekalert.org/news-releases/465445",
+          "quote": "The center's co-principal investigator is Bruce Lamb, executive director of the Stark Neurosciences Research Institute",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E31",
+          "slot": "grants[].pi_name",
+          "value": "Ruben Vidal (PI of Indiana University Indianapolis R01, duration 2021–2026; no notice date in the Sept 17–Oct 31, 2026 window shown)",
+          "source_id": "S97",
+          "url": "https://explore.moonbase.biz/awards/NIH_11081779",
+          "quote": "Ruben Vidal",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E32",
+          "slot": "grants[].pi_name",
+          "value": "Andrew J. Saykin (PI/Project Leader on 11 active projects; 5 listed under Indiana University Indianapolis; no notice dates shown)",
+          "source_id": "S114",
+          "url": "https://reporter.nih.gov/PISearch/1959346",
+          "quote": "PI/Project Leader– SAYKIN, ANDREW J · 11 Active Projects",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/project-details/11046691",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://report.nih.gov/award/index.cfm",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements",
+          "title": "Parent and Other Broad Announcements for Investigator-Initiated Grant Applications | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+          "title": "Year: 2026 | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://grants.nih.gov/funding/explore-nih-opportunities",
+          "title": "Explore NIH Grant Opportunities | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://engage.indianapolis.iu.edu/",
+          "title": "Workforce and Community Engagement: Indiana University Indianapolis",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://commencement.indianapolis.iu.edu/doc/indy_commencementsp26_book_accessible-1.pdf",
+          "title": "2026 Indiana University Indianapolis Commencement Booklet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://research.iu.edu/",
+          "title": "RESEARCH: Indiana University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-AG-26-002.html",
+          "title": "Expired RFA-AG-26-002: Single Source: National Centralized Repository for Alzheimer's Disease and Related Dementias (NCRAD) (U24 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://specstream.ai/data/research-funding/organization/indiana-university-indianapolis-shhbrbapsm35",
+          "title": "Indiana University Indianapolis: 855 NIH awards ($1.2B)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://welltoldgrants.com/research/institutions/indiana/indiana-university-indianapolis/",
+          "title": "NIH and NSF funding at Indiana University Indianapolis",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://welltoldgrants.com/research/institutions/indiana/indiana-university/",
+          "title": "NIH and NSF funding at Indiana University | Well Told Grants",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://specstream.ai/data/research-funding/state/indiana",
+          "title": "Indiana: 1,642 NIH awards and 1,318 NSF awards · SpecStream",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://explore.moonbase.biz/awards/NIH_11142996",
+          "title": "Clinical Core — Brosch, Jared R, INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://specstream.ai/data/research-funding/topic/stem-cell-research-umbilical-cord-blood-placenta",
+          "title": "Stem Cell Research - Umbilical Cord Blood/: 52 NIH awards",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://fundingradar.org/org/indiana-university-indianapolis-32052",
+          "title": "Indiana University Indianapolis — federal research funding | FundingRadar",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://explore.moonbase.biz/awards/NIH_11017036",
+          "title": "NAD-dependent Signaling and Pulmonary Vascular Remodeling in PAH — Machado, Roberto F., INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://explore.moonbase.biz/awards/NIH_11040983",
+          "title": "The role of NPY in stress-induced hematopoiesis — Singh, Pratibha, INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://nigms.nih.gov/training/Pages/TWD-Dashboard/state/project?state=IN",
+          "title": "TWD Dashboard | National Institute of General Medical Sciences",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://commonfund.nih.gov/newinnovator/fundedresearch",
+          "title": "NIH Director's New Innovator Award",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://report.nih.gov/award/index.cfm?fm=&fy=1999&ic=&orgid=&ot=DH&state=IN&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "Advanced Projects Search",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://publichealth.indiana.edu/news-events/_news/2026/2026-four-r01-grant-recipients.html",
+          "title": "Four SPH-B faculty members awarded prestigious NIH R01 research grants: 2026: News: News &amp; Events: School of Public Health‐Bloomington: Indiana University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://orip.nih.gov/division-comparative-medicine/search-awarded-grants",
+          "title": "Search Awarded Grants | Office of Research Infrastructure Programs (ORIP) – DPCPSI – NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://davidwilliams.lab.iu.edu/news-events/news-newsroom.html",
+          "title": "News - IU Newsroom: News: Williams Research Laboratory: Indiana University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://research.iu.edu/index.html",
+          "title": "RESEARCH: Indiana University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-researcher-awarded-1-8-million-nih-grant-for-cirrhosis-clinical-trial",
+          "title": "IU School of Medicine researcher awarded $1.8 million NIH grant for cirrhosis clinical trial",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://medicine.iu.edu/news/2026/09/iadrc-grant-renewal-2026",
+          "title": "Indiana Alzheimer’s Disease Research Center secures landmark $22.8 million grant renewal to advance precision medicine",
+          "kind": "snippet",
+          "published": "2026-10-01"
+        },
+        {
+          "id": "S30",
+          "url": "https://www.eurekalert.org/news-releases/465445",
+          "title": "IU School of Medicine awarded $36 million NIH grant for Alzheimer's drug discovery center | EurekAlert!",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.linkedin.com/showcase/indiana-alzheimer-s-disease-research-center",
+          "title": "Indiana Alzheimer's Disease Research Center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://iadrp.nia.nih.gov/project/academic-leadership-award-indiana-university-school-medicine-0",
+          "title": "ACADEMIC LEADERSHIP AWARD AT THE INDIANA UNIVERSITY SCHOOL OF MEDICINE | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.linkedin.com/school/indiana-university-school-of-medicine",
+          "title": "Indiana University School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.ibj.com/articles/iu-lands-6m-grant-to-support-alzheimers-research",
+          "title": "Indiana University lands $6M grant to support Alzheimer's research - Indianapolis Business Journal",
+          "kind": "snippet",
+          "published": "2026-06-17"
+        },
+        {
+          "id": "S35",
+          "url": "https://medicine.iu.edu/news/2019/10/iu-school-of-medicine-awarded-36-million-nih-grant-for-alzheimers-disease-drug-discovery-center",
+          "title": "IU School of Medicine awarded $36 million NIH grant for Alzheimer&#39;s disease drug discovery center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://explore.moonbase.biz/awards/NIH_11170452",
+          "title": "Hematopoietic stem and progenitor cell regulation for enhanced clinical efficacy — Kapur, Reuben, INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://welltoldgrants.com/grants/par-25-124-ncmrr-early-career-research-award-r03-clinical-trial/",
+          "title": "PAR-25-124: NCMRR Early Career Research Award (R03 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2026&state=CA&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=10&pid=&rfa=&state=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://welltoldgrants.com/grants/par-25-120-nidcd-early-career-research-ecr-award-r21-clinical/",
+          "title": "PAR-25-120: NIDCD Early Career Research(ECR) Award (R21 Clinical Trial Optional)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://agingresearch.news/organisation/indiana-university-indianapolis",
+          "title": "Indiana University Indianapolis: aging research, grants and people",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://conductscience.com/sciencedex/investigators/kathleen-i-crum",
+          "title": "Kathleen I. Crum | NIH Award Records | ConductScience",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://reporter.nih.gov/project-details/11195027",
+          "title": "Leveraging novel mouse models to investigate toxic metal ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://reporter.nih.gov/PISearch/1902889",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://www.rhirehab.com/about-us/news/2021/iu-and-rhi-partner-after-receiving-15-million-nih-grant/",
+          "title": "IU and RHI Partner After Receiving $1.5 Million NIH Grant | RHI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://news.iu.edu/luddy/live/news/53491-luddy-schools-guan-receives-nih-r21-award",
+          "title": "Luddy School’s Guan receives NIH R21 Award: Luddy School of Informatics, Computing, and Engineering : Indiana University",
+          "kind": "snippet",
+          "published": "2026-09-25"
+        },
+        {
+          "id": "S47",
+          "url": "https://news.iu.edu/luddy/live/news/nih-grant-awarded-to-luddy-professor-wang",
+          "title": "NIH Awards $1.3 Million R01 Grant to Luddy Professor to Advance Research on the Spatial Organization of Cellular Communities: Luddy School of Informatics, Computing, and Engineering : Indiana University",
+          "kind": "snippet",
+          "published": "2026-08-07"
+        },
+        {
+          "id": "S48",
+          "url": "https://www.niaid.nih.gov/grants-contracts/sample-applications",
+          "title": "Sample Applications & More | NIAID: National Institute of Allergy and Infectious Diseases",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S49",
+          "url": "https://www.cbmlab.org/grants-publications",
+          "title": "Cardiometabolic Behavioral Medicine Lab | IUPUI | Grants & Pubs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S50",
+          "url": "https://news.iu.edu/live/news/26369-iu-school-of-medicine-awarded-36-million-nih-grant",
+          "title": "IU School of Medicine awarded $36 million NIH grant for Alzheimer’s disease drug discovery center: IU News",
+          "kind": "snippet",
+          "published": "2019-10-01"
+        },
+        {
+          "id": "S51",
+          "url": "https://medicine.iu.edu/news/tag/research-funding",
+          "title": "Research Funding News | IU School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S52",
+          "url": "https://treatad.org/iu-school-of-medicine-awarded-36-million-nih-grant-for-alzheimers-disease-drug-discovery-center/",
+          "title": "IU School of Medicine awarded $36 million NIH grant for Alzheimer&#8217;s disease drug discovery center &#8211; Treat-AD",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S53",
+          "url": "https://www.ibj.com/articles/iu-medical-school-wins-1-25m-for-increasing-diversity",
+          "title": "IU medical school lands $1.25M for increasing diversity – Indianapolis Business Journal",
+          "kind": "snippet",
+          "published": "2023-01-30"
+        },
+        {
+          "id": "S54",
+          "url": "https://mc-34647c8d-0ad3-4e6c-832a-7092-cdn.azureedge.net/news/tag/research-funding",
+          "title": "Research Funding News | IU School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S55",
+          "url": "https://news.iu.edu/live/news/34143-iu-school-of-medicines-nih-funding-ranked-no-13",
+          "title": "IU School of Medicine’s NIH funding ranked No. 13 among public universities for 2023: IU News",
+          "kind": "snippet",
+          "published": "2024-02-20"
+        },
+        {
+          "id": "S56",
+          "url": "https://fairbanks.indianapolis.iu.edu/about/directory/zhang-jianjun.html",
+          "title": "Jianjun Zhang: Directory: About Us: Richard M. Fairbanks School of Public Health: Indiana University Indianapolis",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S57",
+          "url": "https://www.ipm.org/news/2025-09-12/canceled-federal-grants-cost-indiana-institutions-millions-in-disrupted-projects",
+          "title": "Canceled federal grants cost Indiana institutions millions in disrupted projects",
+          "kind": "snippet",
+          "published": "2025-09-12"
+        },
+        {
+          "id": "S58",
+          "url": "https://reporter.nih.gov/PISearch/6377535",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S59",
+          "url": "https://reporter.nih.gov/search/47e32W4LTUeixNtvnU0M2A/project-details/11137066",
+          "title": "CTSA K12 Program at Indiana University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S60",
+          "url": "https://reporter.nih.gov/project-details/9752987",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S61",
+          "url": "https://reporter.nih.gov/search/Spvbr_Ctk06EXYZnjBcpzQ/project-details/10986132",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S62",
+          "url": "https://reporter.nih.gov/matchmaker",
+          "title": "NIH RePORTER Matchmaker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S63",
+          "url": "https://reporter.nih.gov/search/13EDCF0A4888C1D07598B8961CAA4A01A2FFCEB861BF/projects",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S64",
+          "url": "https://reporter.nih.gov/project-details/10611503",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S65",
+          "url": "https://explore.moonbase.biz/awards/NIH_11142992",
+          "title": "Indiana Alzheimer&#x27;s Disease Research Center — Saykin, Andrew J, INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S66",
+          "url": "https://explore.moonbase.biz/awards/NIH_11039986",
+          "title": "Pathologic consequences of epidermal lipase deficiencies — Turner, Matthew J, INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S67",
+          "url": "https://explore.moonbase.biz/awards/NIH_11099671",
+          "title": "Training Grant on Alzheimer&#x27;s Disease and ADRD at Indiana University — Landreth, Gary E., INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S68",
+          "url": "https://explore.moonbase.biz/awards/NIH_11135342",
+          "title": "Role of p21 activated kinase in Leukemogenesis — Kapur, Reuben, INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S69",
+          "url": "https://explore.moonbase.biz/awards/NIH_11046691",
+          "title": "Short-Term Training Program In Biomedical Sciences — Machado, Roberto F., INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S70",
+          "url": "https://explore.moonbase.biz/awards/NIH_11143007",
+          "title": "Genetic, Biomarker and Biospecimen Core — Wilcock, Donna M, INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S71",
+          "url": "https://medicine.iu.edu/news/2017/10/new-grant-to-fund-ophthalmology-study",
+          "title": "IU School of Medicine researcher awarded $1.9 million grant to study vision-threatening condition",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S72",
+          "url": "https://news.iu.edu/live/news/24982-indiana-university-research-institute-receives-33",
+          "title": "Indiana University research institute receives $33 million NIH grant to improve health statewide: IU News",
+          "kind": "snippet",
+          "published": "2018-05-22"
+        },
+        {
+          "id": "S73",
+          "url": "https://inscope.medicine.iu.edu/issues/2021/2021-09-16.html",
+          "title": "INScope-2020-09-16: Folder: Issues: InScope: Indiana University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S74",
+          "url": "https://indianareview.iu.edu/news-events/news-newsroom.html",
+          "title": "News - IU Newsroom: News & Events: Indiana Review: Indiana University Bloomington",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S75",
+          "url": "https://nursing.iu.edu/news-events/vital-signs/2024/2024-09-dr-hickman-nih.html",
+          "title": "$15.5 million NIH award funds development of national network to include nursing home residents in clinical trials: 2024: Vital Signs Newsroom: News & Events: IU School of Nursing: Indiana University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S76",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2006&state=IN&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=&view=data&pagenum=33&sortcol=pn&sortdir=asc",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S77",
+          "url": "https://api.reporter.nih.gov/",
+          "title": "NIH RePORTER API",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S78",
+          "url": "https://research.iu.edu/news-events/announcements/index.html",
+          "title": "Announcements: News & Events: RESEARCH: Indiana University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S79",
+          "url": "https://casrai.org/guides/nih-award-search-nih-reporter",
+          "title": "NIH RePORTER: How to Search Awards by PI & Project — CASRAI",
+          "kind": "snippet",
+          "published": "2026-07-18"
+        },
+        {
+          "id": "S80",
+          "url": "https://reporter.nih.gov/project-details/6490682",
+          "title": "basic science studies on gene therapy of blood diseases",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S81",
+          "url": "https://reporter.nih.gov/project-details/11313004",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S82",
+          "url": "https://reporter.nih.gov/project-details/11400323",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S83",
+          "url": "https://reporter.nih.gov/search/vXY0Ki0qPE63dUC2pzlypA/project-details/10695953",
+          "title": "Proteomics - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S84",
+          "url": "https://reporter.nih.gov/project-details/11172191",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S85",
+          "url": "https://today.iu.edu/live/news/51962-grant-opportunity-aims-to-attract-new-investigators-in",
+          "title": "Grant opportunity aims to attract new investigators into cancer research - IU Today",
+          "kind": "snippet",
+          "published": "2026-08-25"
+        },
+        {
+          "id": "S86",
+          "url": "https://medicine.iu.edu/news/tag/clinical-research",
+          "title": "Clinical Research News | IU School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S87",
+          "url": "https://medicine.iu.edu/news/tag/radiology-and-imaging-sciences",
+          "title": "Radiology and Imaging Sciences News | IU School of Medicine",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S88",
+          "url": "https://medicine.iu.edu/blogs/surgery/IU-Surgery-celebrates-five-R01-grants-and-additional-NIH-awards",
+          "title": "Surgery secures multiple R01s, major NIH grants to advance data, workforce development and more",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S89",
+          "url": "https://medicine.iu.edu/blogs/surgery/iu-surgery-celebrates-five-r01-grants-and-additional-nih-awards",
+          "title": "Surgery secures multiple R01s, major NIH grants to advance data, workforce development and more",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S90",
+          "url": "https://specstream.ai/data/research-funding/topic/urinary-infection",
+          "title": "Urinary Infection: 90 NIH awards ($110M) to 52 organizations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S91",
+          "url": "https://specstream.ai/data/research-funding/topic/neurofibromatosis",
+          "title": "Neurofibromatosis: 91 NIH awards to 47 organizations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S92",
+          "url": "https://specstream.ai/data/research-funding/topic/transmissible-spongiform-encephalopathy-tse",
+          "title": "Transmissible Spongiform Encephalopathy: 88 NIH awards",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S93",
+          "url": "https://specstream.ai/data/research-funding/topic/scleroderma",
+          "title": "Scleroderma: 107 NIH awards ($85.8M) to 43 organizations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S94",
+          "url": "https://welltoldgrants.com/research/states/indiana/",
+          "title": "NIH and NSF research funding in Indiana | Well Told Grants",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S95",
+          "url": "https://welltoldgrants.com/grants/pa-25-305-nih-research-project-grant-parent-r01-clinical-trial/",
+          "title": "PA-25-305: NIH Research Project Grant (Parent R01 Clinical Trial Required)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S96",
+          "url": "https://welltoldgrants.com/grants/par-23-250-alcohol-treatment-pharmacotherapy-and-recovery-research-r01/",
+          "title": "PAR-23-250: Alcohol Treatment, Pharmacotherapy, and Recovery Research (R01 Clinical Trial Required)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S97",
+          "url": "https://explore.moonbase.biz/awards/NIH_11081779",
+          "title": "Structural analysis of tau associated with parenchymal and vascular prion protein amyloidosis — Vidal, Ruben, INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S98",
+          "url": "https://commonfund.nih.gov/newinnovator/faq",
+          "title": "Frequently Asked Questions | NIH Common Fund",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S99",
+          "url": "https://osr.ucsf.edu/nih-updates",
+          "title": "NIH Updates Archive | Office of Sponsored Research - UCSF",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S100",
+          "url": "https://www.linkedin.com/in/vladimir-jovic-39b5418a",
+          "title": "Vladimir Jovic",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S101",
+          "url": "https://projectreporter.nih.gov/reporter_searchresults.cfm",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S102",
+          "url": "https://projectreporter.nih.gov/reporterapi.cfm?PROJECTNUM=R01HL131674-01&Fy=all",
+          "title": "RePORTER Search Results - NIH RePORTER - NIH Research Portfolio Online Reporting Tools Expenditures and Results",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S103",
+          "url": "https://projectreporter.nih.gov/project_info_description.cfm?projectnumber=5R01MH103244-05",
+          "title": "Project Information - NIH RePORTER - NIH Research Portfolio Online Reporting Tools Expenditures and Results",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S104",
+          "url": "https://projectreporter.nih.gov/Reporter_Viewsh.cfm?sl=12EFCB0F468AC0D07598B8961CAA4A01A2FFCEB861BF",
+          "title": "- NIH RePORTER - NIH Research Portfolio Online Reporting Tools Expenditures and Results",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S105",
+          "url": "https://projectreporter.nih.gov/",
+          "title": "Query Form - NIH RePORTER - NIH Research Portfolio Online Reporting Tools Expenditures and Results",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S106",
+          "url": "https://projectreporter.nih.gov/reporter_matchmaker.cfm",
+          "title": "Matchmaker - NIH RePORTER - NIH Research Portfolio Online Reporting Tools Expenditures and Results",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S107",
+          "url": "https://projectreporter.nih.gov/noaccess.cfm",
+          "title": "No Access",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S108",
+          "url": "https://www.infectioncontroltoday.com/view/nih-awards-will-support-development-therapeutic-alternatives-traditional",
+          "title": "NIH Awards Will Support Development of Therapeutic Alternatives to Traditional Antibiotics | Infection Control Today",
+          "kind": "snippet",
+          "published": "2016-01-12"
+        },
+        {
+          "id": "S109",
+          "url": "https://explore.moonbase.biz/awards/NIH_11129876",
+          "title": "National Centralized Repository for Alzheimer&#x27;s Disease and Related Dementias (NCRAD) — Foroud, Tatiana M., INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S110",
+          "url": "https://ctheory.indiana.edu/news-events/news-newsroom.html",
+          "title": "News - IU Newsroom: News & Events: Center for Theoretical Inquiry in the Humanities: Indiana University",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S111",
+          "url": "https://report.nih.gov/award/index.cfm?ot=DH,MS&fy=2011&state=IN&view=statedetail",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S112",
+          "url": "https://explore.moonbase.biz/awards/NIH_11181020",
+          "title": "PROJECT 2: NF1-associated Glioblastoma — Parada, Luis Fernando, INDIANA UNIVERSITY INDIANAPOLIS | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S113",
+          "url": "https://reporter.nih.gov/project-details/10814135",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S114",
+          "url": "https://reporter.nih.gov/PISearch/1959346",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 32,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "387",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants were awarded to Indiana University Indianapolis with notice dates between September 17, 2026 and October 31, 2026, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "v4b",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"ALLEN, MATTHEW R; ARONOFF, DAVID M; BIAN, JIANG \"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a past window."
+}
