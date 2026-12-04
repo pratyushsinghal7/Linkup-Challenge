@@ -210,3 +210,16 @@ def test_site_memory_opens_record_directly(tmp_path):
                                            features=("site_memory", "fetch_ladder")), linkup=linkup, llm=llm))
     assert ("https://clinicaltrials.gov/study/NCT07940829", False) in linkup.fetches
     assert out["output"]["structured"] == {"ceo": "24"}
+
+
+def test_spec_fast_path_works_at_low_effort():
+    """Low effort has no planner; an accepted quick guess must still return an answer (regression)."""
+    linkup = FakeLinkup({"ramp": [result("https://ramp.com/about", "About", "Eric Glyman is the CEO of Ramp."),
+                                  result("https://techcrunch.com/x", "TC", "Ramp CEO Eric Glyman said today.")]})
+    llm = _spec_llm([
+        {"slot": "ceo", "entity": None, "value": "Eric Glyman", "source_id": "S1", "quote": "Eric Glyman is the CEO of Ramp"},
+        {"slot": "ceo", "entity": None, "value": "Eric Glyman", "source_id": "S2", "quote": "Ramp CEO Eric Glyman said"}])
+    out = asyncio.run(run_agent(RR("Who is the CEO of Ramp?", effort="low", output_schema=SCHEMA_CEO,
+                                   strategy="spec"), linkup=linkup, llm=llm))
+    assert out["status"] == "completed" and out["trace"]["speculative"]["accepted"] is True
+    assert out["output"]["structured"] == {"ceo": "Eric Glyman"}

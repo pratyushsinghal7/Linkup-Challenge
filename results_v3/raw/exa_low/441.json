@@ -1,0 +1,130 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "As of September 30, 2026, Roivant reported cash and cash equivalents of $1.642 billion. This was a 32.8% increase from $1.237 billion as of September 30, 2025.",
+  "structured": {
+    "yoy_change_pct": "+32.8%",
+    "latest_value_usd": "$1,642,266,000"
+  },
+  "grounding": [
+    {
+      "field": "structured.latest_value_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1635088/000163508826000132/roiv-20260930.htm",
+          "title": "Roivant Sciences Ltd. Form 10-Q for the period ended September 30, 2026"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.yoy_change_pct",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1635088/000163508826000132/roiv-20260930.htm",
+          "title": "Roivant Sciences Ltd. Form 10-Q for the period ended September 30, 2026"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1635088/000163508825000016/roiv-20250930.htm",
+          "title": "Roivant Sciences Ltd. Form 10-Q for the period ended September 30, 2025"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.025,
+  "wallSeconds": 12.790400083642453,
+  "raw": {
+    "id": "agent_run_edfcc49157b44fb39b62c99e2574acaa",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T23:15:41.417Z",
+    "completedAt": "2026-12-03T23:15:51.407Z",
+    "request": {
+      "query": "What were Roivant Sciences Ltd. (ROIV)'s cash and cash equivalents at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "yoy_change_pct": {
+            "type": "string",
+            "description": "yoy change pct"
+          },
+          "latest_value_usd": {
+            "type": "string",
+            "description": "latest value usd"
+          }
+        }
+      },
+      "effort": "low"
+    },
+    "error": null,
+    "output": {
+      "text": "As of September 30, 2026, Roivant reported cash and cash equivalents of $1.642 billion. This was a 32.8% increase from $1.237 billion as of September 30, 2025.",
+      "structured": {
+        "yoy_change_pct": "+32.8%",
+        "latest_value_usd": "$1,642,266,000"
+      },
+      "grounding": [
+        {
+          "field": "structured.latest_value_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1635088/000163508826000132/roiv-20260930.htm",
+              "title": "Roivant Sciences Ltd. Form 10-Q for the period ended September 30, 2026"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.yoy_change_pct",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1635088/000163508826000132/roiv-20260930.htm",
+              "title": "Roivant Sciences Ltd. Form 10-Q for the period ended September 30, 2026"
+            },
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1635088/000163508825000016/roiv-20250930.htm",
+              "title": "Roivant Sciences Ltd. Form 10-Q for the period ended September 30, 2025"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "441",
+  "category": "multi_hop_computed",
+  "task": "What were Roivant Sciences Ltd. (ROIV)'s cash and cash equivalents at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier?",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "low",
+  "combo": "default",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$1,642,266,000\", \"yoy_change_pct\": \"+32.8%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1635088&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

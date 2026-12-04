@@ -1,0 +1,338 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Latest available full-year figures are for fiscal year 2025, reported in each company’s presentation currency. Sartorius AG has both ordinary (SRT) and preference (SRT3) shares listed in Frankfurt; SRT3 is shown here as the primary traded preference-share ticker.",
+  "structured": {
+    "rows": [
+      {
+        "domain": "kingdee.com",
+        "ticker": "0268.HK",
+        "company": "Kingdee International Software Group",
+        "currency": "RMB",
+        "latest_annual_revenue": "RMB 7,006,036,000"
+      },
+      {
+        "domain": "sartorius.com",
+        "ticker": "SRT3",
+        "company": "Sartorius AG",
+        "currency": "EUR",
+        "latest_annual_revenue": "€3,538.1 million"
+      },
+      {
+        "domain": "atlascopco.com",
+        "ticker": "ATCO A",
+        "company": "Atlas Copco",
+        "currency": "SEK",
+        "latest_annual_revenue": "SEK 168,343 million"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].ticker",
+      "citations": [
+        {
+          "url": "https://www.kingdee.com/global/2026/03/23/kingdee-international-announces-fy2025-annual-results-cloud-subscription-revenue-increased-by-20-9-adjusted-net-profit-reached-rmb232-million/",
+          "title": "Kingdee International Announces FY2025 Annual Results"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[0].latest_annual_revenue",
+      "citations": [
+        {
+          "url": "https://investor.kingdee.com/static/temp/1-cw_ANNUALREPORT2025_1776935066336.pdf",
+          "title": "Kingdee International Annual Report 2025"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[0].currency",
+      "citations": [
+        {
+          "url": "https://investor.kingdee.com/static/temp/Press_Release_FY25_final_1773750384965.pdf",
+          "title": "Kingdee International Announces FY2025 Annual Results"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].ticker",
+      "citations": [
+        {
+          "url": "https://www.sartorius.com/download/1796538/fy-2025-download-ir-fact-sheet-sag-en-data.pdf",
+          "title": "Fact Sheet FY 2025 | Sartorius Group"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].latest_annual_revenue",
+      "citations": [
+        {
+          "url": "https://www.sartorius.com/download/1796536/fy-2025-download-annual-report-sag-en-data.pdf",
+          "title": "Annual Report 2025"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].currency",
+      "citations": [
+        {
+          "url": "https://www.sartorius.com/download/1796536/fy-2025-download-annual-report-sag-en-data.pdf",
+          "title": "Annual Report 2025"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].ticker",
+      "citations": [
+        {
+          "url": "https://www.atlascopcogroup.com/en/investors/atlas-copco-ab-share/share-information",
+          "title": "Atlas Copco Share Information"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].latest_annual_revenue",
+      "citations": [
+        {
+          "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260320-annual-report-2025-incl-sustainability-report-and-corporate-governance-report-copy-of-the-official-ESEF-format.pdf",
+          "title": "Atlas Copco Annual Report 2025"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].currency",
+      "citations": [
+        {
+          "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260320-annual-report-2025-incl-sustainability-report-and-corporate-governance-report-copy-of-the-official-ESEF-format.pdf",
+          "title": "Atlas Copco Annual Report 2025"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.025,
+  "wallSeconds": 12.805130083113909,
+  "raw": {
+    "id": "agent_run_77aa05edb766442aa5d5fce02a756d2b",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T22:58:34.379Z",
+    "completedAt": "2026-12-03T22:58:43.830Z",
+    "request": {
+      "query": "Enrich these prospects with their primary listing ticker (home exchange) and latest full-year revenue as reported, in the reporting currency.",
+      "input": {
+        "data": [
+          {
+            "domain": "kingdee.com",
+            "company": "Kingdee International Software Group"
+          },
+          {
+            "domain": "sartorius.com",
+            "company": "Sartorius AG"
+          },
+          {
+            "domain": "atlascopco.com",
+            "company": "Atlas Copco"
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "ticker": {
+                  "type": "string",
+                  "description": "ticker"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "currency"
+                },
+                "latest_annual_revenue": {
+                  "type": "string",
+                  "description": "latest annual revenue"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "low"
+    },
+    "error": null,
+    "output": {
+      "text": "Latest available full-year figures are for fiscal year 2025, reported in each company’s presentation currency. Sartorius AG has both ordinary (SRT) and preference (SRT3) shares listed in Frankfurt; SRT3 is shown here as the primary traded preference-share ticker.",
+      "structured": {
+        "rows": [
+          {
+            "domain": "kingdee.com",
+            "ticker": "0268.HK",
+            "company": "Kingdee International Software Group",
+            "currency": "RMB",
+            "latest_annual_revenue": "RMB 7,006,036,000"
+          },
+          {
+            "domain": "sartorius.com",
+            "ticker": "SRT3",
+            "company": "Sartorius AG",
+            "currency": "EUR",
+            "latest_annual_revenue": "€3,538.1 million"
+          },
+          {
+            "domain": "atlascopco.com",
+            "ticker": "ATCO A",
+            "company": "Atlas Copco",
+            "currency": "SEK",
+            "latest_annual_revenue": "SEK 168,343 million"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].ticker",
+          "citations": [
+            {
+              "url": "https://www.kingdee.com/global/2026/03/23/kingdee-international-announces-fy2025-annual-results-cloud-subscription-revenue-increased-by-20-9-adjusted-net-profit-reached-rmb232-million/",
+              "title": "Kingdee International Announces FY2025 Annual Results"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[0].latest_annual_revenue",
+          "citations": [
+            {
+              "url": "https://investor.kingdee.com/static/temp/1-cw_ANNUALREPORT2025_1776935066336.pdf",
+              "title": "Kingdee International Annual Report 2025"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[0].currency",
+          "citations": [
+            {
+              "url": "https://investor.kingdee.com/static/temp/Press_Release_FY25_final_1773750384965.pdf",
+              "title": "Kingdee International Announces FY2025 Annual Results"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].ticker",
+          "citations": [
+            {
+              "url": "https://www.sartorius.com/download/1796538/fy-2025-download-ir-fact-sheet-sag-en-data.pdf",
+              "title": "Fact Sheet FY 2025 | Sartorius Group"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].latest_annual_revenue",
+          "citations": [
+            {
+              "url": "https://www.sartorius.com/download/1796536/fy-2025-download-annual-report-sag-en-data.pdf",
+              "title": "Annual Report 2025"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].currency",
+          "citations": [
+            {
+              "url": "https://www.sartorius.com/download/1796536/fy-2025-download-annual-report-sag-en-data.pdf",
+              "title": "Annual Report 2025"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].ticker",
+          "citations": [
+            {
+              "url": "https://www.atlascopcogroup.com/en/investors/atlas-copco-ab-share/share-information",
+              "title": "Atlas Copco Share Information"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].latest_annual_revenue",
+          "citations": [
+            {
+              "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260320-annual-report-2025-incl-sustainability-report-and-corporate-governance-report-copy-of-the-official-ESEF-format.pdf",
+              "title": "Atlas Copco Annual Report 2025"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].currency",
+          "citations": [
+            {
+              "url": "https://www.atlascopcogroup.com/content/dam/atlas-copco/group/documents/investors/financial-publications/english/20260320-annual-report-2025-incl-sustainability-report-and-corporate-governance-report-copy-of-the-official-ESEF-format.pdf",
+              "title": "Atlas Copco Annual Report 2025"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "157",
+  "category": "enrichment",
+  "task": "Enrich these prospects with their primary listing ticker (home exchange) and latest full-year revenue as reported, in the reporting currency.",
+  "output_fields": "ticker, latest_annual_revenue, currency",
+  "effort": "low",
+  "combo": "default",
+  "persona": "sales_gtm",
+  "schema_json": "",
+  "input_data_json": "[{\"company\":\"Kingdee International Software Group\",\"domain\":\"kingdee.com\"},{\"company\":\"Sartorius AG\",\"domain\":\"sartorius.com\"},{\"company\":\"Atlas Copco\",\"domain\":\"atlascopco.com\"}]",
+  "freshness": "slow",
+  "answerability": "answerable",
+  "difficulty": "hard",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

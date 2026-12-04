@@ -135,7 +135,7 @@ class Researcher:
             self.slot_desc = {"answer": "the direct answer to the task"}
 
         await self._extract()
-        if self.has("site_memory"):
+        if self.has("site_memory") and p.gap_rounds:  # low effort: no extra lookups
             from .sitemem import hop_from_evidence
             await hop_from_evidence(self)
         if self.has("open_pages"):
@@ -144,8 +144,8 @@ class Researcher:
         if self.has("list_slices"):
             from .ideas import list_slices
             from .sources import is_list_task
-            if is_list_task(self.task, self.schema):
-                await list_slices(self, rounds=2)
+            if is_list_task(self.task, self.schema) and p.gap_rounds:
+                await list_slices(self, rounds=min(3, p.gap_rounds))
         await self._gap_rounds()
 
         draft = await self._synthesize()
@@ -547,7 +547,9 @@ def _make(req: RunRequest, task: str, search_text: str, preset, linkup, llm, tra
         kind = hybrid_route(task)
         inner = _make(RunRequest(**{**req.__dict__, "strategy": "hybrid"}), task, search_text, preset, linkup,
                       llm, tracer, date)
-        fast = kind is None and not is_list_task(task, req.output_schema) and not req.input_data
+        # High effort always does the full research; the shortcut is for low and medium.
+        fast = (kind is None and not is_list_task(task, req.output_schema) and not req.input_data
+                and req.effort != "high")
         tracer.note("route:spec", fastPath=fast)
         return SpeculativeResearcher(inner, use_fast_path=fast, lenience=req.spec_lenience)
     if strategy == "hybrid":

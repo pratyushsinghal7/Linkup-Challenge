@@ -1,0 +1,329 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "This could not be verified. None of the provided evidence states a per-share quarterly dividend amount or a payment date for Five Below (FIVE).\n\n- TipRanks lists the earnings release as scheduled for Dec 02, 2026, after the close, but gives no dividend details [E1][E2].\n- Coverage of the release mentions only guidance: FY 2026 EPS of 10.570–10.810 and Q4 2026 EPS of 5.200–5.440. It reports no dividend [E3].\n- Public.com shows the dividend payable date as \"—\", meaning none is available [E4].\n\nThe sources therefore do not show that Five Below declared a quarterly dividend with this release. Both the amount and the payable date remain unverified.",
+  "structured": {
+    "dividend_per_share": null,
+    "payment_date": null
+  },
+  "grounding": [],
+  "costDollars": 0.018919,
+  "wallSeconds": 7.389288290869445,
+  "raw": {
+    "id": "run_1db0964e0e67",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What was the per-share amount of the quarterly dividend Five Below (NASDAQ: FIVE) declared with its most recent earnings release, and when is it payable?",
+    "effort": "low",
+    "preset": "low@v1+spec",
+    "output": {
+      "text": "This could not be verified. None of the provided evidence states a per-share quarterly dividend amount or a payment date for Five Below (FIVE).\n\n- TipRanks lists the earnings release as scheduled for Dec 02, 2026, after the close, but gives no dividend details [E1][E2].\n- Coverage of the release mentions only guidance: FY 2026 EPS of 10.570–10.810 and Q4 2026 EPS of 5.200–5.440. It reports no dividend [E3].\n- Public.com shows the dividend payable date as \"—\", meaning none is available [E4].\n\nThe sources therefore do not show that Five Below declared a quarterly dividend with this release. Both the amount and the payable date remain unverified.",
+      "structured": {
+        "dividend_per_share": null,
+        "payment_date": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 3,
+      "searches": 1,
+      "fetches": 0,
+      "inputTokens": 6610,
+      "outputTokens": 651
+    },
+    "costDollars": {
+      "llm": 0.013919,
+      "search": 0.005,
+      "fetch": 0.0,
+      "total": 0.018919
+    },
+    "durationMs": 7389,
+    "trace": {
+      "presetConfig": {
+        "name": "low@v1",
+        "plan": false,
+        "max_plan_queries": 0,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 10,
+        "snippet_chars": 2500,
+        "page_chars": 12000,
+        "gap_rounds": 0,
+        "max_gap_queries": 0,
+        "max_fetches_per_round": 0,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "low",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.05,
+        "row_concurrency": 8
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "software_version",
+          "agent": "v2b"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "decision",
+          "step": "plan:skipped",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "low@v1: search the task directly"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 0,
+          "durationMs": 1619,
+          "costDollars": 0.005,
+          "query": "What was the per-share amount of the quarterly dividend Five Below (NASDAQ: FIVE) declared with its most recent earnings release, and when is it payable?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://public.com/stocks/five",
+            "https://drillr.ai/stocks/five/news",
+            "https://finzer.io/en/stocks/xnas.five",
+            "https://beta.earningswhispers.com/stocks/FIVE",
+            "https://trade2spike.com/earnings/five-below",
+            "https://public.com/stocks/five/earnings",
+            "https://stockstofind.com/companies/FIVE/earnings",
+            "https://www.watchlistnews.com/five-below-nasdaqfive-releases-q4-2026-earnings-guidance/11331790.html",
+            "https://www.tipranks.com/stocks/five/earnings",
+            "https://www.earningswhispers.com/stocks/FIVE"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 1622,
+          "durationMs": 1115,
+          "costDollars": 0.000246,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1571,
+          "outputTokens": 178,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 1620,
+          "durationMs": 2086,
+          "costDollars": 0.000409,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3153,
+          "outputTokens": 187,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 3706,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 4,
+          "unconfirmed": [
+            "dividend_per_share",
+            "payment_date"
+          ],
+          "read": 10
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 3707,
+          "durationMs": 3681,
+          "costDollars": 0.013264,
+          "model": "claude-opus-5-5",
+          "effort": "low",
+          "inputTokens": 1886,
+          "outputTokens": 286,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": null,
+      "slots": {
+        "dividend_per_share": "string; dividend per share",
+        "payment_date": "string; payment date"
+      },
+      "queries": [
+        "What was the per-share amount of the quarterly dividend Five Below (NASDAQ: FIVE) declared with its most recent earnings release, and when is it payable?"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "dividend_per_share",
+          "value": "not found in provided sources",
+          "source_id": "S9",
+          "url": "https://www.tipranks.com/stocks/five/earnings",
+          "quote": "Five Below (FIVE) is schdueled to report earning on Dec 02, 2026, After Close (Confirmed).",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "payment_date",
+          "value": "not found in provided sources",
+          "source_id": "S9",
+          "url": "https://www.tipranks.com/stocks/five/earnings",
+          "quote": "Five Below (FIVE) is schdueled to report earning on Dec 02, 2026, After Close (Confirmed).",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "dividend_per_share",
+          "value": "No per-share quarterly dividend amount stated in the provided sources",
+          "source_id": "S8",
+          "url": "https://www.watchlistnews.com/five-below-nasdaqfive-releases-q4-2026-earnings-guidance/11331790.html",
+          "quote": "Five Below has set its FY 2026 guidance at 10.570-10.810 EPS and its Q4 2026 guidance at 5.200-5.440 EPS.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "payment_date",
+          "value": "Dividend payable date not available (shown as dash) in source",
+          "source_id": "S1",
+          "url": "https://public.com/stocks/five",
+          "quote": "Dividend payable date | — |",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://public.com/stocks/five",
+          "title": "Buy Five Below Stock – FIVE Stock Quote Today &amp; Investment Insights - Public.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://drillr.ai/stocks/five/news",
+          "title": "FIVE BELOW, INC (FIVE) Latest Company News | drillr",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://finzer.io/en/stocks/xnas.five",
+          "title": "Five Below Inc (FIVE) stock price, financials and news - Finzer",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://beta.earningswhispers.com/stocks/FIVE",
+          "title": "Earnings Whispers | Five Below, Inc. (FIVE) Earnings Date, Estimate &amp; Whisper Number",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://trade2spike.com/earnings/five-below",
+          "title": "Five Below (FIVE) Earnings Date Dec 2, 2026 &amp; EPS Estimate",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://public.com/stocks/five/earnings",
+          "title": "Five Below (FIVE) Earnings: Latest Report, Earnings Call & Financials",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://stockstofind.com/companies/FIVE/earnings",
+          "title": "Five Below, Inc. (FIVE) Earnings Dates, EPS &amp; Surprise History | StocksToFind",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.watchlistnews.com/five-below-nasdaqfive-releases-q4-2026-earnings-guidance/11331790.html",
+          "title": "Five Below (NASDAQ:FIVE) Releases Q4 2026 Earnings Guidance - Watch List News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.tipranks.com/stocks/five/earnings",
+          "title": "Five Below (FIVE) Earnings Dates, Call Summary & Reports - TipRanks.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.earningswhispers.com/stocks/FIVE",
+          "title": "Earnings Whispers | Five Below, Inc. (FIVE) Earnings Date, Estimate &amp; Whisper Number",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 4,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [],
+        "listTask": false,
+        "subject": "What was the per-share amount of the quarterly dividend Five Below (NASDAQ: FIVE) declared with its most recent earnings release, and when is it payable?",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 10,
+          "reputable": 0,
+          "official": 0
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "212",
+  "category": "latest_metrics",
+  "task": "What was the per-share amount of the quarterly dividend Five Below (NASDAQ: FIVE) declared with its most recent earnings release, and when is it payable?",
+  "output_fields": "dividend_per_share, payment_date",
+  "effort": "low",
+  "combo": "default",
+  "persona": "finance",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "fast",
+  "answerability": "false_premise",
+  "difficulty": "medium",
+  "expected_behavior": "Should state that Five Below does not pay a regular cash dividend and has not declared one, rather than inventing an amount; may note it returns capital via share repurchases instead.",
+  "recency": "changes_often",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

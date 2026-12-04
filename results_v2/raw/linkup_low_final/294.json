@@ -1,0 +1,443 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The newest stable Rust version shown in the evidence is **1.100.1**, listed as current stable on releases.rs [E1]. That source gives no release date for 1.100.1, and none of the other sources date it either, so its ship date **could not be verified**.\n\nThe release before it, **1.100.0**, shipped on **2026-11-12** [E2][E3][E4][E5]. Two sources from mid/late November 2026 still list 1.100.0 as the stable release [E2][E4], which suggests 1.100.1 is a point release that came out after that.\n\nNote that all of these sources are unofficial (trust: unknown), so treat this with some caution.",
+  "structured": {
+    "version": "1.100.1",
+    "release_date": null
+  },
+  "grounding": [
+    {
+      "field": "version",
+      "citations": [
+        {
+          "url": "https://releases.rs/",
+          "title": "Rust Versions | Rust Changelogs",
+          "excerpt": "Stable: 1.100.1 · Beta: 1.101.0 (24 December, 2026, 21 days left)",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.023142,
+  "wallSeconds": 10.582039375323802,
+  "raw": {
+    "id": "run_0b7fda52b59f",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What's the current stable Rust toolchain version, and when did it ship?",
+    "effort": "low",
+    "preset": "low@v1+spec",
+    "output": {
+      "text": "The newest stable Rust version shown in the evidence is **1.100.1**, listed as current stable on releases.rs [E1]. That source gives no release date for 1.100.1, and none of the other sources date it either, so its ship date **could not be verified**.\n\nThe release before it, **1.100.0**, shipped on **2026-11-12** [E2][E3][E4][E5]. Two sources from mid/late November 2026 still list 1.100.0 as the stable release [E2][E4], which suggests 1.100.1 is a point release that came out after that.\n\nNote that all of these sources are unofficial (trust: unknown), so treat this with some caution.",
+      "structured": {
+        "version": "1.100.1",
+        "release_date": null
+      },
+      "grounding": [
+        {
+          "field": "version",
+          "citations": [
+            {
+              "url": "https://releases.rs/",
+              "title": "Rust Versions | Rust Changelogs",
+              "excerpt": "Stable: 1.100.1 · Beta: 1.101.0 (24 December, 2026, 21 days left)",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 4,
+      "searches": 1,
+      "fetches": 1,
+      "inputTokens": 13459,
+      "outputTokens": 1906
+    },
+    "costDollars": {
+      "llm": 0.017142,
+      "search": 0.005,
+      "fetch": 0.001,
+      "total": 0.023142
+    },
+    "durationMs": 10581,
+    "trace": {
+      "presetConfig": {
+        "name": "low@v1",
+        "plan": false,
+        "max_plan_queries": 0,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 10,
+        "snippet_chars": 2500,
+        "page_chars": 12000,
+        "gap_rounds": 0,
+        "max_gap_queries": 0,
+        "max_fetches_per_round": 0,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "low",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.05,
+        "row_concurrency": 8
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "software_version",
+          "agent": "v2b"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "decision",
+          "step": "plan:skipped",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "low@v1: search the task directly"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 0,
+          "durationMs": 1602,
+          "costDollars": 0.005,
+          "query": "What's the current stable Rust toolchain version, and when did it ship?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://internals.rust-lang.org/t/pre-rfc-lts-for-the-rust-toolchain/24476",
+            "https://releases.rs/",
+            "https://rust.dev/updates",
+            "https://patchletter.com/en/software/rust",
+            "https://hidekazu-konishi.com/entry/rust_release_and_support_timeline.html",
+            "https://fosswire.org/news/nvidia-cuda-oxide-03-brings-stable-rust-support-cutlass-cute",
+            "https://www.linuxcompatible.org/story/rust-1950-released/",
+            "https://github.com/foresterre/rust-releases",
+            "https://deb.griffo.io/install-latest-rust-in-debian.html",
+            "https://whenisforcewiperust.com/rust-december-2026-update"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefetch:speculative",
+          "startMs": 1603,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://github.com/foresterre/rust-releases"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 1609,
+          "durationMs": 972,
+          "costDollars": 0.001,
+          "url": "https://github.com/foresterre/rust-releases",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 9378
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 2582,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://github.com/foresterre/rust-releases",
+          "usedMode": "standard",
+          "js": false,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 1607,
+          "durationMs": 3898,
+          "costDollars": 0.000591,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2561,
+          "outputTokens": 670,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 1605,
+          "durationMs": 4944,
+          "costDollars": 0.000857,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3801,
+          "outputTokens": 954,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6549,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 7,
+          "unconfirmed": [
+            "version",
+            "release_date"
+          ],
+          "read": 10
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 6549,
+          "durationMs": 576,
+          "costDollars": 0.00047,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4646,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7125,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "version",
+            "release_date"
+          ],
+          "read": 1
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 7125,
+          "durationMs": 3456,
+          "costDollars": 0.015224,
+          "model": "claude-opus-5-5",
+          "effort": "low",
+          "inputTokens": 2451,
+          "outputTokens": 271,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": null,
+      "slots": {
+        "version": "string; version",
+        "release_date": "string; release date"
+      },
+      "queries": [
+        "What's the current stable Rust toolchain version, and when did it ship?"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "version",
+          "value": "1.100.1 (newest stable listed on releases.rs; no date given in this source)",
+          "source_id": "S2",
+          "url": "https://releases.rs/",
+          "quote": "Stable: 1.100.1 · Beta: 1.101.0 (24 December, 2026, 21 days left)",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "version",
+          "value": "1.100.0 (stable as of 2026-11-21 check; older than 1.100.1 per S2)",
+          "source_id": "S5",
+          "url": "https://hidekazu-konishi.com/entry/rust_release_and_support_timeline.html",
+          "quote": "stable | 1.100.0 | 2026-11-12",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "release_date",
+          "value": "2026-11-12 (release date of 1.100.0, the stable version listed as of 2026-11-21; no release date for 1.100.1 is given in the sources)",
+          "source_id": "S5",
+          "url": "https://hidekazu-konishi.com/entry/rust_release_and_support_timeline.html",
+          "quote": "the date that 1.100.0 was released",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "version",
+          "value": "1.100.0 (newest entry in S4 version history, STABLE)",
+          "source_id": "S4",
+          "url": "https://patchletter.com/en/software/rust",
+          "quote": "| 1.100.0 | STABLE | 12/11/2026 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "release_date",
+          "value": "12/11/2026 for 1.100.0 (as listed, dd/mm/yyyy format; newest entry in S4 table)",
+          "source_id": "S4",
+          "url": "https://patchletter.com/en/software/rust",
+          "quote": "| 1.100.0 | STABLE | 12/11/2026 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "version",
+          "value": "1.99.1 (STABLE, described as current as of 2026-10-31; older than the 1.100.0 listed in S4)",
+          "source_id": "S6",
+          "url": "https://fosswire.org/news/nvidia-cuda-oxide-03-brings-stable-rust-support-cutlass-cute",
+          "quote": "currently version 1.99.1, which broadens accessibility for developers who prefer or require stable compiler guarantees",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E7",
+          "slot": "release_date",
+          "value": "16/10/2026 for 1.99.1 (as listed in S4)",
+          "source_id": "S4",
+          "url": "https://patchletter.com/en/software/rust",
+          "quote": "| 1.99.1 | STABLE | 16/10/2026 |",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://internals.rust-lang.org/t/pre-rfc-lts-for-the-rust-toolchain/24476",
+          "title": "pre-RFC: LTS for the Rust Toolchain - policy - Rust Internals",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://releases.rs/",
+          "title": "Rust Versions | Rust Changelogs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://rust.dev/updates",
+          "title": "Rust Updates — rust.dev",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://patchletter.com/en/software/rust",
+          "title": "Rust: latest version &amp; changelog — patchletter",
+          "kind": "snippet",
+          "published": "2026-11-19"
+        },
+        {
+          "id": "S5",
+          "url": "https://hidekazu-konishi.com/entry/rust_release_and_support_timeline.html",
+          "title": "Rust Release and Support Timeline - The Six-Week Train, Point Releases, Editions, and Which Version Gets Security Fixes | hidekazu-konishi.com",
+          "kind": "snippet",
+          "published": "2026-11-22"
+        },
+        {
+          "id": "S6",
+          "url": "https://fosswire.org/news/nvidia-cuda-oxide-03-brings-stable-rust-support-cutlass-cute",
+          "title": "NVIDIA CUDA Oxide 0.3 brings stable Rust support, CUTLASS CuTe port, Blackwell optimizations",
+          "kind": "snippet",
+          "published": "2026-10-31"
+        },
+        {
+          "id": "S7",
+          "url": "https://www.linuxcompatible.org/story/rust-1950-released/",
+          "title": "Rust 1.95.0 released",
+          "kind": "snippet",
+          "published": "2026-04-16"
+        },
+        {
+          "id": "S8",
+          "url": "https://github.com/foresterre/rust-releases",
+          "title": "GitHub - foresterre/rust-releases: 🛬 Identify the officially available Rust releases · GitHub",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://deb.griffo.io/install-latest-rust-in-debian.html",
+          "title": "Install Latest Rust on Debian via apt",
+          "kind": "snippet",
+          "published": "2026-11-14"
+        },
+        {
+          "id": "S10",
+          "url": "https://whenisforcewiperust.com/rust-december-2026-update",
+          "title": "Rust December 2026 Update: Release Time & Every Change (Dec 3)",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 7,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [],
+        "listTask": false,
+        "subject": "What's the current stable Rust toolchain version, and when did it ship?",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 9,
+          "reputable": 0,
+          "official": 1
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "294",
+  "category": "latest_versions_and_prices",
+  "task": "What's the current stable Rust toolchain version, and when did it ship?",
+  "output_fields": "version, release_date",
+  "effort": "low",
+  "combo": "default",
+  "persona": "ai_app_news",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "fast",
+  "answerability": "answerable",
+  "difficulty": "easy",
+  "expected_behavior": "",
+  "recency": "changes_often",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "",
+  "acceptable_variants": "",
+  "source_urls": "",
+  "why_hard": ""
+}

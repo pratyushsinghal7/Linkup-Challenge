@@ -20,6 +20,7 @@ import httpx
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "src"))
 from linkup_agent import RunRequest, run_agent  # noqa: E402
+from linkup_agent.agent import DEFAULT_FEATURES  # noqa: E402
 from linkup_agent.env import load_dotenv  # noqa: E402
 from linkup_agent.codex_llm import RouterLLM  # noqa: E402
 from linkup_agent.linkup import LinkupClient  # noqa: E402
@@ -106,7 +107,7 @@ async def run_linkup(task: dict, effort: str, linkup: LinkupClient, combo: str =
         run = await run_agent(
             RunRequest(task["task"], effort=effort, output_schema=task_schema(task),
                        input_data=task_rows(task), cache=CACHE if COMBOS[combo].get("strategy") == "v2" else None,
-                       site_memory=SITEMEM if "site_memory" in COMBOS[combo].get("features", ()) else None,
+                       site_memory=SITEMEM if "site_memory" in COMBOS[combo].get("features", DEFAULT_FEATURES) else None,
                        **COMBOS[combo]),
             linkup=linkup, llm=LLM,
         )
@@ -133,11 +134,14 @@ async def run_exa(task: dict, effort: str, http: httpx.AsyncClient, timeout_s: i
         body["input"] = {"data": task_rows(task)}
     try:
         for attempt in range(6):
-            r = await http.post("/agent/runs", json=body, headers={"x-api-key": EXA_KEYS[EXA_KEY_IDX[0]]})
+            used = EXA_KEY_IDX[0]
+            r = await http.post("/agent/runs", json=body, headers={"x-api-key": EXA_KEYS[used]})
             if r.status_code == 429:  # rate limited: back off and retry
                 await asyncio.sleep(5 * (attempt + 1))
                 continue
             if r.status_code in (402, 403) or (r.status_code == 400 and "credit" in r.text.lower()):
+                if EXA_KEY_IDX[0] != used:  # another request already moved on to the next key: just retry
+                    continue
                 if EXA_KEY_IDX[0] + 1 < len(EXA_KEYS):  # out of credits: switch to the next key
                     EXA_KEY_IDX[0] += 1
                     print(f"exa: switching to key #{EXA_KEY_IDX[0] + 1} ({r.status_code}: {r.text[:120]})", flush=True)

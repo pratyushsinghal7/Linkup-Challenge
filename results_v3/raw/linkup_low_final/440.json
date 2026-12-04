@@ -1,0 +1,359 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Upay Inc.'s net accounts receivable (current) was **44,553 USD** at its most recent balance-sheet date (the FY2026 10-K, presumably Feb 28, 2026), compared with **39,704 USD** one year earlier [E1][E2]. That is an increase of about **12.21%** year over year. I calculated this from the two figures; the source does not state a percentage [E2].\n\nCaveat: these figures come from a StockTitan summary of the 10-K, which is a lower-trust aggregator. That page does not label the column dates. The latest-versus-prior ordering is assumed from the usual column order [E1].",
+  "structured": {
+    "latest_value_usd": "44553",
+    "yoy_change_pct": "12.21"
+  },
+  "grounding": [
+    {
+      "field": "latest_value_usd",
+      "citations": [
+        {
+          "url": "https://www.stocktitan.net/sec-filings/UPYY/10-k-upay-files-annual-report-7168cb296812.html",
+          "title": "UPAY Inc posts $1.4M loss, flags going concern | UPYY Annual Report (10-K)",
+          "excerpt": "Accounts receivable, net of allowance · 44,553 · 39,704",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "yoy_change_pct",
+      "citations": [
+        {
+          "url": "https://www.stocktitan.net/sec-filings/UPYY/10-k-upay-files-annual-report-7168cb296812.html",
+          "title": "UPAY Inc posts $1.4M loss, flags going concern | UPYY Annual Report (10-K)",
+          "excerpt": "Accounts receivable, net of allowance · 44,553 · 39,704",
+          "evidenceId": "E1"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.018841,
+  "wallSeconds": 7.909647915977985,
+  "raw": {
+    "id": "run_c55b609c43e9",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What is Upay Inc.'s (ticker UPYY) net accounts receivable (current) as of its most recent balance-sheet date, in USD, and what is the percentage change in that figure compared with the same balance-sheet date one year earlier?",
+    "effort": "low",
+    "preset": "low@v1+spec",
+    "output": {
+      "text": "Upay Inc.'s net accounts receivable (current) was **44,553 USD** at its most recent balance-sheet date (the FY2026 10-K, presumably Feb 28, 2026), compared with **39,704 USD** one year earlier [E1][E2]. That is an increase of about **12.21%** year over year. I calculated this from the two figures; the source does not state a percentage [E2].\n\nCaveat: these figures come from a StockTitan summary of the 10-K, which is a lower-trust aggregator. That page does not label the column dates. The latest-versus-prior ordering is assumed from the usual column order [E1].",
+      "structured": {
+        "latest_value_usd": "44553",
+        "yoy_change_pct": "12.21"
+      },
+      "grounding": [
+        {
+          "field": "latest_value_usd",
+          "citations": [
+            {
+              "url": "https://www.stocktitan.net/sec-filings/UPYY/10-k-upay-files-annual-report-7168cb296812.html",
+              "title": "UPAY Inc posts $1.4M loss, flags going concern | UPYY Annual Report (10-K)",
+              "excerpt": "Accounts receivable, net of allowance · 44,553 · 39,704",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "yoy_change_pct",
+          "citations": [
+            {
+              "url": "https://www.stocktitan.net/sec-filings/UPYY/10-k-upay-files-annual-report-7168cb296812.html",
+              "title": "UPAY Inc posts $1.4M loss, flags going concern | UPYY Annual Report (10-K)",
+              "excerpt": "Accounts receivable, net of allowance · 44,553 · 39,704",
+              "evidenceId": "E1"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 3,
+      "searches": 1,
+      "fetches": 0,
+      "inputTokens": 8147,
+      "outputTokens": 937
+    },
+    "costDollars": {
+      "llm": 0.013841,
+      "search": 0.005,
+      "fetch": 0.0,
+      "total": 0.018841
+    },
+    "durationMs": 7909,
+    "trace": {
+      "presetConfig": {
+        "name": "low@v1",
+        "plan": false,
+        "max_plan_queries": 0,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 10,
+        "snippet_chars": 2500,
+        "page_chars": 12000,
+        "gap_rounds": 0,
+        "max_gap_queries": 0,
+        "max_fetches_per_round": 0,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "low",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.05,
+        "row_concurrency": 8
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "computed_from_filings",
+          "agent": "v2b"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "decision",
+          "step": "plan:skipped",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "low@v1: search the task directly"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 0,
+          "durationMs": 759,
+          "costDollars": 0.005,
+          "query": "What is Upay Inc.'s (ticker UPYY) net accounts receivable (current) as of its most recent balance-sheet date, in USD, and what is the percentage change in that figure compared with the same balance-sheet date one year earlier?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.marketshost.com/ai-score/us/upyy",
+            "https://www.stocktitan.net/sec-filings/UPYY/10-k-upay-files-annual-report-7168cb296812.html",
+            "https://businessquant.com/stocks/upyy/balance-sheet/",
+            "https://americancompanies.com/company/upay/",
+            "https://businessquant.com/stocks/upyy/sec-filings/",
+            "https://go-intrinsic.com/summaries/UPYY",
+            "https://www.clarifo.com/companies/UPAY",
+            "https://www.stockopedia.com/share-prices/upay-PNK:UPYY/balance-sheet/",
+            "https://businessquant.com/stocks/upyy/cash-flow-statement/",
+            "https://briefglance.com/articles/the-global-talent-arbitrage-upay-bets-big-on-a-south-african-lifeline"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 762,
+          "durationMs": 604,
+          "costDollars": 0.000272,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2665,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 760,
+          "durationMs": 3393,
+          "costDollars": 0.000689,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3817,
+          "outputTokens": 615,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 4154,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [
+            "latest_value_usd",
+            "yoy_change_pct"
+          ],
+          "read": 10
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 4154,
+          "durationMs": 3755,
+          "costDollars": 0.01288,
+          "model": "claude-opus-5-5",
+          "effort": "low",
+          "inputTokens": 1665,
+          "outputTokens": 311,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": null,
+      "slots": {
+        "latest_value_usd": "string; latest value usd",
+        "yoy_change_pct": "string; yoy change pct"
+      },
+      "queries": [
+        "What is Upay Inc.'s (ticker UPYY) net accounts receivable (current) as of its most recent balance-sheet date, in USD, and what is the percentage change in that figure compared with the same balance-sheet date one year earlier?"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "latest_value_usd",
+          "value": "44,553 USD (accounts receivable, net of allowance; the source does not label column dates, so the most recent balance-sheet date is assumed to be the first figure, Feb 28, 2026)",
+          "source_id": "S2",
+          "url": "https://www.stocktitan.net/sec-filings/UPYY/10-k-upay-files-annual-report-7168cb296812.html",
+          "quote": "Accounts receivable, net of allowance · 44,553 · 39,704",
+          "entity": "Upay Inc. (UPYY)",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "yoy_change_pct",
+          "value": "Prior-year comparison figure: 39,704 USD (second column; no percentage change stated in source)",
+          "source_id": "S2",
+          "url": "https://www.stocktitan.net/sec-filings/UPYY/10-k-upay-files-annual-report-7168cb296812.html",
+          "quote": "Accounts receivable, net of allowance · 44,553 · 39,704",
+          "entity": "Upay Inc. (UPYY)",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.marketshost.com/ai-score/us/upyy",
+          "title": "UPYY Stock Analysis 2026: D Grade (95%) | Upay",
+          "kind": "snippet",
+          "published": "2026-04-18"
+        },
+        {
+          "id": "S2",
+          "url": "https://www.stocktitan.net/sec-filings/UPYY/10-k-upay-files-annual-report-7168cb296812.html",
+          "title": "UPAY Inc posts $1.4M loss, flags going concern | UPYY Annual Report (10-K)",
+          "kind": "snippet",
+          "published": "2026-06-02"
+        },
+        {
+          "id": "S3",
+          "url": "https://businessquant.com/stocks/upyy/balance-sheet/",
+          "title": "UPAY (UPYY) Balance Sheet (2015-2026) | Business Quant",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://americancompanies.com/company/upay/",
+          "title": "Upay (UPYY) — American Company Profile",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://businessquant.com/stocks/upyy/sec-filings/",
+          "title": "UPAY (UPYY) Latest SEC Filings | Business Quant",
+          "kind": "snippet",
+          "published": "2026-10-20"
+        },
+        {
+          "id": "S6",
+          "url": "https://go-intrinsic.com/summaries/UPYY",
+          "title": "Upay (UPYY) — Business Summary | Intrinsic",
+          "kind": "snippet",
+          "published": "2026-07-02"
+        },
+        {
+          "id": "S7",
+          "url": "https://www.clarifo.com/companies/UPAY",
+          "title": "UPAY (UPYY) Revenue, Earnings &amp; Financials – Clarifo",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.stockopedia.com/share-prices/upay-PNK:UPYY/balance-sheet/",
+          "title": "Upay (PNK:UPYY) Balance Sheet (Jul 2026) | Stockopedia",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://businessquant.com/stocks/upyy/cash-flow-statement/",
+          "title": "UPAY (UPYY) Cash Flow Statement (2015-2026) | Business Quant",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://briefglance.com/articles/the-global-talent-arbitrage-upay-bets-big-on-a-south-african-lifeline",
+          "title": "The Global Talent Arbitrage: UPAY Bets Big on a South African…",
+          "kind": "snippet",
+          "published": "2026-06-30"
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 2,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [],
+        "listTask": false,
+        "subject": "What is Upay Inc.'s (ticker UPYY) net accounts receivable (current) as of its most recent balance-sheet date, in USD, and what is the percentage change in that figure compared with the same balance-sh",
+        "confirmed": [],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 10,
+          "reputable": 0,
+          "official": 0
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "440",
+  "category": "multi_hop_computed",
+  "task": "What is Upay Inc.'s (ticker UPYY) net accounts receivable (current) as of its most recent balance-sheet date, in USD, and what is the percentage change in that figure compared with the same balance-sheet date one year earlier?",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "low",
+  "combo": "default",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$64,303\", \"yoy_change_pct\": \"+56.0%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1677897&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

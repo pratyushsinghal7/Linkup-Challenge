@@ -1,0 +1,296 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "No qualifying grants could be verified. The evidence I have does not show any new NIH research grant to Washington University with a notice date between September 17, 2026 and October 31, 2026, so no principal investigators can be named for that window.\n\nThe only related item found is a different NIH grant. It is the LAUNCH global research training grant at the Brown School, whose principal investigators are Fred Ssewamala and Mary McKay. That article is dated April 1, 2022, which is well outside the requested window, so it is not included in the results [E1].",
+  "structured": {
+    "grants": null
+  },
+  "grounding": [],
+  "costDollars": 0.01496,
+  "wallSeconds": 10.070728833787143,
+  "raw": {
+    "id": "run_b9cbb53c00f9",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Which new NIH research grants awarded to Washington University with notice dates between September 17, 2026 and October 31, 2026 are there, and who is the principal investigator on each one?",
+    "effort": "low",
+    "preset": "low@v1+spec",
+    "output": {
+      "text": "No qualifying grants could be verified. The evidence I have does not show any new NIH research grant to Washington University with a notice date between September 17, 2026 and October 31, 2026, so no principal investigators can be named for that window.\n\nThe only related item found is a different NIH grant. It is the LAUNCH global research training grant at the Brown School, whose principal investigators are Fred Ssewamala and Mary McKay. That article is dated April 1, 2022, which is well outside the requested window, so it is not included in the results [E1].",
+      "structured": {
+        "grants": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 3,
+      "searches": 1,
+      "fetches": 0,
+      "inputTokens": 6635,
+      "outputTokens": 1284
+    },
+    "costDollars": {
+      "llm": 0.00996,
+      "search": 0.005,
+      "fetch": 0.0,
+      "total": 0.01496
+    },
+    "durationMs": 10070,
+    "trace": {
+      "presetConfig": {
+        "name": "low@v1",
+        "plan": false,
+        "max_plan_queries": 0,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 10,
+        "snippet_chars": 2500,
+        "page_chars": 12000,
+        "gap_rounds": 0,
+        "max_gap_queries": 0,
+        "max_fetches_per_round": 0,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "low",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.05,
+        "row_concurrency": 8
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "decision",
+          "step": "plan:skipped",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "low@v1: search the task directly"
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 0,
+          "durationMs": 2396,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants awarded to Washington University with notice dates between September 17, 2026 and October 31, 2026 are there, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grantsights.com/blog/nih-just-in-time-guide",
+            "https://grantsights.com/blog/nih-p01-winners-award-history",
+            "https://specstream.ai/data/research-funding/topic/facioscapulohumeral-muscular-dystrophy",
+            "https://specstream.ai/data/research-funding/organization/washington-university-l6nfum28lqm5",
+            "https://reporter.nih.gov/search/4LtC81vwHEeSUruO4-41aA/projects",
+            "https://reporter.nih.gov/project-details/10687601",
+            "https://reporter.nih.gov/project-details/11302171",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&orgid=&ot=&pid=&rfa=&state=WA",
+            "https://brownschool.washu.edu/2022/04/ichad-receives-5-million-nih-grant-for-global-health-research/",
+            "https://commonfund.nih.gov/newinnovator/fundedresearch"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 2402,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 2,
+          "kept": 8,
+          "trimmed": 0,
+          "keys": [
+            "2026",
+            "october",
+            "september",
+            "university",
+            "washington"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2404,
+          "durationMs": 1223,
+          "costDollars": 0.000235,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1629,
+          "outputTokens": 145,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 2403,
+          "durationMs": 4458,
+          "costDollars": 0.000848,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3772,
+          "outputTokens": 942,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 6861,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 1,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 6861,
+          "durationMs": 3209,
+          "costDollars": 0.008876,
+          "model": "claude-opus-5-5",
+          "effort": "low",
+          "inputTokens": 1234,
+          "outputTokens": 197,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": null,
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants awarded to Washington University with notice dates between September 17, 2026 and October 31, 2026 are there, and who is the principal investigator on each one?"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "grants[].pi_name",
+          "value": "Fred Ssewamala and Mary McKay (PIs on the LAUNCH global research training grant, Brown School at Washington University in St. Louis; article dated 2022-04-01, so outside the September 17 to October 31, 2026 notice window)",
+          "source_id": "S9",
+          "url": "https://brownschool.washu.edu/2022/04/ichad-receives-5-million-nih-grant-for-global-health-research/",
+          "quote": "Principal investigators on the LAUNCH grant are[Fred Ssewamala](https://brownschool.washu.edu/faculty-and-research/fred-ssewamala/), the William E. Gordon Distinguished Professor",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://grantsights.com/blog/nih-just-in-time-guide",
+          "title": "NIH Just-in-Time (JIT) 2026: What It Is and How to Respond",
+          "kind": "snippet",
+          "published": "2026-04-09"
+        },
+        {
+          "id": "S2",
+          "url": "https://grantsights.com/blog/nih-p01-winners-award-history",
+          "title": "NIH P01 Awards: Award History FY2022 to FY2026",
+          "kind": "snippet",
+          "published": "2026-11-02"
+        },
+        {
+          "id": "S3",
+          "url": "https://specstream.ai/data/research-funding/topic/facioscapulohumeral-muscular-dystrophy",
+          "title": "Facioscapulohumeral Muscular Dystrophy: 35 NIH awards",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://specstream.ai/data/research-funding/organization/washington-university-l6nfum28lqm5",
+          "title": "Washington University: 2,173 NIH awards and 250 NSF awards",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/search/4LtC81vwHEeSUruO4-41aA/projects",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://reporter.nih.gov/project-details/10687601",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://reporter.nih.gov/project-details/11302171",
+          "title": "kirchgessner, megan anne",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&orgid=&ot=&pid=&rfa=&state=WA",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://brownschool.washu.edu/2022/04/ichad-receives-5-million-nih-grant-for-global-health-research/",
+          "title": "ICHAD Receives $5 Million NIH Grant for Global Health Research - Brown School at Washington University in St. Louis",
+          "kind": "snippet",
+          "published": "2022-04-01"
+        },
+        {
+          "id": "S10",
+          "url": "https://commonfund.nih.gov/newinnovator/fundedresearch",
+          "title": "NIH Director's New Innovator Award",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 1,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "372",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants awarded to Washington University with notice dates between September 17, 2026 and October 31, 2026 are there, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "low",
+  "combo": "default",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"ABRAHAM, JOANNA ; BASSNETT, STEVEN ; BENZINGER, TAMMIE LEE SMITH; BROGAN, DAVID MICAH\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a past window."
+}

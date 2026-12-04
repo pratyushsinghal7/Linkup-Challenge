@@ -10,10 +10,11 @@ This README covers the agent, the benchmarks against Exa Agent, every experiment
 |---|---|---|
 | Customer-style questions (199) | 92% correct, $0.100, 16s | **97% correct, $0.077, 16s** |
 | The 30 sample tasks from the brief | 89% | **95–100%** |
-| Hard official-database questions (490) | **74%** | 65% |
+| Hard official-database questions (490) | **74%** | 62–65% |
 
 - **Where we win:** honesty, citations and cost. When an answer isn't public, Exa invents one about a third of the time; ours says it can't be verified. On ordinary answerable questions the two are tied at 97%.
 - **Where we lose:** facts that live inside official databases (EU tenders, US contracts, NIH grants, company registers). Linkup's search does not return those records, and Exa's does.
+- **Effort levels:** low, medium and high each change how deep the agent goes and what it costs: about $0.03, $0.04–0.09 and $0.15–0.25 per question. We match or beat Exa at every level on customer-style and sample questions, and trail it at every level on official-database questions.
 - **What Linkup should build:** a "site memory", saved notes on how to reach each database's records, plus search coverage of those databases. Details are in [What Linkup should build next](#what-linkup-should-build-next).
 
 All numbers below are measured from the raw runs in `results*/`. The grader and the answer keys use Claude, and so does our agent, so some bias in our favour is possible (see [Caveats](#caveats)).
@@ -93,7 +94,7 @@ The pieces, and where each lives:
 | Reader / writer | Haiku 5.5 / Opus 5.5 | Haiku 5.5 / Opus 5.5 | Haiku 5.5 / Opus 5.5 |
 | Spend cap per question | $0.05 | $0.25 | $1.00 |
 
-Only **medium** was benchmarked in its final form. Low was benchmarked with the first version (94% on the 30 sample tasks, $0.026, 10s). High has not been benchmarked.
+All three levels were benchmarked in their final form; see [Effort levels](#4-effort-levels). High effort always does the full research and adds a reviewer; low effort skips planning and extra lookups.
 
 ## Results
 
@@ -137,38 +138,73 @@ One question is worth about 3 points here, so these are all within noise of each
 
 491 questions that a normal search agent (Claude with plain web search) got wrong, with answers taken straight from official databases. This benchmark was built to be hard for us (see [Benchmarks](#the-benchmarks)).
 
-Full run, 490 questions, with the earlier version (Sonnet reads, Opus writes, question router):
+Full run, 490 questions:
 
-| | Exa Agent | Linkup Agent |
-|---|---|---|
-| Answers correct | **74.4%** | 65.0% |
-| Questions fully right | **318** | 245 |
-| Answers containing a made-up fact | 149 | **117** |
-| Cost per question | $0.100 | $0.125 |
-| Typical time / slowest 10% | 26s / 68s | **16s / 25s** |
-| Searches per question | 12 | 5 |
-
-Final version on a 150-question practice subset (chosen to be harder than the full set):
-
-| | Exa | Earlier version (2 runs) | Final version |
+| | Exa Agent | Linkup Agent, earlier version | Linkup Agent, final version |
 |---|---|---|---|
-| Answers correct | **69%** | 56% / 52% | 55% |
-| Cost per question | $0.100 | $0.12 | **$0.091** |
-| Typical time | 29s | 17–19s | 25s |
+| Answers correct | **74.4%** | 65.0% | 62.1% |
+| Questions fully right | **318** | 245 | 230 |
+| Answers containing a made-up fact | 149 | **117** | 123 |
+| Cost per question | $0.100 | $0.125 | **$0.094** |
+| Typical time / slowest 10% | 26s / 68s | **16s / 25s** | 26s / 50s |
+| Searches per question | 12 | 5 | 8 |
 
-The final version did not move accuracy here; it made us cheaper. The final version has not been run on all 490.
+Question by question, the final version did better than Exa on 42, worse on 146, and tied on 302.
 
-Where the 9.5-point gap comes from:
+The earlier version is "Sonnet reads, Opus writes" with the question router. The final version is cheaper but scored 3 points lower here. Most of that drop is one question type: brand-new software versions fell from 43% to 22%. We think much of it is the answer key ageing (the final run was two days later, and new versions had been released), but we have not verified that question by question.
 
-| Question type | Exa | Ours | Points it costs us |
+Where the final version's 12-point gap comes from:
+
+| Question type | Exa | Ours (final) | Points it costs us |
 |---|---|---|---|
+| Brand-new software versions | 46% | 22% | 2.9 |
 | "Find all" lists | 45% | 25% | 2.4 |
-| French company register | 100% | 68% | 1.3 |
-| US federal contracts | 92% | 81% | 1.0 |
-| Calculations across filings | 95% | 72% | 0.9 |
-| EU tenders | 80% | 75% | 0.7 |
-| NIH grants | 38% | 31% | 0.6 |
-| Everything else | | | 2.6 |
+| US federal contracts | 92% | 72% | 2.0 |
+| French company register | 100% | 74% | 1.1 |
+| Calculations across filings | 95% | 71% | 0.9 |
+| Fill-in-rows | 98% | 91% | 0.6 |
+| EU tenders | 80% | 76% | 0.6 |
+| Everything else | | | 1.8 |
+
+### 4. Effort levels
+
+Our agent at low, medium and high, against Exa where Exa credit allowed. Exa's high effort costs $0.50 per question, so we could only afford it on the 30 sample tasks.
+
+**The 30 sample tasks**
+
+| | Exa low | Exa medium | Exa high | Ours low | Ours medium | Ours high |
+|---|---|---|---|---|---|---|
+| Answers correct | 89% | 89% | 93% | 93% | 95% | **100%** |
+| Cost per question | $0.025 | $0.100 | $0.500 | $0.030 | $0.040 | $0.152 |
+| Typical time | 16s | 19s | 10s | 11s | 14s | 32s |
+| Searches per question | 3 | 12 | 60 | 1.0 | 1.9 | 4.3 |
+
+**Customer-style questions (199)**
+
+| | Exa low | Exa medium | Ours low | Ours medium | Ours high |
+|---|---|---|---|---|---|
+| Answers correct | 92.3% | 92.1% | 92.7% | 97.2% | **97.9%** |
+| Honesty questions handled right (46) | 34 | 30 | 43 | 45 | 45 |
+| Ordinary answerable questions correct | 96.5% | 97.1% | 90.5% | 96.5% | 97.3% |
+| Cost per question | $0.025 | $0.100 | $0.032 | $0.077 | $0.253 |
+| Typical time | 10s | 16s | 12s | 16s | 39s |
+| Searches per question | 3 | 12 | 1.1 | 4.6 | 7.1 |
+
+**Hard official-database questions (150 practice)**
+
+| | Exa low | Exa medium | Ours low | Ours medium | Ours high |
+|---|---|---|---|---|---|
+| Answers correct | 64% | **69%** | 44% | 55% | 56% |
+| Questions fully right | 75 | **82** | 32 | 53 | 65 |
+| Cost per question | $0.025 | $0.100 | $0.032 | $0.091 | $0.251 |
+| Typical time | 10s | 29s | 13s | 25s | 66s |
+| Searches per question | 3 | 12 | 1.4 | 7.7 | 10.5 |
+
+What this shows:
+- **Each level changes depth and cost.** Searches, time and cost all rise from low to medium to high on every set.
+- **Low is a real budget option on ordinary questions:** level with Exa's low on customer questions (92.7% vs 92.3%) at about the same price, though weaker than our medium on answerable questions (90.5% vs 96.5%).
+- **High pays off on the sample tasks** (100%, at a third of Exa high's price) and barely on the other two sets. On hard questions it gets more questions fully right (65 vs 53) for almost three times the cost, with the same average.
+- **Exa's low effort is strong on hard questions:** 64% at $0.025, ahead of our high effort. More effort on our side does not buy what Exa's search coverage gives it.
 
 ## Why we win, why we lose
 
@@ -262,6 +298,13 @@ Each row is one change, tested against the version before it. "Hard" is the 150-
 | 15 | Smarter page opener (basic → JavaScript → pro) | Probe of Linkup's opener | 54% alone; needed for site memory | Yes |
 | 16 | Site memory | The probe, and a suggestion to save what we learn about each site | Clear gains on 3 databases, flat overall | Yes |
 | 17 | Learned router trained on our own results | RouteLLM, Adaptive-RAG | Not testable: the data we had was biased to questions we'd lost | — |
+| 18 | Low and high effort in their final form; final version on all 490 hard questions | The brief | See [Effort levels](#4-effort-levels). Final version: 62% on the full hard set, 3 points below the earlier version | Yes |
+
+Mistakes we made along the way, kept here because the brief asks for the dead ends:
+- **A crash scored as wrong answers.** At low effort, every accepted quick guess crashed the run, and the grader counted each crash as a wrong answer (low looked like 62–66% on ordinary questions). Fixed, tested and rerun; the real figure is 93%.
+- **We assumed Linkup couldn't open several official sites.** It can, in pro mode, which we hadn't tried.
+- **Network drops** produced runs that "completed" with no searches; we now detect and rerun those.
+- **A first benchmark-building attempt cost $76 for 53 draft questions** before we stopped it and switched to pulling records straight from public databases.
 
 The plain reading: a dozen changes to how the agent works all landed in the same 52–56% band on the hard set. That is what pointed us at search coverage rather than agent design.
 
@@ -299,7 +342,7 @@ How they were built and graded:
 ### Choices that help us (the "grey area")
 - **We built the customer benchmark, and 23% of the sample is honesty questions,** which is where we lead. On answerable questions alone it is a tie. We report both.
 - **We also built a benchmark designed to be hard for us** and report the loss in full.
-- **"Same effort" is by label, not by work.** Exa's medium costs a fixed $0.10; ours averages $0.077 on customer questions and $0.091–0.125 on hard ones. Exa runs 12 searches and about 35s per hard question; we run 5–8 and 17–25s.
+- **"Same effort" is by label, not by work.** Exa charges a fixed $0.025 / $0.10 / $0.50 for low / medium / high and runs 3 / 12 / 60 searches. Ours averages about $0.03 / $0.04–0.09 / $0.15–0.25 and runs 1 / 2–8 / 4–11 searches.
 - **Site memory was warmed on 100 hard questions outside the practice set** before testing, and carried into the customer run. It stores routes to websites, never answers.
 - **Hand corrections on the 30-task set:** two of Exa's grades were raised to half credit, and one wrong answer key was rebuilt (`results/overrides.json`).
 
@@ -309,18 +352,20 @@ How they were built and graded:
 - **The hard set is noisy and ageing.** Identical runs differ by about ±4 points on 150 questions, and some answers (latest software versions, open tenders) have changed since the keys were built on 1 December 2026.
 - **Small samples in places:** 30 sample tasks, 2–19 questions per source in the probe, one page per site in the opener test.
 - **Exa's search was never tested directly,** only through Exa Agent.
-- **High effort is unbenchmarked,** and the final version has not been run on the full 490 hard questions.
+- **Exa at high effort was run only on the 30 sample tasks,** because it costs $0.50 per question. Running it on the hard and customer sets needs about $175 of Exa credit.
 
 ## Cost and time
 
-Per question, final version at medium effort:
+Per question, final version:
 
-| | Cost | Typical time | Searches | Page opens |
+| | Low | Medium | High | Exa (low / medium / high) |
 |---|---|---|---|---|
-| Customer-style | $0.077 | 16s | 4.6 | 0.4 |
-| Everyday (30 tasks) | $0.040 | 14s | 1.9 | 0.4 |
-| Hard (practice) | $0.091 | 25s | 7.7 | 2.7 |
-| Exa Agent, any | $0.100 (fixed) | 16–29s | 12 | — |
+| Sample tasks: cost | $0.030 | $0.040 | $0.152 | $0.025 / $0.100 / $0.500 |
+| Sample tasks: typical time | 11s | 14s | 32s | 16s / 19s / 10s |
+| Customer-style: cost | $0.032 | $0.077 | $0.253 | $0.025 / $0.100 / — |
+| Customer-style: typical time | 12s | 16s | 39s | 10s / 16s / — |
+| Hard (practice): cost | $0.032 | $0.091 | $0.251 | $0.025 / $0.100 / — |
+| Hard (practice): typical time | 13s | 25s | 66s | 10s / 29s / — |
 
 About 80% of our cost is the Claude models and 20% is Linkup.
 
@@ -328,15 +373,19 @@ Whole project, all experiments:
 
 | Item | Amount |
 |---|---|
-| Our agent, 5,709 runs | $690 at list price: Claude $529, Linkup $161 (29,817 searches, 9,093 page opens; Linkup credit was provided) |
-| Exa Agent, 749 runs | $73 across four free keys |
+| Our agent, 6,822 runs | $829 at list price: Claude $616, Linkup $213 (36,148 searches, 10,961 page opens; Linkup credit was provided) |
+| Exa Agent, 1,129 runs | $96 across five free keys |
 | Building the benchmarks | about $250 |
-| Answer keys and grading | about $130 |
+| Answer keys and grading | about $145 |
 
 ## Reproducing
 
 ```bash
-# our agent ("v4b" is the shipped default configuration) and Exa on the customer sample
+# low and high effort with the shipped defaults
+uv run python bench/run.py --tasks bench/tasks.csv --systems linkup --efforts low,high \
+    --combos default --tag final --results results --sitemem .cache/site_memory.sqlite
+
+# our agent ("v4b" is the shipped default configuration at medium effort) and Exa on the customer sample
 uv run python bench/run.py --tasks bench/tasks_v2_sample200.csv --systems linkup --efforts medium \
     --combos v4b --results results_v2 --sitemem .cache/site_memory.sqlite
 uv run python bench/run.py --tasks bench/tasks_v2_sample200.csv --systems exa --efforts medium \
@@ -377,5 +426,6 @@ tests/            offline tests with fake Linkup and fake Claude
 ## Not done yet
 
 - The full coding-agent session transcripts still need to be added to the repo, as the brief asks.
-- Nothing has been run at high effort.
+- Exa at high effort on the hard and customer sets (about $175 of Exa credit).
+- A question-by-question check of how much the hard set's answer key has aged.
 - "Find all" questions remain our weakest type (25% vs Exa's 45%).

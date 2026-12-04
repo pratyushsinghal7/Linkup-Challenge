@@ -1,0 +1,1796 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**The specific award could not be verified.** None of the evidence identifies a firm-fixed-price HHS call order to Carahsoft starting 2027-01-01 under the HHS Salesforce BPA, so the award ID and amount are left null.\n\nThe closest leads, none of which match all the criteria:\n\n- **USAspending record `CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732`:** a 2026 HHS contract to Carahsoft [E1]. The source gives no start date and no amount. Its parent vehicle (47QTCA22A0008) also differs from the BPA number Carahsoft lists for the HHS Salesforce BPA, **47QTCA24A0002** [E4].\n- **The HHS Salesforce BPA itself:** its performance period runs through July 18, 2027 [E5]. 47QTCA24A0002 is the BPA number, not a call order ID [E4].\n- **Call order `75R60226F80005`:** a Carahsoft Salesforce ELA order valued at an estimated $7M ($5.2M obligated). Its current period ends Mar 29, 2027 [E6], so it does not appear to start on 2027-01-01.\n- **Older HHS Salesforce BPAs:** a 2022 BPA (75P00122A00001, $100M total value) [E2][E3] and a 2016 $100M departmentwide BPA [E10]. These are parent agreements, not the call order you asked about.\n- **Unrelated Carahsoft awards:** a DHS BPA (70RTAC26A00000011, roughly $2.66–2.7B) [E7][E8][E9] and a Navy IDIQ (N6600127D0009, $413,793,192) [E11][E12]. Neither is from HHS.\n\nAs a next step, check the USAspending record in [E1] and any newer HHS orders under BPA 47QTCA24A0002 for a 2027-01-01 start date.",
+  "structured": {
+    "award_id": null,
+    "award_amount_usd": null
+  },
+  "grounding": [],
+  "costDollars": 0.261198,
+  "wallSeconds": 88.25811329204589,
+  "raw": {
+    "id": "run_18ca9e63586b",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Our team is tracking competitor wins. Can you find the federal award that Carahsoft Technology Corp received from the Department of Health and Human Services, starting 2027-01-01, a firm-fixed-price BPA call order issued off the HHS-wide Salesforce blanket purchase agreement? What is the award ID and the award amount in USD?",
+    "effort": "high",
+    "preset": "high@v1+spec",
+    "output": {
+      "text": "**The specific award could not be verified.** None of the evidence identifies a firm-fixed-price HHS call order to Carahsoft starting 2027-01-01 under the HHS Salesforce BPA, so the award ID and amount are left null.\n\nThe closest leads, none of which match all the criteria:\n\n- **USAspending record `CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732`:** a 2026 HHS contract to Carahsoft [E1]. The source gives no start date and no amount. Its parent vehicle (47QTCA22A0008) also differs from the BPA number Carahsoft lists for the HHS Salesforce BPA, **47QTCA24A0002** [E4].\n- **The HHS Salesforce BPA itself:** its performance period runs through July 18, 2027 [E5]. 47QTCA24A0002 is the BPA number, not a call order ID [E4].\n- **Call order `75R60226F80005`:** a Carahsoft Salesforce ELA order valued at an estimated $7M ($5.2M obligated). Its current period ends Mar 29, 2027 [E6], so it does not appear to start on 2027-01-01.\n- **Older HHS Salesforce BPAs:** a 2022 BPA (75P00122A00001, $100M total value) [E2][E3] and a 2016 $100M departmentwide BPA [E10]. These are parent agreements, not the call order you asked about.\n- **Unrelated Carahsoft awards:** a DHS BPA (70RTAC26A00000011, roughly $2.66–2.7B) [E7][E8][E9] and a Navy IDIQ (N6600127D0009, $413,793,192) [E11][E12]. Neither is from HHS.\n\nAs a next step, check the USAspending record in [E1] and any newer HHS orders under BPA 47QTCA24A0002 for a 2027-01-01 start date.",
+      "structured": {
+        "award_id": null,
+        "award_amount_usd": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 18,
+      "searches": 9,
+      "fetches": 3,
+      "inputTokens": 95962,
+      "outputTokens": 9149
+    },
+    "costDollars": {
+      "llm": 0.141198,
+      "search": 0.09,
+      "fetch": 0.03,
+      "total": 0.261198
+    },
+    "durationMs": 88257,
+    "trace": {
+      "presetConfig": {
+        "name": "high@v1",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": true,
+        "first_depth": "standard",
+        "results_per_search": 15,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 20000,
+        "gap_rounds": 3,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 4,
+        "critic_rounds": 2,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "high",
+        "critic_model": "claude-sonnet-5-5",
+        "max_cost": 1.0,
+        "row_concurrency": 4
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 1,
+          "durationMs": 2236,
+          "costDollars": 0.005,
+          "query": "Our team is tracking competitor wins. Can you find the federal award that Carahsoft Technology Corp received from the Department of Health and Human Services, starting 2027-01-01, a firm-fixed-price BPA call order issued off the HHS-wide Salesforce blanket purchase agreement? What is the award ID and the award amount in USD?",
+          "depth": "standard",
+          "results": 15,
+          "urls": [
+            "https://www.carahsoft.com/salesforce-hhs-bpa",
+            "https://www.goveagle.com/federal-markets/contractors/carahsoft-technology-corp-dt8kjhzxvjh5",
+            "https://primerfp.com/intel/contract/75FCMC23F0140",
+            "https://www.carahsoft.com/buy",
+            "https://app.govly.com/public/signals/236448&gsessionid=Zw6DG7J2Dnygqu-PfxY6DS5Bn7LQSz89pdOuPc_-Yl3dCaqZdPslnA",
+            "https://www.usaspending.gov/award/CONT_IDV_N6600119A0120_9700",
+            "https://www.usaspending.gov/award/CONT_AWD_75FCMC23F0140_7530_47QSWA18D008F_4732",
+            "https://www.usaspending.gov/award/CONT_AWD_12314425F0188_1205_12314424G0013_1205",
+            "https://www.usaspending.gov/recipient/4e74aeb5-dd21-20a7-63bd-e9f934d69583-P/latest",
+            "https://api.usaspending.gov/api/v2/references/glossary/",
+            "https://sam.gov/workspace/contract/opp/b8f99b1038c745fab4011dbba4b9a5e0/view",
+            "https://sam.gov/workspace/contract/opp/59a4f85ae72d79055b01932730558ca3/view",
+            "https://sam.gov/opp/509037c3e4dd4755b4bb8872383fcd5c/view",
+            "https://sam.gov/opp/a05a82db7c34475bb09bfaf3b86609e0/view",
+            "https://sam.gov/fpds"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3878,
+          "costDollars": 0.000463,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1209,
+          "outputTokens": 685,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3878,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "award_id",
+            "award_amount_usd"
+          ],
+          "queries": [
+            "Carahsoft Technology Corp HHS Salesforce blanket purchase agreement call order firm-fixed-price award 2027-01-01 award ID",
+            "USAspending award details Carahsoft Technology Corp Department of Health and Human Services BPA call order Salesforce licenses period of performance start 2027-01-01 total obligation",
+            "HHS Salesforce enterprise BPA call order Carahsoft contract number PIID and award amount",
+            "Carahsoft Technology Corp FPDS contract award notice Department of Health and Human Services Salesforce firm-fixed-price order 2027 action obligation",
+            "GSA eBuy or SAM.gov announcement HHS Salesforce blanket purchase agreement Carahsoft task order award amount"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3880,
+          "durationMs": 1620,
+          "costDollars": 0.005,
+          "query": "GSA eBuy or SAM.gov announcement HHS Salesforce blanket purchase agreement Carahsoft task order award amount",
+          "depth": "standard",
+          "results": 15,
+          "urls": [
+            "https://static.carahsoft.com/concrete/files/9317/8351/3777/Recorded_Future_-_Carsft_-_Ordering_Guide_-_2-6-2026_1.pdf",
+            "https://www.carahsoft.com/gsa-mas",
+            "https://www.carahsoft.com/DHS-BPA",
+            "https://static.carahsoft.com/concrete/files/4617/8351/3778/Zscaler_Carahsoft_Technology_Corp_25JUN2026.pdf",
+            "https://sam.gov/workspace/contract/opp/b8f99b1038c745fab4011dbba4b9a5e0/view",
+            "http://www.afcea.org/signal-media/carahsoft-technology-ec-america-enters-joint-purchase-agreement",
+            "https://www.govconwire.com/articles/dhs-2-7b-carahsoft-bpa-sole-source-justification",
+            "https://govtribe.com/award/federal-idv-award/blanket-purchase-agreement-gs35f0119y-hhsp233201600011b",
+            "https://fedscoop.com/tag/software/",
+            "https://www.govconwire.com/page/2?s=Carahsoft+Technology+",
+            "https://apify.com/brazil-data40/us-federal-contract-awards",
+            "https://govtribe.com/award/federal-idv-award/blanket-purchase-agreement-47qswa18d008f-47qtca25a0003",
+            "https://wisevoter.com/world/us/2026/11/27/department-of-war-salesforce-enterprise-contract",
+            "https://gsmglobalnews.com/article/d20261127-mail-warcontracts1.html",
+            "https://g2x.com/app/awards/contracts/CONT_AWD_47QSSC27F0XPK_4732_47QSWA18D008F_4732"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3880,
+          "durationMs": 1693,
+          "costDollars": 0.005,
+          "query": "Carahsoft Technology Corp FPDS contract award notice Department of Health and Human Services Salesforce firm-fixed-price order 2027 action obligation",
+          "depth": "standard",
+          "results": 15,
+          "urls": [
+            "https://g2x.com/app/fedciv/posts/carahsoft-scoops-up-dhs-cbp-salesforce-paas-licenses-contract",
+            "https://www.aerotechnews.com/blog/2026/11/27/contract-briefs-809/",
+            "https://primerfp.com/intel/contract/75FCMC23F0140",
+            "https://news.clearancejobs.com/2026/11/29/navy-awards-carahsoft-414m-for-enterprise-wide-salesforce-software-and-services/",
+            "https://www.goveagle.com/federal-markets/contractors/carahsoft-technology-corp-dt8kjhzxvjh5",
+            "https://www.govconwire.com/s/company/salesforce/page/4",
+            "https://gsmglobalnews.com/article/d20261127-mail-warcontracts1.html",
+            "https://www.insights.govforum.io/2021/06/cdc-to-award-sole-source-salesforce-license/",
+            "https://wisevoter.com/world/us/2026/11/27/department-of-war-salesforce-enterprise-contract",
+            "https://primerfp.com/intel/contract/75R60226F80005",
+            "https://www.carahsoft.com/salesforce-hhs-bpa",
+            "https://www.carahsoft.com/salesforce/contracts",
+            "https://govtribe.com/award/federal-idv-award/blanket-purchase-agreement-gs35f0119y-hhsp233201600011b",
+            "https://mlq.ai/news/pentagon-signs-a-4138-million-salesforce-license-deal-through-carahsoft/",
+            "https://primerfp.com/intel/contract/70B04C26F00000479"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3878,
+          "durationMs": 1776,
+          "costDollars": 0.005,
+          "query": "Carahsoft Technology Corp HHS Salesforce blanket purchase agreement call order firm-fixed-price award 2027-01-01 award ID",
+          "depth": "standard",
+          "results": 15,
+          "urls": [
+            "https://g2x.com/app/awards/contracts?recipient=DT8KJHZXVJH5",
+            "https://apify.com/brazil-data40/us-federal-contract-awards",
+            "https://www.carahsoft.com/salesforce-hhs-bpa",
+            "https://www.govconwire.com/s/company/salesforce/page/4",
+            "https://www.aerotechnews.com/blog/2026/11/27/contract-briefs-809/",
+            "https://primerfp.com/intel/contract/75FCMC23F0140",
+            "https://hoodline.com/2026/11/pentagon-locks-in-413-8m-salesforce-deal-shuts-out-open-bidding/",
+            "https://www.govconwire.com/articles/dhs-2-7b-carahsoft-bpa-sole-source-justification",
+            "https://g2x.com/app/fedciv/posts/carahsoft-scoops-up-dhs-cbp-salesforce-paas-licenses-contract",
+            "https://govtribe.com/award/federal-contract-award/bpa-call-n6600123a0049-sp470125f0289",
+            "https://www.goveagle.com/federal-markets/contractors/carahsoft-technology-corp-dt8kjhzxvjh5",
+            "https://www.govconwire.com/articles/carahsoft-414m-navy-salesforce-dow-enterprise-idiq-award",
+            "https://www.govconwire.com/articles/carahsoft-wins-100m-hhs-agreement-for-salesforce-licenses",
+            "https://wisevoter.com/world/us/2026/11/27/department-of-war-salesforce-enterprise-contract",
+            "https://primerfp.com/intel/contract/75N98025F90006"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3880,
+          "durationMs": 1806,
+          "costDollars": 0.005,
+          "query": "HHS Salesforce enterprise BPA call order Carahsoft contract number PIID and award amount",
+          "depth": "standard",
+          "results": 15,
+          "urls": [
+            "https://www.carahsoft.com/salesforce-hhs-bpa",
+            "https://www.carahsoft.com/salesforce/contracts",
+            "https://www.insights.govforum.io/2022/01/hhs-awards-100m-bpa-to-enable-opdiv-saleforce-license-purchases/",
+            "https://www.insights.govforum.io/2021/08/hhs-inks-deals-for-ucpath-and-salesforce/",
+            "https://govtribe.com/award/federal-idv-award/blanket-purchase-agreement-gs35f0119y-hhsp233201600011b",
+            "https://www.govconwire.com/articles/carahsoft-wins-100m-hhs-agreement-for-salesforce-licenses",
+            "https://primerfp.com/intel/contract/75P00124F80132",
+            "https://primerfp.com/intel/contract/75N98025F90006",
+            "https://fedscoop.com/hhs-launches-100m-salesforce-bpa/",
+            "https://www.federalcompass.com/federal-government-awarded-task-order-and-bpa-call/by-gov/Federal-Mediation-and-Conciliation-Service",
+            "https://www.insights.govforum.io/tag/carahsoft/page/4/",
+            "https://www.insights.govforum.io/tag/carahsoft/page/2/",
+            "https://static.carahsoft.com/concrete/files/7216/2125/4079/Carahsoft_Salesforce_Contract_Guide_Federal.pdf",
+            "https://fedscoop.com/dhs-consolidate-procurement-carahsoft/",
+            "https://primerfp.com/intel/contract/75R60225F80050"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3879,
+          "durationMs": 17180,
+          "costDollars": 0.05,
+          "query": "USAspending award details Carahsoft Technology Corp Department of Health and Human Services BPA call order Salesforce licenses period of performance start 2027-01-01 total obligation",
+          "depth": "deep",
+          "results": 15,
+          "urls": [
+            "https://apify.com/brazil-data40/us-federal-contract-awards",
+            "https://g2x.com/app/awards/contracts?psc=DA10",
+            "https://g2x.com/app/awards/contracts?awarding_agency=Office+of+the+Assistant+Secretary+for+Financial+Resources",
+            "https://g2x.com/app/awards/contracts?recipient=DT8KJHZXVJH5",
+            "https://www.usaspending.gov/award/CONT_AWD_75P00125F80007_7570_47QTCA24A0002_4732/",
+            "https://www.usaspending.gov/award/CONT_AWD_75ACF125F80009_7590_47QTCA24A0002_4732",
+            "https://www.usaspending.gov/award/CONT_AWD_75ACF125F80010_7590_47QTCA24A0002_4732",
+            "https://www.usaspending.gov/award/CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732/",
+            "https://www.usaspending.gov/award/CONT_AWD_75N92025F00185_7529_47QSWA18D008F_4732",
+            "https://www.carahsoft.com/salesforce-hhs-bpa",
+            "https://www.carahsoft.com/buy",
+            "https://primerfp.com/intel/contract/75R60226F80005",
+            "https://primerfp.com/intel/contract/75R60225F80050",
+            "https://www.usaspending.gov/award/CONT_AWD_75FCMC23F0140_7530_47QSWA18D008F_4732",
+            "https://www.usaspending.gov/recipient/4e74aeb5-dd21-20a7-63bd-e9f934d69583-P/latest"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 21227,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 15,
+          "kept": 46,
+          "trimmed": 0,
+          "keys": [
+            "20270101",
+            "bpa",
+            "carahsoft",
+            "department",
+            "health",
+            "hhswide",
+            "human",
+            "salesforce"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21228,
+          "durationMs": 830,
+          "costDollars": 0.000409,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3284,
+          "outputTokens": 162,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21230,
+          "durationMs": 1119,
+          "costDollars": 0.000489,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4097,
+          "outputTokens": 159,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21227,
+          "durationMs": 1408,
+          "costDollars": 0.000809,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 7001,
+          "outputTokens": 217,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21228,
+          "durationMs": 1437,
+          "costDollars": 0.00067,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5647,
+          "outputTokens": 211,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21230,
+          "durationMs": 1919,
+          "costDollars": 0.000572,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3553,
+          "outputTokens": 433,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21230,
+          "durationMs": 2085,
+          "costDollars": 0.000372,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2515,
+          "outputTokens": 241,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21227,
+          "durationMs": 2941,
+          "costDollars": 0.000691,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4361,
+          "outputTokens": 509,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 21229,
+          "durationMs": 3047,
+          "costDollars": 0.000589,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3386,
+          "outputTokens": 501,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 24277,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 12,
+          "rejected": 1,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "sitemem:open",
+          "startMs": 24279,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "why": "evidence-ids",
+          "urls": [
+            "https://www.usaspending.gov/award/CONT_AWD_75P00122A00001_3600_-NONE-_-NONE",
+            "https://www.usaspending.gov/award/CONT_AWD_47QTCA24A0002_8000_-NONE-_-NONE",
+            "https://www.usaspending.gov/award/CONT_AWD_75R60226F80005_3600_-NONE-_-NONE"
+          ]
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:pro:js",
+          "startMs": 24280,
+          "durationMs": 9385,
+          "costDollars": 0.01,
+          "url": "https://www.usaspending.gov/award/CONT_AWD_47QTCA24A0002_8000_-NONE-_-NONE",
+          "renderJs": true,
+          "mode": "pro",
+          "chars": 10740
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 33666,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.usaspending.gov/award/CONT_AWD_47QTCA24A0002_8000_-NONE-_-NONE",
+          "usedMode": "pro",
+          "js": true,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:pro:js",
+          "startMs": 24279,
+          "durationMs": 10634,
+          "costDollars": 0.01,
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75P00122A00001_3600_-NONE-_-NONE",
+          "renderJs": true,
+          "mode": "pro",
+          "chars": 10740
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 34914,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75P00122A00001_3600_-NONE-_-NONE",
+          "usedMode": "pro",
+          "js": true,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:pro:js",
+          "startMs": 24280,
+          "durationMs": 14257,
+          "costDollars": 0.01,
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75R60226F80005_3600_-NONE-_-NONE",
+          "renderJs": true,
+          "mode": "pro",
+          "chars": 10750
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 38538,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75R60226F80005_3600_-NONE-_-NONE",
+          "usedMode": "pro",
+          "js": true,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 38540,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 0,
+          "kept": 3,
+          "trimmed": 0,
+          "keys": [
+            "20270101",
+            "bpa",
+            "carahsoft",
+            "department",
+            "health",
+            "hhswide",
+            "human",
+            "salesforce"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 38540,
+          "durationMs": 606,
+          "costDollars": 0.001498,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 14925,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 39146,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "sitemem:hop",
+          "startMs": 39147,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://www.usaspending.gov/award/CONT_AWD_75P00122A00001_3600_-NONE-_-NONE",
+            "https://www.usaspending.gov/award/CONT_AWD_47QTCA24A0002_8000_-NONE-_-NONE",
+            "https://www.usaspending.gov/award/CONT_AWD_75R60226F80005_3600_-NONE-_-NONE"
+          ],
+          "newEvidence": 0
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 39147,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 39147,
+          "durationMs": 9904,
+          "costDollars": 0.034568,
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "inputTokens": 3507,
+          "outputTokens": 1027,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "critique",
+          "startMs": 49052,
+          "durationMs": 8702,
+          "costDollars": 0.013176,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 3668,
+          "outputTokens": 584,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "search",
+          "step": "search:fix1",
+          "startMs": 57755,
+          "durationMs": 1638,
+          "costDollars": 0.005,
+          "query": "7571TE26F0452 Carahsoft obligated amount USAspending",
+          "depth": "standard",
+          "results": 15,
+          "urls": [
+            "https://www.usaspending.gov/award/CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732/",
+            "https://americanfactbook.org/spending/recipient/carahsoft-technology-corp-dt8kjhzxvjh5",
+            "https://federalbidalerts.com/contractor/carahsoft-technology-corp-dt8kjhzxvjh5",
+            "https://www.carahsoft.com/news/anthropic-and-carahsoft-expand-access-to-claude-across-us-government-through-gsa-onegov-agreement-2026",
+            "https://defdex.io/organizations/carahsoft-technology",
+            "https://primerfp.com/intel/company/carahsoft-technology",
+            "https://www.govintel.ai/companies/va/carahsoft-technology-corp-1754434",
+            "https://sam.directory/contractors/carahsoft-technology-corp-dt8kjhzxvjh5",
+            "https://fedspendmap.com/recipient/dt8kjhzxvjh5-carahsoft-technology-corp/",
+            "https://apify.com/anyxsolutions/usaspending-scraper",
+            "https://www.droneanddefense.com/guides/how-to-track-defense-contract-awards-usaspending/",
+            "https://www.goveagle.com/federal-markets/contractors/carahsoft-technology-corp-dt8kjhzxvjh5",
+            "https://www.govconwire.com/s/company/carahsoft",
+            "https://sam.directory/opportunities/justification-for-award-of-single-source-task-order-to-carahsoft-technology-corp-67000-26-0002",
+            "https://fastcrw.com/pergamon/usaspending"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:fix1",
+          "startMs": 57754,
+          "durationMs": 1779,
+          "costDollars": 0.005,
+          "query": "USAspending Carahsoft Technology Corp HHS Salesforce BPA call order firm fixed price period of performance start date 2027-01-01 award ID",
+          "depth": "standard",
+          "results": 15,
+          "urls": [
+            "https://www.usaspending.gov/recipient/4e74aeb5-dd21-20a7-63bd-e9f934d69583-P/latest",
+            "https://www.carahsoft.com/salesforce-hhs-bpa",
+            "https://primerfp.com/intel/contract/75FCMC23F0140",
+            "https://g2x.com/app/awards/contracts/CONT_AWD_7571TE27F80010_7571_47QTCA24A0002_4732",
+            "https://www.rfpcapture.com/federal-contractors/carahsoft-technology-corp-vjh5",
+            "https://www.insights.govforum.io/2022/01/hhs-awards-100m-bpa-to-enable-opdiv-saleforce-license-purchases/",
+            "https://primerfp.com/intel/contract/75R60226F80005",
+            "https://primerfp.com/intel/contract/70B04C26F00000479",
+            "https://www.insights.govforum.io/2021/08/hhs-inks-deals-for-ucpath-and-salesforce/",
+            "https://g2x.com/app/awards/contracts/CONT_AWD_80TECH27F0018_8000_80TECH26A0008_8000",
+            "https://defdex.io/organizations/carahsoft-technology",
+            "https://www.govconwire.com/articles/dhs-2-7b-carahsoft-bpa-sole-source-justification",
+            "https://www.govconwire.com/articles/carahsoft-wins-100m-hhs-agreement-for-salesforce-licenses",
+            "https://www.govchime.com/market-intelligence/awards/CONT_AWD_273FCC27F0001_2700_47QSWA18D008F_4732",
+            "https://primerfp.com/intel/contract/75F40126F80010"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:fix1",
+          "startMs": 57755,
+          "durationMs": 2070,
+          "costDollars": 0.005,
+          "query": "Carahsoft HHS Salesforce 47QTCA24A0002 call order 2027 award",
+          "depth": "standard",
+          "results": 15,
+          "urls": [
+            "https://www.carahsoft.com/salesforce-hhs-bpa",
+            "https://www.carahsoft.com/salesforce/contracts",
+            "https://g2x.com/app/awards/contracts?awarding_agency=Office+of+the+Assistant+Secretary+for+Financial+Resources",
+            "https://g2x.com/app/awards/contracts/CONT_AWD_75D30127F21763_7523_47QTCA24A0002_4732",
+            "https://g2x.com/app/awards/contracts?recipient=DT8KJHZXVJH5",
+            "https://g2x.com/app/awards/contracts?psc=DA10",
+            "https://primerfp.com/intel/contract/75R60226F80005",
+            "https://www.carahsoft.com/tenovi/contracts",
+            "https://g2x.com/app/awards/contracts/CONT_AWD_7571TE27F80010_7571_47QTCA24A0002_4732",
+            "https://orangeslices.ai/gsa-inks-409m-deal-with-carahsoft-for-salesforce-enterprise-license-agreement-bpa/",
+            "https://www.carahsoft.com/mulesoft/contracts",
+            "https://www.carahsoft.com/marklogic/contracts",
+            "https://orangeslices.ai/hhs-acf-inks-62m-salesforce-licenses-and-professional-support-contract/",
+            "https://primerfp.com/intel/contract/75F40126F80010",
+            "https://www.govconwire.com/s/company/salesforce/page/4"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 59913,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 12,
+          "kept": 24,
+          "trimmed": 3,
+          "keys": [
+            "20270101",
+            "bpa",
+            "carahsoft",
+            "department",
+            "health",
+            "hhswide",
+            "human",
+            "salesforce"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 59914,
+          "durationMs": 1471,
+          "costDollars": 0.000611,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5209,
+          "outputTokens": 180,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 59914,
+          "durationMs": 1706,
+          "costDollars": 0.000525,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3309,
+          "outputTokens": 388,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 59913,
+          "durationMs": 2019,
+          "costDollars": 0.00108,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 8901,
+          "outputTokens": 380,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 59913,
+          "durationMs": 4182,
+          "costDollars": 0.001166,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5576,
+          "outputTokens": 1217,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 64098,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 19,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 64099,
+          "durationMs": 14639,
+          "costDollars": 0.058884,
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "inputTokens": 7891,
+          "outputTokens": 1366,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "critique",
+          "startMs": 78739,
+          "durationMs": 9517,
+          "costDollars": 0.024626,
+          "model": "claude-sonnet-5-5",
+          "effort": "medium",
+          "inputTokens": 7923,
+          "outputTokens": 878,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "critique:reverted",
+          "startMs": 88256,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "before": 3,
+          "after": 5
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "award_id",
+            "description": "Unique federal award identifier (PIID or call order number) for the HHS firm-fixed-price BPA call order issued to Carahsoft Technology Corp under the HHS-wide Salesforce BPA, with start date 2027-01-01"
+          },
+          {
+            "name": "award_amount_usd",
+            "description": "Total obligated or potential award amount in USD for that Carahsoft Technology Corp HHS Salesforce BPA call order"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Carahsoft Technology Corp HHS Salesforce blanket purchase agreement call order firm-fixed-price award 2027-01-01 award ID",
+            "depth": "standard"
+          },
+          {
+            "q": "USAspending award details Carahsoft Technology Corp Department of Health and Human Services BPA call order Salesforce licenses period of performance start 2027-01-01 total obligation",
+            "depth": "deep"
+          },
+          {
+            "q": "HHS Salesforce enterprise BPA call order Carahsoft contract number PIID and award amount",
+            "depth": "standard"
+          },
+          {
+            "q": "Carahsoft Technology Corp FPDS contract award notice Department of Health and Human Services Salesforce firm-fixed-price order 2027 action obligation",
+            "depth": "standard"
+          },
+          {
+            "q": "GSA eBuy or SAM.gov announcement HHS Salesforce blanket purchase agreement Carahsoft task order award amount",
+            "depth": "standard"
+          }
+        ],
+        "official_sites": [
+          "usaspending.gov",
+          "sam.gov",
+          "fpds.gov"
+        ],
+        "direct_urls": []
+      },
+      "slots": {
+        "award_id": "string; award id",
+        "award_amount_usd": "string; award amount usd"
+      },
+      "queries": [
+        "Our team is tracking competitor wins. Can you find the federal award that Carahsoft Technology Corp received from the Department of Health and Human Services, starting 2027-01-01, a firm-fixed-price BPA call order issued off the HHS-wide Salesforce blanket purchase agreement? What is the award ID and the award amount in USD?",
+        "Carahsoft Technology Corp HHS Salesforce blanket purchase agreement call order firm-fixed-price award 2027-01-01 award ID",
+        "USAspending award details Carahsoft Technology Corp Department of Health and Human Services BPA call order Salesforce licenses period of performance start 2027-01-01 total obligation",
+        "HHS Salesforce enterprise BPA call order Carahsoft contract number PIID and award amount",
+        "Carahsoft Technology Corp FPDS contract award notice Department of Health and Human Services Salesforce firm-fixed-price order 2027 action obligation",
+        "GSA eBuy or SAM.gov announcement HHS Salesforce blanket purchase agreement Carahsoft task order award amount",
+        "USAspending Carahsoft Technology Corp HHS Salesforce BPA call order firm fixed price period of performance start date 2027-01-01 award ID",
+        "7571TE26F0452 Carahsoft obligated amount USAspending",
+        "Carahsoft HHS Salesforce 47QTCA24A0002 call order 2027 award"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "award_id",
+          "value": "CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732 (HHS, Carahsoft, 2026 contract; start 2027-01-01 not stated in source)",
+          "source_id": "S33",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732/",
+          "quote": "View a summary page of this 2026 CONTRACT to CARAHSOFT TECHNOLOGY CORP from the Department of Health and Human Services.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "award_id",
+          "value": "75P00122A00001",
+          "source_id": "S38",
+          "url": "https://www.insights.govforum.io/2022/01/hhs-awards-100m-bpa-to-enable-opdiv-saleforce-license-purchases/",
+          "quote": "Award ID: 75P00122A00001",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "award_amount_usd",
+          "value": "100000000.00 USD (total contract value of the 2022 HHS Salesforce BPA, not the 2027 call order)",
+          "source_id": "S38",
+          "url": "https://www.insights.govforum.io/2022/01/hhs-awards-100m-bpa-to-enable-opdiv-saleforce-license-purchases/",
+          "quote": "Total Contract Value: $100,000,000.00",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "award_id",
+          "value": "47QTCA24A0002 (the HHS Salesforce Suite ELA BPA; this is the BPA number, not a call order ID; no call order with start date 2027-01-01 found in sources)",
+          "source_id": "S1",
+          "url": "https://www.carahsoft.com/salesforce-hhs-bpa",
+          "quote": "| **Number:** | 47QTCA24A0002 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "award_amount_usd",
+          "value": "No award amount for a 2027-01-01 firm-fixed-price HHS call order found in sources",
+          "source_id": "S1",
+          "url": "https://www.carahsoft.com/salesforce-hhs-bpa",
+          "quote": "The BPA’s period of performance runs through July 18, 2027.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "award_amount_usd",
+          "value": "$7M estimated value ($5.2M obligated) for 75R60226F80005, as of recompete brief (undated)",
+          "source_id": "S35",
+          "url": "https://primerfp.com/intel/contract/75R60226F80005",
+          "quote": "Estimated value $7M ($5.2M obligated). Current period of performance ends Mar 29, 2027.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E7",
+          "slot": "award_id",
+          "value": "70RTAC26A00000011 (DHS BPA contract number; not an HHS call order)",
+          "source_id": "S55",
+          "url": "https://www.carahsoft.com/DHS-BPA",
+          "quote": "| **Number:** | 70RTAC26A00000011 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E8",
+          "slot": "award_amount_usd",
+          "value": "$2.7 billion ceiling (DHS BPA, not HHS)",
+          "source_id": "S55",
+          "url": "https://www.carahsoft.com/DHS-BPA",
+          "quote": "The Department of Homeland Security (DHS) has awarded Carahsoft a $2.7 Billion ceiling Blanket Purchase Agreement (BPA) for Enterprise Software Licensing",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E9",
+          "slot": "award_amount_usd",
+          "value": "$2.657 billion estimated purchasing capacity (DHS BPA, not HHS)",
+          "source_id": "S5",
+          "url": "https://app.govly.com/public/signals/236448&gsessionid=Zw6DG7J2Dnygqu-PfxY6DS5Bn7LQSz89pdOuPc_-Yl3dCaqZdPslnA",
+          "quote": "The BPA has an estimated purchasing capacity of $2.657 billion, not guaranteed spending",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E10",
+          "slot": "award_amount_usd",
+          "value": "$100 million HHS departmentwide Salesforce BPA (2016, not a 2027 call order)",
+          "source_id": "S42",
+          "url": "https://fedscoop.com/hhs-launches-100m-salesforce-bpa/",
+          "quote": "centralized all its contracts for Salesforce services under a single $100 million departmentwide blanket purchasing agreement",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E11",
+          "slot": "award_id",
+          "value": "N6600127D0009",
+          "source_id": "S48",
+          "url": "https://news.clearancejobs.com/2026/11/29/navy-awards-carahsoft-414m-for-enterprise-wide-salesforce-software-and-services/",
+          "quote": "Carahsoft Technology Corp., Reston, Virginia, was awarded a $413,793,192 firm-fixed-price, single award, indefinite-delivery/indefinite-quantity contract (N6600127D0009) for Salesforce Inc.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E12",
+          "slot": "award_amount_usd",
+          "value": "413793192",
+          "source_id": "S48",
+          "url": "https://news.clearancejobs.com/2026/11/29/navy-awards-carahsoft-414m-for-enterprise-wide-salesforce-software-and-services/",
+          "quote": "Carahsoft Technology Corp., Reston, Virginia, was awarded a $413,793,192 firm-fixed-price, single award, indefinite-delivery/indefinite-quantity contract",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E13",
+          "slot": "award_id",
+          "value": "80TECH26F0201",
+          "source_id": "S66",
+          "url": "https://www.rfpcapture.com/federal-contractors/carahsoft-technology-corp-vjh5",
+          "quote": "80TECH26F0201: THIS BPA CALL # 3 IS FOR THE PURCHASE OF AGENTFORCE SUPPORT SERVICES RESOURCES: 3X FULL-TIME 1X PART-TIME FOR HEADQUARTERS. PERIOD OF PERFORMANCE: 11/16/2026 - 01/24/2027",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E14",
+          "slot": "award_id",
+          "value": "140D0426F0002",
+          "source_id": "S88",
+          "url": "https://orangeslices.ai/hhs-acf-inks-62m-salesforce-licenses-and-professional-support-contract/",
+          "quote": "Awardee Name: CARAHSOFT TECHNOLOGY CORP. Unique Entity ID: DT8KJHZXVJH5 Total Contract Value: $61,795,034.34 Action Obligation: $13,691,915.48 Department Name: HEALTH AND HUMAN SERVICES, DEPARTMENT OF Funding Agency: ADMINISTRATION FOR CHILDREN AND FAMILIES Award ID: 140D0426F0002 Referenced IDV ID: 47QTCA24A0002",
+          "entity": "Carahsoft Technology Corp",
+          "match": "exact"
+        },
+        {
+          "id": "E15",
+          "slot": "award_amount_usd",
+          "value": "$61,795,034.34 total contract value; $13,691,915.48 action obligation",
+          "source_id": "S88",
+          "url": "https://orangeslices.ai/hhs-acf-inks-62m-salesforce-licenses-and-professional-support-contract/",
+          "quote": "Total Contract Value: $61,795,034.34 Action Obligation: $13,691,915.48 Department Name: HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
+          "entity": "Carahsoft Technology Corp",
+          "match": "exact"
+        },
+        {
+          "id": "E16",
+          "slot": "award_id",
+          "value": "75FCMC23F0140",
+          "source_id": "S3",
+          "url": "https://primerfp.com/intel/contract/75FCMC23F0140",
+          "quote": "75FCMC23F0140 — SAAS salesforce is commercial software — Carahsoft Technology Corp",
+          "entity": null,
+          "match": "fuzzy"
+        },
+        {
+          "id": "E17",
+          "slot": "award_amount_usd",
+          "value": "$97.1M estimated value ($97M obligated), per SCOUT as of 2026-10-12",
+          "source_id": "S3",
+          "url": "https://primerfp.com/intel/contract/75FCMC23F0140",
+          "quote": "Estimated value $97.1M ($97M obligated).",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E18",
+          "slot": "award_id",
+          "value": "75FCMC23F0140",
+          "source_id": "S2",
+          "url": "https://www.goveagle.com/federal-markets/contractors/carahsoft-technology-corp-dt8kjhzxvjh5",
+          "quote": "| [75FCMC23F0140](https://www.usaspending.gov/award/CONT_AWD_75FCMC23F0140_7530_47QSWA18D008F_4732) | Department of Health and Human Services",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E19",
+          "slot": "award_amount_usd",
+          "value": "$97.1M obligated, per GovEagle (as of 2026-10-05 snapshot)",
+          "source_id": "S2",
+          "url": "https://www.goveagle.com/federal-markets/contractors/carahsoft-technology-corp-dt8kjhzxvjh5",
+          "quote": "| $97.1M | Jan 19, 2027 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E20",
+          "slot": "award_id",
+          "value": "CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732 (USAspending contract to Carahsoft, HHS, 2026; period starting Aug 01, 2026, not 2027-01-01)",
+          "source_id": "S33",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732/",
+          "quote": "View a summary page of this 2026 CONTRACT to CARAHSOFT TECHNOLOGY CORP from the Department of Health and Human Services.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E21",
+          "slot": "award_amount_usd",
+          "value": "$16,859,978.16 obligated (as shown on USAspending summary for CONT_AWD_7571TE26F0452)",
+          "source_id": "S33",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732/",
+          "quote": "Outlayed Amount$16,859,978.16 · Obligated Amount$16,859,978.16",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E22",
+          "slot": "award_id",
+          "value": "70B04C26F00000479 (Salesforce PaaS licenses; HHS-wide Salesforce BPA not referenced; PoP ends Jun 30, 2027)",
+          "source_id": "S52",
+          "url": "https://primerfp.com/intel/contract/70B04C26F00000479",
+          "quote": "70B04C26F00000479 (Salesforce paas licenses) is a Information Technology Contracting Division award with a potential value of $25M",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E23",
+          "slot": "award_amount_usd",
+          "value": "$25M obligated (estimated value $25M, as of 2026-08-05)",
+          "source_id": "S52",
+          "url": "https://primerfp.com/intel/contract/70B04C26F00000479",
+          "quote": "Estimated value $25M ($25M obligated).",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E24",
+          "slot": "award_id",
+          "value": "75F40126F80010 (Salesforce/Mulesoft licenses renewal FY26; PoP ends Jan 24, 2027)",
+          "source_id": "S70",
+          "url": "https://primerfp.com/intel/contract/75F40126F80010",
+          "quote": "75F40126F80010 (Salesforce mulesoft licenses renewal fy26) is a Fda Office Of Acq Grant Svcs award with a potential value of $11.1M",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E25",
+          "slot": "award_amount_usd",
+          "value": "$11.1M obligated (as of 2026-09-30)",
+          "source_id": "S70",
+          "url": "https://primerfp.com/intel/contract/75F40126F80010",
+          "quote": "Estimated value $11.1M ($11.1M obligated).",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E26",
+          "slot": "award_id",
+          "value": "GS35F0119Y (referenced IDV for 2022 HHS $100M Salesforce BPA to Carahsoft)",
+          "source_id": "S38",
+          "url": "https://www.insights.govforum.io/2022/01/hhs-awards-100m-bpa-to-enable-opdiv-saleforce-license-purchases/",
+          "quote": "Referenced IDV ID: GS35F0119Y",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E27",
+          "slot": "award_amount_usd",
+          "value": "$100,000,000.00 total contract value (2022 HHS Salesforce BPA)",
+          "source_id": "S38",
+          "url": "https://www.insights.govforum.io/2022/01/hhs-awards-100m-bpa-to-enable-opdiv-saleforce-license-purchases/",
+          "quote": "Total Contract Value: $100,000,000.00",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E28",
+          "slot": "award_id",
+          "value": "75ACF121F80016 (ACF UCPath platform services, 2021)",
+          "source_id": "S39",
+          "url": "https://www.insights.govforum.io/2021/08/hhs-inks-deals-for-ucpath-and-salesforce/",
+          "quote": "Award ID: 75ACF121F80016",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E29",
+          "slot": "award_amount_usd",
+          "value": "$10,119,258.23 total contract value (ACF UCPath, 2021)",
+          "source_id": "S39",
+          "url": "https://www.insights.govforum.io/2021/08/hhs-inks-deals-for-ucpath-and-salesforce/",
+          "quote": "Total Contract Value: $10,119,258.23",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E30",
+          "slot": "award_id",
+          "value": "75R60221F34013 (HRSA Salesforce renewal task under single-award Salesforce BPA, 2021)",
+          "source_id": "S39",
+          "url": "https://www.insights.govforum.io/2021/08/hhs-inks-deals-for-ucpath-and-salesforce/",
+          "quote": "Award ID: 75R60221F34013",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E31",
+          "slot": "award_amount_usd",
+          "value": "$1,726,150.31 total contract value (HRSA Salesforce task, 2021)",
+          "source_id": "S39",
+          "url": "https://www.insights.govforum.io/2021/08/hhs-inks-deals-for-ucpath-and-salesforce/",
+          "quote": "Total Contract Value: $1,726,150.31",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [
+        {
+          "slot": "award_id",
+          "value": "75R60226F80005",
+          "source_id": "S35",
+          "quote": "75R60226F80005 — ELA oit-software46 c 7474 salesforce — Carahsoft Technology Corp — Recompete Brief",
+          "reason": "quote not found in source"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.carahsoft.com/salesforce-hhs-bpa",
+          "title": "Salesforce HHS BPA | Carahsoft",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.goveagle.com/federal-markets/contractors/carahsoft-technology-corp-dt8kjhzxvjh5",
+          "title": "Carahsoft Technology Corp Federal Contracts (UEI DT8KJHZXVJH5) | GovEagle",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://primerfp.com/intel/contract/75FCMC23F0140",
+          "title": "75FCMC23F0140 — SAAS salesforce is commercial software — Carahsoft Technology Corp — Recompete Brief | PrimeRFP SCOUT",
+          "kind": "snippet",
+          "published": "2026-10-12"
+        },
+        {
+          "id": "S4",
+          "url": "https://www.carahsoft.com/buy",
+          "title": "Government IT Contract Vehicles | Carahsoft",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://app.govly.com/public/signals/236448&gsessionid=Zw6DG7J2Dnygqu-PfxY6DS5Bn7LQSz89pdOuPc_-Yl3dCaqZdPslnA",
+          "title": "DHS Establishes $2.657B Software BPA | Govly",
+          "kind": "snippet",
+          "published": "2026-10-29"
+        },
+        {
+          "id": "S6",
+          "url": "https://www.usaspending.gov/award/CONT_IDV_N6600119A0120_9700",
+          "title": "IDV to CARAHSOFT TECHNOLOGY CORP | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75FCMC23F0140_7530_47QSWA18D008F_4732",
+          "title": "CONTRACT to CARAHSOFT TECHNOLOGY CORP | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_12314425F0188_1205_12314424G0013_1205",
+          "title": "CONTRACT to CARAHSOFT TECHNOLOGY CORP | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.usaspending.gov/recipient/4e74aeb5-dd21-20a7-63bd-e9f934d69583-P/latest",
+          "title": "CARAHSOFT TECHNOLOGY CORP | Federal Award Recipient Profile | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://api.usaspending.gov/api/v2/references/glossary/",
+          "title": "USAspending API",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://sam.gov/workspace/contract/opp/b8f99b1038c745fab4011dbba4b9a5e0/view",
+          "title": "SAM.gov",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://sam.gov/workspace/contract/opp/59a4f85ae72d79055b01932730558ca3/view",
+          "title": "Sam Acquisition 360",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://sam.gov/opp/509037c3e4dd4755b4bb8872383fcd5c/view",
+          "title": "CMS Medicaid Website Management Support Services",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://sam.gov/opp/a05a82db7c34475bb09bfaf3b86609e0/view",
+          "title": "SAM.gov",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://sam.gov/fpds",
+          "title": "Contract Award Data in SAM.gov | SAM.gov",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://g2x.com/app/awards/contracts?recipient=DT8KJHZXVJH5",
+          "title": "Federal Contract Awards Search | G2X",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://apify.com/brazil-data40/us-federal-contract-awards",
+          "title": "US Federal Contract Awards Data – USAspending Leads Daily · Apify",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.govconwire.com/s/company/salesforce/page/4",
+          "title": "Salesforce - GovCon Wire",
+          "kind": "snippet",
+          "published": "2022-03-10"
+        },
+        {
+          "id": "S19",
+          "url": "https://www.aerotechnews.com/blog/2026/11/27/contract-briefs-809/",
+          "title": "Contract Briefs - Aerotech News & Review",
+          "kind": "snippet",
+          "published": "2026-11-27"
+        },
+        {
+          "id": "S20",
+          "url": "https://hoodline.com/2026/11/pentagon-locks-in-413-8m-salesforce-deal-shuts-out-open-bidding/",
+          "title": "Pentagon's $413.8M Carahsoft Salesforce Contract Explained",
+          "kind": "snippet",
+          "published": "2026-11-29"
+        },
+        {
+          "id": "S21",
+          "url": "https://www.govconwire.com/articles/dhs-2-7b-carahsoft-bpa-sole-source-justification",
+          "title": "DHS Issues Sole-Source Justification for $2.7B Carahsoft Software BPA",
+          "kind": "snippet",
+          "published": "2026-10-21"
+        },
+        {
+          "id": "S22",
+          "url": "https://g2x.com/app/fedciv/posts/carahsoft-scoops-up-dhs-cbp-salesforce-paas-licenses-contract",
+          "title": "Carahsoft scoops up DHS CBP Salesforce PaaS Licenses contract | G2X",
+          "kind": "snippet",
+          "published": "2026-07-10"
+        },
+        {
+          "id": "S23",
+          "url": "https://govtribe.com/award/federal-contract-award/bpa-call-n6600123a0049-sp470125f0289",
+          "title": "BPA Call N6600123A0049-SP470125F0289",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://www.govconwire.com/articles/carahsoft-414m-navy-salesforce-dow-enterprise-idiq-award",
+          "title": "Carahsoft Lands $414M DOW Salesforce Enterprise Contract",
+          "kind": "snippet",
+          "published": "2026-11-30"
+        },
+        {
+          "id": "S25",
+          "url": "https://www.govconwire.com/articles/carahsoft-wins-100m-hhs-agreement-for-salesforce-licenses",
+          "title": "Carahsoft Wins $100M HHS Purchase Agreement for Salesforce Licenses - GovCon Wire",
+          "kind": "snippet",
+          "published": "2022-01-18"
+        },
+        {
+          "id": "S26",
+          "url": "https://wisevoter.com/world/us/2026/11/27/department-of-war-salesforce-enterprise-contract",
+          "title": "Department of War Awards $414M Salesforce Contract | Wisevoter",
+          "kind": "snippet",
+          "published": "2026-11-27"
+        },
+        {
+          "id": "S27",
+          "url": "https://primerfp.com/intel/contract/75N98025F90006",
+          "title": "75N98025F90006 — HHS salesforce — Carahsoft Technology Corp — Recompete Brief | PrimeRFP SCOUT",
+          "kind": "snippet",
+          "published": "2024-12-13"
+        },
+        {
+          "id": "S28",
+          "url": "https://g2x.com/app/awards/contracts?psc=DA10",
+          "title": "Federal Contract Awards Search | G2X",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://g2x.com/app/awards/contracts?awarding_agency=Office+of+the+Assistant+Secretary+for+Financial+Resources",
+          "title": "Federal Contract Awards Search | G2X",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75P00125F80007_7570_47QTCA24A0002_4732/",
+          "title": "CONTRACT to CARAHSOFT TECHNOLOGY CORP | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75ACF125F80009_7590_47QTCA24A0002_4732",
+          "title": "CONTRACT to CARAHSOFT TECHNOLOGY CORP | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75ACF125F80010_7590_47QTCA24A0002_4732",
+          "title": "CONTRACT to CARAHSOFT TECHNOLOGY CORP | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_7571TE26F0452_7571_47QTCA22A0008_4732/",
+          "title": "CONTRACT to CARAHSOFT TECHNOLOGY CORP | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75N92025F00185_7529_47QSWA18D008F_4732",
+          "title": "CONTRACT to CARAHSOFT TECHNOLOGY CORP | USAspending",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://primerfp.com/intel/contract/75R60226F80005",
+          "title": "75R60226F80005 — ELA oit-software46 c 7474 salesforce — Carahsoft Technology Corp — Recompete Brief | PrimeRFP SCOUT",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://primerfp.com/intel/contract/75R60225F80050",
+          "title": "75R60225F80050 — Oit- software50 c 7129 - enterprise — Carahsoft Technology Corp — Recompete Brief | PrimeRFP SCOUT",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://www.carahsoft.com/salesforce/contracts",
+          "title": "Salesforce Government IT Procurement Contracts | Carahsoft",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://www.insights.govforum.io/2022/01/hhs-awards-100m-bpa-to-enable-opdiv-saleforce-license-purchases/",
+          "title": "HHS awards $100M BPA to enable OpDiv Salesforce license purchases - Forum Insights",
+          "kind": "snippet",
+          "published": "2022-01-12"
+        },
+        {
+          "id": "S39",
+          "url": "https://www.insights.govforum.io/2021/08/hhs-inks-deals-for-ucpath-and-salesforce/",
+          "title": "HHS inks deals for UCPath and Salesforce - Forum Insights",
+          "kind": "snippet",
+          "published": "2021-08-23"
+        },
+        {
+          "id": "S40",
+          "url": "https://govtribe.com/award/federal-idv-award/blanket-purchase-agreement-gs35f0119y-hhsp233201600011b",
+          "title": "Single award blanket purchase… (HHSP233201600011B) – Blanket Purchase Agreement to Carahsoft Technology Corp | GovTribe",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://primerfp.com/intel/contract/75P00124F80132",
+          "title": "75P00124F80132 — Salesforce core and marketing cloud email — Carahsoft Technology Corp — Recompete Brief | PrimeRFP SCOUT",
+          "kind": "snippet",
+          "published": "2025-04-03"
+        },
+        {
+          "id": "S42",
+          "url": "https://fedscoop.com/hhs-launches-100m-salesforce-bpa/",
+          "title": "HHS launches $100M Salesforce contract | FedScoop",
+          "kind": "snippet",
+          "published": "2016-03-29"
+        },
+        {
+          "id": "S43",
+          "url": "https://www.federalcompass.com/federal-government-awarded-task-order-and-bpa-call/by-gov/Federal-Mediation-and-Conciliation-Service",
+          "title": "Federal Mediation and Conciliation Service Awarded Task Orders and BPA Calls | Federal Compass",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S44",
+          "url": "https://www.insights.govforum.io/tag/carahsoft/page/4/",
+          "title": "CARAHSOFT Archives - Page 4 of 4 - Forum Insights",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S45",
+          "url": "https://www.insights.govforum.io/tag/carahsoft/page/2/",
+          "title": "CARAHSOFT Archives - Page 2 of 4 - Forum Insights",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://static.carahsoft.com/concrete/files/7216/2125/4079/Carahsoft_Salesforce_Contract_Guide_Federal.pdf",
+          "title": "© 2021 Carahsoft Confidential & Proprietary 05_2021",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://fedscoop.com/dhs-consolidate-procurement-carahsoft/",
+          "title": "DHS consolidates software purchasing under $2.7B Carahsoft contract | FedScoop",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S48",
+          "url": "https://news.clearancejobs.com/2026/11/29/navy-awards-carahsoft-414m-for-enterprise-wide-salesforce-software-and-services/",
+          "title": "Navy Awards Carahsoft $414M for Enterprise-Wide Salesforce Software and Services - ClearanceJobs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S49",
+          "url": "https://gsmglobalnews.com/article/d20261127-mail-warcontracts1.html",
+          "title": "Department of War Announces Nov. 27 Contracts: Carahsoft&#39;s $413.8 Million Salesforce Agreement Leads | GSM Global",
+          "kind": "snippet",
+          "published": "2026-11-27"
+        },
+        {
+          "id": "S50",
+          "url": "https://www.insights.govforum.io/2021/06/cdc-to-award-sole-source-salesforce-license/",
+          "title": "CDC to award Sole Source Salesforce License - Forum Insights",
+          "kind": "snippet",
+          "published": "2021-06-09"
+        },
+        {
+          "id": "S51",
+          "url": "https://mlq.ai/news/pentagon-signs-a-4138-million-salesforce-license-deal-through-carahsoft/",
+          "title": "Pentagon signs a $413.8 million Salesforce license deal through Carahsoft | MLQ.ai",
+          "kind": "snippet",
+          "published": "2026-11-29"
+        },
+        {
+          "id": "S52",
+          "url": "https://primerfp.com/intel/contract/70B04C26F00000479",
+          "title": "70B04C26F00000479 — Salesforce paas licenses — Carahsoft Technology Corp — Recompete Brief | PrimeRFP SCOUT",
+          "kind": "snippet",
+          "published": "2026-08-05"
+        },
+        {
+          "id": "S53",
+          "url": "https://static.carahsoft.com/concrete/files/9317/8351/3777/Recorded_Future_-_Carsft_-_Ordering_Guide_-_2-6-2026_1.pdf",
+          "title": "Recorded Future Carahsoft Technology Corp. Blanket Purchase Agreement (BPA)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S54",
+          "url": "https://www.carahsoft.com/gsa-mas",
+          "title": "GSA MAS Contract - No. GS35F0119Y | Carahsoft",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S55",
+          "url": "https://www.carahsoft.com/DHS-BPA",
+          "title": "DHS BPA | Carahsoft",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S56",
+          "url": "https://static.carahsoft.com/concrete/files/4617/8351/3778/Zscaler_Carahsoft_Technology_Corp_25JUN2026.pdf",
+          "title": "Carahsoft",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S57",
+          "url": "http://www.afcea.org/signal-media/carahsoft-technology-ec-america-enters-joint-purchase-agreement",
+          "title": "Carahsoft Technology, EC America Enters Joint Purchase Agreement | AFCEA International",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S58",
+          "url": "https://fedscoop.com/tag/software/",
+          "title": "blanket purchase agreement Archives | FedScoop",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S59",
+          "url": "https://www.govconwire.com/page/2?s=Carahsoft+Technology+",
+          "title": "Carahsoft Technology | GovCon Wire",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S60",
+          "url": "https://govtribe.com/award/federal-idv-award/blanket-purchase-agreement-47qswa18d008f-47qtca25a0003",
+          "title": "Blanket Purchase Agreement 47QSWA18D008F-47QTCA25A0003 – Awarded to Carahsoft Technology Corp | GovTribe",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S61",
+          "url": "https://g2x.com/app/awards/contracts/CONT_AWD_47QSSC27F0XPK_4732_47QSWA18D008F_4732",
+          "title": "Carahsoft Technology Corp. wins $2.7K Federal Acquisition Service (47QSSC27F0XPK) | G2X",
+          "kind": "snippet",
+          "published": "2026-11-09"
+        },
+        {
+          "id": "S62",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_47QTCA24A0002_8000_-NONE-_-NONE",
+          "title": "https://www.usaspending.gov/award/CONT_AWD_47QTCA24A0002_8000_-NONE-_-NONE",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S63",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75P00122A00001_3600_-NONE-_-NONE",
+          "title": "https://www.usaspending.gov/award/CONT_AWD_75P00122A00001_3600_-NONE-_-NONE",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S64",
+          "url": "https://www.usaspending.gov/award/CONT_AWD_75R60226F80005_3600_-NONE-_-NONE",
+          "title": "https://www.usaspending.gov/award/CONT_AWD_75R60226F80005_3600_-NONE-_-NONE",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S65",
+          "url": "https://g2x.com/app/awards/contracts/CONT_AWD_7571TE27F80010_7571_47QTCA24A0002_4732",
+          "title": "Carahsoft Technology Corp. wins $47.4M Office of the Assistant Secretary for Financial Resources (Asfr) (7571TE27F80010) | G2X",
+          "kind": "snippet",
+          "published": "2026-10-27"
+        },
+        {
+          "id": "S66",
+          "url": "https://www.rfpcapture.com/federal-contractors/carahsoft-technology-corp-vjh5",
+          "title": "CARAHSOFT TECHNOLOGY CORP Federal Awards & UEI | CaptureIQ",
+          "kind": "snippet",
+          "published": "2026-09-29"
+        },
+        {
+          "id": "S67",
+          "url": "https://g2x.com/app/awards/contracts/CONT_AWD_80TECH27F0018_8000_80TECH26A0008_8000",
+          "title": "Carahsoft Technology Corp. wins $1.4M NASA (80TECH27F0018) | G2X",
+          "kind": "snippet",
+          "published": "2026-11-16"
+        },
+        {
+          "id": "S68",
+          "url": "https://defdex.io/organizations/carahsoft-technology",
+          "title": "Carahsoft Technology Corp.: Technologies | DefDex",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S69",
+          "url": "https://www.govchime.com/market-intelligence/awards/CONT_AWD_273FCC27F0001_2700_47QSWA18D008F_4732",
+          "title": "273FCC27F0001 — CARAHSOFT TECHNOLOGY CORP. —… | GovChime",
+          "kind": "snippet",
+          "published": "2026-10-12"
+        },
+        {
+          "id": "S70",
+          "url": "https://primerfp.com/intel/contract/75F40126F80010",
+          "title": "75F40126F80010 — Salesforce mulesoft licenses renewal fy26 — Carahsoft Technology Corp — Recompete Brief | PrimeRFP SCOUT",
+          "kind": "snippet",
+          "published": "2026-09-30"
+        },
+        {
+          "id": "S71",
+          "url": "https://americanfactbook.org/spending/recipient/carahsoft-technology-corp-dt8kjhzxvjh5",
+          "title": "Carahsoft Technology Corp: $1.8 billion (FY2025)",
+          "kind": "snippet",
+          "published": "2026-10-12"
+        },
+        {
+          "id": "S72",
+          "url": "https://federalbidalerts.com/contractor/carahsoft-technology-corp-dt8kjhzxvjh5",
+          "title": "Carahsoft Technology Corp Government Contracts: $2.1B Won in 12 Months",
+          "kind": "snippet",
+          "published": "2026-11-20"
+        },
+        {
+          "id": "S73",
+          "url": "https://www.carahsoft.com/news/anthropic-and-carahsoft-expand-access-to-claude-across-us-government-through-gsa-onegov-agreement-2026",
+          "title": "Anthropic and Carahsoft Expand Access to Claude Across U.S. Government Through GSA OneGov Agreement | Carahsoft",
+          "kind": "snippet",
+          "published": "2026-11-02"
+        },
+        {
+          "id": "S74",
+          "url": "https://primerfp.com/intel/company/carahsoft-technology",
+          "title": "Carahsoft Technology Corp. (DT8KJHZXVJH5) Federal Contracts — 819 Recompetes | PrimeRFP SCOUT",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S75",
+          "url": "https://www.govintel.ai/companies/va/carahsoft-technology-corp-1754434",
+          "title": "CARAHSOFT TECHNOLOGY CORP (VA) — Federal Contracts",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S76",
+          "url": "https://sam.directory/contractors/carahsoft-technology-corp-dt8kjhzxvjh5",
+          "title": "Carahsoft Technology Corp - Reston, VA - UEI DT8KJHZXVJH5 | CAGE 4VRA5",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S77",
+          "url": "https://fedspendmap.com/recipient/dt8kjhzxvjh5-carahsoft-technology-corp/",
+          "title": "Carahsoft Technology Corp federal awards, FY2026: $2.2B",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S78",
+          "url": "https://apify.com/anyxsolutions/usaspending-scraper",
+          "title": "USAspending Scraper · Apify",
+          "kind": "snippet",
+          "published": "2026-10-13"
+        },
+        {
+          "id": "S79",
+          "url": "https://www.droneanddefense.com/guides/how-to-track-defense-contract-awards-usaspending/",
+          "title": "How to Track Defense Contract Awards on USAspending",
+          "kind": "snippet",
+          "published": "2026-11-17"
+        },
+        {
+          "id": "S80",
+          "url": "https://www.govconwire.com/s/company/carahsoft",
+          "title": "Carahsoft - GovCon Wire",
+          "kind": "snippet",
+          "published": "2022-02-15"
+        },
+        {
+          "id": "S81",
+          "url": "https://sam.directory/opportunities/justification-for-award-of-single-source-task-order-to-carahsoft-technology-corp-67000-26-0002",
+          "title": "67000-26-0002 — Justification for Award of Single Source Task Order to Carahsoft | SAM Directory",
+          "kind": "snippet",
+          "published": "2026-03-31"
+        },
+        {
+          "id": "S82",
+          "url": "https://fastcrw.com/pergamon/usaspending",
+          "title": "USAspending API | fastCRW",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S83",
+          "url": "https://g2x.com/app/awards/contracts/CONT_AWD_75D30127F21763_7523_47QTCA24A0002_4732",
+          "title": "Carahsoft Technology Corp. wins $288.7K CDC (75D30127F21763) | G2X",
+          "kind": "snippet",
+          "published": "2026-11-12"
+        },
+        {
+          "id": "S84",
+          "url": "https://www.carahsoft.com/tenovi/contracts",
+          "title": "Tenovi Government IT Procurement Contracts | Carahsoft",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S85",
+          "url": "https://orangeslices.ai/gsa-inks-409m-deal-with-carahsoft-for-salesforce-enterprise-license-agreement-bpa/",
+          "title": "GSA inks $409M Salesforce Enterprise License Agreement BPA with Carahsoft | OrangeSlices AI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S86",
+          "url": "https://www.carahsoft.com/mulesoft/contracts",
+          "title": "MuleSoft Government IT Procurement Contracts | Carahsoft",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S87",
+          "url": "https://www.carahsoft.com/marklogic/contracts",
+          "title": "MarkLogic Government IT Procurement Contracts | Carahsoft",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S88",
+          "url": "https://orangeslices.ai/hhs-acf-inks-62m-salesforce-licenses-and-professional-support-contract/",
+          "title": "HHS ACF inks $62M Salesforce Licenses and Professional Support contract | OrangeSlices AI",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 31,
+        "rejectedEvidence": 1,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "95",
+  "category": "federal_contracts",
+  "task": "Our team is tracking competitor wins. Can you find the federal award that Carahsoft Technology Corp received from the Department of Health and Human Services, starting 2027-01-01, a firm-fixed-price BPA call order issued off the HHS-wide Salesforce blanket purchase agreement? What is the award ID and the award amount in USD?",
+  "output_fields": "award_id, award_amount_usd",
+  "effort": "high",
+  "combo": "default",
+  "persona": "gov-tech sales / competitive intelligence",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"award_id\": \"7571TE27F80046\", \"award_amount_usd\": \"$578,811\"}",
+  "acceptable_variants": "Obligated or current value both fine.",
+  "source_urls": "https://www.usaspending.gov/award/CONT_AWD_7571TE27F80046_7571_47QTCA24A0002_4732",
+  "why_hard": "New federal award; data only in USAspending/FPDS."
+}

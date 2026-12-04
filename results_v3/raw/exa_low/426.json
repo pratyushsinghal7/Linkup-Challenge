@@ -1,0 +1,198 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The rows contain the most recent FDA 510(k) clearance numbers available as of December 3, 2026 for the three specified devices.",
+  "structured": {
+    "rows": [
+      {
+        "device": "Neopuff Ergonomic T-piece Circuit (RD1300-10)",
+        "company": "Fisher & Paykel Healthcare, Ltd.",
+        "k_number": "K260818"
+      },
+      {
+        "device": "ANNE Limb",
+        "company": "Sibel Health",
+        "k_number": "K261870"
+      },
+      {
+        "device": "Mix2Vial® transfer device",
+        "company": "West Pharma. Services IL, Ltd.",
+        "k_number": "K260730"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260818",
+          "title": "FDA 510(k) Premarket Notification — Neopuff Ergonomic T-piece Circuit (RD1300-10)"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261870",
+          "title": "FDA 510(k) Premarket Notification — ANNE Limb"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260730",
+          "title": "FDA 510(k) Premarket Notification — Mix2Vial transfer device"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.025,
+  "wallSeconds": 9.623468291945755,
+  "raw": {
+    "id": "agent_run_4c150e07004d4c87b5d9df0f270fb4ec",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T23:15:25.380Z",
+    "completedAt": "2026-12-03T23:15:32.604Z",
+    "request": {
+      "query": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs from the rows provided, using each one's most recent clearance? Please give me the k_number for the first row ([0].k_number), the second row ([1].k_number), and the third row ([2].k_number).",
+      "input": {
+        "data": [
+          {
+            "device": "Neopuff Ergonomic T-piece Circuit (RD1300-10)",
+            "company": "Fisher & Paykel Healthcare, Ltd."
+          },
+          {
+            "device": "ANNE Limb",
+            "company": "Sibel Health"
+          },
+          {
+            "device": "Mix2Vial® transfer device",
+            "company": "West Pharma. Services IL, Ltd."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "device": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "k_number": {
+                  "type": "string",
+                  "description": "k number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "low"
+    },
+    "error": null,
+    "output": {
+      "text": "The rows contain the most recent FDA 510(k) clearance numbers available as of December 3, 2026 for the three specified devices.",
+      "structured": {
+        "rows": [
+          {
+            "device": "Neopuff Ergonomic T-piece Circuit (RD1300-10)",
+            "company": "Fisher & Paykel Healthcare, Ltd.",
+            "k_number": "K260818"
+          },
+          {
+            "device": "ANNE Limb",
+            "company": "Sibel Health",
+            "k_number": "K261870"
+          },
+          {
+            "device": "Mix2Vial® transfer device",
+            "company": "West Pharma. Services IL, Ltd.",
+            "k_number": "K260730"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260818",
+              "title": "FDA 510(k) Premarket Notification — Neopuff Ergonomic T-piece Circuit (RD1300-10)"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261870",
+              "title": "FDA 510(k) Premarket Notification — ANNE Limb"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260730",
+              "title": "FDA 510(k) Premarket Notification — Mix2Vial transfer device"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "426",
+  "category": "enrichment_rows",
+  "task": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs from the rows provided, using each one's most recent clearance? Please give me the k_number for the first row ([0].k_number), the second row ([1].k_number), and the third row ([2].k_number).",
+  "output_fields": "k_number",
+  "effort": "low",
+  "combo": "default",
+  "persona": "medtech sales enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Fisher & Paykel Healthcare, Ltd.\", \"device\": \"Neopuff Ergonomic T-piece Circuit (RD1300-10)\"}, {\"company\": \"Sibel Health\", \"device\": \"ANNE Limb\"}, {\"company\": \"West Pharma. Services IL, Ltd.\", \"device\": \"Mix2Vial\\u00ae transfer device\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].k_number\": \"K260818\", \"[1].k_number\": \"K261870\", \"[2].k_number\": \"K260730\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260818 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261870 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260730",
+  "why_hard": "Three recent clearances at once."
+}

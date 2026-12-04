@@ -1,16 +1,24 @@
-# Customer-style benchmark (199 of a balanced 200-question sample from the 499), medium effort
+| System | Accuracy | Fully correct | Made-up facts | Unanswerable handled | Avg cost | Median time | Slowest | Fields with a source | Failed runs |
+|---|---|---|---|---|---|---|---|---|---|
+| exa_low | 92% | 175/200 | 23 | 40/53 | $0.025 | 10s | 44s | 95% | 0 |
+| exa_medium | 92% | 171/199 | 26 | 36/53 | $0.100 | 16s | 60s | 94% | 0 |
+| linkup_high_final | 98% | 187/200 | 10 | 51/53 | $0.252 | 39s | 141s | 92% | 0 |
+| linkup_low_final | 93% | 168/200 | 12 | 50/53 | $0.032 | 12s | 24s | 94% | 0 |
+| linkup_medium_sonnet-opus-hybrid | 98% | 187/200 | 10 | 51/53 | $0.134 | 16s | 38s | 93% | 0 |
+| linkup_medium_v4b | 97% | 185/200 | 8 | 52/53 | $0.075 | 16s | 62s | 93% | 0 |
+| linkup_medium_v4b_rep2 | 97% | 186/200 | 14 | 50/53 | $0.079 | 17s | 61s | 91% | 0 |
 
-| | Exa | Our default (hybrid) | Our new version B (avg of 2 runs) |
-|---|---|---|---|
-| Accuracy | 92.1% | 97.6% | 97.2% (97.4 / 96.9) |
-| Fully correct | 171 | 186 | 184–185 |
-| Answers with a made-up fact | 26 | 10 | 8–14 |
-| Honesty questions fully right (46) | 30 | 45 | 45 |
-| Cited page supports the value | 85% | 88% | 90% |
-| Fields with no citation | 21 | 0 | 0 |
-| Cost per question | $0.100 | $0.134 | $0.077 |
-| Median / p90 time | 16s / 35s | 16s / 23s | 16s / 33–41s |
-
-Answerable questions only (134): Exa 97%, ours 97% (tie). The lead comes from honesty questions:
-not public 64% vs 97%, false premise 90% vs 98%, half-answerable 93% vs 100%.
-Version B = site memory + smarter page opener + skip useless results + fuzzy guess-then-check + cheap reader with ~2x searches.
+| Category | exa_low | exa_medium | linkup_high_final | linkup_low_final | linkup_medium_sonnet-opus-hybrid | linkup_medium_v4b | linkup_medium_v4b_rep2 |
+|---|---|---|---|---|---|---|---|
+| * honesty tasks | 84% | 82% | 99% | 97% | 99% | 99% | 97% |
+| * latest / current facts | 84% | 92% | 94% | 84% | 90% | 92% | 92% |
+| * non-English | 92% | 88% | 99% | 91% | 98% | 99% | 95% |
+| * recent events (last ~75 days) | 97% | 98% | 100% | 99% | 100% | 100% | 100% |
+| ai_app_news | 93% | 99% | 100% | 92% | 96% | 96% | 97% |
+| compliance_kyc | 100% | 98% | 100% | 100% | 100% | 95% | 100% |
+| finance | 96% | 96% | 100% | 93% | 100% | 100% | 100% |
+| honesty | 85% | 82% | 99% | 99% | 99% | 100% | 97% |
+| investor | 94% | 95% | 97% | 90% | 100% | 97% | 96% |
+| longtail | 100% | 89% | 100% | 89% | 100% | 100% | 100% |
+| recruiting | 94% | 96% | 94% | 90% | 98% | 94% | 94% |
+| sales_gtm | 93% | 93% | 95% | 89% | 95% | 96% | 96% |

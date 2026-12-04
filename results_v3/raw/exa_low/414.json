@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Amounts reported as raised in each company’s most recent SEC Form D or D/A disclosure, as of December 3, 2026.",
+  "structured": {
+    "rows": [
+      {
+        "company": "Xtravaganza Development Ltd Liability Co",
+        "amount_raised_usd": "450000"
+      },
+      {
+        "company": "DIVIROD, Inc.",
+        "amount_raised_usd": "1350000"
+      },
+      {
+        "company": "Levering Holdings, Inc.",
+        "amount_raised_usd": "15641674"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/0002097440-26-000001.txt",
+          "title": "SEC Form D/A filing for Xtravaganza Development Ltd Liability Co"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1733728/000173372824000001/0001733728-24-000001.txt",
+          "title": "SEC Form D filing for DIVIROD, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/0002164258-26-000002.txt",
+          "title": "SEC Form D filing for Levering Holdings, Inc."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.025,
+  "wallSeconds": 9.837723999749869,
+  "raw": {
+    "id": "agent_run_7092732f68544826af5a3d69a739768e",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T23:15:17.517Z",
+    "completedAt": "2026-12-03T23:15:26.495Z",
+    "request": {
+      "query": "For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+      "input": {
+        "data": [
+          {
+            "company": "Xtravaganza Development Ltd Liability Co"
+          },
+          {
+            "company": "DIVIROD, Inc."
+          },
+          {
+            "company": "Levering Holdings, Inc."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "low"
+    },
+    "error": null,
+    "output": {
+      "text": "Amounts reported as raised in each company’s most recent SEC Form D or D/A disclosure, as of December 3, 2026.",
+      "structured": {
+        "rows": [
+          {
+            "company": "Xtravaganza Development Ltd Liability Co",
+            "amount_raised_usd": "450000"
+          },
+          {
+            "company": "DIVIROD, Inc.",
+            "amount_raised_usd": "1350000"
+          },
+          {
+            "company": "Levering Holdings, Inc.",
+            "amount_raised_usd": "15641674"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/0002097440-26-000001.txt",
+              "title": "SEC Form D/A filing for Xtravaganza Development Ltd Liability Co"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1733728/000173372824000001/0001733728-24-000001.txt",
+              "title": "SEC Form D filing for DIVIROD, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/0002164258-26-000002.txt",
+              "title": "SEC Form D filing for Levering Holdings, Inc."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "414",
+  "category": "enrichment_rows",
+  "task": "For each of the three companies in the rows I'm providing, what amount did it report raising in its most recent private fundraise according to its SEC disclosure (Form D)? Please give the amount in USD for each: the first row's amount_raised_usd, the second row's amount_raised_usd, and the third row's amount_raised_usd.",
+  "output_fields": "amount_raised_usd",
+  "effort": "low",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Xtravaganza Development Ltd Liability Co\"}, {\"company\": \"DIVIROD, Inc.\"}, {\"company\": \"Levering Holdings, Inc.\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$450,000\", \"[1].amount_raised_usd\": \"$2,150,000\", \"[2].amount_raised_usd\": \"$15,641,674\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2097440/000209744026000001/primary_doc.xml https://www.sec.gov/Archives/edgar/data/1733728/000173372826000004/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2164258/000216425826000002/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

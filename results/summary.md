@@ -1,8 +1,11 @@
 | System | Accuracy | Fully correct | Made-up facts | Unanswerable handled | Avg cost | Median time | Slowest | Fields with a source | Failed runs |
 |---|---|---|---|---|---|---|---|---|---|
+| exa_high | 93% | 27/30 | 2 | 3/3 | $0.500 | 10s | 41s | 100% | 0 |
 | exa_low | 91% | 26/30 | 2 | 1/3 | $0.025 | 16s | 38s | 100% | 0 |
 | exa_medium | 91% | 26/30 | 3 | 1/3 | $0.100 | 19s | 69s | 100% | 0 |
+| linkup_high_final | 100% | 30/30 | 2 | 3/3 | $0.152 | 32s | 70s | 100% | 0 |
 | linkup_low | 94% | 26/30 | 2 | 3/3 | $0.026 | 10s | 16s | 100% | 0 |
+| linkup_low_final | 92% | 27/30 | 5 | 2/3 | $0.030 | 11s | 21s | 100% | 0 |
 | linkup_low_haiku-fable | 92% | 25/30 | 3 | 3/3 | $0.048 | 9s | 13s | 82% | 0 |
 | linkup_low_haiku-haiku | 87% | 24/30 | 3 | 2/3 | $0.007 | 8s | 14s | 92% | 0 |
 | linkup_low_haiku-sol | 92% | 25/30 | 4 | 3/3 | $0.006 | 10s | 15s | 100% | 0 |
@@ -31,11 +34,11 @@
 | linkup_medium_v4a | 96% | 28/30 | 3 | 2/3 | $0.071 | 16s | 25s | 96% | 0 |
 | linkup_medium_v4b | 95% | 28/30 | 2 | 2/3 | $0.040 | 14s | 27s | 96% | 0 |
 
-| Category | exa_low | exa_medium | linkup_low | linkup_low_haiku-fable | linkup_low_haiku-haiku | linkup_low_haiku-sol | linkup_low_haiku-sonnet | linkup_low_luna-opus | linkup_low_luna-sol | linkup_low_sonnet-opus | linkup_low_sonnet-sonnet | linkup_medium | linkup_medium_haiku-fable | linkup_medium_haiku-haiku | linkup_medium_haiku-sol | linkup_medium_haiku-sonnet | linkup_medium_hybrid-parallel | linkup_medium_hybrid-prefilter | linkup_medium_luna-opus | linkup_medium_luna-sol | linkup_medium_sonnet-opus | linkup_medium_sonnet-opus-hybrid | linkup_medium_sonnet-opus-hybrid_rep2 | linkup_medium_sonnet-opus-spec | linkup_medium_sonnet-opus-spec-fuzzy | linkup_medium_sonnet-opus-spec-loose | linkup_medium_sonnet-opus-v2_v2c | linkup_medium_sonnet-sonnet | linkup_medium_v4a | linkup_medium_v4b |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| company | 88% | 88% | 94% | 94% | 88% | 94% | 94% | 94% | 94% | 100% | 100% | 96% | 100% | 100% | 97% | 100% | 100% | 100% | 92% | 88% | 100% | 100% | 94% | 100% | 100% | 92% | 97% | 100% | 100% | 94% |
-| finance | 100% | 100% | 100% | 90% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
-| fresh | 97% | 97% | 86% | 88% | 75% | 88% | 79% | 83% | 89% | 92% | 88% | 71% | 100% | 100% | 97% | 96% | 96% | 92% | 96% | 93% | 92% | 100% | 88% | 92% | 100% | 92% | 92% | 100% | 97% | 100% |
-| longtail | 100% | 100% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 100% | 88% | 88% | 88% | 100% | 100% | 88% | 88% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 88% | 100% | 100% |
-| people | 100% | 100% | 100% | 100% | 80% | 90% | 90% | 80% | 90% | 100% | 100% | 100% | 100% | 80% | 100% | 90% | 95% | 100% | 80% | 100% | 100% | 100% | 100% | 100% | 100% | 80% | 60% | 100% | 80% | 80% |
-| unanswerable | 25% | 25% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| Category | exa_high | exa_low | exa_medium | linkup_high_final | linkup_low | linkup_low_final | linkup_low_haiku-fable | linkup_low_haiku-haiku | linkup_low_haiku-sol | linkup_low_haiku-sonnet | linkup_low_luna-opus | linkup_low_luna-sol | linkup_low_sonnet-opus | linkup_low_sonnet-sonnet | linkup_medium | linkup_medium_haiku-fable | linkup_medium_haiku-haiku | linkup_medium_haiku-sol | linkup_medium_haiku-sonnet | linkup_medium_hybrid-parallel | linkup_medium_hybrid-prefilter | linkup_medium_luna-opus | linkup_medium_luna-sol | linkup_medium_sonnet-opus | linkup_medium_sonnet-opus-hybrid | linkup_medium_sonnet-opus-hybrid_rep2 | linkup_medium_sonnet-opus-spec | linkup_medium_sonnet-opus-spec-fuzzy | linkup_medium_sonnet-opus-spec-loose | linkup_medium_sonnet-opus-v2_v2c | linkup_medium_sonnet-sonnet | linkup_medium_v4a | linkup_medium_v4b |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| company | 81% | 88% | 88% | 100% | 94% | 100% | 94% | 88% | 94% | 94% | 94% | 94% | 100% | 100% | 96% | 100% | 100% | 97% | 100% | 100% | 100% | 92% | 88% | 100% | 100% | 94% | 100% | 100% | 92% | 97% | 100% | 100% | 94% |
+| finance | 100% | 100% | 100% | 100% | 100% | 100% | 90% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| fresh | 92% | 97% | 97% | 100% | 86% | 79% | 88% | 75% | 88% | 79% | 83% | 89% | 92% | 88% | 71% | 100% | 100% | 97% | 96% | 96% | 92% | 96% | 93% | 92% | 100% | 88% | 92% | 100% | 92% | 92% | 100% | 97% | 100% |
+| longtail | 100% | 100% | 100% | 100% | 88% | 100% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 100% | 88% | 88% | 88% | 100% | 100% | 88% | 88% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 88% | 100% | 100% |
+| people | 100% | 100% | 100% | 100% | 100% | 80% | 100% | 80% | 90% | 90% | 80% | 90% | 100% | 100% | 100% | 100% | 80% | 100% | 90% | 95% | 100% | 80% | 100% | 100% | 100% | 100% | 100% | 100% | 80% | 60% | 100% | 80% | 80% |
+| unanswerable | 100% | 25% | 25% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |

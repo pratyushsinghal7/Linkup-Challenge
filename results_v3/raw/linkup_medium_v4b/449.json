@@ -1,0 +1,928 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**Latest value:** Dover's deferred revenue (contract liabilities, current) was **$180,323 thousand, or $180,323,000, as of September 30, 2026**, according to the company's SEC filing [E6][E3]. This is up from $155,025 thousand at December 31, 2025 [E7]. One caveat: one version of the filing row does not label its column dates, so the September 30, 2026 date for that row is inferred from the column's position [E3].\n\n**Year-over-year change:** This could not be verified from an official source. The filing's balance sheet compares against December 31, 2025 and does not give a September 30, 2025 figure, so no exact year-over-year percentage can be calculated from it [E7].\n\nAn unverified aggregator (GeminIQ) shows a rounded $183 million for September 30, 2025. On that basis it implies a change of about -1.6% (180 vs. 183) [E1][E2]. Because that source is unofficial and its figures are rounded, the percentage is not reported as a verified value.",
+  "structured": {
+    "latest_value_usd": "$180,323,000 (180,323 thousand USD, as of September 30, 2026)",
+    "yoy_change_pct": null
+  },
+  "grounding": [
+    {
+      "field": "latest_value_usd",
+      "citations": [
+        {
+          "url": "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+          "title": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549",
+          "excerpt": "Deferred revenue 180,323 155,025",
+          "evidenceId": "E6"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.067625,
+  "wallSeconds": 21.753412374760956,
+  "raw": {
+    "id": "run_a6f0d8169efc",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "What were Dover Corp (DOV)'s deferred revenue, also reported as contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier? Please give the latest value in US dollars and the year-over-year change as a percentage.",
+    "effort": "medium",
+    "preset": "medium@v3[worker=claude-haiku-5-5+synth=claude-opus-5-5]*+spec",
+    "output": {
+      "text": "**Latest value:** Dover's deferred revenue (contract liabilities, current) was **$180,323 thousand, or $180,323,000, as of September 30, 2026**, according to the company's SEC filing [E6][E3]. This is up from $155,025 thousand at December 31, 2025 [E7]. One caveat: one version of the filing row does not label its column dates, so the September 30, 2026 date for that row is inferred from the column's position [E3].\n\n**Year-over-year change:** This could not be verified from an official source. The filing's balance sheet compares against December 31, 2025 and does not give a September 30, 2025 figure, so no exact year-over-year percentage can be calculated from it [E7].\n\nAn unverified aggregator (GeminIQ) shows a rounded $183 million for September 30, 2025. On that basis it implies a change of about -1.6% (180 vs. 183) [E1][E2]. Because that source is unofficial and its figures are rounded, the percentage is not reported as a verified value.",
+      "structured": {
+        "latest_value_usd": "$180,323,000 (180,323 thousand USD, as of September 30, 2026)",
+        "yoy_change_pct": null
+      },
+      "grounding": [
+        {
+          "field": "latest_value_usd",
+          "citations": [
+            {
+              "url": "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+              "title": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549",
+              "excerpt": "Deferred revenue 180,323 155,025",
+              "evidenceId": "E6"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 8,
+      "searches": 6,
+      "fetches": 2,
+      "inputTokens": 39310,
+      "outputTokens": 4553
+    },
+    "costDollars": {
+      "llm": 0.035625,
+      "search": 0.03,
+      "fetch": 0.002,
+      "total": 0.067625
+    },
+    "durationMs": 21753,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v3[worker=claude-haiku-5-5+synth=claude-opus-5-5]*",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "computed_from_filings",
+          "agent": "v2b"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 3058,
+          "costDollars": 0.000453,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1251,
+          "outputTokens": 656,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 3058,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "latest_value_usd",
+            "yoy_change_pct"
+          ],
+          "subject": "Dover Corporation",
+          "official": [
+            "sec.gov",
+            "dovercorporation.com"
+          ],
+          "queries": [
+            "Dover Corporation most recent 10-Q consolidated balance sheet contract liabilities deferred revenue 2026",
+            "Dover Corporation 10-K 2025 balance sheet contract liabilities deferred revenue December 31 2025 and December 31 2024",
+            "Dover Corporation contract liabilities note deferred revenue change year over year 2026 filing",
+            "Dover DOV quarterly earnings release 2026 balance sheet contract liabilities prior year comparison"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 3,
+          "durationMs": 3127,
+          "costDollars": 0.005,
+          "query": "What were Dover Corp (DOV)'s deferred revenue, also reported as contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier? Please give the latest value in US dollars and the year-over-year change as a percentage.",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.tradingkey.com/markets/stocks/dov/balance-sheet",
+            "https://investors.dovercorporation.com/quarterly-and-other-reports",
+            "https://investors.dovercorporation.com/annual-reports",
+            "https://www.financecharts.com/stocks/DOV/balance-sheet",
+            "https://investors.dovercorporation.com/news-releases/news-release-details/dover-reports-first-quarter-2026-results",
+            "https://investors.dovercorporation.com/static-files/bb24e48a-c51e-43b6-8b6d-93816994fd41",
+            "https://investors.dovercorporation.com/static-files/bb3f2004-e29e-4a44-9a8c-74d8379a3c37",
+            "https://investors.dovercorporation.com/static-files/2d82f0b7-6e24-4cbc-94ca-ef2b8bf42a1a",
+            "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-36a02bb5d0b1.html",
+            "https://finabase.io/symbol/dov/financials"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 3133,
+          "durationMs": 1543,
+          "costDollars": 0.005,
+          "query": "Dover Corporation most recent 10-Q consolidated balance sheet contract liabilities deferred revenue 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.dovercorporation.com/2026overview/",
+            "https://www.dovercorporation.com/2025overview/",
+            "https://investors.dovercorporation.com/static-files/b55cd4d2-da74-4088-b366-40cbf9dae710",
+            "https://www.dovercorporation.com/news/in-the-news/post/2026/10/22/dover-reports-third-quarter-2026-results",
+            "https://www.sec.gov/Archives/edgar/data/29905/000002990526000015/dov-20260331.htm",
+            "https://www.sec.gov/Archives/edgar/data/29905/000002990526000027/dov-20260630.htm",
+            "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+            "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+            "https://www.sec.gov/Archives/edgar/data/29905/000002990525000014/dov-20250331.htm",
+            "https://www.dovercorporation.com/2024overview/"
+          ],
+          "domains": [
+            "sec.gov",
+            "dovercorporation.com"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3131,
+          "durationMs": 1566,
+          "costDollars": 0.005,
+          "query": "Dover Corporation most recent 10-Q consolidated balance sheet contract liabilities deferred revenue 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://investors.dovercorporation.com/annual-reports",
+            "https://investors.dovercorporation.com/sec-filings/sec-filing/10-q/0000029905-26-000015",
+            "https://equibles.com/stocks/dov/documents/c1e351c5-13b8-48e0-8aee-8e310efcb643",
+            "https://stockanalysis.com/stocks/dov/financials/balance-sheet/",
+            "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-36a02bb5d0b1.html",
+            "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-e46d484f91d0.html",
+            "https://beancount.io/ledger/open_ledger/dover?lang=fa",
+            "https://www.geminiq.com/stocks/DOV",
+            "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-b33cdcbd164d.html",
+            "https://ae.marketscreener.com/quote/stock/DOVER-CORPORATION-12331/finances/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3132,
+          "durationMs": 1676,
+          "costDollars": 0.005,
+          "query": "Dover Corporation 10-K 2025 balance sheet contract liabilities deferred revenue December 31 2025 and December 31 2024",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://investors.dovercorporation.com/sec-filings/sec-filing/10-k/0000029905-25-000006",
+            "https://investors.dovercorporation.com/static-files/2d82f0b7-6e24-4cbc-94ca-ef2b8bf42a1a",
+            "https://finabase.io/symbol/dov/financials/balance-sheet",
+            "https://portfolioslab.com/symbol/DOV/financials",
+            "https://beancount.io/ledger/open_ledger/dover",
+            "https://investors.dovercorporation.com/annual-reports",
+            "https://dataporium.tech/stocks/DOV/financials",
+            "https://www.stocktitan.net/sec-filings/DOV/10-k-dover-corp-files-annual-report-4767d4f5d2c7.html",
+            "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+            "https://www.geminiq.com/stocks/DOV"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3133,
+          "durationMs": 1701,
+          "costDollars": 0.005,
+          "query": "Dover Corporation contract liabilities note deferred revenue change year over year 2026 filing",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://investors.dovercorporation.com/annual-reports",
+            "https://dovercorporation.gcs-web.com/sec-filings/sec-filing/8-k/0000029905-26-000026",
+            "https://investors.dovercorporation.com/sec-filings/sec-filing/8-k/0000029905-26-000014",
+            "https://investors.dovercorporation.com/static-files/2d82f0b7-6e24-4cbc-94ca-ef2b8bf42a1a",
+            "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-b33cdcbd164d.html",
+            "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+            "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+            "https://www.globalbankingandfinance.com/markets/dov/annual-report/",
+            "https://beancount.io/ledger/open_ledger/dover",
+            "https://news.alphastreet.com/ticker/dov/sec-filings/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3133,
+          "durationMs": 2223,
+          "costDollars": 0.005,
+          "query": "Dover DOV quarterly earnings release 2026 balance sheet contract liabilities prior year comparison",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://investors.dovercorporation.com/news-releases/news-release-details/dover-reports-second-quarter-2026-results",
+            "https://investors.dovercorporation.com/news-releases/news-release-details/dover-reports-third-quarter-2026-results",
+            "https://www.digrin.com/stocks/detail/DOV/earnings",
+            "https://www.marketbeat.com/stocks/NYSE/DOV/financials/",
+            "https://beancount.io/blog/2026/10/24/dover-fy2026-q3-earnings-analysis",
+            "https://investors.dovercorporation.com/news-releases/news-release-details/dover-reports-third-quarter-2026-results",
+            "https://investors.dovercorporation.com/news-releases/news-release-details/dover-announces-fourth-quarter-2026-earnings-release-date",
+            "https://www.dovercorporation.com/news/corporate-and-financial-news",
+            "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-36a02bb5d0b1.html",
+            "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefetch:speculative",
+          "startMs": 5365,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://investors.dovercorporation.com/static-files/2d82f0b7-6e24-4cbc-94ca-ef2b8bf42a1a",
+            "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "extract:capped",
+          "startMs": 5370,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "read": 30,
+          "skipped": 15
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5372,
+          "durationMs": 1165,
+          "costDollars": 0.000408,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3571,
+          "outputTokens": 102,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5373,
+          "durationMs": 1623,
+          "costDollars": 0.000253,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2475,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 5376,
+          "durationMs": 1836,
+          "costDollars": 0.001,
+          "url": "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 148002
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 5376,
+          "durationMs": 3794,
+          "costDollars": 0.001,
+          "url": "https://investors.dovercorporation.com/static-files/2d82f0b7-6e24-4cbc-94ca-ef2b8bf42a1a",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 461910
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5374,
+          "durationMs": 3918,
+          "costDollars": 0.000921,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5562,
+          "outputTokens": 730,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5370,
+          "durationMs": 4234,
+          "costDollars": 0.001044,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5910,
+          "outputTokens": 906,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5374,
+          "durationMs": 4894,
+          "costDollars": 0.000992,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5079,
+          "outputTokens": 969,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10268,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 5,
+          "unconfirmed": [
+            "yoy_change_pct"
+          ],
+          "read": 30
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 10269,
+          "durationMs": 1664,
+          "costDollars": 0.001381,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 12679,
+          "outputTokens": 227,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 11945,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [],
+          "read": 2
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 11945,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 11945,
+          "durationMs": 9807,
+          "costDollars": 0.030172,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 2783,
+          "outputTokens": 952,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "latest_value_usd",
+            "description": "Dover Corp deferred revenue / contract liabilities in US dollars at its most recent balance-sheet date"
+          },
+          {
+            "name": "yoy_change_pct",
+            "description": "Percentage change in Dover Corp deferred revenue / contract liabilities versus the same balance-sheet date one year earlier"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Dover Corporation most recent 10-Q consolidated balance sheet contract liabilities deferred revenue 2026",
+            "depth": "standard"
+          },
+          {
+            "q": "Dover Corporation 10-K 2025 balance sheet contract liabilities deferred revenue December 31 2025 and December 31 2024",
+            "depth": "standard"
+          },
+          {
+            "q": "Dover Corporation contract liabilities note deferred revenue change year over year 2026 filing",
+            "depth": "standard"
+          },
+          {
+            "q": "Dover DOV quarterly earnings release 2026 balance sheet contract liabilities prior year comparison",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Dover Corporation",
+        "official_sites": [
+          "sec.gov",
+          "dovercorporation.com"
+        ],
+        "date_from": ""
+      },
+      "slots": {
+        "latest_value_usd": "string; latest value usd",
+        "yoy_change_pct": "string; yoy change pct"
+      },
+      "queries": [
+        "What were Dover Corp (DOV)'s deferred revenue, also reported as contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier? Please give the latest value in US dollars and the year-over-year change as a percentage.",
+        "Dover Corporation most recent 10-Q consolidated balance sheet contract liabilities deferred revenue 2026",
+        "Dover Corporation 10-K 2025 balance sheet contract liabilities deferred revenue December 31 2025 and December 31 2024",
+        "Dover Corporation contract liabilities note deferred revenue change year over year 2026 filing",
+        "Dover DOV quarterly earnings release 2026 balance sheet contract liabilities prior year comparison"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "latest_value_usd",
+          "value": "$180 million (180 in millions, as of 2026-09-30; Deferred Revenue Current)",
+          "source_id": "S26",
+          "url": "https://www.geminiq.com/stocks/DOV",
+          "quote": "| Deferred Revenue Current | 180 | 165 | 163 | 155 | 183 | 203 | 217 | 199 | 185 | 230 | 242 | 195 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "yoy_change_pct",
+          "value": "-1.6% (180 vs 183 at 2025-09-30, computed from the GeminIQ row)",
+          "source_id": "S26",
+          "url": "https://www.geminiq.com/stocks/DOV",
+          "quote": "| Deferred Revenue Current | 180 | 165 | 163 | 155 | 183 | 203 | 217 | 199 | 185 | 230 | 242 | 195 |",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "latest_value_usd",
+          "value": "180,323 (in thousands of USD) as of September 30, 2026, the most recent balance-sheet date in the sources; the source row does not label column dates, so this is inferred from the row's position",
+          "source_id": "S18",
+          "url": "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+          "quote": "Contract liabilities - current; 180,323; 155,025; 198,629",
+          "entity": null,
+          "match": "fuzzy"
+        },
+        {
+          "id": "E4",
+          "slot": "latest_value_usd",
+          "value": "163,428 thousand USD (balance-sheet column date not labeled in source; appears to be the Q1 2026 period, March 31, 2026)",
+          "source_id": "S7",
+          "url": "https://investors.dovercorporation.com/static-files/bb3f2004-e29e-4a44-9a8c-74d8379a3c37",
+          "quote": "Deferred revenue · 163,428 · 155,025",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "latest_value_usd",
+          "value": "155.03M USD as of Dec 31, 2025 (annual balance sheet)",
+          "source_id": "S30",
+          "url": "https://finabase.io/symbol/dov/financials/balance-sheet",
+          "quote": "Deferred Revenue | 155.03M | 198.63M | 194.80M | 256.93M | 227.55M",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "latest_value_usd",
+          "value": "$180,323 thousand (deferred revenue, as of September 30, 2026)",
+          "source_id": "S18",
+          "url": "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+          "quote": "Deferred revenue 180,323 155,025",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E7",
+          "slot": "yoy_change_pct",
+          "value": "Deferred revenue rose from $155,025 thousand at December 31, 2025 to $180,323 thousand at September 30, 2026; the balance sheet does not give a September 30, 2025 comparative, so no year-over-year percentage is stated in the source",
+          "source_id": "S18",
+          "url": "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+          "quote": "Deferred revenue 180,323 155,025",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.tradingkey.com/markets/stocks/dov/balance-sheet",
+          "title": "Dover Corp (DOV) Balance Sheet - Tradingkey.com",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://investors.dovercorporation.com/quarterly-and-other-reports",
+          "title": "Quarterly & Other Reports | Dover Corporation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://investors.dovercorporation.com/annual-reports",
+          "title": "Annual Reports | Financial Information | Investor Relations | Dover Corporation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.financecharts.com/stocks/DOV/balance-sheet",
+          "title": "Dover (DOV) Financials - Balance Sheet - Get Financial Reports for DOV (NYSE: DOV)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-reports-first-quarter-2026-results",
+          "title": "Dover Reports First Quarter 2026 Results | Dover Corporation",
+          "kind": "snippet",
+          "published": "2026-04-23"
+        },
+        {
+          "id": "S6",
+          "url": "https://investors.dovercorporation.com/static-files/bb24e48a-c51e-43b6-8b6d-93816994fd41",
+          "title": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://investors.dovercorporation.com/static-files/bb3f2004-e29e-4a44-9a8c-74d8379a3c37",
+          "title": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://investors.dovercorporation.com/static-files/2d82f0b7-6e24-4cbc-94ca-ef2b8bf42a1a",
+          "title": "Form 10-K for Dover Corp filed 02/13/2026",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-36a02bb5d0b1.html",
+          "title": "Dover posts higher Q2 2026 revenue and profit | DOV Quarterly Report (10-Q)",
+          "kind": "snippet",
+          "published": "2026-07-23"
+        },
+        {
+          "id": "S10",
+          "url": "https://finabase.io/symbol/dov/financials",
+          "title": "DOV - Dover Corporation Financials &amp; Key Statistics | Finabase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.dovercorporation.com/2026overview/",
+          "title": "Dover Corporation 2026 Company Overview",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.dovercorporation.com/2025overview/",
+          "title": "Dover Corporation 2025 Company Overview",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://investors.dovercorporation.com/static-files/b55cd4d2-da74-4088-b366-40cbf9dae710",
+          "title": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://www.dovercorporation.com/news/in-the-news/post/2026/10/22/dover-reports-third-quarter-2026-results",
+          "title": "Dover Reports Third Quarter 2026 Results",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S15",
+          "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000015/dov-20260331.htm",
+          "title": "dov-20260331",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000027/dov-20260630.htm",
+          "title": "dov-20260630",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm",
+          "title": "dov-20260930",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://investors.dovercorporation.com/static-files/70c7b850-78a5-4cf4-9028-2c3b08443dce",
+          "title": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990525000014/dov-20250331.htm",
+          "title": "dov-20250331",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.dovercorporation.com/2024overview/",
+          "title": "Dover Corporation 2024 Company Overview",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://investors.dovercorporation.com/sec-filings/sec-filing/10-q/0000029905-26-000015",
+          "title": "0000029905-26-000015 | 10-Q | Dover Corporation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://equibles.com/stocks/dov/documents/c1e351c5-13b8-48e0-8aee-8e310efcb643",
+          "title": "DOVER Corp (DOV) 10-Q for FY2026 Q3, filed Oct 22, 2026 - Equibles",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S23",
+          "url": "https://stockanalysis.com/stocks/dov/financials/balance-sheet/",
+          "title": "Dover (DOV) Balance Sheet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-e46d484f91d0.html",
+          "title": "Dover revenue rises 10% on strong Q1 demand | DOV Quarterly Report (10-Q)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://beancount.io/ledger/open_ledger/dover?lang=fa",
+          "title": "Dover Corporation Financial Statements FY2024-FY2026Q3",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://www.geminiq.com/stocks/DOV",
+          "title": "DOVER Corp (DOV) Stock Financials &amp; Metrics | GeminIQ",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://www.stocktitan.net/sec-filings/DOV/10-q-dover-corp-quarterly-earnings-report-b33cdcbd164d.html",
+          "title": "Dover Q3 2026 earnings rise 10.4% to $333M | DOV Quarterly Report (10-Q)",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S28",
+          "url": "https://ae.marketscreener.com/quote/stock/DOVER-CORPORATION-12331/finances/",
+          "title": "Dover Corporation: Financial Data Forecasts Estimates and Expectations | DOV | US2600031080 | MarketScreener UAE Emirates",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://investors.dovercorporation.com/sec-filings/sec-filing/10-k/0000029905-25-000006",
+          "title": "0000029905-25-000006 | 10-K | Dover Corporation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://finabase.io/symbol/dov/financials/balance-sheet",
+          "title": "DOV - Dover Corporation Balance Sheet | Finabase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://portfolioslab.com/symbol/DOV/financials",
+          "title": "Dover Corporation (DOV) Revenue: $8.6B TTM | PortfoliosLab",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://beancount.io/ledger/open_ledger/dover",
+          "title": "Dover Corporation Financial Statements FY2024-FY2026Q3",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://dataporium.tech/stocks/DOV/financials",
+          "title": "Dover (DOV) Revenue &amp; Financial Statements | DataPorium",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://www.stocktitan.net/sec-filings/DOV/10-k-dover-corp-files-annual-report-4767d4f5d2c7.html",
+          "title": "Dover details strategy and portfolio shifts in 10-K | DOV SEC Filing - Form 10-K",
+          "kind": "snippet",
+          "published": "2026-02-13"
+        },
+        {
+          "id": "S35",
+          "url": "https://dovercorporation.gcs-web.com/sec-filings/sec-filing/8-k/0000029905-26-000026",
+          "title": "0000029905-26-000026 | 8-K | Dover Corporation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S36",
+          "url": "https://investors.dovercorporation.com/sec-filings/sec-filing/8-k/0000029905-26-000014",
+          "title": "0000029905-26-000014 | 8-K | Dover Corporation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S37",
+          "url": "https://www.globalbankingandfinance.com/markets/dov/annual-report/",
+          "title": "Dover (DOV) Annual Report, Segments &amp; Filings",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://news.alphastreet.com/ticker/dov/sec-filings/",
+          "title": "Dover Corporation (DOV) SEC Filings — 8-K, 10-K, 10-Q | AlphaStreet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-reports-second-quarter-2026-results",
+          "title": "Dover Reports Second Quarter 2026 Results | Dover Corporation",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-reports-third-quarter-2026-results",
+          "title": "Dover Reports Third Quarter 2026 Results | Dover Corporation",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S41",
+          "url": "https://www.digrin.com/stocks/detail/DOV/earnings",
+          "title": "Dover Corporation ( DOV) stock earnings and revenue | Digrin",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S42",
+          "url": "https://www.marketbeat.com/stocks/NYSE/DOV/financials/",
+          "title": "Dover (DOV) Financials 2026 - Income Statement and Balance Sheet",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://beancount.io/blog/2026/10/24/dover-fy2026-q3-earnings-analysis",
+          "title": "Dover FY2026 Q3 Earnings: $2.50 EPS (+14%) as Bookings Beat Shipments in All Five Segments",
+          "kind": "snippet",
+          "published": "2026-10-24"
+        },
+        {
+          "id": "S44",
+          "url": "https://investors.dovercorporation.com/news-releases/news-release-details/dover-announces-fourth-quarter-2026-earnings-release-date",
+          "title": "Dover Announces Fourth Quarter 2026 Earnings Release Date, Conference Call and Webcast | Dover Corporation",
+          "kind": "snippet",
+          "published": "2026-11-23"
+        },
+        {
+          "id": "S45",
+          "url": "https://www.dovercorporation.com/news/corporate-and-financial-news",
+          "title": "Corporate and Financial News | Dover Corporation",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 7,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "sec.gov",
+          "dovercorporation.com"
+        ],
+        "listTask": false,
+        "subject": "Dover Corporation",
+        "confirmed": [
+          "latest_value_usd",
+          "yoy_change_pct"
+        ],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 26,
+          "reputable": 0,
+          "official": 19
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "449",
+  "category": "multi_hop_computed",
+  "task": "What were Dover Corp (DOV)'s deferred revenue, also reported as contract liabilities, at its most recent balance-sheet date, and what was the percentage change compared with the same balance-sheet date one year earlier? Please give the latest value in US dollars and the year-over-year change as a percentage.",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "medium",
+  "combo": "v4b",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$180,323,000\", \"yoy_change_pct\": \"-1.7%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=29905&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

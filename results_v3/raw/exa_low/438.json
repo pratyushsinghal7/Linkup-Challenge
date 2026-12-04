@@ -1,0 +1,122 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "As of December 31, 2025, Shift4 Payments reported long-term debt (the non-current portion) of $4,536 million, compared with $2,154.1 million at December 31, 2024—an increase of approximately 110.6%.",
+  "structured": {
+    "yoy_change_pct": "110.6% increase",
+    "latest_value_usd": "$4,536 million"
+  },
+  "grounding": [
+    {
+      "field": "structured.latest_value_usd",
+      "citations": [
+        {
+          "url": "https://investors.shift4.com/sec-filings/annual-reports/content/0001794669-26-000010/0001794669-26-000010.pdf",
+          "title": "Shift4 Payments 2025 Form 10-K"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.yoy_change_pct",
+      "citations": [
+        {
+          "url": "https://investors.shift4.com/sec-filings/annual-reports/content/0001794669-26-000010/0001794669-26-000010.pdf",
+          "title": "Shift4 Payments 2025 Form 10-K"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.025,
+  "wallSeconds": 9.685186291113496,
+  "raw": {
+    "id": "agent_run_3341d100314a40cb9e3e622bf5f20ea4",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T23:15:37.058Z",
+    "completedAt": "2026-12-03T23:15:45.509Z",
+    "request": {
+      "query": "What was Shift4 Payments, Inc. (NYSE: FOUR)'s long-term debt, non-current portion, on its most recent balance sheet, and what was the percentage change in that figure compared with the same balance-sheet date one year earlier?",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "yoy_change_pct": {
+            "type": "string",
+            "description": "yoy change pct"
+          },
+          "latest_value_usd": {
+            "type": "string",
+            "description": "latest value usd"
+          }
+        }
+      },
+      "effort": "low"
+    },
+    "error": null,
+    "output": {
+      "text": "As of December 31, 2025, Shift4 Payments reported long-term debt (the non-current portion) of $4,536 million, compared with $2,154.1 million at December 31, 2024—an increase of approximately 110.6%.",
+      "structured": {
+        "yoy_change_pct": "110.6% increase",
+        "latest_value_usd": "$4,536 million"
+      },
+      "grounding": [
+        {
+          "field": "structured.latest_value_usd",
+          "citations": [
+            {
+              "url": "https://investors.shift4.com/sec-filings/annual-reports/content/0001794669-26-000010/0001794669-26-000010.pdf",
+              "title": "Shift4 Payments 2025 Form 10-K"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.yoy_change_pct",
+          "citations": [
+            {
+              "url": "https://investors.shift4.com/sec-filings/annual-reports/content/0001794669-26-000010/0001794669-26-000010.pdf",
+              "title": "Shift4 Payments 2025 Form 10-K"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "438",
+  "category": "multi_hop_computed",
+  "task": "What was Shift4 Payments, Inc. (NYSE: FOUR)'s long-term debt, non-current portion, on its most recent balance sheet, and what was the percentage change in that figure compared with the same balance-sheet date one year earlier?",
+  "output_fields": "latest_value_usd, yoy_change_pct",
+  "effort": "low",
+  "combo": "default",
+  "persona": "financial analyst",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "stable",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"latest_value_usd\": \"$4,833,000,000\", \"yoy_change_pct\": \"+20.2%\"}",
+  "acceptable_variants": "Percentage within 0.5 points is fine.",
+  "source_urls": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1794669&type=10-Q",
+  "why_hard": "Needs two figures from two filings plus a calculation."
+}

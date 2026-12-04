@@ -1,0 +1,319 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "completed",
+  "text": "I could not find verifiable evidence for this task.",
+  "structured": null,
+  "grounding": [],
+  "costDollars": 0.00643,
+  "wallSeconds": 4.519808332901448,
+  "raw": {
+    "id": "run_2c16ed7c21bf",
+    "status": "completed",
+    "stopReason": "completed",
+    "query": "Qual è la scadenza per la presentazione delle offerte e il numero ufficiale dell'avviso TED della gara pubblicata dalla Comunità Comprensoriale Valle Isarco - Ufficio tecnico dal titolo \"Italia – Servizi di trattamento e smaltimento di rifiuti urbani e domestici non pericolosi – Recupero e trasporto dei fa\"?",
+    "effort": "low",
+    "preset": "low@v1+spec",
+    "output": {
+      "text": "I could not find verifiable evidence for this task.",
+      "structured": null,
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 3,
+      "searches": 1,
+      "fetches": 0,
+      "inputTokens": 14133,
+      "outputTokens": 33
+    },
+    "costDollars": {
+      "llm": 0.00143,
+      "search": 0.005,
+      "fetch": 0.0,
+      "total": 0.00643
+    },
+    "durationMs": 4519,
+    "trace": {
+      "presetConfig": {
+        "name": "low@v1",
+        "plan": false,
+        "max_plan_queries": 0,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 10,
+        "snippet_chars": 2500,
+        "page_chars": 12000,
+        "gap_rounds": 0,
+        "max_gap_queries": 0,
+        "max_fetches_per_round": 0,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "low",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.05,
+        "row_concurrency": 8
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": true
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 0,
+          "durationMs": 3159,
+          "costDollars": 0.005,
+          "query": "Qual è la scadenza per la presentazione delle offerte e il numero ufficiale dell'avviso TED della gara pubblicata dalla Comunità Comprensoriale Valle Isarco - Ufficio tecnico dal titolo \"Italia – Servizi di trattamento e smaltimento di rifiuti urbani e domestici non pericolosi – Recupero e trasporto dei fa\"?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.bzgeisacktal.it/it/Rifiuti_ingombranti_8",
+            "https://www.bzgeisacktal.it/it/Ambiente_e_Servizi_Tecnici/Ambiente_e_servizi_tecnici/Ufficio_smaltimento_rifiuti",
+            "https://www.bzgeisacktal.it/system/web/gemeindebetrieb.aspx?detailonr=221514891&menuonr=221528901&sprache=3",
+            "https://www.bzgeisacktal.it/system/web/zustaendigkeit.aspx?detailonr=225166737&menuonr=221528901&sprache=3",
+            "https://puntozeroitalia.it/comunita-comprensoriale-valle-isarco-centro-gestione-rifiuti-nazsciaves/",
+            "https://www.ccvalleisarco.it/it/Rifiuti_solidi_urbani",
+            "https://www.ccvalleisarco.it/it/Rifiuti_organici_3",
+            "https://www.bzgeisacktal.it/it/Codici_univoci_6",
+            "https://www.ccvalleisarco.it/it/Ambiente_e_Servizi_Tecnici/Impianti/Centro_gestione_rifiuti_Sciaves",
+            "https://fasi.eu/it/gare/608f719b-7cce-3a9a-b73b-7f31614f9fc2"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "llm",
+          "step": "draft",
+          "startMs": 3159,
+          "durationMs": 684,
+          "costDollars": 0.000668,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 6624,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "spec:rejected",
+          "startMs": 3843,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "unconfirmed": [
+            "tender_deadline",
+            "ted_notice_number"
+          ],
+          "accepted": []
+        },
+        {
+          "kind": "decision",
+          "step": "plan:skipped",
+          "startMs": 3843,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "low@v1: search the task directly"
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 3861,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 0,
+          "kept": 10,
+          "trimmed": 0,
+          "keys": [
+            "comprensoriale",
+            "comunit",
+            "isarco",
+            "italia",
+            "recupero",
+            "servizi",
+            "ufficio",
+            "valle"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 3863,
+          "durationMs": 573,
+          "costDollars": 0.00031,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3041,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 3861,
+          "durationMs": 658,
+          "costDollars": 0.000452,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4468,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 4519,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "rejected": 0,
+          "missingSlots": [
+            "tender_deadline",
+            "ted_notice_number"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "synthesize:skipped",
+          "startMs": 4519,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "no verified evidence"
+        }
+      ],
+      "plan": null,
+      "slots": {
+        "tender_deadline": "string; tender deadline",
+        "ted_notice_number": "string; ted notice number"
+      },
+      "queries": [
+        "Qual è la scadenza per la presentazione delle offerte e il numero ufficiale dell'avviso TED della gara pubblicata dalla Comunità Comprensoriale Valle Isarco - Ufficio tecnico dal titolo \"Italia – Servizi di trattamento e smaltimento di rifiuti urbani e domestici non pericolosi – Recupero e trasporto dei fa\"?"
+      ],
+      "evidence": [],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://www.bzgeisacktal.it/it/Rifiuti_ingombranti_8",
+          "title": "Comunitá Comprensoriale Valle Isarco - Home - Ambiente e Servizi Tecnici - Ambiente e servizi tecnici - Servizi Tecnici",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.bzgeisacktal.it/it/Ambiente_e_Servizi_Tecnici/Ambiente_e_servizi_tecnici/Ufficio_smaltimento_rifiuti",
+          "title": "Comunitá Comprensoriale Valle Isarco - Home - Ambiente e Servizi Tecnici - Ambiente e servizi tecnici - Ufficio smaltimento rifiuti",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://www.bzgeisacktal.it/system/web/gemeindebetrieb.aspx?detailonr=221514891&menuonr=221528901&sprache=3",
+          "title": "Centro Gestione Rifiuti - Comunitá Comprensoriale Valle Isarco - Home - Ambiente e Servizi Tecnici - Gestione dei rifiuti",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://www.bzgeisacktal.it/system/web/zustaendigkeit.aspx?detailonr=225166737&menuonr=221528901&sprache=3",
+          "title": "Comunitá Comprensoriale Valle Isarco - Home - Ambiente e Servizi Tecnici - Ambiente e servizi tecnici - Ufficio smaltimento rifiuti",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://puntozeroitalia.it/comunita-comprensoriale-valle-isarco-centro-gestione-rifiuti-nazsciaves/",
+          "title": "Comunità comprensoriale Valle Isarco - Centro gestione rifiuti…",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.ccvalleisarco.it/it/Rifiuti_solidi_urbani",
+          "title": "Comunitá Comprensoriale Valle Isarco - Home - Ambiente e Servizi Tecnici - Impianti - Centro gestione rifiuti Sciaves",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.ccvalleisarco.it/it/Rifiuti_organici_3",
+          "title": "Comunitá Comprensoriale Valle Isarco - Home - Ambiente e Servizi Tecnici - Ambiente e servizi tecnici - Ufficio smaltimento rifiuti",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.bzgeisacktal.it/it/Codici_univoci_6",
+          "title": "Comunitá Comprensoriale Valle Isarco - Home - Ambiente e Servizi Tecnici - Ambiente e servizi tecnici - Ufficio smaltimento rifiuti",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.ccvalleisarco.it/it/Ambiente_e_Servizi_Tecnici/Impianti/Centro_gestione_rifiuti_Sciaves",
+          "title": "Comunitá Comprensoriale Valle Isarco - Home - Ambiente e Servizi Tecnici - Impianti - Centro gestione rifiuti Sciaves",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://fasi.eu/it/gare/608f719b-7cce-3a9a-b73b-7f31614f9fc2",
+          "title": "Italia - Servizi di trattamento e smaltimento di rifiuti urbani e domestici non pericolosi - Servizio di trattamento e recupero presso impianti autorizzati della frazione di rifiuto verde biodegradabile da sfalci e potature EER 20.02.01 proveniente dal bacino di CLARA S.p.A. - FASI",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 0,
+        "rejectedEvidence": 0,
+        "missingSlots": [
+          "tender_deadline",
+          "ted_notice_number"
+        ],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "speculative": {
+        "accepted": false,
+        "unconfirmed": [
+          "tender_deadline",
+          "ted_notice_number"
+        ],
+        "lenience": "fuzzy"
+      }
+    }
+  },
+  "task_id": "142",
+  "category": "eu_tenders_local_language",
+  "task": "Qual è la scadenza per la presentazione delle offerte e il numero ufficiale dell'avviso TED della gara pubblicata dalla Comunità Comprensoriale Valle Isarco - Ufficio tecnico dal titolo \"Italia – Servizi di trattamento e smaltimento di rifiuti urbani e domestici non pericolosi – Recupero e trasporto dei fa\"?",
+  "output_fields": "tender_deadline, ted_notice_number",
+  "effort": "low",
+  "combo": "default",
+  "persona": "public-sector sales (EU)",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "it",
+  "gold_json": "{\"tender_deadline\": \"2026-11-16\", \"ted_notice_number\": \"780176-2026\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://ted.europa.eu/en/notice/780176-2026",
+  "why_hard": "Non-English procurement notice from the last 3 weeks; lives in the EU tender database."
+}

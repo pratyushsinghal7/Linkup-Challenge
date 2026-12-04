@@ -1,0 +1,178 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "The most recent FDA 510(k) clearances for the three requested company-device pairs are provided as of December 3, 2026.",
+  "structured": {
+    "rows": [
+      {
+        "device": "FOQUS (SONAS®-EMB)",
+        "company": "BURL Concepts, Inc.",
+        "k_number": "K260813"
+      },
+      {
+        "device": "VENTANA MMR IHC Panel",
+        "company": "Roche Tissue Diagnostics, Inc.",
+        "k_number": "K260776"
+      },
+      {
+        "device": "NeuroAlign",
+        "company": "Medivis, Inc.",
+        "k_number": "K261997"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K260813",
+          "title": "FDA 510(k) Premarket Notification — FOQUS (SONAS®-EMB)"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K261997",
+          "title": "FDA 510(k) Premarket Notification — NeuroAlign"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.025,
+  "wallSeconds": 6.5372565826401114,
+  "raw": {
+    "id": "agent_run_4dde79a2fbea4ee586c219c04b2cf92e",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T23:15:18.818Z",
+    "completedAt": "2026-12-03T23:15:24.749Z",
+    "request": {
+      "query": "Could you look up the FDA 510(k) number for the most recent clearance of each company and device in the rows provided, returning the k_number for the first, second, and third rows (rows [0], [1], and [2])?",
+      "input": {
+        "data": [
+          {
+            "device": "FOQUS (SONAS®-EMB)",
+            "company": "BURL Concepts, Inc."
+          },
+          {
+            "device": "VENTANA MMR IHC Panel",
+            "company": "Roche Tissue Diagnostics, Inc."
+          },
+          {
+            "device": "NeuroAlign",
+            "company": "Medivis, Inc."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "device": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "k_number": {
+                  "type": "string",
+                  "description": "k number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "low"
+    },
+    "error": null,
+    "output": {
+      "text": "The most recent FDA 510(k) clearances for the three requested company-device pairs are provided as of December 3, 2026.",
+      "structured": {
+        "rows": [
+          {
+            "device": "FOQUS (SONAS®-EMB)",
+            "company": "BURL Concepts, Inc.",
+            "k_number": "K260813"
+          },
+          {
+            "device": "VENTANA MMR IHC Panel",
+            "company": "Roche Tissue Diagnostics, Inc.",
+            "k_number": "K260776"
+          },
+          {
+            "device": "NeuroAlign",
+            "company": "Medivis, Inc.",
+            "k_number": "K261997"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K260813",
+              "title": "FDA 510(k) Premarket Notification — FOQUS (SONAS®-EMB)"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K261997",
+              "title": "FDA 510(k) Premarket Notification — NeuroAlign"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "418",
+  "category": "enrichment_rows",
+  "task": "Could you look up the FDA 510(k) number for the most recent clearance of each company and device in the rows provided, returning the k_number for the first, second, and third rows (rows [0], [1], and [2])?",
+  "output_fields": "k_number",
+  "effort": "low",
+  "combo": "default",
+  "persona": "medtech sales enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"BURL Concepts, Inc.\", \"device\": \"FOQUS (SONAS\\u00ae-EMB)\"}, {\"company\": \"Roche Tissue Diagnostics, Inc.\", \"device\": \"VENTANA MMR IHC Panel\"}, {\"company\": \"Medivis, Inc.\", \"device\": \"NeuroAlign\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].k_number\": \"K260813\", \"[1].k_number\": \"K260776\", \"[2].k_number\": \"K261997\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260813 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K260776 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261997",
+  "why_hard": "Three recent clearances at once."
+}

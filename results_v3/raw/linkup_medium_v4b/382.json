@@ -1,0 +1,2420 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "**No grant could be verified as matching all criteria.** None of the evidence confirms a new NIH award to the Veterans Health Administration with an award notice date between September 17 and October 31, 2026, so no PI names are reported.\n\nThe VA-affiliated awards found either have no notice date or fall outside the window:\n- **Charlie M. Wray** (I01HX003855-01A2, San Francisco VA): funding period begins October 2025, not 2026 [E9].\n- **Maribel Plasencia** (IK2RD000521-01A2, Houston VA): funding period July 2026 – June 2031, with no notice date stated [E10].\n- **Karen H. Seal** (I21HX003886-01A1): funding period March 2025 – December 2026 [E12].\n- **Kara Zivin** [E14], **Laura A. Petersen** (2025–2029) [E24], **Saul J. Weiner** (2025–2028) [E21] and **Jeffrey Alexander Freiberg** (2025–2030) [E8]: no award notice dates are given.\n- **Bryant England** and **John Davis** received October 2026 funds from VA Medical Center-Omaha, but these are IPA arrangements, not NIH awards [E1, E2].\n\nIdentifying qualifying grants would require a NIH RePORTER search filtered by award notice date and VHA organization.",
+  "structured": {
+    "grants": null
+  },
+  "grounding": [],
+  "costDollars": 0.169934,
+  "wallSeconds": 40.363281457684934,
+  "raw": {
+    "id": "run_8329293d4e0d",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Which new NIH research grants with award notice dates between September 17, 2026 and October 31, 2026 were awarded to the Veterans Health Administration, and who is the principal investigator on each one?",
+    "effort": "medium",
+    "preset": "medium@v3[worker=claude-haiku-5-5+synth=claude-opus-5-5]*+spec",
+    "output": {
+      "text": "**No grant could be verified as matching all criteria.** None of the evidence confirms a new NIH award to the Veterans Health Administration with an award notice date between September 17 and October 31, 2026, so no PI names are reported.\n\nThe VA-affiliated awards found either have no notice date or fall outside the window:\n- **Charlie M. Wray** (I01HX003855-01A2, San Francisco VA): funding period begins October 2025, not 2026 [E9].\n- **Maribel Plasencia** (IK2RD000521-01A2, Houston VA): funding period July 2026 – June 2031, with no notice date stated [E10].\n- **Karen H. Seal** (I21HX003886-01A1): funding period March 2025 – December 2026 [E12].\n- **Kara Zivin** [E14], **Laura A. Petersen** (2025–2029) [E24], **Saul J. Weiner** (2025–2028) [E21] and **Jeffrey Alexander Freiberg** (2025–2030) [E8]: no award notice dates are given.\n- **Bryant England** and **John Davis** received October 2026 funds from VA Medical Center-Omaha, but these are IPA arrangements, not NIH awards [E1, E2].\n\nIdentifying qualifying grants would require a NIH RePORTER search filtered by award notice date and VHA organization.",
+      "structured": {
+        "grants": null
+      },
+      "grounding": []
+    },
+    "usage": {
+      "llmCalls": 26,
+      "searches": 22,
+      "fetches": 0,
+      "inputTokens": 102502,
+      "outputTokens": 16001
+    },
+    "costDollars": {
+      "llm": 0.059934,
+      "search": 0.11,
+      "fetch": 0.0,
+      "total": 0.169934
+    },
+    "durationMs": 40363,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v3[worker=claude-haiku-5-5+synth=claude-opus-5-5]*",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "default",
+          "agent": "v1"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2789,
+          "costDollars": 0.000302,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1116,
+          "outputTokens": 380,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2789,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "grants[].pi_name"
+          ],
+          "queries": [
+            "NIH RePORTER new awards Veterans Affairs Veterans Health Administration award notice date September 2026 principal investigator",
+            "NIH grant awarded to VA Medical Center October 2026 project start principal investigator list",
+            "NIH RePORTER organization Department of Veterans Affairs Veterans Health Administration fiscal year 2026 new projects",
+            "Veterans Health Administration NIH grant award notice September 2026 project number PI name",
+            "VA Office of Research and Development NIH subaward or direct award 2026 principal investigator announcement"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 2,
+          "durationMs": 3021,
+          "costDollars": 0.005,
+          "query": "Which new NIH research grants with award notice dates between September 17, 2026 and October 31, 2026 were awarded to the Veterans Health Administration, and who is the principal investigator on each one?",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+            "https://federalreporter.nih.gov/",
+            "https://grants.nih.gov/grants/policy/nihgps/HTML5/section_5/5_the_notice_of_award.htm",
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://reporter.nih.gov/",
+            "https://report.nih.gov/faqs",
+            "https://www.ci2i.research.va.gov/CI2IRESEARCH/pi/Leah_Backhus.asp",
+            "https://www.va.gov/eastern-colorado-health-care/staff-profiles/michael-bade/",
+            "https://www.va.gov/eastern-colorado-health-care/staff-profiles/jennifer-stevens-lapsley/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3026,
+          "durationMs": 1520,
+          "costDollars": 0.005,
+          "query": "NIH grant awarded to VA Medical Center October 2026 project start principal investigator list",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.unmc.edu/newsroom/2026/10/08/medical-research-highlights-october-2026/",
+            "https://grants.nih.gov/grants/guide/pa-files/PA-25-301.html",
+            "https://www.grants.nih.gov/grants/guide/pa-files/PA-25-305.html",
+            "https://explore.moonbase.biz/awards/NIH_10861565",
+            "https://explore.moonbase.biz/awards/NIH_10976434",
+            "https://explore.moonbase.biz/awards/NIH_11052053",
+            "https://explore.moonbase.biz/awards/NIH_10999636",
+            "https://explore.moonbase.biz/awards/NIH_10794508",
+            "https://explore.moonbase.biz/awards/NIH_10948926",
+            "https://explore.moonbase.biz/awards/NIH_11105916"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3027,
+          "durationMs": 1527,
+          "costDollars": 0.005,
+          "query": "VA Office of Research and Development NIH subaward or direct award 2026 principal investigator announcement",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://casrai.org/guides/va-research",
+            "https://www.research.va.gov/programs/womens_health/bircwh.cfm",
+            "https://www.research.va.gov/",
+            "https://www.va.gov/houston-health-care/research-and-development-rd/va-research-for-research-professionals/",
+            "https://akta.pro/company-profiles/000nkc7/boston-va-research-institute",
+            "https://www.va.gov/houston-health-care/research-and-development-rd/research-request-for-applications-and-program-announcements/",
+            "https://grantedai.com/grants/va-merit-award-health-services-research-development-u-s-department-of-veterans-affairs-94985e07",
+            "https://www.umaryland.edu/spa/spa-notices-archive/important-nih-updates-april-2026/",
+            "https://www.umaryland.edu/spa/spa-notices-archive/key-nih-notices-january-2026/",
+            "https://www.aamc.org/about-us/biomedical-research/publication/tracking-nih-awards-fy-2026-0"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3027,
+          "durationMs": 1598,
+          "costDollars": 0.005,
+          "query": "Veterans Health Administration NIH grant award notice September 2026 project number PI name",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://reporter.nih.gov/project-details/10308157",
+            "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-01-033.html",
+            "https://grants.nih.gov/funding/nih-guide-for-grants-and-contracts?DocNum=PA-19-042",
+            "https://www.sciencedocs.com/nih-reporter/",
+            "https://apify.com:443/scrapemint/nih-grant-finder",
+            "https://reporter.nih.gov/project-details/10119573",
+            "https://reporter.nih.gov/",
+            "https://apify.com/nexgenwatch/nih-reporter-grant-award-delta",
+            "https://casrai.org/guides/nih-award-search-nih-reporter"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3027,
+          "durationMs": 1641,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER organization Department of Veterans Affairs Veterans Health Administration fiscal year 2026 new projects",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/",
+            "https://department.va.gov/wp-content/uploads/2025/07/FY26-Volume-4-Construction-and-Long-Range-Capital-Plan.pdf",
+            "https://reporter.nih.gov/project-details/11246600",
+            "https://report.nih.gov/",
+            "https://www.research.va.gov/about/find_research_projects.cfm",
+            "https://department.va.gov/wp-content/uploads/2025/06/2026-Budget-in-Brief.pdf",
+            "https://www.libraries.rutgers.edu/databases/nih_reporter",
+            "https://reporter.nih.gov/advanced-search",
+            "https://casrai.org/news/nih-multi-year-funding-expanded-reporting-gold-standard-science-2026",
+            "https://www.newsweek.com/va-making-major-changes-to-boost-services-to-veterans-heres-whats-planned-11952999"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 3025,
+          "durationMs": 1978,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new awards Veterans Affairs Veterans Health Administration award notice date September 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/7997984",
+            "https://reporter.nih.gov/project-details/11243058&gsessionid=-OFcdMDhfzOhQdCHWdlQ0WMYaR1pz3yGvWndtpj-UtgCjzUQS-jEQw",
+            "https://report.nih.gov/faqs",
+            "https://api.reporter.nih.gov/",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=",
+            "https://agingresearch.news/organisation/veterans-health-administration",
+            "https://federalreporter.nih.gov/",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes",
+            "https://casrai.org/guides/nih-award-search-nih-reporter"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 5110,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 19,
+          "kept": 34,
+          "trimmed": 2,
+          "keys": [
+            "2026",
+            "administration",
+            "health",
+            "october",
+            "september",
+            "veterans"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5112,
+          "durationMs": 624,
+          "costDollars": 0.000277,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2717,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5111,
+          "durationMs": 2107,
+          "costDollars": 0.000675,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5001,
+          "outputTokens": 349,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5112,
+          "durationMs": 2181,
+          "costDollars": 0.000601,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4099,
+          "outputTokens": 383,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5110,
+          "durationMs": 2798,
+          "costDollars": 0.000694,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4383,
+          "outputTokens": 511,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5111,
+          "durationMs": 5044,
+          "costDollars": 0.000891,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3968,
+          "outputTokens": 989,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5111,
+          "durationMs": 5528,
+          "costDollars": 0.001055,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4623,
+          "outputTokens": 1185,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 10639,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 6,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "llm",
+          "step": "slices",
+          "startMs": 10639,
+          "durationMs": 1374,
+          "costDollars": 0.000179,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 690,
+          "outputTokens": 219,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1:site",
+          "startMs": 12013,
+          "durationMs": 1423,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new award Veterans Affairs Health Administration principal investigator September 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://reporter.nih.gov/project-details/8865960",
+            "https://reporter.nih.gov/project-details/7870543",
+            "https://reporter.nih.gov/project-details/8738352",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/project-details/10425145",
+            "https://reporter.nih.gov/project-details/10804856",
+            "https://reporter.nih.gov/project-details/10012520",
+            "https://reporter.nih.gov/project-details/10922563",
+            "https://reporter.nih.gov/project-details/10346455"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1",
+          "startMs": 12016,
+          "durationMs": 1577,
+          "costDollars": 0.005,
+          "query": "Veterans Health Administration NIH award notice date October 2026 new project PI",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-01-033.html",
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes",
+            "https://grantprobe.com/articles/nih-standard-due-dates-funding-cycles-2026",
+            "https://www.slideserve.com/waldo/veterans-health-administration-research-opportunities",
+            "https://pavir.org/resources/nih-announcements/",
+            "https://reporter.nih.gov/",
+            "https://grantsights.com/blog/nih-grants-complete-guide",
+            "https://grantsights.com/blog/nih-grant-deadlines"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1",
+          "startMs": 12015,
+          "durationMs": 1637,
+          "costDollars": 0.005,
+          "query": "VA Office of Research and Development NIH grant awarded October 2026 Veterans Health Administration principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes/past-policy-notices/va-fa-costs",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC4887273/",
+            "https://casrai.org/guides/va-research",
+            "https://grantedai.com/grants/health-services-research-and-development-hsr-d-pilot-program-va-office-of-research-and-development-va-ca4d9a8a",
+            "https://explore.moonbase.biz/awards/NIH_11242990",
+            "https://www.va.gov/MINNEAPOLISRESEARCH/orientation/pi_funding.asp",
+            "https://explore.moonbase.biz/awards/NIH_10976416",
+            "https://www.federalgrantswire.com/research-and-development.html",
+            "https://explore.moonbase.biz/awards/NIH_10943903",
+            "https://explore.moonbase.biz/awards/NIH_10897741"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1:site",
+          "startMs": 12015,
+          "durationMs": 1707,
+          "costDollars": 0.005,
+          "query": "Veterans Health Administration NIH award notice date October 2026 new project PI",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://reporter.nih.gov/project-details/10805814",
+            "https://reporter.nih.gov/project-details/9834082",
+            "https://reporter.nih.gov/project-details/10588292",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/project-details/9620889",
+            "https://reporter.nih.gov/project-details/10124480",
+            "https://reporter.nih.gov/project-details/8865960",
+            "https://reporter.nih.gov/project-details/10589390",
+            "https://reporter.nih.gov/project-details/7870543"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1:site",
+          "startMs": 12015,
+          "durationMs": 2064,
+          "costDollars": 0.005,
+          "query": "VA Medical Center NIH grant awarded late September 2026 Veterans Health Administration sub-award principal investigator",
+          "depth": "standard",
+          "results": 8,
+          "urls": [
+            "https://grants.nih.gov/grants/guide/pa-files/par-18-929.html",
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes/past-policy-notices/va-fa-costs",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2025/06/check-out-these-public-federal-funding-databases-to-learn-more-about-funding-at-nih-and-other-federal-agencies",
+            "https://grants.nih.gov/grants/policy/nihgps/html5/section_17/17.3_va-university_affiliations.htm",
+            "https://grants.nih.gov/grants/guide/rfa-files/RFA-AT-24-004.html",
+            "https://grants.nih.gov/grants/how-to-apply-application-guide/forms-i/general-forms-i.pdf",
+            "https://grants.nih.gov/grants/guide/rfa-files/rfa-at-17-001.html",
+            "https://grants.nih.gov/grants/guide/rfa-files/RFA-AT-24-002.html"
+          ],
+          "domains": [
+            "grants.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1",
+          "startMs": 12016,
+          "durationMs": 2203,
+          "costDollars": 0.005,
+          "query": "VA Medical Center NIH grant awarded late September 2026 Veterans Health Administration sub-award principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://explore.moonbase.biz/awards/NIH_11193210",
+            "https://www.gao.gov/assets/gao-20-570.pdf",
+            "https://explore.moonbase.biz/awards/NIH_11415404",
+            "https://explore.moonbase.biz/awards/NIH_11175344",
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes/past-policy-notices/va-fa-costs",
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://explore.moonbase.biz/awards/NIH_11073007",
+            "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710565",
+            "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710637",
+            "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710282"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1",
+          "startMs": 12015,
+          "durationMs": 2527,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER new award Veterans Affairs Health Administration principal investigator September 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://reporter.nih.gov/project-details/8865960",
+            "https://report.nih.gov/faqs",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=",
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://www.va.gov/iron-mountain-health-care/news-releases/",
+            "https://www.va.gov/hines-health-care/news-releases/",
+            "https://www.va.gov/boston-health-care/news-releases/",
+            "https://reporter.nih.gov/project-details/11243058",
+            "https://reporter.nih.gov/project-details/10909798"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice1:site",
+          "startMs": 12014,
+          "durationMs": 2680,
+          "costDollars": 0.005,
+          "query": "VA Office of Research and Development NIH grant awarded October 2026 Veterans Health Administration principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141707759",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710671",
+            "https://cherp.research.va.gov/CHERP/people/walid-gellad.asp",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141709952",
+            "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710587",
+            "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710671",
+            "https://cherp.research.va.gov/CHERP/people/steven-weisbord.asp",
+            "https://www.research.va.gov/programs/womens_health/bircwh.cfm",
+            "https://www.research.va.gov/about/find_research_projects.cfm",
+            "https://www.research.va.gov/isrm/shared_docs/resources.cfm"
+          ],
+          "domains": [
+            "research.va.gov"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 14927,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 12,
+          "kept": 51,
+          "trimmed": 3,
+          "keys": [
+            "2026",
+            "administration",
+            "health",
+            "october",
+            "september",
+            "veterans"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14928,
+          "durationMs": 1452,
+          "costDollars": 0.000458,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3575,
+          "outputTokens": 200,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14929,
+          "durationMs": 1598,
+          "costDollars": 0.000394,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2307,
+          "outputTokens": 327,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14928,
+          "durationMs": 1912,
+          "costDollars": 0.000464,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3825,
+          "outputTokens": 163,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14928,
+          "durationMs": 2988,
+          "costDollars": 0.000656,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3658,
+          "outputTokens": 581,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14929,
+          "durationMs": 3159,
+          "costDollars": 0.000714,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4105,
+          "outputTokens": 607,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14927,
+          "durationMs": 4079,
+          "costDollars": 0.000936,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 6214,
+          "outputTokens": 629,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14928,
+          "durationMs": 4537,
+          "costDollars": 0.000834,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3958,
+          "outputTokens": 877,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14929,
+          "durationMs": 5436,
+          "costDollars": 0.00093,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4131,
+          "outputTokens": 1034,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 14929,
+          "durationMs": 8413,
+          "costDollars": 0.001394,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4302,
+          "outputTokens": 1928,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 23344,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 13,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "slices:round",
+          "startMs": 23344,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "round": 1,
+          "newItems": 13,
+          "total": 18
+        },
+        {
+          "kind": "llm",
+          "step": "slices",
+          "startMs": 23345,
+          "durationMs": 1468,
+          "costDollars": 0.000225,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1054,
+          "outputTokens": 240,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2:site",
+          "startMs": 24817,
+          "durationMs": 1284,
+          "costDollars": 0.005,
+          "query": "Health Services Research and Development VA award notice 2026 NIH grant Veterans Affairs Medical Center PI September October 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/search/FGxAjxRLm0-7iItpqV1wDA/project-details/9664466",
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://reporter.nih.gov/project-details/8278355",
+            "https://reporter.nih.gov/project-details/8484990",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/project-details/9757619",
+            "https://reporter.nih.gov/project-details/10012520",
+            "https://reporter.nih.gov/project-details/10182749",
+            "https://reporter.nih.gov/project-details/10308254",
+            "https://reporter.nih.gov/advanced-search"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2",
+          "startMs": 24817,
+          "durationMs": 1548,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER Veterans Health Administration new award notice date September 2026 October 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://reporter.nih.gov/",
+            "https://report.nih.gov/faqs",
+            "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+            "https://report.nih.gov/award/index.cfm",
+            "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes",
+            "https://casrai.org/guides/nih-award-search-nih-reporter",
+            "https://reporter.nih.gov/advanced-search",
+            "https://apify.com/transparent_meteorite/nih-research-grants-awarded",
+            "https://akta.pro/company-profiles/004io88/nih-funding"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2",
+          "startMs": 24818,
+          "durationMs": 1602,
+          "costDollars": 0.005,
+          "query": "NIH grant awarded VA Medical Center award notice date October 2026 principal investigator VHA",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/advanced-search",
+            "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=",
+            "https://explore.moonbase.biz/awards/NIH_11175344",
+            "https://explore.moonbase.biz/awards/NIH_10938032",
+            "https://explore.moonbase.biz/awards/NIH_11415404",
+            "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements",
+            "https://explore.moonbase.biz/awards/NIH_10910022",
+            "https://explore.moonbase.biz/awards/NIH_11111188",
+            "https://explore.moonbase.biz/awards/NIH_10992056"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2:site",
+          "startMs": 24815,
+          "durationMs": 1663,
+          "costDollars": 0.005,
+          "query": "NIH grant awarded VA Medical Center award notice date October 2026 principal investigator VHA",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/8278355",
+            "https://reporter.nih.gov/project-details/10425145",
+            "https://api.reporter.nih.gov/",
+            "https://reporter.nih.gov/project-details/10308254",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/project-details/10308157",
+            "https://reporter.nih.gov/project-details/8678378",
+            "https://reporter.nih.gov/advanced-search",
+            "https://reporter.nih.gov/matchmaker",
+            "https://reporter.nih.gov/project_info_results.cfm?aid=9862154&icde=0"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2:site",
+          "startMs": 24816,
+          "durationMs": 1907,
+          "costDollars": 0.005,
+          "query": "VHA Rehabilitation Research and Development Service new award September 17 2026 October 31 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://reporter.nih.gov/project-details/8678378",
+            "https://reporter.nih.gov/project-details/9394573",
+            "https://reporter.nih.gov/project-details/9143545",
+            "https://reporter.nih.gov/project-details/8783090",
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://reporter.nih.gov/project-details/10069452",
+            "https://reporter.nih.gov/project-details/10064813",
+            "https://reporter.nih.gov/project-details/9292786",
+            "https://reporter.nih.gov/project-details/10536800",
+            "https://reporter.nih.gov/project-details/9836160"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2:site",
+          "startMs": 24813,
+          "durationMs": 1988,
+          "costDollars": 0.005,
+          "query": "NIH RePORTER Veterans Health Administration new award notice date September 2026 October 2026 principal investigator",
+          "depth": "standard",
+          "results": 9,
+          "urls": [
+            "https://reporter.nih.gov/search/FGxAjxRLm0-7iItpqV1wDA/project-details/9664466",
+            "https://reporter.nih.gov/project-details/11219736",
+            "https://api.reporter.nih.gov/",
+            "https://reporter.nih.gov/project-details/8865960",
+            "https://reporter.nih.gov/",
+            "https://reporter.nih.gov/project-details/10172949",
+            "https://reporter.nih.gov/project-details/10012520",
+            "https://reporter.nih.gov/project-details/7997984",
+            "https://reporter.nih.gov/advanced-search"
+          ],
+          "domains": [
+            "reporter.nih.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2",
+          "startMs": 24819,
+          "durationMs": 2513,
+          "costDollars": 0.005,
+          "query": "VHA Rehabilitation Research and Development Service new award September 17 2026 October 31 2026 principal investigator",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://aptcenter.research.va.gov/APTCENTERRESEARCH/news/2015/Dr_Majerus_Award_Vascular_Signals.asp",
+            "https://grantedai.com/grants/health-services-research-and-development-hsr-d-pilot-program-va-office-of-research-and-development-va-ca4d9a8a",
+            "https://en.wikipedia.org/wiki/Rehabilitation_Research_and_Development_Service",
+            "https://grantedai.com/grants/va-merit-award-health-services-research-development-u-s-department-of-veterans-affairs-94985e07",
+            "https://www.slideserve.com/waldo/veterans-health-administration-research-opportunities",
+            "https://aptcenter.research.va.gov/APTCENTERRESEARCH/news/2015/Dr_Majerus_Award_Vascular_Signals.asp",
+            "https://www.research.va.gov/resources/policies/ProgramGuide-1203-RRD.pdf",
+            "https://www.research.va.gov/resources/policies/handbooks.cfm",
+            "https://en.wikipedia.org/wiki/Rehabilitation_Research_and_Development_Service",
+            "https://www.research.va.gov/isrm/rrdt/magnuson.cfm"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:slice2",
+          "startMs": 24820,
+          "durationMs": 2847,
+          "costDollars": 0.005,
+          "query": "Health Services Research and Development VA award notice 2026 NIH grant Veterans Affairs Medical Center PI September October 2026",
+          "depth": "standard",
+          "results": 10,
+          "urls": [
+            "https://beta.nih.gov/allofus/about/partners",
+            "https://grantmetric.com/insights/veterans-grants-2026",
+            "https://grantedai.com/grants/health-services-research-and-development-hsr-d-pilot-program-va-office-of-research-and-development-va-ca4d9a8a",
+            "https://www.slideserve.com/waldo/veterans-health-administration-research-opportunities",
+            "https://news.va.gov/17203/achieving-equality-in-health-care-through-award-winning-research/",
+            "https://www.hsrd.research.va.gov/research/portfolio_description.cfm?Sulu=7",
+            "https://department.va.gov/advisory-committee-management/health-systems-research-service-merit-review-board/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC11063092/",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC10173728/",
+            "https://beta.nih.gov/allofus/about/partners"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefilter",
+          "startMs": 27825,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "dropped": 17,
+          "kept": 38,
+          "trimmed": 2,
+          "keys": [
+            "2026",
+            "administration",
+            "health",
+            "october",
+            "september",
+            "veterans"
+          ]
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 27826,
+          "durationMs": 2197,
+          "costDollars": 0.000683,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5103,
+          "outputTokens": 346,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 27826,
+          "durationMs": 2825,
+          "costDollars": 0.000834,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 6225,
+          "outputTokens": 423,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 27826,
+          "durationMs": 2884,
+          "costDollars": 0.000593,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3567,
+          "outputTokens": 472,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 27825,
+          "durationMs": 3215,
+          "costDollars": 0.000957,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 6771,
+          "outputTokens": 560,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 27827,
+          "durationMs": 4279,
+          "costDollars": 0.000535,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1995,
+          "outputTokens": 670,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 27827,
+          "durationMs": 5082,
+          "costDollars": 0.000985,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 4653,
+          "outputTokens": 1040,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 27827,
+          "durationMs": 5159,
+          "costDollars": 0.000916,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 3334,
+          "outputTokens": 1165,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 32987,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 7,
+          "rejected": 0,
+          "missingSlots": []
+        },
+        {
+          "kind": "decision",
+          "step": "slices:round",
+          "startMs": 32987,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "round": 2,
+          "newItems": 7,
+          "total": 25
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 32987,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every slot has verified evidence"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 32987,
+          "durationMs": 7375,
+          "costDollars": 0.042752,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 7128,
+          "outputTokens": 712,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "grants[].pi_name",
+            "description": "Principal investigator name for each new NIH research grant with award notice date between 2026-09-17 and 2026-10-31 awarded to a Veterans Health Administration facility or VA medical center"
+          }
+        ],
+        "queries": [
+          {
+            "q": "NIH RePORTER new awards Veterans Affairs Veterans Health Administration award notice date September 2026 principal investigator",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH grant awarded to VA Medical Center October 2026 project start principal investigator list",
+            "depth": "standard"
+          },
+          {
+            "q": "NIH RePORTER organization Department of Veterans Affairs Veterans Health Administration fiscal year 2026 new projects",
+            "depth": "standard"
+          },
+          {
+            "q": "Veterans Health Administration NIH grant award notice September 2026 project number PI name",
+            "depth": "standard"
+          },
+          {
+            "q": "VA Office of Research and Development NIH subaward or direct award 2026 principal investigator announcement",
+            "depth": "standard"
+          }
+        ],
+        "official_sites": [
+          "reporter.nih.gov",
+          "grants.nih.gov"
+        ],
+        "direct_urls": []
+      },
+      "slots": {
+        "grants[].pi_name": "string"
+      },
+      "queries": [
+        "Which new NIH research grants with award notice dates between September 17, 2026 and October 31, 2026 were awarded to the Veterans Health Administration, and who is the principal investigator on each one?",
+        "NIH RePORTER new awards Veterans Affairs Veterans Health Administration award notice date September 2026 principal investigator",
+        "NIH grant awarded to VA Medical Center October 2026 project start principal investigator list",
+        "NIH RePORTER organization Department of Veterans Affairs Veterans Health Administration fiscal year 2026 new projects",
+        "Veterans Health Administration NIH grant award notice September 2026 project number PI name",
+        "VA Office of Research and Development NIH subaward or direct award 2026 principal investigator announcement",
+        "NIH RePORTER new award Veterans Affairs Health Administration principal investigator September 2026",
+        "VA Office of Research and Development NIH grant awarded October 2026 Veterans Health Administration principal investigator",
+        "Veterans Health Administration NIH award notice date October 2026 new project PI",
+        "VA Medical Center NIH grant awarded late September 2026 Veterans Health Administration sub-award principal investigator",
+        "NIH RePORTER Veterans Health Administration new award notice date September 2026 October 2026 principal investigator",
+        "NIH grant awarded VA Medical Center award notice date October 2026 principal investigator VHA",
+        "VHA Rehabilitation Research and Development Service new award September 17 2026 October 31 2026 principal investigator",
+        "Health Services Research and Development VA award notice 2026 NIH grant Veterans Affairs Medical Center PI September October 2026"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "grants[].pi_name",
+          "value": "Bryant England, MD, PhD (listed as recipient of $63,166 from VA Medical Center-Omaha; not an NIH award with a notice date in the Sept 17–Oct 31, 2026 window per source)",
+          "source_id": "S18",
+          "url": "https://www.unmc.edu/newsroom/2026/10/08/medical-research-highlights-october-2026/",
+          "quote": "Bryant England, MD, PhD, internal medicine-rheumatology, received a grant of $63,166 from VA Medical Center-Omaha for the Kwizerimana Merit IPA 2026-2028.",
+          "entity": "Kwizerimana Merit IPA 2026-2028 (VA Medical Center-Omaha)",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "grants[].pi_name",
+          "value": "John Davis, PhD (received $140,425 from VA Medical Center-Omaha as an IPA for Rachel Reith)",
+          "source_id": "S18",
+          "url": "https://www.unmc.edu/newsroom/2026/10/08/medical-research-highlights-october-2026/",
+          "quote": "John Davis, PhD, obstetrics and gynecology, received a grant of $140,425 from VA Medical Center-Omaha as an IPA for Rachel Reith.",
+          "entity": "VA Medical Center-Omaha IPA for Rachel Reith",
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "grants[].pi_name",
+          "value": "Dr. Zivin (surname only; award notice date not stated in source)",
+          "source_id": "S1",
+          "url": "https://reporter.nih.gov/project-details/11219736",
+          "quote": "Dr. Zivin's has demonstrated her contributions to these areas through her externally funded research with support from VA Health Services Research and Development (HSR&D)",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "grants[].pi_name",
+          "value": "Jennifer Stevens-Lapsley (PI); VA-funded; award notice date not stated in source, so not confirmed within Sep 17–Oct 31, 2026",
+          "source_id": "S9",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/jennifer-stevens-lapsley/",
+          "quote": "**Role:** PI",
+          "entity": "Multicomponent Telerehabilitation to Engage Veterans in Effective Self-Management of Complex Health Conditions",
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "grants[].pi_name",
+          "value": "Jennifer Stevens-Lapsley (PI, with Co-I Michael Bade); VA-funded; award notice date not stated in source",
+          "source_id": "S9",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/jennifer-stevens-lapsley/",
+          "quote": "**Role:** PI; Co-I: Michael Bade",
+          "entity": "Improving Rehabilitation for Veterans After Total Knee Arthroplasty Using Individualized Recovery Trajectories",
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "grants[].pi_name",
+          "value": "Jennifer Stevens-Lapsley (PI; funder listed as Veterans Affairs; source gives no award notice date, so it cannot be placed in the Sept 17 to Oct 31, 2026 window)",
+          "source_id": "S8",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/michael-bade/",
+          "quote": "**Role:** Co-I; PI: Jennifer Stevens-Lapsley",
+          "entity": "Improving Rehabilitation for Veterans After Total Knee Arthroplasty Using Individualized Recovery Trajectories",
+          "match": "exact"
+        },
+        {
+          "id": "E7",
+          "slot": "grants[].pi_name",
+          "value": "Kathryn Colbert Coate (Pancreatic islet alpha cell response to insulin resistance and type 2 diabetes; institution Veterans Health Administration, TN; duration 2023–2026; no award notice date given in source)",
+          "source_id": "S74",
+          "url": "https://explore.moonbase.biz/awards/NIH_10943903",
+          "quote": "Principal investigator Kathryn Colbert Coate Funding — Duration 2023–2026",
+          "entity": "Kathryn Colbert Coate",
+          "match": "exact"
+        },
+        {
+          "id": "E8",
+          "slot": "grants[].pi_name",
+          "value": "Jeffrey Alexander Freiberg (Understanding the role of arginine metabolism in antibiotic treatment failure during Staphylococcus aureus infections; Veterans Health Administration; duration 2025–2030; no award notice date given in source)",
+          "source_id": "S74",
+          "url": "https://explore.moonbase.biz/awards/NIH_10943903",
+          "quote": "Jeffrey Alexander Freiberg · 2025–2030",
+          "entity": "Jeffrey Alexander Freiberg",
+          "match": "exact"
+        },
+        {
+          "id": "E9",
+          "slot": "grants[].pi_name",
+          "value": "Charlie M Wray, DO MS",
+          "source_id": "S94",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710565",
+          "quote": "Charlie M Wray, DO MS San Francisco VA Medical Center, San Francisco, CA Funding Period: October 2025 - September 2029",
+          "entity": "NIH Reporter grant I01HX003855-01A2 (IIR 23-097, VA Heart Failure study)",
+          "match": "exact"
+        },
+        {
+          "id": "E10",
+          "slot": "grants[].pi_name",
+          "value": "Maribel Plasencia (Michael E. DeBakey VA Medical Center, Houston, TX; funding period July 2026 - June 2031; award notice date not stated in source)",
+          "source_id": "S95",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710637",
+          "quote": "Maribel Plasencia, PhD MS BA Michael E. DeBakey VA Medical Center, Houston, TX Funding Period: July 2026 - June 2031",
+          "entity": "IK2RD000521-01A2",
+          "match": "exact"
+        },
+        {
+          "id": "E11",
+          "slot": "grants[].pi_name",
+          "value": "Dr. Zivin (principal investigator; award notice date not stated in source)",
+          "source_id": "S1",
+          "url": "https://reporter.nih.gov/project-details/11219736",
+          "quote": "Dr. Zivin's has demonstrated her contributions to these areas through her externally funded research with support from VA Health Services Research and Development (HSR&D), National Institutes of Health (NIH)",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E12",
+          "slot": "grants[].pi_name",
+          "value": "Karen H Seal, MD MPH (San Francisco VA Medical Center); award notice date not stated in source",
+          "source_id": "S96",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710282",
+          "quote": "Karen H Seal, MD MPH San Francisco VA Medical Center, San Francisco, CA Funding Period: March 2025 - December 2026",
+          "entity": "I21HX003886-01A1",
+          "match": "exact"
+        },
+        {
+          "id": "E13",
+          "slot": "grants[].pi_name",
+          "value": "Kath Bogie",
+          "source_id": "S92",
+          "url": "https://explore.moonbase.biz/awards/NIH_11175344",
+          "quote": "Kath Bogie",
+          "entity": "Kath Bogie (Louis Stokes Cleveland VA Medical Center; duration 2017–2025, no award notice date in window stated)",
+          "match": "exact"
+        },
+        {
+          "id": "E14",
+          "slot": "grants[].pi_name",
+          "value": "Kara Zivin",
+          "source_id": "S72",
+          "url": "https://explore.moonbase.biz/awards/NIH_10976416",
+          "quote": "Kara Zivin",
+          "entity": "HSR&D Research Career Scientist Award (Zivin, VHA, MI)",
+          "match": "exact"
+        },
+        {
+          "id": "E15",
+          "slot": "grants[].pi_name",
+          "value": "Lillian Chiang Min",
+          "source_id": "S72",
+          "url": "https://explore.moonbase.biz/awards/NIH_10976416",
+          "quote": "Lillian Chiang Min · 2023–2026",
+          "entity": "Resilience to Covid-19 Disrupted Chronic Condition Care for Older Veterans At Risk of Hospitalization",
+          "match": "exact"
+        },
+        {
+          "id": "E16",
+          "slot": "grants[].pi_name",
+          "value": "Garth Strohbehn",
+          "source_id": "S72",
+          "url": "https://explore.moonbase.biz/awards/NIH_10976416",
+          "quote": "Garth Strohbehn · 2025–2029",
+          "entity": "Democratically Designed Optimal Dosing Regimens To Combat Overuse",
+          "match": "exact"
+        },
+        {
+          "id": "E17",
+          "slot": "grants[].pi_name",
+          "value": "Matthew Chinman",
+          "source_id": "S75",
+          "url": "https://explore.moonbase.biz/awards/NIH_10897741",
+          "quote": "Matthew Chinman",
+          "entity": "HSR&D Research Career Scientist Award (Chinman, VHA, PA)",
+          "match": "exact"
+        },
+        {
+          "id": "E18",
+          "slot": "grants[].pi_name",
+          "value": "Alicia M. Koontz",
+          "source_id": "S93",
+          "url": "https://explore.moonbase.biz/awards/NIH_11073007",
+          "quote": "Alicia M. Koontz",
+          "entity": "Research Career Scientist (Koontz, VHA, PA)",
+          "match": "exact"
+        },
+        {
+          "id": "E19",
+          "slot": "grants[].pi_name",
+          "value": "Rory A. Cooper",
+          "source_id": "S93",
+          "url": "https://explore.moonbase.biz/awards/NIH_11073007",
+          "quote": "Rory A. Cooper · 2023–2027",
+          "entity": "Development of a socially connected exercise system for wheelchair users",
+          "match": "exact"
+        },
+        {
+          "id": "E20",
+          "slot": "grants[].pi_name",
+          "value": "Dr. Major (surname only, as named in source; PI for project 8678378)",
+          "source_id": "S124",
+          "url": "https://reporter.nih.gov/project-details/8678378",
+          "quote": "Importantly, these results will provide the basis for the submission of two VA Merit Awards that will be instrumental in transitioning Dr. Major to the role of an independent investigator",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E21",
+          "slot": "grants[].pi_name",
+          "value": "Saul J. Weiner (NIH award NIH_10992056, duration 2025–2028; award notice date not stated in source)",
+          "source_id": "S123",
+          "url": "https://explore.moonbase.biz/awards/NIH_10992056",
+          "quote": "Saul J. Weiner",
+          "entity": "Jesse Brown VA Medical Center",
+          "match": "exact"
+        },
+        {
+          "id": "E22",
+          "slot": "grants[].pi_name",
+          "value": "Lisa Callegari, MD, MPH",
+          "source_id": "S135",
+          "url": "https://reporter.nih.gov/project-details/10172949",
+          "quote": "Lisa Callegari, MD, MPH is a postdoctoral HSR&D fellow at VA Puget Sound",
+          "entity": "Reproductive Planning for Women Veterans (project 10172949)",
+          "match": "exact"
+        },
+        {
+          "id": "E23",
+          "slot": "grants[].pi_name",
+          "value": "Dr. Blalock",
+          "source_id": "S113",
+          "url": "https://reporter.nih.gov/project-details/10182749",
+          "quote": "Dr. Blalock seeks to refine a telehealth intervention and acquire necessary training throughout this CDA-2 proposal",
+          "entity": "RePORTER project 10182749 (CVD and alcohol misuse intervention)",
+          "match": "exact"
+        },
+        {
+          "id": "E24",
+          "slot": "grants[].pi_name",
+          "value": "Laura A Petersen (Michael E Debakey VA Medical Center; duration 2025–2029; no award notice date shown in source)",
+          "source_id": "S122",
+          "url": "https://explore.moonbase.biz/awards/NIH_11111188",
+          "quote": "Laura A Petersen",
+          "entity": "Leveraging Electronic Health Record Data for Inpatient Nurse Workforce Management: A Mixed Methods Study (NIH_11111188, Michael E Debakey VA Medical Center)",
+          "match": "exact"
+        },
+        {
+          "id": "E25",
+          "slot": "grants[].pi_name",
+          "value": "Steven A. Gard (Jesse Brown VA Medical Center; duration 2022–2026; no award notice date shown in source)",
+          "source_id": "S121",
+          "url": "https://explore.moonbase.biz/awards/NIH_10910022",
+          "quote": "Steven A. Gard",
+          "entity": "Effect of Prosthetic Foot-Ankle Stiffness on Standing and Walking Performance in Transfemoral Prosthesis Users (NIH_10910022, Jesse Brown VA Medical Center)",
+          "match": "exact"
+        },
+        {
+          "id": "E26",
+          "slot": "grants[].pi_name",
+          "value": "Jean C. Beckham (Durham VA Medical Center; duration 2020–2026; no award notice date shown in source)",
+          "source_id": "S119",
+          "url": "https://explore.moonbase.biz/awards/NIH_10938032",
+          "quote": "Jean C. Beckham",
+          "entity": "Functional Outcomes of Cannabis Use (FOCUS) in Veterans with Posttraumatic Stress Disorder (NIH_10938032, Durham VA Medical Center)",
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://reporter.nih.gov/project-details/11219736",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://report.nih.gov/award/index.cfm?distr=&fm=&fy=2025&ic=&om=n&orgid=&ot=&pid=&rfa=&state=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://federalreporter.nih.gov/",
+          "title": "Federal RePORTER - Smart Search: Find federal agencies scientific awards data from this easy to use seamless search interface.",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://grants.nih.gov/grants/policy/nihgps/HTML5/section_5/5_the_notice_of_award.htm",
+          "title": "5 Notice of Award",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://reporter.nih.gov/",
+          "title": "RePORT RePORTER - NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://report.nih.gov/faqs",
+          "title": "Frequently Asked Questions (FAQs) | RePORT",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.ci2i.research.va.gov/CI2IRESEARCH/pi/Leah_Backhus.asp",
+          "title": "Leah Backhus, MD, MPH, FACS - Center for Innovation to Implementation (Ci2i)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/michael-bade/",
+          "title": "Michael Bade | VA Eastern Colorado Health Care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2025-04-25"
+        },
+        {
+          "id": "S9",
+          "url": "https://www.va.gov/eastern-colorado-health-care/staff-profiles/jennifer-stevens-lapsley/",
+          "title": "Jennifer Stevens-Lapsley | VA Eastern Colorado Health Care | Veterans Affairs",
+          "kind": "snippet",
+          "published": "2025-10-23"
+        },
+        {
+          "id": "S10",
+          "url": "https://reporter.nih.gov/project-details/7997984",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://reporter.nih.gov/project-details/11243058&gsessionid=-OFcdMDhfzOhQdCHWdlQ0WMYaR1pz3yGvWndtpj-UtgCjzUQS-jEQw",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://api.reporter.nih.gov/",
+          "title": "NIH RePORTER API",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://report.nih.gov/award/index.cfm?ot=&fy=2025&state=&ic=&fm=&orgid=&distr=&rfa=&om=n&pid=",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://agingresearch.news/organisation/veterans-health-administration",
+          "title": "Veterans Health Administration: aging research, grants and people",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026",
+          "title": "Year: 2026 | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes",
+          "title": "Notices of NIH Policy Changes | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://casrai.org/guides/nih-award-search-nih-reporter",
+          "title": "NIH RePORTER: How to Search Awards by PI & Project — CASRAI",
+          "kind": "snippet",
+          "published": "2026-07-18"
+        },
+        {
+          "id": "S18",
+          "url": "https://www.unmc.edu/newsroom/2026/10/08/medical-research-highlights-october-2026/",
+          "title": "Medical research highlights, October 2026 | Newsroom | University of Nebraska Medical Center",
+          "kind": "snippet",
+          "published": "2026-10-08"
+        },
+        {
+          "id": "S19",
+          "url": "https://grants.nih.gov/grants/guide/pa-files/PA-25-301.html",
+          "title": "PA-25-301: NIH Research Project Grant (Parent R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://www.grants.nih.gov/grants/guide/pa-files/PA-25-305.html",
+          "title": "PA-25-305: NIH Research Project Grant (Parent R01 Clinical Trial Required)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S21",
+          "url": "https://explore.moonbase.biz/awards/NIH_10861565",
+          "title": "Multilevel Veteran-centric Intervention to Improve Precision Oncology — Becker, Daniel J, VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S22",
+          "url": "https://explore.moonbase.biz/awards/NIH_10976434",
+          "title": "HSR&amp;D Senior Research Career Scientist Award — Hynes, Denise M., PORTLAND VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S23",
+          "url": "https://explore.moonbase.biz/awards/NIH_11052053",
+          "title": "Promoting a Diverse VA Research Workforce along the Translational Research Continuum — Hundt, Natalie E, MICHAEL E DEBAKEY VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S24",
+          "url": "https://explore.moonbase.biz/awards/NIH_10999636",
+          "title": "RR&amp;D Research Career Scientist Award — Bogie, Kath, LOUIS STOKES CLEVELAND VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S25",
+          "url": "https://explore.moonbase.biz/awards/NIH_10794508",
+          "title": "CSRD Research Career Scientist Award Application — Beckham, Jean C., DURHAM VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S26",
+          "url": "https://explore.moonbase.biz/awards/NIH_10948926",
+          "title": "BLR&amp;D Research Career Scientist Award Application — Wu, Xue-Ru, VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S27",
+          "url": "https://explore.moonbase.biz/awards/NIH_11105916",
+          "title": "BLR&amp;D Research Career Scientist Award Application — Dong, Zheng, CHARLIE NORWOOD VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S28",
+          "url": "https://department.va.gov/wp-content/uploads/2025/07/FY26-Volume-4-Construction-and-Long-Range-Capital-Plan.pdf",
+          "title": "U.S. DEPARTMENT OF VETERANS AFFAIRS FY 2026 BUDGET SUBMISSION Construction,",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S29",
+          "url": "https://reporter.nih.gov/project-details/11246600",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S30",
+          "url": "https://report.nih.gov/",
+          "title": "Home | RePORT",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S31",
+          "url": "https://www.research.va.gov/about/find_research_projects.cfm",
+          "title": "Find VA Research Articles and Projects in PubMed Central and NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S32",
+          "url": "https://department.va.gov/wp-content/uploads/2025/06/2026-Budget-in-Brief.pdf",
+          "title": "U.S. DEPARTMENT OF VETERANS AFFAIRS FY 2026 BUDGET SUBMISSION Budget in Brief",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S33",
+          "url": "https://www.libraries.rutgers.edu/databases/nih_reporter",
+          "title": "NIH RePORTER | Rutgers University Libraries",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S34",
+          "url": "https://reporter.nih.gov/advanced-search",
+          "title": "Advanced Projects Search",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S35",
+          "url": "https://casrai.org/news/nih-multi-year-funding-expanded-reporting-gold-standard-science-2026",
+          "title": "NIH Multi-Year Funding: 2026 Data and RePORTER — CASRAI",
+          "kind": "snippet",
+          "published": "2026-12-02"
+        },
+        {
+          "id": "S36",
+          "url": "https://www.newsweek.com/va-making-major-changes-to-boost-services-to-veterans-heres-whats-planned-11952999",
+          "title": "VA Making Major Changes to Boost Services to Veterans—Here’s What’s Planned - Newsweek",
+          "kind": "snippet",
+          "published": "2026-05-14"
+        },
+        {
+          "id": "S37",
+          "url": "https://reporter.nih.gov/project-details/10308157",
+          "title": "Mindful Hand Hygiene to Reduce Infections ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S38",
+          "url": "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-01-033.html",
+          "title": "NOT-OD-01-033: INTELLECTUAL PROPERTY REPORTING FOR NIH GRANTEES THAT ALSO HAVE INVOLVEMENT WITH THE VETERAN’S ADMINISTRATION [DEPARTMENT OF VETERAN’S AFFAIRS]",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S39",
+          "url": "https://grants.nih.gov/funding/nih-guide-for-grants-and-contracts?DocNum=PA-19-042",
+          "title": "NIH Guide for Grants and Contracts | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S40",
+          "url": "https://www.sciencedocs.com/nih-reporter/",
+          "title": "On the Road to NIH SBIR/STTR Grant Success- The NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S41",
+          "url": "https://apify.com:443/scrapemint/nih-grant-finder",
+          "title": "NIH RePORTER API: Research Grant and PI Search · Apify",
+          "kind": "snippet",
+          "published": "2026-07-18"
+        },
+        {
+          "id": "S42",
+          "url": "https://reporter.nih.gov/project-details/10119573",
+          "title": "Project Details",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S43",
+          "url": "https://apify.com/nexgenwatch/nih-reporter-grant-award-delta",
+          "title": "NIH RePORTER Grant Awards Scraper | NexGen Watch · Apify",
+          "kind": "snippet",
+          "published": "2026-07-25"
+        },
+        {
+          "id": "S44",
+          "url": "https://casrai.org/guides/va-research",
+          "title": "VA Research: ORD Programs, Eligibility and How to Apply",
+          "kind": "snippet",
+          "published": "2026-10-29"
+        },
+        {
+          "id": "S45",
+          "url": "https://www.research.va.gov/programs/womens_health/bircwh.cfm",
+          "title": "VA & NIH announce new partnership to advance Women’s Health research",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S46",
+          "url": "https://www.research.va.gov/",
+          "title": "Office of Research & Development",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S47",
+          "url": "https://www.va.gov/houston-health-care/research-and-development-rd/va-research-for-research-professionals/",
+          "title": "VA Research for Research Professionals | VA Houston health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S48",
+          "url": "https://akta.pro/company-profiles/000nkc7/boston-va-research-institute",
+          "title": "Boston VA Research Institute company profile: firmographics, business model, customers, competitors | akta.pro",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S49",
+          "url": "https://www.va.gov/houston-health-care/research-and-development-rd/research-request-for-applications-and-program-announcements/",
+          "title": "Research Request for Applications and Program Announcements | VA Houston health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S50",
+          "url": "https://grantedai.com/grants/va-merit-award-health-services-research-development-u-s-department-of-veterans-affairs-94985e07",
+          "title": "VA Merit Award Health Services Research Development (2026) | Granted AI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S51",
+          "url": "https://www.umaryland.edu/spa/spa-notices-archive/important-nih-updates-april-2026/",
+          "title": "Important NIH Updates April 2026 - Research and Development",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S52",
+          "url": "https://www.umaryland.edu/spa/spa-notices-archive/key-nih-notices-january-2026/",
+          "title": "Key NIH Notices January 2026 - Research and Development",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S53",
+          "url": "https://www.aamc.org/about-us/biomedical-research/publication/tracking-nih-awards-fy-2026-0",
+          "title": "Tracking NIH Awards in FY 2026 | AAMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S54",
+          "url": "https://reporter.nih.gov/project-details/8865960",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S55",
+          "url": "https://reporter.nih.gov/project-details/7870543",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S56",
+          "url": "https://reporter.nih.gov/project-details/8738352",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S57",
+          "url": "https://reporter.nih.gov/project-details/10425145",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S58",
+          "url": "https://reporter.nih.gov/project-details/10804856",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S59",
+          "url": "https://reporter.nih.gov/project-details/10012520",
+          "title": "westlund-high, karin n. - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S60",
+          "url": "https://reporter.nih.gov/project-details/10922563",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S61",
+          "url": "https://reporter.nih.gov/project-details/10346455",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S62",
+          "url": "https://grantprobe.com/articles/nih-standard-due-dates-funding-cycles-2026",
+          "title": "NIH R01 and R21 Deadlines 2026: Funding Cycles | GrantProbe",
+          "kind": "snippet",
+          "published": "2026-06-10"
+        },
+        {
+          "id": "S63",
+          "url": "https://www.slideserve.com/waldo/veterans-health-administration-research-opportunities",
+          "title": "PPT - Veterans Health Administration Research Opportunities PowerPoint Presentation - ID:1690542",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S64",
+          "url": "https://pavir.org/resources/nih-announcements/",
+          "title": "PAVIR NIH Announcements",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S65",
+          "url": "https://grantsights.com/blog/nih-grants-complete-guide",
+          "title": "NIH Grants 2026 | R01, K Awards, R21, R35, SBIR",
+          "kind": "snippet",
+          "published": "2026-04-04"
+        },
+        {
+          "id": "S66",
+          "url": "https://grantsights.com/blog/nih-grant-deadlines",
+          "title": "NIH Deadlines 2026-2027: Standard Due Dates for R01, R21 | Grantsights",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S67",
+          "url": "https://grants.nih.gov/policy-and-compliance/notice-of-policy-changes/past-policy-notices/va-fa-costs",
+          "title": "Facilities and Administrative Costs on Grants to Academic Institutions for Research Conducted at Veteran Administration Sites | Grants &amp; Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S68",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4887273/",
+          "title": "Veterans Affairs (VA) Office of Research and Development (ORD): Research Programs and Emerging Opportunities in Digestive Diseases Research - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S69",
+          "url": "https://grantedai.com/grants/health-services-research-and-development-hsr-d-pilot-program-va-office-of-research-and-development-va-ca4d9a8a",
+          "title": "Health Services Research and Development (HSR&D) Pilot Program (2026) | Granted AI",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S70",
+          "url": "https://explore.moonbase.biz/awards/NIH_11242990",
+          "title": "Virtual Care Consortium of Research (VC CORE) - COR-20-199 — Sherman, Scott E, VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S71",
+          "url": "https://www.va.gov/MINNEAPOLISRESEARCH/orientation/pi_funding.asp",
+          "title": "New Investigator Orientation: Research Funding - Minneapolis VA Health Care System Research Service",
+          "kind": "snippet",
+          "published": "2022-03-24"
+        },
+        {
+          "id": "S72",
+          "url": "https://explore.moonbase.biz/awards/NIH_10976416",
+          "title": "HSR&amp;D Research Career Scientist Award — Zivin, Kara, VETERANS HEALTH ADMINISTRATION | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S73",
+          "url": "https://www.federalgrantswire.com/research-and-development.html",
+          "title": "Research and Development - Federal Grants Wire",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S74",
+          "url": "https://explore.moonbase.biz/awards/NIH_10943903",
+          "title": "Pancreatic islet alpha cell response to insulin resistance and type 2 diabetes — Coate, Kathryn Colbert, VETERANS HEALTH ADMINISTRATION | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S75",
+          "url": "https://explore.moonbase.biz/awards/NIH_10897741",
+          "title": "HSR&amp;D Research Career Scientist Award — Chinman, Matthew, VETERANS HEALTH ADMINISTRATION | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S76",
+          "url": "https://reporter.nih.gov/project-details/10805814",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S77",
+          "url": "https://reporter.nih.gov/project-details/9834082",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S78",
+          "url": "https://reporter.nih.gov/project-details/10588292",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S79",
+          "url": "https://reporter.nih.gov/project-details/9620889",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S80",
+          "url": "https://reporter.nih.gov/project-details/10124480",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S81",
+          "url": "https://reporter.nih.gov/project-details/10589390",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S82",
+          "url": "https://grants.nih.gov/grants/guide/pa-files/par-18-929.html",
+          "title": "Expired PAR-18-929: High-Priority Areas for Research Leveraging EHR and Large-Scale Data (R01 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S83",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2025/06/check-out-these-public-federal-funding-databases-to-learn-more-about-funding-at-nih-and-other-federal-agencies",
+          "title": "Check Out These Public Federal Funding Databases to Learn More About Funding at NIH and Other Federal Agencies | Grants &amp; Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S84",
+          "url": "https://grants.nih.gov/grants/policy/nihgps/html5/section_17/17.3_va-university_affiliations.htm",
+          "title": "17.3 VA-University Affiliations",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S85",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-AT-24-004.html",
+          "title": "Expired RFA-AT-24-004: NIH-DoD-VA Pain Management Collaboratory Pragmatic and/or Implementation Science Demonstration Projects ((UG3/UH3) Clinical Trial Required)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S86",
+          "url": "https://grants.nih.gov/grants/how-to-apply-application-guide/forms-i/general-forms-i.pdf",
+          "title": "FORMS VERSION I SERIES Released: December, 2025 GENERAL INSTRUCTIONS FOR NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S87",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/rfa-at-17-001.html",
+          "title": "Expired RFA-AT-17-001: NIH-DoD-VA Pain Management Collaboratory - Pragmatic Clinical Trials Demonstration Projects (UG3/UH3)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S88",
+          "url": "https://grants.nih.gov/grants/guide/rfa-files/RFA-AT-24-002.html",
+          "title": "Expired RFA-AT-24-002: Limited Competition: NIH-DoD-VA Pain Management Collaboratory - Coordinating Center (U24 Clinical Trial Not Allowed)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S89",
+          "url": "https://explore.moonbase.biz/awards/NIH_11193210",
+          "title": "Biomarkers for pressure injury risk following spinal cord injury: Development of a multi-scalar predictive model for personalized preventive health care — Bogie, Kath, LOUIS STOKES CLEVELAND VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S90",
+          "url": "https://www.gao.gov/assets/gao-20-570.pdf",
+          "title": "VA RESEARCH Opportunities Exist to Strengthen Partnerships and Guide Decision-",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S91",
+          "url": "https://explore.moonbase.biz/awards/NIH_11415404",
+          "title": "Effect of Prosthetic Foot-Ankle Stiffness on Standing and Walking Performance in Transfemoral Prosthesis Users — Gard, Steven A., JESSE BROWN VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S92",
+          "url": "https://explore.moonbase.biz/awards/NIH_11175344",
+          "title": "Toward smart personalized electrotherapy for enhanced healing of ischemic wounds — Bogie, Kath, LOUIS STOKES CLEVELAND VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S93",
+          "url": "https://explore.moonbase.biz/awards/NIH_11073007",
+          "title": "Research Career Scientist — Koontz, Alicia M., VETERANS HEALTH ADMINISTRATION | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S94",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710565",
+          "title": "IIR 23-097 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-09-02"
+        },
+        {
+          "id": "S95",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710637",
+          "title": "HSR4-024-25M &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-09-02"
+        },
+        {
+          "id": "S96",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710282",
+          "title": "PPO 23-106 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-09-02"
+        },
+        {
+          "id": "S97",
+          "url": "https://www.va.gov/iron-mountain-health-care/news-releases/",
+          "title": "News releases | VA Iron Mountain health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S98",
+          "url": "https://www.va.gov/hines-health-care/news-releases/",
+          "title": "News Releases | VA Hines health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S99",
+          "url": "https://www.va.gov/boston-health-care/news-releases/",
+          "title": "News releases | VA Boston health care | Veterans Affairs",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S100",
+          "url": "https://reporter.nih.gov/project-details/11243058",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S101",
+          "url": "https://reporter.nih.gov/project-details/10909798",
+          "title": "Efficacy and Safety of Stellate Ganglion Block for Post- ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S102",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141707759",
+          "title": "CDA 19-349 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-09-02"
+        },
+        {
+          "id": "S103",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141710671",
+          "title": "MRA0-005-25W &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-10-19"
+        },
+        {
+          "id": "S104",
+          "url": "https://cherp.research.va.gov/CHERP/people/walid-gellad.asp",
+          "title": "Walid Gellad, MD, MPH - Center for Healthcare Evaluation, Research, and Promotion",
+          "kind": "snippet",
+          "published": "2020-04-16"
+        },
+        {
+          "id": "S105",
+          "url": "https://www.hsrd.research.va.gov/research/cda_abstracts.cfm?Project_ID=2141709952",
+          "title": "RCS 23-081 &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-10-29"
+        },
+        {
+          "id": "S106",
+          "url": "https://www.hsrd.research.va.gov/research/abstracts.cfm?Project_ID=2141710587",
+          "title": "MRA0-002-24W &ndash; HSR Study",
+          "kind": "snippet",
+          "published": "2026-09-02"
+        },
+        {
+          "id": "S107",
+          "url": "https://cherp.research.va.gov/CHERP/people/steven-weisbord.asp",
+          "title": "Steven Weisbord, MD, MSc - Center for Healthcare Evaluation, Research, and Promotion",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S108",
+          "url": "https://www.research.va.gov/isrm/shared_docs/resources.cfm",
+          "title": "BLRD/CSRD Resources For the VA Research Community",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S109",
+          "url": "https://reporter.nih.gov/search/FGxAjxRLm0-7iItpqV1wDA/project-details/9664466",
+          "title": "Center for Health Equity Research and Promotion (CHERP)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S110",
+          "url": "https://reporter.nih.gov/project-details/8278355",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S111",
+          "url": "https://reporter.nih.gov/project-details/8484990",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S112",
+          "url": "https://reporter.nih.gov/project-details/9757619",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S113",
+          "url": "https://reporter.nih.gov/project-details/10182749",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S114",
+          "url": "https://reporter.nih.gov/project-details/10308254",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S115",
+          "url": "https://grants.nih.gov/news-events/nih-extramural-nexus-news",
+          "title": "NIH Extramural Nexus (News) | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S116",
+          "url": "https://report.nih.gov/award/index.cfm",
+          "title": "NIH Awards by Location and Organization - NIH Research Portfolio Online Reporting Tools (RePORT)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S117",
+          "url": "https://apify.com/transparent_meteorite/nih-research-grants-awarded",
+          "title": "NIH Research Grants Awarded Tracker: NIH Grants Scraper · Apify",
+          "kind": "snippet",
+          "published": "2026-10-22"
+        },
+        {
+          "id": "S118",
+          "url": "https://akta.pro/company-profiles/004io88/nih-funding",
+          "title": "NIH Funding company profile: firmographics, business model, customers, competitors | akta.pro",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S119",
+          "url": "https://explore.moonbase.biz/awards/NIH_10938032",
+          "title": "Functional Outcomes of Cannabis Use (FOCUS) in Veterans withPosttraumatic Stress Disorder — Beckham, Jean C., DURHAM VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S120",
+          "url": "https://grants.nih.gov/funding/explore-nih-opportunities/parent-announcements",
+          "title": "Parent and Other Broad Announcements for Investigator-Initiated Grant Applications | Grants & Funding",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S121",
+          "url": "https://explore.moonbase.biz/awards/NIH_10910022",
+          "title": "Effect of Prosthetic Foot-Ankle Stiffness on Standing and Walking Performance in Transfemoral Prosthesis Users — Gard, Steven A., JESSE BROWN VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S122",
+          "url": "https://explore.moonbase.biz/awards/NIH_11111188",
+          "title": "Leveraging Electronic Health Record Data for Inpatient Nurse Workforce Management: A Mixed Methods Study — Petersen, Laura A, MICHAEL E DEBAKEY VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S123",
+          "url": "https://explore.moonbase.biz/awards/NIH_10992056",
+          "title": "A Simulation Effectiveness Study of Clinical Decision Support Tools to Prevent Contextual Errors in Medical Decision Making — Weiner, Saul J., JESSE BROWN VA MEDICAL CENTER | Moonbase",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S124",
+          "url": "https://reporter.nih.gov/project-details/8678378",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S125",
+          "url": "https://reporter.nih.gov/matchmaker",
+          "title": "NIH RePORTER Matchmaker",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S126",
+          "url": "https://reporter.nih.gov/project_info_results.cfm?aid=9862154&icde=0",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S127",
+          "url": "https://reporter.nih.gov/project-details/9394573",
+          "title": "Project Details - NIH RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S128",
+          "url": "https://reporter.nih.gov/project-details/9143545",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S129",
+          "url": "https://reporter.nih.gov/project-details/8783090",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S130",
+          "url": "https://reporter.nih.gov/project-details/10069452",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S131",
+          "url": "https://reporter.nih.gov/project-details/10064813",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S132",
+          "url": "https://reporter.nih.gov/project-details/9292786",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S133",
+          "url": "https://reporter.nih.gov/project-details/10536800",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S134",
+          "url": "https://reporter.nih.gov/project-details/9836160",
+          "title": "RePORT ⟩ RePORTER",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S135",
+          "url": "https://reporter.nih.gov/project-details/10172949",
+          "title": "Reproductive Planning for Women Veterans",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S136",
+          "url": "https://aptcenter.research.va.gov/APTCENTERRESEARCH/news/2015/Dr_Majerus_Award_Vascular_Signals.asp",
+          "title": "APT Center Researcher Receives Award To Evaluate Vascular Access Techniques - Advanced Platform Technology Center",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S137",
+          "url": "https://en.wikipedia.org/wiki/Rehabilitation_Research_and_Development_Service",
+          "title": "Rehabilitation Research and Development Service",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S138",
+          "url": "https://www.research.va.gov/resources/policies/ProgramGuide-1203-RRD.pdf",
+          "title": "VHA Program Guide 1203.00 Rehabilitation Research and ...",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S139",
+          "url": "https://www.research.va.gov/resources/policies/handbooks.cfm",
+          "title": "Program Guides, VHA Directive and Handbooks -- 1200 series",
+          "kind": "snippet",
+          "published": "2025-12-16"
+        },
+        {
+          "id": "S140",
+          "url": "https://www.research.va.gov/isrm/rrdt/magnuson.cfm",
+          "title": "Paul B. Magnuson Award for Outstanding Achievement in Rehabilitation Research and Development",
+          "kind": "snippet",
+          "published": "2025-06-17"
+        },
+        {
+          "id": "S141",
+          "url": "https://beta.nih.gov/allofus/about/partners",
+          "title": "Partners | All of Us | NIH",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S142",
+          "url": "https://grantmetric.com/insights/veterans-grants-2026",
+          "title": "Grants for Veterans 2026: Business, Housing &amp; VA | GrantMetric",
+          "kind": "snippet",
+          "published": "2026-03-16"
+        },
+        {
+          "id": "S143",
+          "url": "https://news.va.gov/17203/achieving-equality-in-health-care-through-award-winning-research/",
+          "title": "Achieving Equality in Health Care through Award-Winning Research - VA News",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S144",
+          "url": "https://www.hsrd.research.va.gov/research/portfolio_description.cfm?Sulu=7",
+          "title": "Capacity Building",
+          "kind": "snippet",
+          "published": "2026-10-24"
+        },
+        {
+          "id": "S145",
+          "url": "https://department.va.gov/advisory-committee-management/health-systems-research-service-merit-review-board/",
+          "title": "Health Systems Research Service Merit Review Board - Advisory Committee Management Office",
+          "kind": "snippet",
+          "published": "2026-02-11"
+        },
+        {
+          "id": "S146",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11063092/",
+          "title": "Participation of Veterans Affairs Medical Centers in veteran‐centric community‐based service navigation networks: A mixed methods study - PMC",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S147",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10173728/",
+          "title": "Comparison of cat and human calcium oxalate monohydrate kidney stone matrix proteomes - PMC",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 26,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      }
+    }
+  },
+  "task_id": "382",
+  "category": "exhaustive_lists",
+  "task": "Which new NIH research grants with award notice dates between September 17, 2026 and October 31, 2026 were awarded to the Veterans Health Administration, and who is the principal investigator on each one?",
+  "output_fields": "grants[].pi_name",
+  "effort": "medium",
+  "combo": "v4b",
+  "persona": "academic partnerships / BD",
+  "schema_json": "{\"type\": \"object\", \"properties\": {\"grants\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"pi_name\": {\"type\": \"string\"}}}}}}",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"grants[].pi_name\": \"ABDEL LATIF, AHMED ; ABISAMBRA, JOSE FRANCISCO; ATASOY, ULUS ; BAGGE, COURTNEY L; BASMAJIAN, CHRISTINE M; BLACKWELL, TIMOTHY S.; BREMNER, JAMES DOUGLAS\"}",
+  "acceptable_variants": "80% of names counts as correct; name order and middle initials don't matter.",
+  "source_urls": "https://reporter.nih.gov/",
+  "why_hard": "Complete list from NIH RePORTER for a past window."
+}

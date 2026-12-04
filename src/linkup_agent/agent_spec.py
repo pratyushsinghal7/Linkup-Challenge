@@ -138,8 +138,9 @@ class SpeculativeResearcher:
         if not r.slots:
             r.slots, r.slot_desc = ["answer"], {"answer": "the direct answer to the task"}
         # t=0: draft search and (speculatively) the planner, in parallel.
-        if r.preset.plan:
-            r._plan_future = asyncio.create_task(r._plan_impl()) if hasattr(r, "_plan_impl") else None
+        r._plan_future = None
+        if r.preset.plan:  # low effort has no planner
+            r._plan_future = asyncio.create_task(r._plan_impl())
         draft_q = _Query(r.search_text, r.preset.first_depth, "search:initial")
         await r._search_round([draft_q])
         draft_srcs = [r.ledger.sources[i] for i in list(r.dirty)]

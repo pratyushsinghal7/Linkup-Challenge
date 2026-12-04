@@ -1,0 +1,186 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Amounts reported as sold in each company's most recent SEC Form D disclosure, in the requested row order. These are issuer-reported private-offering amounts as of the respective filing dates.",
+  "structured": {
+    "rows": [
+      {
+        "company": "Elvictor Group, Inc.",
+        "amount_raised_usd": "$200,000"
+      },
+      {
+        "company": "DIVIROD, Inc.",
+        "amount_raised_usd": "$2,150,000"
+      },
+      {
+        "company": "Great Many, Inc.",
+        "amount_raised_usd": "$7,799,984"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1741489/000121390026124036/0001213900-26-124036.txt",
+          "title": "SEC Form D — Elvictor Group, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1733728/000173372826000004/0001733728-26-000004.txt",
+          "title": "SEC Form D/A — DIVIROD, Inc."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/0002161214-26-000001.txt",
+          "title": "SEC Form D — Great Many, Inc."
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.025,
+  "wallSeconds": 9.81894987495616,
+  "raw": {
+    "id": "agent_run_6496dd57fb43407aa5e498f25e53b337",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T23:15:07.719Z",
+    "completedAt": "2026-12-03T23:15:16.716Z",
+    "request": {
+      "query": "For each of the three companies listed in the rows (indexed 0, 1, and 2), what amount did it report raising in its most recent private fundraise according to its SEC disclosure? Please give the amount in USD for each one, in the order of the rows: [0].amount_raised_usd, [1].amount_raised_usd, [2].amount_raised_usd.",
+      "input": {
+        "data": [
+          {
+            "company": "Elvictor Group, Inc."
+          },
+          {
+            "company": "DIVIROD, Inc."
+          },
+          {
+            "company": "Great Many, Inc."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "amount_raised_usd": {
+                  "type": "string",
+                  "description": "amount raised usd"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "low"
+    },
+    "error": null,
+    "output": {
+      "text": "Amounts reported as sold in each company's most recent SEC Form D disclosure, in the requested row order. These are issuer-reported private-offering amounts as of the respective filing dates.",
+      "structured": {
+        "rows": [
+          {
+            "company": "Elvictor Group, Inc.",
+            "amount_raised_usd": "$200,000"
+          },
+          {
+            "company": "DIVIROD, Inc.",
+            "amount_raised_usd": "$2,150,000"
+          },
+          {
+            "company": "Great Many, Inc.",
+            "amount_raised_usd": "$7,799,984"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1741489/000121390026124036/0001213900-26-124036.txt",
+              "title": "SEC Form D — Elvictor Group, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/1733728/000173372826000004/0001733728-26-000004.txt",
+              "title": "SEC Form D/A — DIVIROD, Inc."
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/0002161214-26-000001.txt",
+              "title": "SEC Form D — Great Many, Inc."
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "409",
+  "category": "enrichment_rows",
+  "task": "For each of the three companies listed in the rows (indexed 0, 1, and 2), what amount did it report raising in its most recent private fundraise according to its SEC disclosure? Please give the amount in USD for each one, in the order of the rows: [0].amount_raised_usd, [1].amount_raised_usd, [2].amount_raised_usd.",
+  "output_fields": "amount_raised_usd",
+  "effort": "low",
+  "combo": "default",
+  "persona": "sales / CRM enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Elvictor Group, Inc.\"}, {\"company\": \"DIVIROD, Inc.\"}, {\"company\": \"Great Many, Inc.\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].amount_raised_usd\": \"$200,000\", \"[1].amount_raised_usd\": \"$2,150,000\", \"[2].amount_raised_usd\": \"$7,799,984\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/1741489/000121390026124036/primary_doc.xml https://www.sec.gov/Archives/edgar/data/1733728/000173372826000004/primary_doc.xml https://www.sec.gov/Archives/edgar/data/2161214/000216121426000001/primary_doc.xml",
+  "why_hard": "Three obscure, days-old raises at once."
+}

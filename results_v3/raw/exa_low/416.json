@@ -1,0 +1,198 @@
+{
+  "system": "exa",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "Most recent FDA 510(k) clearance numbers as of December 3, 2026, returned in the requested row order.",
+  "structured": {
+    "rows": [
+      {
+        "device": "ELEOS with NanoCept® Technology Limb Salvage System",
+        "company": "Onkos Surgical, Inc.",
+        "k_number": "K263628"
+      },
+      {
+        "device": "Permatage Flowable Settable, Bone Paste",
+        "company": "Orthocon, Inc.",
+        "k_number": "K262891"
+      },
+      {
+        "device": "Everest Spinal System",
+        "company": "K2M, Inc.",
+        "k_number": "K181188"
+      }
+    ]
+  },
+  "grounding": [
+    {
+      "field": "structured.rows[0].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K263628",
+          "title": "FDA 510(k) Premarket Notification — K263628"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[1].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262891",
+          "title": "FDA 510(k) Premarket Notification — K262891"
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "field": "structured.rows[2].k_number",
+      "citations": [
+        {
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/K181188.pdf",
+          "title": "FDA 510(k) Summary — K181188"
+        }
+      ],
+      "confidence": "high"
+    }
+  ],
+  "costDollars": 0.025,
+  "wallSeconds": 9.821097124833614,
+  "raw": {
+    "id": "agent_run_278a8712718f456598767599474f6b71",
+    "object": "agent_run",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "createdAt": "2026-12-03T23:15:18.826Z",
+    "completedAt": "2026-12-03T23:15:27.379Z",
+    "request": {
+      "query": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs, using the most recent clearance for each? Please return the k_number for the first, second, and third rows in order.",
+      "input": {
+        "data": [
+          {
+            "device": "ELEOS with NanoCept® Technology Limb Salvage System",
+            "company": "Onkos Surgical, Inc."
+          },
+          {
+            "device": "Permatage Flowable Settable, Bone Paste",
+            "company": "Orthocon, Inc."
+          },
+          {
+            "device": "Everest Spinal System",
+            "company": "K2M, Inc."
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "device": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "k_number": {
+                  "type": "string",
+                  "description": "k number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "effort": "low"
+    },
+    "error": null,
+    "output": {
+      "text": "Most recent FDA 510(k) clearance numbers as of December 3, 2026, returned in the requested row order.",
+      "structured": {
+        "rows": [
+          {
+            "device": "ELEOS with NanoCept® Technology Limb Salvage System",
+            "company": "Onkos Surgical, Inc.",
+            "k_number": "K263628"
+          },
+          {
+            "device": "Permatage Flowable Settable, Bone Paste",
+            "company": "Orthocon, Inc.",
+            "k_number": "K262891"
+          },
+          {
+            "device": "Everest Spinal System",
+            "company": "K2M, Inc.",
+            "k_number": "K181188"
+          }
+        ]
+      },
+      "grounding": [
+        {
+          "field": "structured.rows[0].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K263628",
+              "title": "FDA 510(k) Premarket Notification — K263628"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[1].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262891",
+              "title": "FDA 510(k) Premarket Notification — K262891"
+            }
+          ],
+          "confidence": "high"
+        },
+        {
+          "field": "structured.rows[2].k_number",
+          "citations": [
+            {
+              "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf18/K181188.pdf",
+              "title": "FDA 510(k) Summary — K181188"
+            }
+          ],
+          "confidence": "high"
+        }
+      ]
+    },
+    "usage": {
+      "agentComputeUnits": 0.1,
+      "searches": 3,
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025,
+      "agentCompute": 0.01,
+      "search": 0.015,
+      "emails": 0,
+      "phoneNumbers": 0
+    }
+  },
+  "task_id": "416",
+  "category": "enrichment_rows",
+  "task": "Could you look up the FDA 510(k) clearance number for each of the following company and device pairs, using the most recent clearance for each? Please return the k_number for the first, second, and third rows in order.",
+  "output_fields": "k_number",
+  "effort": "low",
+  "combo": "default",
+  "persona": "medtech sales enrichment",
+  "schema_json": "",
+  "input_data_json": "[{\"company\": \"Onkos Surgical, Inc.\", \"device\": \"ELEOS\\u0099 with NanoCept\\u00ae Technology Limb Salvage System\"}, {\"company\": \"Orthocon, Inc.\", \"device\": \"Permatage Flowable Settable, Bone Paste\"}, {\"company\": \"K2M, Inc.\", \"device\": \"Everest Spinal System\"}]",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"[0].k_number\": \"K262286\", \"[1].k_number\": \"K262891\", \"[2].k_number\": \"K263171\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262286 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K262891 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K263171",
+  "why_hard": "Three recent clearances at once."
+}
