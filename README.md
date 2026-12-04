@@ -107,7 +107,7 @@ A balanced sample of 200 from our 499-question benchmark of real customer use: s
 | Answers correct | 92.1% | **97.2%** (97.4 and 96.9) |
 | Questions fully right | 171 | **184–185** |
 | Answers containing a made-up fact | 26 | **8–14** |
-| Honesty questions handled right (46) | 30 | **45** |
+| Honesty questions handled right (46) | 30 | **43–45** |
 | Cited page really contains the stated value | 85% | **90%** |
 | Answer fields with no source | 21 | **0** |
 | Cost per question | $0.100 | **$0.077** |
@@ -184,7 +184,7 @@ Our agent at low, medium and high, against Exa where Exa credit allowed. Exa's h
 | | Exa low | Exa medium | Ours low | Ours medium | Ours high |
 |---|---|---|---|---|---|
 | Answers correct | 92.3% | 92.1% | 92.7% | 97.2% | **97.9%** |
-| Honesty questions handled right (46) | 34 | 30 | 43 | 45 | 45 |
+| Honesty questions handled right (46) | 34 | 30 | 43 | 43–45 | 45 |
 | Ordinary answerable questions correct | 96.5% | 97.1% | 90.5% | 96.5% | 97.3% |
 | Cost per question | $0.025 | $0.100 | $0.032 | $0.077 | $0.253 |
 | Typical time | 10s | 16s | 12s | 16s | 39s |
@@ -228,6 +228,10 @@ We reviewed all 149 hard questions where Exa beat the earlier version, and tagge
 
 "Find all" questions returned 1.7 items on average when 4.9 existed.
 
+Two cautions about this table:
+- **These rows are symptoms more than causes.** We tried to fix each one directly: opening more pages (experiments 9 and 15), checking every part of the question before stopping (8), trusting official sources over copies (3 and 7), and making the writer pick from a ranked list (10). None moved the score outside the 52–56% band. Opening more pages and searching longer mostly found more copies, because search rarely returns the official record.
+- **A plain re-run recovers part of the gap.** Running the same agent again with no changes moved these lost questions from 33% to 44%, and the questions we had not lost from 78% to 74%. Picking out lost questions and re-testing them overstates how fixable they are.
+
 ### Linkup's index vs Exa's
 
 We then tested Linkup directly, with no agent involved (`bench/probe_linkup.py`, 95 questions whose answer lives on one known official page):
@@ -262,13 +266,30 @@ We then tested Linkup directly, with no agent involved (`bench/probe_linkup.py`,
 | EU tenders | inconsistent | inconsistent (the notice body loads late) |
 | USAspending | error | error (its data address works) |
 
+**Each database's own search page is a second way in.** Search engines miss these records, but the databases have their own search boxes. We built each site's search address from the name in the question and opened it with Linkup's page opener (`bench/probe_site_search.py`, 58 questions; the address formats are our best guesses):
+
+| Database's own search page | Questions | Results show the record | Mode needed |
+|---|---|---|---|
+| SEC EDGAR company search | 7 | 7 | basic |
+| PyPI search | 8 | 8 | pro + JavaScript |
+| USAspending keyword search | 8 | 5 | pro + JavaScript |
+| EU tenders search | 8 | 4 | pro + JavaScript |
+| GLEIF search | 2 | 2 | JavaScript |
+| French company register search | 6 | 2 | pro + JavaScript |
+| ClinicalTrials.gov search | 7 | 1 | pro + JavaScript |
+| FDA 510(k) search | 4 | 0 | (our address format is probably wrong) |
+| NIH RePORTER search | 8 | 0 | (our address format is probably wrong) |
+| **All** | **58** | **29 (50%)** | |
+
+That is 50% of records reached, against 27% through Linkup's search, on a small sample. This route is **not built into the agent yet**; it is the next thing we would try.
+
 ### The harness change worth the most
 - **Already in:** writing only from verified quotes. It is the source of every lead we have over Exa.
-- **Next:** getting from a question to the official record's address. Search doesn't supply it, and the page opener can't use what it isn't given. Site memory is our first version of that step.
+- **Next:** getting from a question to the official record's address. Search doesn't supply it, and the page opener can't use what it isn't given. Site memory is our first version of that step; using each database's own search page (above) is the second.
 
 ## What Linkup should build next
 
-1. **Site memory: save how to reach each database, not its contents.** Our agent keeps a few bytes per website: which opening mode works, and how record addresses are built (for example, "clinical trial pages are `clinicaltrials.gov/study/` plus the trial number"). It learned 72 sites and 43 address patterns from about 250 questions. With the opener, result filter and quick guess also switched on, it lifted the French register from 60% to 86%, startup filings from 86% to 100% and clinical trials from 79% to 90% on the practice set. Built into Linkup, shared across all customers, this would grow with use and never go stale. Nothing is stored except the route.
+1. **Site memory: save how to reach each database, not its contents.** This should include each database's own search address, which reached 50% of records in our test against 27% for search. Our agent keeps a few bytes per website: which opening mode works, and how record addresses are built (for example, "clinical trial pages are `clinicaltrials.gov/study/` plus the trial number"). It learned 72 sites and 43 address patterns from about 250 questions. With the opener, result filter and quick guess also switched on, it lifted the French register from 60% to 86%, startup filings from 86% to 100% and clinical trials from 79% to 90% on the practice set. Built into Linkup, shared across all customers, this would grow with use and never go stale. Nothing is stored except the route.
 2. **Add every page a customer opens to the search index.** Linkup can't crawl every database, and doesn't need to: pages that customers' agents fetch are the pages that matter. Index them on the way through.
 3. **Cover official databases in search.** Either index the big public registries (EU tenders, USAspending, NIH, FDA, company registers) or connect to their public data feeds. This is the gap that costs us the hard benchmark.
 4. **Make the page opener step up by itself.** Today the caller must know to ask for pro mode or JavaScript. The opener should detect a block page or an empty frame and retry, wait for late-loading content, and accept raw data formats (it currently rejects JSON).
@@ -298,6 +319,7 @@ Each row is one change, tested against the version before it. "Hard" is the 150-
 | 15 | Smarter page opener (basic → JavaScript → pro) | Probe of Linkup's opener | 54% alone; needed for site memory | Yes |
 | 16 | Site memory | The probe, and a suggestion to save what we learn about each site | Clear gains on 3 databases, flat overall | Yes |
 | 17 | Learned router trained on our own results | RouteLLM, Adaptive-RAG | Not testable: the data we had was biased to questions we'd lost | — |
+| 19 | Use each database's own search page through the page opener | The site-memory idea | Direct test only: reached 29 of 58 records (50%) vs 27% via search. Not yet built into the agent | Next step |
 | 18 | Low and high effort in their final form; final version on all 490 hard questions | The brief | See [Effort levels](#4-effort-levels). Final version: 62% on the full hard set, 3 points below the earlier version | Yes |
 
 Mistakes we made along the way, kept here because the brief asks for the dead ends:
@@ -403,34 +425,71 @@ Whole project, all experiments:
 
 | Item | Amount |
 |---|---|
-| Our agent, 6,822 runs | $829 at list price: Claude $616, Linkup $213 (36,148 searches, 10,961 page opens; Linkup credit was provided) |
+| Our agent, 6,798 saved runs | $826 at list price: Claude $614, Linkup $212 (36,011 searches, 10,920 page opens; Linkup credit was provided) |
 | Exa Agent, 1,129 runs | $96 across five free keys |
 | Building the benchmarks | about $250 |
 | Answer keys and grading | about $145 |
 
 ## Reproducing
 
+There are three levels, from free to full.
+
+### 1. Rebuild every table from the saved runs (free, no keys, about 10 seconds)
+
 ```bash
-# low and high effort with the shipped defaults
-uv run python bench/run.py --tasks bench/tasks.csv --systems linkup --efforts low,high \
-    --combos default --tag final --results results --sitemem .cache/site_memory.sqlite
-
-# our agent ("v4b" is the shipped default configuration at medium effort) and Exa on the customer sample
-uv run python bench/run.py --tasks bench/tasks_v2_sample200.csv --systems linkup --efforts medium \
-    --combos v4b --results results_v2 --sitemem .cache/site_memory.sqlite
-uv run python bench/run.py --tasks bench/tasks_v2_sample200.csv --systems exa --efforts medium \
-    --combos default --results results_v2
-uv run python bench/judge.py --results results_v2          # answer keys (first time) + grading
-uv run python bench/citations.py --results results_v2 --systems exa_medium,linkup_medium_v4b
-
-# hard practice set against Exa's saved answers (about 5 minutes, about $15)
-bench/quick.sh v4b mytag
-
-# direct test of Linkup search and page opening on official records (about $3)
-uv run python bench/probe_linkup.py
+uv sync
+uv run python bench/report.py
 ```
 
-Runs are resumable: finished questions are skipped. Exa keys are read as `EXA_API_KEY`, `EXA_API_KEY2`, … and used in order as credit runs out.
+This reads the committed raw runs and grades in `results/`, `results_v2/` and `results_v3/` and prints every results table in this README: the customer-style, sample and hard benchmarks, the effort levels, every experiment, the loss analysis and the project totals. It also writes `results_summary.md`.
+
+To look at one answer: `results_v2/raw/linkup_medium_v4b/<id>.json` holds the run with its full trace, `results_v2/grades/linkup_medium_v4b/<id>.json` the grade, and `results_v2/reference/<id>.json` the answer key.
+
+### 2. Re-grade or re-check without re-running the agents (Anthropic key, a few dollars)
+
+```bash
+rm -rf results_v2/grades/linkup_medium_v4b                 # then grade it again against the saved answer keys
+uv run python bench/judge.py --results results_v2
+uv run python bench/citations.py --results results_v2 --systems exa_medium,linkup_medium_v4b   # needs LINKUP_API_KEY
+```
+
+### 3. Re-run the agents (Linkup and Anthropic keys; Exa key for the Exa side)
+
+```bash
+cp .env.example .env                                        # fill in the keys
+cp bench/sitemem/after_practice.sqlite .cache/site_memory.sqlite   # the site memory our runs started from (mkdir .cache first)
+
+# our agent on the customer sample, medium effort ("v4b" is the shipped default at medium)   about $16, 10 minutes
+uv run python bench/run.py --tasks bench/tasks_v2_sample200.csv --systems linkup --efforts medium \
+    --combos v4b --results my_results --sitemem .cache/site_memory.sqlite
+# Exa on the same questions                                                                  $20 of Exa credit
+uv run python bench/run.py --tasks bench/tasks_v2_sample200.csv --systems exa --efforts medium \
+    --combos default --results my_results
+# answer keys and grading                                                                    about $55 the first time
+cp -r results_v2/reference my_results/reference             # optional: reuse our answer keys instead of rebuilding them
+uv run python bench/judge.py --results my_results
+
+# low and high effort with the shipped defaults
+uv run python bench/run.py --tasks bench/tasks.csv --systems linkup --efforts low,high \
+    --combos default --tag final --results my_results --sitemem .cache/site_memory.sqlite
+
+# hard questions: the 150-question practice set, or bench/tasks_v3.csv for all 491 (answers are in the file; no answer-key cost)
+cp bench/sitemem/after_warmup.sqlite .cache/site_memory.sqlite
+uv run python bench/run.py --tasks bench/tasks_practice.csv --systems linkup --efforts medium \
+    --combos v4b --results my_results --sitemem .cache/site_memory.sqlite
+
+# direct tests of Linkup search and page opening on official records (about $3 and $1)
+uv run python bench/probe_linkup.py
+uv run python bench/probe_site_search.py
+```
+
+Other configurations from the experiments table are named in `COMBOS` in `bench/run.py` (for example `sonnet-opus-hybrid`, `hybrid-prefilter`, `v4a`). Runs are resumable: finished questions are skipped. Exa keys are read as `EXA_API_KEY`, `EXA_API_KEY2`, … and used in order as credit runs out.
+
+What will not match exactly on a re-run:
+- **The live web changes.** "Latest" answers move, tenders close, pages disappear. The hard set's answer key dates from 1 December 2026.
+- **The models are not deterministic.** Identical runs differed by about ±4 points on the 150-question hard set and by under 1 point on the 199 customer questions.
+- **Site memory keeps learning** as it runs, which is why we provide the starting files.
+- **Rebuilding the benchmarks** (`bench/build_tasks.py`, `bench/build_db_tasks.py`) pulls fresh records and writes new questions, so it produces a different question set. The sets we used are committed.
 
 ## Repository map
 
@@ -445,7 +504,8 @@ src/linkup_agent/
   ledger.py       sources and quote-checked evidence
   linkup.py       Linkup /search and /fetch client       llm.py  Claude client
   presets.py      effort recipes                          trace.py  cost and timing
-bench/            benchmark builders, runner, grader, citation check, probes
+bench/            benchmark builders, runner, grader, report (rebuilds every table), citation check, probes
+bench/sitemem/    the site-memory files our runs started from
 results/          30 sample tasks: raw runs with traces, answer keys, grades
 results_v2/       customer-style benchmark
 results_v3/       hard benchmark, loss analysis (losses.csv, loss_diagnosis.md)
@@ -460,3 +520,4 @@ sessions/         readable transcript of the coding-agent sessions
 - Exa at high effort on the hard and customer sets (about $175 of Exa credit).
 - A question-by-question check of how much the hard set's answer key has aged.
 - "Find all" questions remain our weakest type (25% vs Exa's 45%).
+- Building the databases' own search pages into the agent (the direct test reached 50% of records).
