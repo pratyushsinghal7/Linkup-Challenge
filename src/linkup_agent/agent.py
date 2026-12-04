@@ -125,6 +125,9 @@ class Researcher:
                 if self.has("site_memory"):
                     from .sitemem import open_direct
                     jobs.append(open_direct(self))  # go straight to the official record when we know the way
+                if self.has("site_search"):
+                    from .sitemem import site_search
+                    jobs.append(site_search(self))  # the official site's own search box
                 await asyncio.gather(*jobs)
         else:
             self.tracer.note("plan:skipped", reason=f"{p.name}: search the task directly")
@@ -186,6 +189,9 @@ class Researcher:
         if self.has("site_memory"):
             system += P.PLANNER_DIRECT_ADDENDUM
             schema = P.PLAN_SCHEMA_DIRECT
+        if self.has("site_search"):
+            system += ("" if self.has("site_memory") else "\nAlso return:") + P.PLANNER_SITE_SEARCH_ADDENDUM
+            schema = P.with_site_search(schema)
         user = f"Task:\n{self.task}"
         if self.schema:
             user += "\n\nOutput fields:\n" + "\n".join(f"- {k}: {v}" for k, v in self.slot_desc.items())
@@ -561,7 +567,7 @@ def _make(req: RunRequest, task: str, search_text: str, preset, linkup, llm, tra
         from .agent_v2 import ResearcherV2
         r2 = ResearcherV2(task, search_text, req.output_schema, preset, linkup, llm, tracer, date,
                           cache=req.cache, effort=req.effort)
-        r2.features = set(req.features) & {"fetch_ladder", "site_memory"}
+        r2.features = set(req.features) & {"fetch_ladder", "site_memory", "site_search"}
         r2.site_memory = req.site_memory
         return r2
     r = Researcher(task, search_text, req.output_schema, preset, linkup, llm, tracer, date)

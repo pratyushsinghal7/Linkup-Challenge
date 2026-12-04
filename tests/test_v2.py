@@ -223,3 +223,33 @@ def test_spec_fast_path_works_at_low_effort():
                                    strategy="spec"), linkup=linkup, llm=llm))
     assert out["status"] == "completed" and out["trace"]["speculative"]["accepted"] is True
     assert out["output"]["structured"] == {"ceo": "Eric Glyman"}
+
+
+def test_site_search_learns_address_and_follows_result(tmp_path):
+    from linkup_agent.sitemem import SiteMemory
+    mem = SiteMemory(tmp_path / "m.sqlite")
+    search = "https://registry.gov/search?q=Acme+Robotics"
+    results_page = ("Search results for Acme Robotics\n\n- [Acme Robotics Inc - filing 77](/filing/77)\n"
+                    "- [Other Co](/filing/12)\n" + "x " * 900)
+    record = "Filing 77. Acme Robotics Inc. Chief executive: Dana Smith. " + "y " * 900
+    linkup = FakeLinkup({"acme": [result("https://someblog.net/a", "Blog", "Acme Robotics is a company.")]},
+                        pages={search: results_page, "https://registry.gov/filing/77": record})
+    llm = FakeLLM({
+        "plan": {"mode": "research", "slots": [], "queries": [], "official_sites": ["registry.gov"], "direct_urls": [],
+                 "entity_name": "Acme Robotics", "site_search_urls": [search]},
+        "extract": lambda u, n: {"evidence": ([{"slot": "ceo", "entity": None, "value": "Dana Smith", "source_id":
+                                 next(l.split('"')[1] for l in u.splitlines() if "registry.gov/filing/77" in l and l.startswith("<source")),
+                                 "quote": "Chief executive: Dana Smith"}] if "Dana Smith" in u else [])},
+        "reflect": {"done": True, "reason": "", "queries": [], "fetch_urls": []},
+        "route": {"urls": []},
+        "synthesize": {"answer": "Dana Smith [E1]", "data": {"ceo": "Dana Smith"},
+                       "grounding": [{"field": "ceo", "evidence_ids": ["E1"]}]},
+    })
+    out = asyncio.run(run_agent(RR("Who is the chief executive of Acme Robotics?", effort="medium", output_schema=SCHEMA_CEO,
+                                   strategy="hybrid", site_memory=mem,
+                                   features=("site_memory", "fetch_ladder", "site_search")), linkup=linkup, llm=llm))
+    opened = [u for u, _ in linkup.fetches]
+    assert search in opened and "https://registry.gov/filing/77" in opened
+    assert "https://registry.gov/filing/12" not in opened  # only the result that mentions the question's name
+    assert out["output"]["structured"] == {"ceo": "Dana Smith"}
+    assert mem.search_urls("Globex Corp", {"registry.gov"}) == ["https://registry.gov/search?q=Globex+Corp"]

@@ -30,7 +30,7 @@ from typing import Any
 from . import sources as S
 
 FEATURES = {"indep", "verify_stop", "open_pages", "ranked_table", "prefilter", "list_slices", "parallel",
-            "fetch_ladder", "site_memory"}
+            "fetch_ladder", "site_memory", "site_search"}
 
 _STOP = set("""the a an of in on at to for and or with by from is was are were what which who whom whose when
 where how why does did do this that these those its it as be been their his her our your ask find give tell

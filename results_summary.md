@@ -128,6 +128,8 @@ Final version vs Exa: better on 42, worse on 146, tie on 302.
 | 15 + open pages | 150 | 53.1% | $0.162 | 25s |
 | 16 site memory + cheap wins (A) | 150 | 56.3% | $0.131 | 21s |
 | 14+16 final version (B) | 150 | 55.2% | $0.091 | 24s |
+| final version, re-run 4 Dec | 150 | 52.6% | $0.090 | 26s |
+| 19 final + the site's own search (4 Dec) | 150 | 56.9% | $0.098 | 35s |
 
 ### Why we lost: 149 questions where Exa beat the first benchmarked version
 
@@ -144,5 +146,5 @@ Identical re-run, no changes: questions lost to Exa went 33% → 44% (n=109); th
 
 ## Totals across the saved runs
 
-- Our agent: 6,798 runs, $826 at list price (Claude $614, Linkup $212; 36,011 searches, 10,920 page opens)
+- Our agent: 7,098 runs, $854 at list price (Claude $627, Linkup $227; 38,273 searches, 11,963 page opens)
 - Exa Agent: 1,129 runs, $96

@@ -275,3 +275,18 @@ PLAN_SCHEMA_DIRECT = {
                    "direct_urls": {"type": "array", "items": {"type": "string"}}},
     "required": PLAN_SCHEMA["required"] + ["official_sites", "direct_urls"],
 }
+
+
+PLANNER_SITE_SEARCH_ADDENDUM = """
+- entity_name: the main name to look up (company, person, product, package), copied from the question. "" if none.
+- site_search_urls: up to 2 addresses that run the OFFICIAL site's own search for entity_name (the search-results
+  page of the registry, database, filing system or package index, e.g. a company-name search on a filings site or
+  a package search on a package index). Only for sites whose search address format you know; otherwise [].
+"""
+
+
+def with_site_search(schema: dict) -> dict:
+    return {**schema,
+            "properties": {**schema["properties"], "entity_name": {"type": "string"},
+                           "site_search_urls": {"type": "array", "items": {"type": "string"}}},
+            "required": schema["required"] + ["entity_name", "site_search_urls"]}

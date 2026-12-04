@@ -1,0 +1,1073 @@
+{
+  "system": "linkup",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "text": "According to the SEC Form D filing, Feedback Technologies, Inc. reported a **Total Amount Sold of $1,985,000 USD** [E11]. The **date of first sale is 2026-11-04** [E6][E12].\n\nThird-party aggregators report different figures. Several show about $1.3M raised as of a November 23, 2026 Form D filing [E1][E3][E5][E7][E9]. StreetZero lists $1,250,000 [E4], and WhoJustRaised lists $575K [E10]. RetailVest gives the first sale as Nov 9 [E8]. These are lower-trust sources that may be stale or mismatched, so the official SEC Form D values are used above.\n\nOne caveat: only one SEC record [E6] explicitly names Feedback Technologies, Inc. The amount [E11] comes from the same Form D URL, but that record is not tagged with the company name.",
+  "structured": {
+    "amount_raised_usd": "$1,985,000",
+    "first_sale_date": "2026-11-04"
+  },
+  "grounding": [
+    {
+      "field": "amount_raised_usd",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Total Amount Sold\n\n$1,985,000\n\nUSD",
+          "evidenceId": "E11"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "field": "first_sale_date",
+      "citations": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "excerpt": "Date of First Sale · 2026-11-04 · First Sale Yet to Occur",
+          "evidenceId": "E6"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "costDollars": 0.111989,
+  "wallSeconds": 61.55707420781255,
+  "raw": {
+    "id": "run_537ac1d907b7",
+    "status": "completed",
+    "stopReason": "schema_satisfied",
+    "query": "Feedback Technologies, Inc., an Other Technology company based in Menlo Park, California, recently disclosed a private fundraise. How much did it report raising, and what is the date of first sale of the securities offered?",
+    "effort": "medium",
+    "preset": "medium@v3[worker=claude-haiku-5-5+synth=claude-opus-5-5]+spec",
+    "output": {
+      "text": "According to the SEC Form D filing, Feedback Technologies, Inc. reported a **Total Amount Sold of $1,985,000 USD** [E11]. The **date of first sale is 2026-11-04** [E6][E12].\n\nThird-party aggregators report different figures. Several show about $1.3M raised as of a November 23, 2026 Form D filing [E1][E3][E5][E7][E9]. StreetZero lists $1,250,000 [E4], and WhoJustRaised lists $575K [E10]. RetailVest gives the first sale as Nov 9 [E8]. These are lower-trust sources that may be stale or mismatched, so the official SEC Form D values are used above.\n\nOne caveat: only one SEC record [E6] explicitly names Feedback Technologies, Inc. The amount [E11] comes from the same Form D URL, but that record is not tagged with the company name.",
+      "structured": {
+        "amount_raised_usd": "$1,985,000",
+        "first_sale_date": "2026-11-04"
+      },
+      "grounding": [
+        {
+          "field": "amount_raised_usd",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Total Amount Sold\n\n$1,985,000\n\nUSD",
+              "evidenceId": "E11"
+            }
+          ],
+          "confidence": "medium"
+        },
+        {
+          "field": "first_sale_date",
+          "citations": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+              "title": "SEC FORM D",
+              "excerpt": "Date of First Sale · 2026-11-04 · First Sale Yet to Occur",
+              "evidenceId": "E6"
+            }
+          ],
+          "confidence": "medium"
+        }
+      ]
+    },
+    "usage": {
+      "llmCalls": 9,
+      "searches": 8,
+      "fetches": 11,
+      "inputTokens": 45667,
+      "outputTokens": 3073
+    },
+    "costDollars": {
+      "llm": 0.035989,
+      "search": 0.04,
+      "fetch": 0.036,
+      "total": 0.111989
+    },
+    "durationMs": 61556,
+    "trace": {
+      "presetConfig": {
+        "name": "medium@v3[worker=claude-haiku-5-5+synth=claude-opus-5-5]",
+        "plan": true,
+        "max_plan_queries": 8,
+        "allow_deep_search": false,
+        "first_depth": "standard",
+        "results_per_search": 10,
+        "max_sources_per_extract": 60,
+        "snippet_chars": 3000,
+        "page_chars": 15000,
+        "gap_rounds": 2,
+        "max_gap_queries": 4,
+        "max_fetches_per_round": 2,
+        "critic_rounds": 0,
+        "worker_model": "claude-haiku-5-5",
+        "synth_model": "claude-opus-5-5",
+        "synth_effort": "medium",
+        "critic_model": "claude-haiku-5-5",
+        "max_cost": 0.25,
+        "row_concurrency": 6
+      },
+      "steps": [
+        {
+          "kind": "decision",
+          "step": "route:hybrid",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "questionType": "fundraising_filing",
+          "agent": "v2b"
+        },
+        {
+          "kind": "decision",
+          "step": "route:spec",
+          "startMs": 0,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "fastPath": false
+        },
+        {
+          "kind": "llm",
+          "step": "plan",
+          "startMs": 0,
+          "durationMs": 2056,
+          "costDollars": 0.000322,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1430,
+          "outputTokens": 357,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "plan:result",
+          "startMs": 2056,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "mode": "research",
+          "slots": [
+            "amount_raised_usd",
+            "first_sale_date"
+          ],
+          "subject": "Feedback Technologies, Inc.",
+          "official": [
+            "sec.gov"
+          ],
+          "queries": [
+            "Feedback Technologies, Inc. Form D Menlo Park California total amount sold date of first sale",
+            "Feedback Technologies Inc SEC Form D notice of exempt offering of securities amount raised",
+            "Feedback Technologies Menlo Park private placement funding round 2026"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:initial",
+          "startMs": 0,
+          "durationMs": 2182,
+          "costDollars": 0.005,
+          "query": "Feedback Technologies, Inc., an Other Technology company based in Menlo Park, California, recently disclosed a private fundraise. How much did it report raising, and what is the date of first sale of the securities offered?",
+          "depth": "standard",
+          "results": 4,
+          "urls": [
+            "https://justraisedfunding.com/companies/feedback-technologies",
+            "https://www.retailvest.com/private-raises/2166374",
+            "https://streetzero.com/locations/menlo-park-ca",
+            "https://streetzero.com/deals/feedback-technologies-inc-fd5bea"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:official",
+          "startMs": 1,
+          "durationMs": 2283,
+          "costDollars": 0.005,
+          "query": "Feedback Technologies, Inc., an Other Technology company based in Menlo Park, California, recently disclosed a private fundraise. How much did it report raising, and what is the date of first sale of the securities offered?",
+          "depth": "standard",
+          "results": 0,
+          "urls": [],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "sitemem:open",
+          "startMs": 2291,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "why": "site-search",
+          "urls": [
+            "https://www.sec.gov/cgi-bin/browse-edgar?company=Feedback+Technologies&type=D&action=getcompany"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2292,
+          "durationMs": 1943,
+          "costDollars": 0.005,
+          "query": "Feedback Technologies Menlo Park private placement funding round 2026",
+          "depth": "standard",
+          "results": 5,
+          "urls": [
+            "https://streetzero.com/deals/feedback-technologies-inc-fd5bea",
+            "https://streetzero.com/locations/menlo-park-ca",
+            "https://justraisedfunding.com/companies/feedback-technologies",
+            "https://www.retailvest.com/private-raises/2166374",
+            "https://www.whojustraised.com/company/chronicle-bio-inc-2090889/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2291,
+          "durationMs": 2044,
+          "costDollars": 0.005,
+          "query": "Feedback Technologies, Inc. Form D Menlo Park California total amount sold date of first sale",
+          "depth": "standard",
+          "results": 8,
+          "urls": [
+            "https://www.retailvest.com/private-raises/2166374",
+            "https://justraisedfunding.com/companies/feedback-technologies",
+            "https://www.companyinsights.org/form-d-issuers/d/city/Menlo-Park",
+            "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+            "https://specstream.ai/data/form-d/state/california",
+            "https://www.sec.gov/files/formd.pdf",
+            "https://www.sec.gov/Archives/edgar/data/1941463/000194146326000003/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/Archives/edgar/data/1438448/000143844810000002/xslFormDX04/primary_doc.xml"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:standard",
+          "startMs": 2299,
+          "durationMs": 3230,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?company=Feedback+Technologies&type=D&action=getcompany",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 1967
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 5529,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?company=Feedback+Technologies&type=D&action=getcompany",
+          "usedMode": "standard",
+          "js": false,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "decision",
+          "step": "sitemem:site-search",
+          "startMs": 5531,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://www.sec.gov/cgi-bin/browse-edgar?company=Feedback+Technologies&type=D&action=getcompany"
+          ],
+          "opened": [
+            "https://www.sec.gov/cgi-bin/browse-edgar?company=Feedback+Technologies&type=D&action=getcompany"
+          ],
+          "followed": []
+        },
+        {
+          "kind": "search",
+          "step": "search:plan",
+          "startMs": 2292,
+          "durationMs": 3329,
+          "costDollars": 0.005,
+          "query": "Feedback Technologies Inc SEC Form D notice of exempt offering of securities amount raised",
+          "depth": "standard",
+          "results": 2,
+          "urls": [
+            "https://www.retailvest.com/private-raises/2166374",
+            "https://www.whojustraised.com/company/chronicle-bio-inc-2090889/"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "decision",
+          "step": "prefetch:speculative",
+          "startMs": 5623,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "urls": [
+            "https://www.sec.gov/files/formd.pdf",
+            "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice"
+          ]
+        },
+        {
+          "kind": "decision",
+          "step": "extract:skipped-irrelevant",
+          "startMs": 5625,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "count": 1
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 5628,
+          "durationMs": 323,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 9954
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard",
+          "startMs": 5627,
+          "durationMs": 373,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/files/formd.pdf",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 30354
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard:js",
+          "startMs": 6002,
+          "durationMs": 466,
+          "costDollars": 0.005,
+          "url": "https://www.sec.gov/files/formd.pdf",
+          "renderJs": true,
+          "mode": "standard",
+          "chars": 30354
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:standard:js",
+          "startMs": 5952,
+          "durationMs": 753,
+          "costDollars": 0.005,
+          "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+          "renderJs": true,
+          "mode": "standard",
+          "chars": 9954
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5626,
+          "durationMs": 1399,
+          "costDollars": 0.000339,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 2161,
+          "outputTokens": 246,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 5625,
+          "durationMs": 1552,
+          "costDollars": 0.000691,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5112,
+          "outputTokens": 359,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 7178,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 5,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 11
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:pro",
+          "startMs": 6706,
+          "durationMs": 1747,
+          "costDollars": 0.005,
+          "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+          "renderJs": false,
+          "mode": "pro",
+          "chars": 9954
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:pro",
+          "startMs": 6470,
+          "durationMs": 3685,
+          "costDollars": 0.005,
+          "url": "https://www.sec.gov/files/formd.pdf",
+          "renderJs": false,
+          "mode": "pro",
+          "chars": 30354
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:speculative:pro:js",
+          "startMs": 10157,
+          "durationMs": 2187,
+          "costDollars": 0.01,
+          "url": "https://www.sec.gov/files/formd.pdf",
+          "renderJs": true,
+          "mode": "pro",
+          "chars": 30354
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 12346,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/files/formd.pdf",
+          "usedMode": null,
+          "attempts": 4,
+          "bestChars": 30354
+        },
+        {
+          "kind": "decision",
+          "step": "fetch:timeout",
+          "startMs": 38467,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+          "mode": "pro",
+          "js": true
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 38467,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+          "usedMode": null,
+          "attempts": 4,
+          "bestChars": 9954
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 38467,
+          "durationMs": 686,
+          "costDollars": 0.001072,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 10663,
+          "outputTokens": 11,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 39153,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 0,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 2
+        },
+        {
+          "kind": "llm",
+          "step": "reflect",
+          "startMs": 39153,
+          "durationMs": 2987,
+          "costDollars": 0.000551,
+          "model": "claude-haiku-5-5",
+          "effort": "medium",
+          "inputTokens": 2611,
+          "outputTokens": 580,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "reflect:result",
+          "startMs": 42140,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "done": false,
+          "reason": "The amount raised ($1.3M) is reported by several non-official sites, but no official sec.gov Form D for Feedback Technologies has been found yet, so the amount is unconfirmed. The date of first sale is still missing from any official source. Next I'll fetch a page that may summarize the Form D filing details and run searches aimed at the sec.gov Form D.",
+          "listMode": false,
+          "queries": [
+            "site:sec.gov Feedback Technologies, Inc. Form D 2026 Menlo Park date of first sale",
+            "Feedback Technologies Inc Form D filed November 23 2026 total amount sold investors first sale"
+          ],
+          "fetch": [
+            "https://www.retailvest.com/private-raises/2166374",
+            "https://www.companyinsights.org/form-d-issuers/d/city/Menlo-Park"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 42140,
+          "durationMs": 1705,
+          "costDollars": 0.005,
+          "query": "site:sec.gov Feedback Technologies, Inc. Form D 2026 Menlo Park date of first sale",
+          "depth": "standard",
+          "results": 9,
+          "urls": [
+            "https://www.sec.gov/about/divisions-offices/division-corporation-finance/frequently-asked-questions-answers-form-d",
+            "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d",
+            "https://www.sec.gov/about/forms/formd.pdf",
+            "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+            "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/files/formd.pdf",
+            "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
+            "https://www.sec.gov/Archives/edgar/data/2090889/000209088926000004/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets"
+          ],
+          "domains": [
+            "sec.gov"
+          ]
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 42140,
+          "durationMs": 1748,
+          "costDollars": 0.005,
+          "query": "site:sec.gov Feedback Technologies, Inc. Form D 2026 Menlo Park date of first sale",
+          "depth": "standard",
+          "results": 9,
+          "urls": [
+            "https://www.sec.gov/about/divisions-offices/division-corporation-finance/frequently-asked-questions-answers-form-d",
+            "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d",
+            "https://www.sec.gov/about/forms/formd.pdf",
+            "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+            "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/files/formd.pdf",
+            "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
+            "https://www.sec.gov/Archives/edgar/data/2090889/000209088926000004/xslFormDX01/primary_doc.xml",
+            "https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "search",
+          "step": "search:gap1",
+          "startMs": 42141,
+          "durationMs": 2154,
+          "costDollars": 0.005,
+          "query": "Feedback Technologies Inc Form D filed November 23 2026 total amount sold investors first sale",
+          "depth": "standard",
+          "results": 5,
+          "urls": [
+            "https://www.retailvest.com/private-raises/2166374",
+            "https://justraisedfunding.com/companies/feedback-technologies",
+            "https://www.whojustraised.com/company/chronicle-bio-inc-2090889/",
+            "https://streetzero.com/deals/feedback-technologies-inc-fd5bea",
+            "https://streetzero.com/deals/altido-therapeutics-inc-ec81df"
+          ],
+          "domains": null
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:standard",
+          "startMs": 42141,
+          "durationMs": 3588,
+          "costDollars": 0.001,
+          "url": "https://www.retailvest.com/private-raises/2166374",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 9744
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:standard",
+          "startMs": 42142,
+          "durationMs": 7385,
+          "costDollars": 0.001,
+          "url": "https://www.companyinsights.org/form-d-issuers/d/city/Menlo-Park",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 13483
+        },
+        {
+          "kind": "decision",
+          "step": "extract:skipped-irrelevant",
+          "startMs": 49530,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "count": 4
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 49532,
+          "durationMs": 1153,
+          "costDollars": 0.000164,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 1166,
+          "outputTokens": 94,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 49530,
+          "durationMs": 2369,
+          "costDollars": 0.001618,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 13926,
+          "outputTokens": 451,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 51902,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 5,
+          "unconfirmed": [
+            "amount_raised_usd"
+          ],
+          "read": 8
+        },
+        {
+          "kind": "fetch",
+          "step": "fetch:official:standard",
+          "startMs": 51903,
+          "durationMs": 211,
+          "costDollars": 0.001,
+          "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+          "renderJs": false,
+          "mode": "standard",
+          "chars": 10213
+        },
+        {
+          "kind": "decision",
+          "step": "fetch_ladder",
+          "startMs": 52115,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+          "usedMode": "standard",
+          "js": false,
+          "attempts": 1,
+          "remembered": true
+        },
+        {
+          "kind": "llm",
+          "step": "extract",
+          "startMs": 52116,
+          "durationMs": 1272,
+          "costDollars": 0.000581,
+          "model": "claude-haiku-5-5",
+          "effort": "low",
+          "inputTokens": 5000,
+          "outputTokens": 162,
+          "stopReason": "end_turn"
+        },
+        {
+          "kind": "decision",
+          "step": "verify",
+          "startMs": 53389,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "verified": 2,
+          "unconfirmed": [],
+          "read": 1
+        },
+        {
+          "kind": "decision",
+          "step": "gap:skipped",
+          "startMs": 53389,
+          "durationMs": 0,
+          "costDollars": 0.0,
+          "reason": "every field confirmed (official source or 2 agreeing sites)"
+        },
+        {
+          "kind": "llm",
+          "step": "synthesize",
+          "startMs": 53390,
+          "durationMs": 8166,
+          "costDollars": 0.030652,
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "inputTokens": 3598,
+          "outputTokens": 813,
+          "stopReason": "end_turn"
+        }
+      ],
+      "plan": {
+        "mode": "research",
+        "slots": [
+          {
+            "name": "amount_raised_usd",
+            "description": "Total amount raised in USD as reported in the company's disclosed private fundraise (Form D filing)"
+          },
+          {
+            "name": "first_sale_date",
+            "description": "Date of first sale of the securities offered as reported in the Form D filing"
+          }
+        ],
+        "queries": [
+          {
+            "q": "Feedback Technologies, Inc. Form D Menlo Park California total amount sold date of first sale",
+            "depth": "standard"
+          },
+          {
+            "q": "Feedback Technologies Inc SEC Form D notice of exempt offering of securities amount raised",
+            "depth": "standard"
+          },
+          {
+            "q": "Feedback Technologies Menlo Park private placement funding round 2026",
+            "depth": "standard"
+          }
+        ],
+        "subject": "Feedback Technologies, Inc.",
+        "official_sites": [
+          "sec.gov"
+        ],
+        "date_from": "",
+        "entity_name": "Feedback Technologies, Inc.",
+        "site_search_urls": [
+          "https://www.sec.gov/cgi-bin/browse-edgar?company=Feedback+Technologies&type=D&action=getcompany"
+        ]
+      },
+      "slots": {
+        "amount_raised_usd": "string; amount raised usd",
+        "first_sale_date": "string; first sale date"
+      },
+      "queries": [
+        "Feedback Technologies, Inc., an Other Technology company based in Menlo Park, California, recently disclosed a private fundraise. How much did it report raising, and what is the date of first sale of the securities offered?",
+        "Feedback Technologies, Inc. Form D Menlo Park California total amount sold date of first sale",
+        "Feedback Technologies Inc SEC Form D notice of exempt offering of securities amount raised",
+        "Feedback Technologies Menlo Park private placement funding round 2026",
+        "site:sec.gov Feedback Technologies, Inc. Form D 2026 Menlo Park date of first sale",
+        "Feedback Technologies Inc Form D filed November 23 2026 total amount sold investors first sale"
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "slot": "amount_raised_usd",
+          "value": "$1.3M (as reported by JustRaised; date raised November 23, 2026)",
+          "source_id": "S1",
+          "url": "https://justraisedfunding.com/companies/feedback-technologies",
+          "quote": "Feedback Technologies, Inc. raised $1.3M on November 23, 2026.",
+          "entity": "Feedback Technologies, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E2",
+          "slot": "first_sale_date",
+          "value": "Not found for Feedback Technologies, Inc.; the SEC Form D source gives only a general definition of date of first sale, and S10 is for an unrelated filing with no company name",
+          "source_id": "S7",
+          "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+          "quote": "For this purpose, the date of first sale is the date on which the first investor is irrevocably contractually committed to invest.",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E3",
+          "slot": "amount_raised_usd",
+          "value": "$1.3M (sold, open-ended offering, 2 investors, latest Form D filed 2026-11-23)",
+          "source_id": "S2",
+          "url": "https://www.retailvest.com/private-raises/2166374",
+          "quote": "The latest filing reports $1.3M sold of an open-ended offering to 2 investors.",
+          "entity": "Feedback Technologies, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E4",
+          "slot": "amount_raised_usd",
+          "value": "$1,250,000 total raised via private placement (as of 2026-11-23)",
+          "source_id": "S4",
+          "url": "https://streetzero.com/deals/feedback-technologies-inc-fd5bea",
+          "quote": "TOTAL RAISED  **$1,250,000**",
+          "entity": "Feedback Technologies, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E5",
+          "slot": "amount_raised_usd",
+          "value": "$1.3M (announced 2026-11-23)",
+          "source_id": "S3",
+          "url": "https://streetzero.com/locations/menlo-park-ca",
+          "quote": "| [Feedback Technologies, Inc.](/deals/feedback-technologies-inc-fd5bea) | $1.3M | [Other Technology](/sectors/other-technology) | 2026-11-23 |",
+          "entity": "Feedback Technologies, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E6",
+          "slot": "first_sale_date",
+          "value": "2026-11-04",
+          "source_id": "S16",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+          "quote": "Date of First Sale · 2026-11-04 · First Sale Yet to Occur",
+          "entity": "Feedback Technologies, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E7",
+          "slot": "amount_raised_usd",
+          "value": "$1.3M (as of Nov 23, 2026 Form D filing)",
+          "source_id": "S2",
+          "url": "https://www.retailvest.com/private-raises/2166374",
+          "quote": "Feedback Technologies, Inc. (Menlo Park, CA) has raised $1.3M across 1 private offering, from 1 SEC Form D filing.",
+          "entity": "Feedback Technologies, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E8",
+          "slot": "first_sale_date",
+          "value": "Nov 9 (first sale, per Form D filed 2026-11-23)",
+          "source_id": "S2",
+          "url": "https://www.retailvest.com/private-raises/2166374",
+          "quote": "Simple Agreement for Future Equity (SAFE)\n\nNov 9",
+          "entity": "Feedback Technologies, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E9",
+          "slot": "amount_raised_usd",
+          "value": "$1.3M (date raised Nov 23, 2026)",
+          "source_id": "S1",
+          "url": "https://justraisedfunding.com/companies/feedback-technologies",
+          "quote": "Feedback Technologies, Inc. raised $1.3M on November 23, 2026.",
+          "entity": "Feedback Technologies, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E10",
+          "slot": "amount_raised_usd",
+          "value": "$575K (Technology, first Form D filed Nov 23)",
+          "source_id": "S12",
+          "url": "https://www.whojustraised.com/company/chronicle-bio-inc-2090889/",
+          "quote": "Feedback Technologies, Inc. Menlo Park, CA · filed Nov 23 · First Form D · Technology $575K",
+          "entity": "Feedback Technologies, Inc.",
+          "match": "exact"
+        },
+        {
+          "id": "E11",
+          "slot": "amount_raised_usd",
+          "value": "$1,985,000 USD (Total Amount Sold, Form D Item 13)",
+          "source_id": "S16",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+          "quote": "Total Amount Sold\n\n$1,985,000\n\nUSD",
+          "entity": null,
+          "match": "exact"
+        },
+        {
+          "id": "E12",
+          "slot": "first_sale_date",
+          "value": "2026-11-04",
+          "source_id": "S16",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+          "quote": "Date of First Sale\n\n2026-11-04",
+          "entity": null,
+          "match": "exact"
+        }
+      ],
+      "rejectedEvidence": [],
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://justraisedfunding.com/companies/feedback-technologies",
+          "title": "Feedback Technologies, Inc. raised $1.3M | Funding and founders | JustRaised",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S2",
+          "url": "https://www.retailvest.com/private-raises/2166374",
+          "title": "Feedback Technologies, Inc.: $1.3M Raised | RetailVest",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S3",
+          "url": "https://streetzero.com/locations/menlo-park-ca",
+          "title": "Recently Funded Startups in Menlo Park, CA (Nov 2026) | StreetZero",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S4",
+          "url": "https://streetzero.com/deals/feedback-technologies-inc-fd5bea",
+          "title": "Feedback Technologies, Inc. raises $1M (Private Placement) · StreetZero",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S5",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?company=Feedback+Technologies&type=D&action=getcompany",
+          "title": "https://www.sec.gov/cgi-bin/browse-edgar?company=Feedback+Technologies&type=D&action=getcompany",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S6",
+          "url": "https://www.companyinsights.org/form-d-issuers/d/city/Menlo-Park",
+          "title": "Form D Issuers in Menlo Park - Company Insights & Business Data",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S7",
+          "url": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice",
+          "title": "SEC.gov | Filing a Form D Notice",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S8",
+          "url": "https://specstream.ai/data/form-d/state/california",
+          "title": "Form D filings in California: 756 filings since Jul 29 · SpecStream",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S9",
+          "url": "https://www.sec.gov/files/formd.pdf",
+          "title": "Form D",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1941463/000194146326000003/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S11",
+          "url": "https://www.sec.gov/Archives/edgar/data/1438448/000143844810000002/xslFormDX04/primary_doc.xml",
+          "title": "Form D",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S12",
+          "url": "https://www.whojustraised.com/company/chronicle-bio-inc-2090889/",
+          "title": "Chronicle Bio raised $15.4M – Form D funding (Nov 2026)",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S13",
+          "url": "https://www.sec.gov/about/divisions-offices/division-corporation-finance/frequently-asked-questions-answers-form-d",
+          "title": "SEC.gov | Frequently Asked Questions and Answers on Form D",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S14",
+          "url": "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/what-form-d",
+          "title": "SEC.gov | What is Form D?",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S15",
+          "url": "https://www.sec.gov/about/forms/formd.pdf",
+          "title": "Form D",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S16",
+          "url": "https://www.sec.gov/Archives/edgar/data/2167354/000216735426000001/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D",
+          "kind": "page",
+          "published": null
+        },
+        {
+          "id": "S17",
+          "url": "https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",
+          "title": "SEC.gov | Form D Data Sets",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S18",
+          "url": "https://www.sec.gov/Archives/edgar/data/2090889/000209088926000004/xslFormDX01/primary_doc.xml",
+          "title": "SEC FORM D/A",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S19",
+          "url": "https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets",
+          "title": "SEC.gov | Insider Transactions Data Sets",
+          "kind": "snippet",
+          "published": null
+        },
+        {
+          "id": "S20",
+          "url": "https://streetzero.com/deals/altido-therapeutics-inc-ec81df",
+          "title": "Altido Therapeutics, Inc. Funding: Raised $27M (Form D, Nov 2026) | StreetZero",
+          "kind": "snippet",
+          "published": null
+        }
+      ],
+      "metrics": {
+        "verifiedEvidence": 12,
+        "rejectedEvidence": 0,
+        "missingSlots": [],
+        "ungroundedFields": [],
+        "schemaErrors": []
+      },
+      "v2": {
+        "route": "hard",
+        "authority": [
+          "sec.gov"
+        ],
+        "listTask": false,
+        "subject": "Feedback Technologies, Inc.",
+        "confirmed": [
+          "amount_raised_usd",
+          "first_sale_date"
+        ],
+        "sourceTiers": {
+          "copycat": 0,
+          "unknown": 8,
+          "reputable": 0,
+          "official": 12
+        },
+        "cacheHits": null
+      }
+    }
+  },
+  "task_id": "23",
+  "category": "early_signals_form_d",
+  "task": "Feedback Technologies, Inc., an Other Technology company based in Menlo Park, California, recently disclosed a private fundraise. How much did it report raising, and what is the date of first sale of the securities offered?",
+  "output_fields": "amount_raised_usd, first_sale_date",
+  "effort": "medium",
+  "combo": "v4c",
+  "persona": "investor / sales early-signal tracking",
+  "schema_json": "",
+  "input_data_json": "",
+  "freshness": "",
+  "answerability": "answerable",
+  "difficulty": "",
+  "expected_behavior": "",
+  "recency": "recent_event",
+  "source_hint": "",
+  "language": "en",
+  "gold_json": "{\"amount_raised_usd\": \"$1,250,000\", \"first_sale_date\": \"2026-11-09\"}",
+  "acceptable_variants": "",
+  "source_urls": "https://www.sec.gov/Archives/edgar/data/2166374/000216637426000001/primary_doc.xml",
+  "why_hard": "Private fundraising disclosed only in a recent SEC Form D (last 30 days); little or no press."
+}

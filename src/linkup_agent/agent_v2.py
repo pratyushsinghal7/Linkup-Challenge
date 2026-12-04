@@ -140,6 +140,9 @@ class ResearcherV2(Researcher):
                                                     "search:plan") for q in planned[: p.max_plan_queries]])]
                 if new_auth and planned:
                     tasks.append(self._official_search(planned[0]["q"], "search:official", domains=new_auth))
+                if self.has("site_search"):
+                    from .sitemem import site_search
+                    tasks.append(site_search(self))
                 await asyncio.gather(*tasks)
         else:
             self.tracer.note("plan:skipped", reason=f"{p.name}: search the task directly")
@@ -210,12 +213,16 @@ class ResearcherV2(Researcher):
         system = P.PLANNER_SYSTEM.format(date=self.date, slot_rule=slot_rule, max_queries=p.max_plan_queries,
                                          deep_rule=P.PLANNER_DEEP_ALLOWED if p.allow_deep_search else "")
         system += P.PLANNER_V2_ADDENDUM
+        schema = P.PLAN_SCHEMA_V2
+        if self.has("site_search"):
+            system += P.PLANNER_SITE_SEARCH_ADDENDUM
+            schema = P.with_site_search(schema)
         user = f"Task:\n{self.task}"
         if self.schema:
             user += "\n\nOutput fields:\n" + "\n".join(f"- {k}: {v}" for k, v in self.slot_desc.items())
         try:
             plan = await self.llm.json(self.tracer, step="plan", model=p.worker_model, system=system, user=user,
-                                       schema=P.PLAN_SCHEMA_V2, effort="low", max_tokens=4000)
+                                       schema=schema, effort="low", max_tokens=4000)
         except LLMError as exc:
             self.tracer.note("plan:failed", error=str(exc))
             return None

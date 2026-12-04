@@ -53,6 +53,9 @@ COMBOS = {
             "features": ("site_memory", "fetch_ladder", "prefilter", "list_slices"),
             "preset_overrides": {"max_plan_queries": 8, "gap_rounds": 2, "max_gap_queries": 4,
                                  "max_sources_per_extract": 60, "max_cost": 0.25}},
+    # v4c: v4b + the official site's own search page (planner proposes it, site memory keeps what works)
+    "v4c": {"worker_model": H, "synth_model": O, "strategy": "spec", "spec_lenience": "fuzzy",
+            "features": ("site_memory", "fetch_ladder", "prefilter", "list_slices", "site_search")},
     "hybrid-ladder": {"worker_model": S, "synth_model": O, "strategy": "hybrid", "features": ("fetch_ladder",)},
     "hybrid-ladder-open": {"worker_model": S, "synth_model": O, "strategy": "hybrid",
                            "features": ("fetch_ladder", "open_pages")},

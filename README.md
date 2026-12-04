@@ -281,11 +281,22 @@ We then tested Linkup directly, with no agent involved (`bench/probe_linkup.py`,
 | NIH RePORTER search | 8 | 0 | (our address format is probably wrong) |
 | **All** | **58** | **29 (50%)** | |
 
-That is 50% of records reached, against 27% through Linkup's search, on a small sample. This route is **not built into the agent yet**; it is the next thing we would try.
+That is 50% of records reached, against 27% through Linkup's search, on a small sample.
+
+We then built this into the agent in a general form (feature `site_search`, off by default): the planner proposes the official site's own search address, the agent opens it and follows the results that mention the question's names, and site memory keeps any address format that worked. On the 150 practice questions, run the same day as a fresh baseline:
+
+| | Final version, same day | With the site's own search |
+|---|---|---|
+| Answers correct | 52.6% | 56.9% |
+| Questions fully right | 54 | 60 |
+| Cost per question | $0.090 | $0.098 |
+| Typical time | 26s | 35s |
+
+We do not count this as a win. The 4-point gain is at the edge of run-to-run noise, and the questions where no search page was opened improved just as much (51% → 56%) as the ones where it was (54% → 58%). The planner only proposed a search address for half the questions, and for three sites. It adds about 10 seconds. It stays available as an option.
 
 ### The harness change worth the most
 - **Already in:** writing only from verified quotes. It is the source of every lead we have over Exa.
-- **Next:** getting from a question to the official record's address. Search doesn't supply it, and the page opener can't use what it isn't given. Site memory is our first version of that step; using each database's own search page (above) is the second.
+- **Next:** getting from a question to the official record's address. Search doesn't supply it, and the page opener can't use what it isn't given. Site memory is our first version of that step; using each database's own search page (above) is the second, and so far unproven inside the agent.
 
 ## What Linkup should build next
 
@@ -319,7 +330,7 @@ Each row is one change, tested against the version before it. "Hard" is the 150-
 | 15 | Smarter page opener (basic → JavaScript → pro) | Probe of Linkup's opener | 54% alone; needed for site memory | Yes |
 | 16 | Site memory | The probe, and a suggestion to save what we learn about each site | Clear gains on 3 databases, flat overall | Yes |
 | 17 | Learned router trained on our own results | RouteLLM, Adaptive-RAG | Not testable: the data we had was biased to questions we'd lost | — |
-| 19 | Use each database's own search page through the page opener | The site-memory idea | Direct test only: reached 29 of 58 records (50%) vs 27% via search. Not yet built into the agent | Next step |
+| 19 | Use each database's own search page through the page opener | The site-memory idea | Direct test: reached 29 of 58 records (50%) vs 27% via search. In the agent: 57% vs 53% same-day baseline, inside the noise, +10s | Optional, off by default |
 | 18 | Low and high effort in their final form; final version on all 490 hard questions | The brief | See [Effort levels](#4-effort-levels). Final version: 62% on the full hard set, 3 points below the earlier version | Yes |
 
 Mistakes we made along the way, kept here because the brief asks for the dead ends:
@@ -520,4 +531,4 @@ sessions/         readable transcript of the coding-agent sessions
 - Exa at high effort on the hard and customer sets (about $175 of Exa credit).
 - A question-by-question check of how much the hard set's answer key has aged.
 - "Find all" questions remain our weakest type (25% vs Exa's 45%).
-- Building the databases' own search pages into the agent (the direct test reached 50% of records).
+- Making the databases' own search pages pay off inside the agent: the direct test reached 50% of records, but the agent version showed no clear gain, partly because the planner rarely knows a site's search address.

@@ -167,7 +167,9 @@ def hard() -> None:
             "11 drop useless results": "linkup_medium_hybrid-prefilter", "12 list slices": "linkup_medium_hybrid-list_slices",
             "13 no waits + resend": "linkup_medium_hybrid-parallel", "15 smarter page opener": "linkup_medium_hybrid-ladder",
             "15 + open pages": "linkup_medium_hybrid-ladder-open", "16 site memory + cheap wins (A)": "linkup_medium_v4a",
-            "14+16 final version (B)": "linkup_medium_v4b"}
+            "14+16 final version (B)": "linkup_medium_v4b",
+            "final version, re-run 4 Dec": "linkup_medium_v4b_dec4",
+            "19 final + the site's own search (4 Dec)": "linkup_medium_v4c"}
     say("\n### Every experiment on the practice set\n")
     say("| Experiment | n | Correct | Cost/q | Median time |")
     say("|---|---|---|---|---|")

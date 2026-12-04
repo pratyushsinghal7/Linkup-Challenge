@@ -19,7 +19,7 @@ import pathlib
 import re
 import sqlite3
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import quote, quote_plus, urljoin, urlparse
 
 from . import sources as S
 
@@ -80,10 +80,11 @@ class SiteMemory:
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS modes (domain TEXT, mode TEXT, js INT, ok INT DEFAULT 0, fail INT DEFAULT 0,
                                               PRIMARY KEY (domain, mode, js));
+            CREATE TABLE IF NOT EXISTS searches (domain TEXT PRIMARY KEY, template TEXT, hits INT DEFAULT 1);
             CREATE TABLE IF NOT EXISTS patterns (domain TEXT, template TEXT, id_regex TEXT, hits INT DEFAULT 1,
                                                  PRIMARY KEY (domain, template, id_regex));
         """)
-        self.stats = {"mode_hits": 0, "pattern_urls": 0, "learned_patterns": 0}
+        self.stats = {"mode_hits": 0, "pattern_urls": 0, "learned_patterns": 0, "search_urls": 0, "learned_searches": 0}
 
     # ---------------------------------------------------------------- opening modes
     def record_open(self, dom: str, mode: str, js: bool, ok: bool) -> None:
@@ -126,8 +127,32 @@ class SiteMemory:
         self.stats["pattern_urls"] += len(out)
         return out[:4]
 
+    # ---------------------------------------------------------------- the site's own search address
+    def learn_search(self, url: str, q: str) -> None:
+        """Remember how this site's search address is built, e.g. https://pypi.org/search/?q={q+}."""
+        for enc, mark in ((quote_plus(q), "{q+}"), (quote(q), "{q%}")):
+            i = url.find(enc) if enc else -1
+            after = url[i + len(enc): i + len(enc) + 1] if i >= 0 else "x"
+            if i >= 0 and after in ("", "&", "#", "/"):  # the name must be the whole search term, nothing appended
+                self.db.execute("INSERT INTO searches VALUES (?,?,1) ON CONFLICT(domain) DO UPDATE SET "
+                                "template=excluded.template, hits=hits+1", (domain(url), url.replace(enc, mark)))
+                self.db.commit()
+                self.stats["learned_searches"] += 1
+                return
+
+    def search_urls(self, q: str, allowed: set[str]) -> list[str]:
+        if not q:
+            return []
+        out = []
+        for dom, template in self.db.execute("SELECT domain, template FROM searches ORDER BY hits DESC"):
+            if any(dom == a or dom.endswith("." + a) or a.endswith("." + dom) for a in allowed):
+                out.append(template.replace("{q+}", quote_plus(q)).replace("{q%}", quote(q)))
+        self.stats["search_urls"] += len(out)
+        return out[:2]
+
     def summary(self) -> dict:
-        return {"sites": self.db.execute("SELECT COUNT(DISTINCT domain) FROM modes WHERE ok>0").fetchone()[0],
+        return {"search_addresses": self.db.execute("SELECT COUNT(*) FROM searches").fetchone()[0],
+                "sites": self.db.execute("SELECT COUNT(DISTINCT domain) FROM modes WHERE ok>0").fetchone()[0],
                 "patterns": self.db.execute("SELECT COUNT(*) FROM patterns").fetchone()[0], **self.stats}
 
 
@@ -165,6 +190,58 @@ async def open_direct(r) -> None:
     if r.plan:
         urls += [u for u in r.plan.get("direct_urls", []) if isinstance(u, str)]
     await _open(r, urls, "question")
+
+
+_LINK = re.compile(r"\[([^\]]{1,200})\]\((https?://[^)\s]+|/[^)\s]*)\)")
+
+
+def _official_only(r) -> set[str]:
+    doms = set(S.authority_domains(r.task))
+    if r.plan:
+        doms |= {d.lower().removeprefix("www.") for d in r.plan.get("official_sites", []) if "." in d}
+    return doms
+
+
+async def site_search(r) -> None:
+    """Use the official site's own search box: open its search-results page for the name in the question,
+    then follow the result links that mention the question's names or IDs to the record itself."""
+    from .ideas import _GENERIC, strong_keys
+    mem = getattr(r, "site_memory", None)
+    plan = r.plan or {}
+    name = (plan.get("entity_name") or plan.get("subject") or "").strip()
+    official = _official_only(r)
+    urls = mem.search_urls(name, official) if (mem is not None and name) else []
+    proposed = [u for u in plan.get("site_search_urls", []) if isinstance(u, str) and u.startswith("http")]
+    urls = list(dict.fromkeys(urls + proposed))[:2]
+    urls = [u for u in urls if u not in r.ledger.fetched_urls]
+    if not urls:
+        return
+    await _open(r, urls, "site-search")
+    keys = {k for k in strong_keys(r.task) if k not in _GENERIC and len(k) >= 3}
+    nn = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())  # noqa: E731
+    follow: list[tuple[int, str]] = []
+    for url in urls:
+        sid = r.ledger._by_url.get(url.rstrip("/"))
+        src = r.ledger.sources.get(sid) if sid else None
+        if src is None or src.kind != "page":
+            continue
+        if name and nn(name)[:12] in nn(src.content) and mem is not None:
+            mem.learn_search(url, name)  # the address format works on this site: remember it
+        for text, href in _LINK.findall(src.content):
+            link = urljoin(url, href)
+            if domain(link) != domain(url) or link in r.ledger.fetched_urls:
+                continue
+            if urlparse(link).path.rstrip("/") == urlparse(url).path.rstrip("/"):
+                continue  # same page with other parameters: paging, sorting, filters
+            score = sum(1 for k in keys if k in nn(text + " " + link))
+            if score:
+                follow.append((score, link))
+    follow.sort(reverse=True)
+    links = list(dict.fromkeys(l for _, l in follow))[:2]
+    r.tracer.note("sitemem:site-search", urls=urls, opened=[u for u in urls if r.ledger._by_url.get(u.rstrip("/"))],
+                  followed=links)
+    if links:
+        await _open(r, links, "site-search-result")
 
 
 ROUTE_SCHEMA = {"type": "object", "properties": {"urls": {"type": "array", "items": {"type": "string"}}},
