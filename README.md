@@ -531,4 +531,25 @@ sessions/         readable transcript of the coding-agent sessions
 - Exa at high effort on the hard and customer sets (about $175 of Exa credit).
 - A question-by-question check of how much the hard set's answer key has aged.
 - "Find all" questions remain our weakest type (25% vs Exa's 45%).
+- Open-source models, which could cut the model cost (see the last section).
 - Making the databases' own search pages pay off inside the agent: the direct test reached 50% of records, but the agent version showed no clear gain, partly because the planner rarely knows a site's search address.
+
+## Models: what we tried, and a cheaper route we didn't
+
+We only tried two families of models:
+- **Claude** (Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2), through the Anthropic API. The shipped agent uses Haiku to read and Opus to write.
+- **GPT-5.6** (Luna and Sol), through a ChatGPT login. Accuracy was similar, but that route added a few seconds per call, so we did not pursue it.
+
+We did not try open-source models (for example Llama, Qwen, DeepSeek or Mistral, self-hosted or through a hosting provider). They are worth testing, because about 80% of our cost per question is the model, not Linkup, and open-source models are usually much cheaper per token. The reading step is the natural place to start: it is most of the token volume, and it is already done by our cheapest model.
+
+What a swap would need:
+- **One small adapter.** Every model call goes through a single method, `json(...)` in `src/linkup_agent/llm.py`, which takes a prompt and a JSON Schema and returns JSON. `src/linkup_agent/codex_llm.py` shows a second backend and a router that picks a backend by model name; an open-source backend would be a third.
+- **Reliable JSON output.** The agent depends on answers that follow a schema exactly. The model, or the server hosting it, must support that.
+- **Its price in `src/linkup_agent/trace.py`,** so the cost figures stay right.
+
+What to check before trusting the savings, based on what we saw with the models we did test:
+- **The reader matters.** Changing only the reader moved accuracy by several points on the 30 sample tasks.
+- **Some writers skip sources.** Two of the writers we tried left a quarter to a third of fields without a citation.
+- **Honesty could change.** Our lead over Exa comes from not guessing; a different writer has to keep to "only what the evidence supports".
+
+So this is a cost opportunity we have not measured. The benchmarks in this repo can measure it: run `bench/quick.sh` with the new model pair and compare.
