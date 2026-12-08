@@ -10,7 +10,7 @@ This README covers the agent, the benchmarks against Exa Agent, every experiment
 |---|---|---|
 | Customer-style questions (199) | 92% correct, $0.100, 16s | **97% correct, $0.077, 16s** |
 | The 30 sample tasks from the brief | 89% | **95–100%** |
-| Hard official-database questions (490) | **74%** | 62–65% |
+| Hard official-database questions (490) | **75%** | 62–65% |
 
 - **Where we win:** honesty, citations and cost. When an answer isn't public, Exa invents one about a third of the time; ours says it can't be verified. On ordinary answerable questions the two are tied at 97%.
 - **Where we lose:** facts that live inside official databases (EU tenders, US contracts, NIH grants, company registers). Linkup's search does not return those records, and Exa's does.
@@ -142,9 +142,9 @@ Full run, 490 questions:
 
 | | Exa Agent | Linkup Agent, earlier version | Linkup Agent, final version |
 |---|---|---|---|
-| Answers correct | **74.4%** | 65.0% | 62.1% |
-| Questions fully right | **318** | 245 | 230 |
-| Answers containing a made-up fact | 149 | **117** | 123 |
+| Answers correct | **74.5%** | 65.1% | 62.2% |
+| Questions fully right | **319** | 246 | 231 |
+| Answers containing a made-up fact | 148 | **116** | 122 |
 | Cost per question | $0.100 | $0.125 | **$0.094** |
 | Typical time / slowest 10% | 26s / 68s | **16s / 25s** | 26s / 50s |
 | Searches per question | 12 | 5 | 8 |
@@ -194,8 +194,8 @@ Our agent at low, medium and high, against Exa where Exa credit allowed. Exa's h
 
 | | Exa low | Exa medium | Ours low | Ours medium | Ours high |
 |---|---|---|---|---|---|
-| Answers correct | 64% | **69%** | 44% | 55% | 56% |
-| Questions fully right | 75 | **82** | 32 | 53 | 65 |
+| Answers correct | 64.5% | **69.2%** | 44.4% | 55.6% | 56.6% |
+| Questions fully right | 76 | **83** | 33 | 54 | 66 |
 | Cost per question | $0.025 | $0.100 | $0.032 | $0.091 | $0.251 |
 | Typical time | 10s | 29s | 13s | 25s | 66s |
 | Searches per question | 3 | 12 | 1.4 | 7.7 | 10.5 |
@@ -203,8 +203,8 @@ Our agent at low, medium and high, against Exa where Exa credit allowed. Exa's h
 What this shows:
 - **Each level changes depth and cost.** Searches, time and cost all rise from low to medium to high on every set.
 - **Low is a real budget option on ordinary questions:** level with Exa's low on customer questions (92.7% vs 92.3%) at about the same price, though weaker than our medium on answerable questions (90.5% vs 96.5%).
-- **High pays off on the sample tasks** (100%, at a third of Exa high's price) and barely on the other two sets. On hard questions it gets more questions fully right (65 vs 53) for almost three times the cost, with the same average.
-- **Exa's low effort is strong on hard questions:** 64% at $0.025, ahead of our high effort. More effort on our side does not buy what Exa's search coverage gives it.
+- **High pays off on the sample tasks** (100%, at a third of Exa high's price) and barely on the other two sets. On hard questions it gets more questions fully right (66 vs 54) for almost three times the cost, with the same average.
+- **Exa's low effort is strong on hard questions:** 64.5% at $0.025, ahead of our high effort. More effort on our side does not buy what Exa's search coverage gives it.
 
 ## Why we win, why we lose
 
@@ -287,8 +287,8 @@ We then built this into the agent in a general form (feature `site_search`, off 
 
 | | Final version, same day | With the site's own search |
 |---|---|---|
-| Answers correct | 52.6% | 56.9% |
-| Questions fully right | 54 | 60 |
+| Answers correct | 52.9% | 57.2% |
+| Questions fully right | 55 | 61 |
 | Cost per question | $0.090 | $0.098 |
 | Typical time | 26s | 35s |
 
@@ -320,12 +320,12 @@ Each row is one change, tested against the version before it. "Hard" is the 150-
 | 5 | Question router: official-source loop only for 3 question types | #3's per-type results | Hard full set 63% → 65%; everyday 98% → 100% | Yes |
 | 6 | Quick guess, then check: strict / fuzzy / loose | Speculative decoding (Leviathan et al.) | Fuzzy: everyday 100% at $0.074 (−23%). Loose: cheaper but 93%. No effect on hard | Fuzzy kept |
 | 7 | Count copycat sites as one source | Truth-discovery papers (Dong et al.) | 53%, cost +30% | No |
-| 8 | Check every part of the question before stopping | Budget-aware agent papers | 55%, cost and time nearly doubled | No |
+| 8 | Check every part of the question before stopping | Budget-aware agent papers | 56%, cost and time nearly doubled | No |
 | 9 | Open promising pages more often | Corrective-RAG papers | 54%, cost +20% | No |
 | 10 | Writer picks from a ranked table of candidate answers | Search-o1, RARR | 53% | No |
 | 11 | Drop search results that don't mention the question's names | Cascade ranking, prompt compression | Same accuracy; everyday cost −14% | Yes |
 | 12 | "Find all": search several slices in parallel | WideSearch, high-recall search | Lists 25% vs 13–24%, at 3× the cost | Kept for list questions only |
-| 13 | Remove waits between steps, resend slow searches | "The Tail at Scale" | 56%, no speed gain measured | No |
+| 13 | Remove waits between steps, resend slow searches | "The Tail at Scale" | 57%, no speed gain measured | No |
 | 14 | Spend like Exa: Haiku reader, about twice the searches, one more round | Exa's own usage (12 searches, 35s) | Same accuracy, cost −40% | Yes |
 | 15 | Smarter page opener (basic → JavaScript → pro) | Probe of Linkup's opener | 54% alone; needed for site memory | Yes |
 | 16 | Site memory | The probe, and a suggestion to save what we learn about each site | Clear gains on 3 databases, flat overall | Yes |
@@ -339,7 +339,7 @@ Mistakes we made along the way, kept here because the brief asks for the dead en
 - **Network drops** produced runs that "completed" with no searches; we now detect and rerun those.
 - **A first benchmark-building attempt cost $76 for 53 draft questions** before we stopped it and switched to pulling records straight from public databases.
 
-The plain reading: a dozen changes to how the agent works all landed in the same 52–56% band on the hard set. That is what pointed us at search coverage rather than agent design.
+The plain reading: a dozen changes to how the agent works all landed in the same 52–57% band on the hard set. That is what pointed us at search coverage rather than agent design.
 
 We read 94 papers for experiments 6–17 (inference, agents and retrieval, classic search). The notes are in `docs/research/`; see [Research notes](#research-notes).
 
@@ -408,6 +408,7 @@ How they were built and graded:
 - **"Same effort" is by label, not by work.** Exa charges a fixed $0.025 / $0.10 / $0.50 for low / medium / high and runs 3 / 12 / 60 searches. Ours averages about $0.03 / $0.04–0.09 / $0.15–0.25 and runs 1 / 2–8 / 4–11 searches.
 - **Site memory was warmed on 100 hard questions outside the practice set** before testing, and carried into the customer run. It stores routes to websites, never answers.
 - **Hand corrections on the 30-task set:** two of Exa's grades were raised to half credit, and one wrong answer key was rebuilt (`results/overrides.json`).
+- **One answer key corrected on the hard set (8 December 2026):** question 454 asked who led a company's funding round. The key said "not publicly disclosed" because it was built from the SEC filing alone, and that filing type has no field for a lead investor. The press names the lead (Cometa), as a reader of this repo pointed out. We fixed the key (sources are in `results_v3/reference/454.json`) and re-graded that question in all 23 saved runs. Both agents had answered "Cometa" and both had been marked wrong, so every run, ours and Exa's, gained the same half question: +0.1 point on the full set and +0.3 to +0.4 on the practice set. No comparison changed. The one other question built the same way (453) was checked and its key stands.
 
 ### Caveats
 - **Claude grades, and Claude writes our answers.** Grading is blind and against fixed keys, but bias is possible. We did not validate the grader against human labels beyond spot checks of lost questions.

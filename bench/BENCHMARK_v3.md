@@ -23,3 +23,5 @@
 Columns: `gold_json` is the verified answer; `source_urls` is where it lives; `why_hard` says why search misses it; `baseline_score` is how the normal agent did.
 
 How tasks were found and what was learned: `bench/build_db_tasks.py`, `bench/db/learnings.md`.
+
+Known weakness of the "not public" traps: two questions (453, 454) ask who led a funding round, with the key built from the SEC Form D alone. A Form D has no field for a lead investor, so its silence does not prove the lead is not public. On 8 December 2026 the key for 454 was corrected to "Cometa" (named in the press; the question is now half-answerable) and that question was re-graded in every saved run. 453 was checked and no public source names a lead, so its key stands.

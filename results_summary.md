@@ -65,10 +65,10 @@ Citation check (bench/citations.py):
 
 | System | Correct | Fully right | Made-up fact | Cost/q | Median time | Slowest 10% | Searches/q |
 |---|---|---|---|---|---|---|---|
-| Exa medium | 74.4% | 318 | 149 | $0.100 | 26s | 68s | 12.0 |
-| Ours, earlier version | 65.0% | 245 | 117 | $0.125 | 16s | 25s | 5.3 |
-| Ours, final version | 62.1% | 230 | 123 | $0.094 | 26s | 50s | 7.8 |
-| Ours, first benchmarked version | 62.9% | 224 | 113 | $0.113 | 17s | 24s | 4.8 |
+| Exa medium | 74.5% | 319 | 148 | $0.100 | 26s | 68s | 12.0 |
+| Ours, earlier version | 65.1% | 246 | 116 | $0.125 | 16s | 25s | 5.3 |
+| Ours, final version | 62.2% | 231 | 122 | $0.094 | 26s | 50s | 7.8 |
+| Ours, first benchmarked version | 63.0% | 225 | 112 | $0.113 | 17s | 24s | 4.8 |
 
 Final version vs Exa: better on 42, worse on 146, tie on 302.
 
@@ -92,44 +92,44 @@ Final version vs Exa: better on 42, worse on 146, tie on 302.
 | deep_documents | 1 | 0% | 0% | 0% | +0.0 |
 | non_english | 1 | 100% | 100% | 100% | +0.0 |
 | filing_figures | 6 | 75% | 75% | 79% | -0.1 |
-| honesty_traps | 30 | 73% | 74% | 74% | -0.1 |
+| honesty_traps | 30 | 75% | 76% | 76% | -0.1 |
 
 ### Practice set by effort level (n=150)
 
 | System | Correct | Fully right | Made-up fact | Cost/q | Median time | Slowest 10% | Searches/q |
 |---|---|---|---|---|---|---|---|
-| Exa low | 64.2% | 75 | 64 | $0.025 | 10s | 19s | 3.0 |
-| Exa medium | 68.8% | 82 | 56 | $0.100 | 29s | 85s | 12.0 |
-| Ours low | 44.1% | 32 | 50 | $0.032 | 12s | 27s | 1.4 |
-| Ours medium | 55.2% | 53 | 50 | $0.091 | 24s | 46s | 7.7 |
-| Ours high | 56.2% | 65 | 47 | $0.251 | 66s | 131s | 10.5 |
+| Exa low | 64.5% | 76 | 63 | $0.025 | 10s | 19s | 3.0 |
+| Exa medium | 69.2% | 83 | 55 | $0.100 | 29s | 85s | 12.0 |
+| Ours low | 44.4% | 33 | 49 | $0.032 | 12s | 27s | 1.4 |
+| Ours medium | 55.6% | 54 | 49 | $0.091 | 24s | 46s | 7.7 |
+| Ours high | 56.6% | 66 | 46 | $0.251 | 66s | 131s | 10.5 |
 
 ### Every experiment on the practice set
 
 | Experiment | n | Correct | Cost/q | Median time |
 |---|---|---|---|---|
-| Exa medium | 150 | 68.8% | $0.100 | 29s |
-| Earlier default, run 1 | 150 | 56.4% | $0.120 | 17s |
-| Earlier default, run 2 (identical) | 150 | 51.9% | $0.124 | 19s |
+| Exa medium | 150 | 69.2% | $0.100 | 29s |
+| Earlier default, run 1 | 150 | 56.8% | $0.120 | 17s |
+| Earlier default, run 2 (identical) | 150 | 52.3% | $0.124 | 19s |
 | 3 official-source loop, 1st try | 79 | 48.6% | $0.159 | 25s |
 | 3 official-source loop, 2nd try | 79 | 54.1% | $0.181 | 26s |
 | 4 picker + early stop + cache | 79 | 51.5% | $0.164 | 22s |
-| 6 guess-then-check, strict | 150 | 51.9% | $0.118 | 18s |
-| 6 guess-then-check, fuzzy | 150 | 52.8% | $0.117 | 17s |
-| 6 guess-then-check, loose | 150 | 54.4% | $0.115 | 17s |
-| 7 count copies once | 150 | 52.8% | $0.161 | 24s |
-| 8 check before stopping | 150 | 55.4% | $0.218 | 36s |
-| 9 open pages more often | 150 | 53.8% | $0.148 | 21s |
-| 10 ranked answer table | 150 | 52.6% | $0.125 | 16s |
-| 11 drop useless results | 150 | 52.8% | $0.120 | 17s |
-| 12 list slices | 150 | 54.9% | $0.152 | 17s |
-| 13 no waits + resend | 150 | 56.4% | $0.139 | 17s |
-| 15 smarter page opener | 150 | 53.7% | $0.132 | 18s |
-| 15 + open pages | 150 | 53.1% | $0.162 | 25s |
-| 16 site memory + cheap wins (A) | 150 | 56.3% | $0.131 | 21s |
-| 14+16 final version (B) | 150 | 55.2% | $0.091 | 24s |
-| final version, re-run 4 Dec | 150 | 52.6% | $0.090 | 26s |
-| 19 final + the site's own search (4 Dec) | 150 | 56.9% | $0.098 | 35s |
+| 6 guess-then-check, strict | 150 | 52.2% | $0.118 | 18s |
+| 6 guess-then-check, fuzzy | 150 | 53.1% | $0.117 | 17s |
+| 6 guess-then-check, loose | 150 | 54.7% | $0.115 | 17s |
+| 7 count copies once | 150 | 53.2% | $0.161 | 24s |
+| 8 check before stopping | 150 | 55.8% | $0.218 | 36s |
+| 9 open pages more often | 150 | 54.2% | $0.148 | 21s |
+| 10 ranked answer table | 150 | 52.9% | $0.125 | 16s |
+| 11 drop useless results | 150 | 53.2% | $0.120 | 17s |
+| 12 list slices | 150 | 55.2% | $0.152 | 17s |
+| 13 no waits + resend | 150 | 56.7% | $0.139 | 17s |
+| 15 smarter page opener | 150 | 54.0% | $0.132 | 18s |
+| 15 + open pages | 150 | 53.4% | $0.162 | 25s |
+| 16 site memory + cheap wins (A) | 150 | 56.7% | $0.131 | 21s |
+| 14+16 final version (B) | 150 | 55.6% | $0.091 | 24s |
+| final version, re-run 4 Dec | 150 | 52.9% | $0.090 | 26s |
+| 19 final + the site's own search (4 Dec) | 150 | 57.2% | $0.098 | 35s |
 
 ### Why we lost: 149 questions where Exa beat the first benchmarked version
 

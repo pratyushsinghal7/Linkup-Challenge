@@ -19,3 +19,5 @@ Why we lost the 114 (from our traces):
 - 20: never reached the official source
 
 Not compared (Exa ran out of credits): 105 tasks, mostly enrichment (42), honesty traps (30), multi-step calculations (19). Ours scored 78% on them.
+
+Note: this is an early snapshot and predates the 8 December 2026 correction of question 454's answer key, which adds half a question to each side.
